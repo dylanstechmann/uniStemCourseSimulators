@@ -25,8 +25,8 @@ from .symbolic import SymbolicExpressionError, matches_expected, prepare_answer
 from .units import UnitParseError, dimensions_from_spec, parse_unit
 
 NUMBER = re.compile(
-    r"^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*"
-    r"((?:(?:[A-Za-zμµΩω°%]|1/[A-Za-z])[A-Za-z0-9μµΩω°%·/⁻¹²³^*(). _-]*)?)$"
+    r"^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*"
+    r"((?:(?:[A-Za-zμµΩω°%]|1/[A-Za-zμµΩ])[A-Za-z0-9μµΩω°%·⋅/⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹^*(). _-]*)?)$"
 )
 DASHES = "\u2212\u2013\u2014"
 SUPERSCRIPT_EXPONENT = "[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+"
@@ -97,9 +97,13 @@ def _normalize_numeric_text(text: str) -> str:
     return normalized
 
 
-# "practice-v11" preserves question_spec_digest continuity for open appeals and
-# permits additive feedback-only diagnosis/next_step refinements that do not
-# alter `correct` or `score`.
+# Intentional continuity trade-off: "practice-v11" is preserved rather than
+# bumped so open and archived attempt/appeal `question_spec_digest` records
+# stay verifiable across deployments. Within "practice-v11", additive
+# feedback-only diagnosis/next_step refinements and backwards-compatible
+# input-acceptance expansions (`StrictInt` JSON integer precision preservation
+# and `"uT"`, Unicode superscript, dot-operator, and reciprocal-Greek inline
+# units) are accepted without invalidating historical appeal digests.
 GRADING_POLICY_VERSION = "practice-v11"
 MAX_CSV_UPLOAD_COLUMNS = 20
 MAX_CSV_UPLOAD_ROWS = 50

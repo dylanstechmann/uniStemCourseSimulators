@@ -377,6 +377,96 @@
       "limitations": [
         "A zero-point self-check using entirely synthetic records; it is not a grade, competency record, causal investigation or regulatory-quality-system exercise. Local procedures govern real records and contamination responses."
       ]
+    },
+    {
+      "id": "cell-culture-practice-9:case",
+      "prompt": "A colleague's synthetic suspension passage record reads: 'Adherent-style wash and enzyme step skipped; culture total density 2.00 × 10⁶ cells/mL, viability 90%; seeded 9.00 mL into 40.0 mL at a target of 0.45 × 10⁶ viable cells/mL; harvest 30.0 mL gave a 1:3 split; previous PDL 12.50, new PDL 15.50; sample taken from the top of a settled flask; clumps not recorded; stirrer speed set from a manufacturer guess.' Write a review of the record: identify the growth-mode, viable-density, volume and PDL arithmetic; explain how clumping and sampling affect the count; and state the limits of this conceptual lesson.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "cell-culture-practice-9-objective-1",
+        "cell-culture-practice-9-objective-2",
+        "cell-culture-practice-9-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "cell-culture-practice-9-case-criterion-1",
+          "criterion": "Correctly frames suspension passage as dilution or transfer without substrate detachment, judged by viable-cell density rather than confluence",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "cell-culture-practice-9-case-criterion-2",
+          "criterion": "Recalculates viable density 1.80 × 10⁶ cells/mL, seeding volume 10.0 mL (not 9.00 mL), fresh medium 30.0 mL, yield-based split 1:3.00 and ΔPDL 3.00 with cumulative PDL 15.50",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "cell-culture-practice-9-case-criterion-3",
+          "criterion": "Explains that a top sample from a settled culture is unrepresentative, clumps bias manual and automated counts, and gentle thorough mixing plus a stated clump convention are needed",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "cell-culture-practice-9-case-criterion-4",
+          "criterion": "Rejects setting stirrer speed from a guess and states that no actionable bioreactor or vessel operating parameters are supplied by this lesson",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "cell-culture-practice-9-case-criterion-5",
+          "criterion": "States the conceptual and simulation limits: no bench simulator, no growth model, no physical validation, and work requires a cell-line-specific protocol and supervision",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "A zero-point self-check on a synthetic record; it is not a grade or a competency record, and it supplies no wet-lab protocol or bioreactor operating instruction."
+      ]
+    },
+    {
+      "id": "cell-culture-practice-10:case",
+      "prompt": "A colleague's synthetic method-comparison note reads: 'Automated counter is better because its Poisson error is 1%; manual count had 5%; automatic vs manual bias was +6.75 × 10³ cells/mL, SD of paired differences 3.06 × 10³; R² = 0.99, so methods interchangeable; clumps and debris ignored; AO/PI fluorescence called a growth assay; vendor default settings used for a new cell line.' Write a review: distinguish sampling error from bias and precision, compute the approximate limits of agreement and automated repeatability from the synthetic CSV, evaluate the interference and validation claims, and state the lesson's boundaries.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "cell-culture-practice-10-objective-1",
+        "cell-culture-practice-10-objective-2",
+        "cell-culture-practice-10-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "cell-culture-practice-10-case-criterion-1",
+          "criterion": "Explains that Poisson counting error (100/√N) describes sampling variability and does not cancel systematic bias, and that a smaller Poisson error does not prove accuracy",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "cell-culture-practice-10-case-criterion-2",
+          "criterion": "Computes approximate limits of agreement from the CSV (bias 6.75 × 10³ cells/mL ± 1.96 × 3.06 × 10³, about 0.75 × 10³ to 12.7 × 10³) and automated repeatability about 4.41 × 10³ cells/mL, treating bias and precision separately",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "cell-culture-practice-10-case-criterion-3",
+          "criterion": "Rejects R² alone as proof of interchangeability and states that acceptance criteria and method validation are pre-specified for the intended use, cell type and matrix",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "cell-culture-practice-10-case-criterion-4",
+          "criterion": "Identifies interference from debris, clumps, stain timing, fluorescence spillover or background, and corrects the claim that AO/PI fluorescence measures growth or function",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "cell-culture-practice-10-case-criterion-5",
+          "criterion": "States the lesson boundaries: no vendor-specific settings, no wet-lab protocol, no instrument operating authority and no physical validation",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "A zero-point self-check on a synthetic note; it is not a grade or a competency record, and it supplies no vendor settings, instrument procedure or laboratory acceptance criterion."
+      ]
     }
   ]
 }

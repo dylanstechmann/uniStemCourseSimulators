@@ -1,6 +1,6 @@
 # Microbiology
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 Quantitative mechanistic microbiology linking prokaryotic, archaeal, and viral cell architecture, diffusive supply ceilings and turgor Laplace wall stress, redox bioenergetics and proton-motive force, fermentation and degree-of-reduction electron balances, exponential and logistic growth with viable enumeration, Monod, Pirt maintenance, and chemostat optimal-productivity/washout kinetics, Arrhenius-Bigelow thermal $D$-$Z$ and Chick-Watson inactivation, operon statistical-mechanics thermodynamics and step-response dynamics, horizontal gene transfer, Luria-Delbrück fluctuation, and competitive selection rates, bacteriophage adsorption kinetics, Poisson MOI, and one-step growth, *in vitro* antimicrobial Hill $E_{\max}$, FICI, and $\beta$-lactamase kinetics, quorum sensing, biofilm Thiele reaction-diffusion, and Tilman $R^*$ crossover competition, biogeochemical syntrophic $\Delta G'$ windows and Hill diversity metrics, and multi-constraint synthetic bioprocess trade-offs.
 

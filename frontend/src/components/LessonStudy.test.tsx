@@ -379,4 +379,88 @@ describe("lesson note saving", () => {
     rerender(<LessonStudy {...props()} courseId="unmapped-course-id" />);
     expect(screen.queryByRole("complementary")).toBeNull();
   });
+
+  it("matches previousAttempt on both contentVersion and variant_id and omits contradictory aria-pressed on Mark as read", () => {
+    const lessonWithVariant: Lesson = {
+      ...lesson,
+      questions: [
+        {
+          id: "q-variant",
+          type: "single_choice",
+          prompt: "Choose the matched control.",
+          options: ["Vehicle", "Untreated"],
+          points: 1,
+          learning_objective_ids: [],
+          assessment_role: "formative",
+          variant_id: "v2",
+        },
+      ],
+    };
+    const baseAttempt = {
+      id: "att-1",
+      course_id: "cell-biology",
+      question_id: "q-variant",
+      content_version: "0.2.0",
+      response: { response: 0, variant_id: "v2" },
+      score: 1,
+      effective_score: 1,
+      max_score: 1,
+      appeal: null,
+      result: {
+        score: 1,
+        max_score: 1,
+        correct: true,
+        assessment_role: "formative" as const,
+        grading_policy_version: "practice-v1",
+        feedback: {
+          diagnosis: "correct_result_reasoning_not_assessed",
+          next_step: "Proceed.",
+          lesson_id: "lesson-one",
+          reasoning_assessed: false,
+          misconception: null,
+          provisional: false,
+        },
+      },
+      objective_ids: [],
+      created_at: "2026-10-22T12:00:00Z",
+    };
+
+    const { rerender } = render(
+      <LessonStudy
+        {...props()}
+        contentVersion="0.2.0"
+        completed
+        lesson={lessonWithVariant}
+        attempts={[
+          { ...baseAttempt, id: "old-version", content_version: "0.1.0" },
+          {
+            ...baseAttempt,
+            id: "wrong-variant",
+            response: { response: 0, variant_id: "v1" },
+          },
+        ]}
+      />,
+    );
+
+    const markReadBtn = screen.getByRole("button", {
+      name: "Marked as read — undo",
+    });
+    expect(markReadBtn).not.toHaveAttribute("aria-pressed");
+    expect(
+      screen.queryByText("Correct result. Reasoning has not been assessed."),
+    ).toBeNull();
+
+    rerender(
+      <LessonStudy
+        {...props()}
+        contentVersion="0.2.0"
+        completed
+        lesson={lessonWithVariant}
+        attempts={[baseAttempt]}
+      />,
+    );
+    expect(
+      screen.getByText("Correct result. Reasoning has not been assessed."),
+    ).toBeInTheDocument();
+  });
 });

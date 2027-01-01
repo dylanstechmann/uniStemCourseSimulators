@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "flow-cytometry-single-cell-spatial-omics",
+  "cases": [
+    {
+      "id": "fcso:project-m1-fluidics-optics",
+      "prompt": "Case Studio 1 (suggested week 3). Audit a synthetic 488 nm / 640 nm multi-laser cytometer bench whose fluorescence CVs doubled after an operator raised sample rate from 60 to 240 μL/min in a 200 μm cuvette while stepping PMT bias from 500 V to 550 V. Quantify core radius expansion (5.48 to 10.99 μm), off-axis velocity spread, filter-cascade transmittance (59.57%), PMT 1.95-fold gain shift, and optimal Stain Index antibody titration (4.0 μg/mL peak at SI = 42.0), and recommend a reproducible optical/fluidic stabilization protocol strictly as a computational teaching model.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "fcso-1-obj-1",
+        "fcso-2-obj-2",
+        "fcso-3-obj-2"
+      ],
+      "rubric": [
+        {
+          "id": "c1-r1",
+          "criterion": "I computed exact Poiseuille core widening (5.48 vs 10.99 μm) and linked off-axis Gaussian beam wings to CV broadening.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "c1-r2",
+          "criterion": "I accounted for objective NA solid angle (28.23%), serial dichroic/bandpass loss (59.57%), and collinear 15.0 μs laser-delay drift.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "c1-r3",
+          "criterion": "I justified optimal antibody titration (4.0 μg/mL) and voltration plateaus without pushing bright events into ADC saturation.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "fcso:project-m2-comp-spectral-facs",
+      "prompt": "Case Studio 2 (suggested week 7). Diagnose a coupled synthetic 18-color FACS sorting failure where a dim receptor channel shows heavy negative trumpet spreading (SSM = 1.90), two spectral panel dyes share cosine similarity c = 0.960 (VIF = 12.76, κ_2 = 7.00), and Purity-mode sort recovery dropped from 75.20% to 56.55% after doubling event rate from 12 to 24 kHz on a 60 kHz sorter. Propose panel redesign (lowering similarity to c = 0.600, VIF = 1.56), FMO gate placement (T_99 = 671.4), and a two-pass Yield-then-Purity sort schedule for fragile rare cells.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "fcso-4-obj-2",
+        "fcso-5-obj-2",
+        "fcso-6-obj-2",
+        "fcso-7-obj-2"
+      ],
+      "rubric": [
+        {
+          "id": "c2-r1",
+          "criterion": "I distinguished exact mean compensation from unavoidable quadrature Poisson spreading error and avoided manual over-compensation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "c2-r2",
+          "criterion": "I quantified VIF collapse (12.76 to 1.56) under spectral panel redesign and used FMO controls plus FSC-A/H and viability gates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "c2-r3",
+          "criterion": "I quantified Purity-mode Poisson abort yield (75.20% vs 56.55%) and selected appropriate nozzle sizing and two-pass sorting for rare fragile cells.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "fcso:project-m3-droplet-umi-norm",
+      "prompt": "Case Studio 3 (suggested week 10). Design a synthetic droplet scRNA-seq capture and sequencing budget targeting 8000 high-purity singlets while keeping conditional occupied-droplet multiplets near 5% (λ = 0.100, R_mult = 4.92% vs 14.25% at λ = 0.300). Compare 6-bp vs 10-bp UMI collision losses at K = 2048 molecules (1611.8 vs 2046.0 observed UMIs), compute Lander–Waterman saturation (56.77% at R / U_max = 2.0) and total raw read budget (500.0 million reads at 64% usable mapping), and explain why NB Pearson residuals prevent compositional plasma-cell CP10K distortion (-50%).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "fcso-8-obj-1",
+        "fcso-9-obj-2",
+        "fcso-10-obj-2"
+      ],
+      "rubric": [
+        {
+          "id": "c3-r1",
+          "criterion": "I balanced droplet loading λ, hydrogel bead packing (80% fill), and barnyard homotypic doublet inversion (2× observed rate at 50:50).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "c3-r2",
+          "criterion": "I evaluated UMI collision scaling, directional Hamming-1 error merging, and Lander–Waterman marginal discovery yield (4.98% at 3× depth).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "c3-r3",
+          "criterion": "I contrasted compositional CP10K bias against Gamma–Poisson NB zero probabilities (44.44%) and variance-stabilizing Pearson residuals.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "fcso:project-m4-clustering-pseudobulk",
+      "prompt": "Case Studio 4 (suggested week 13). Audit a synthetic 4-donor-per-arm perturbation atlas claiming 1800 'novel aging subcluster' DE genes from a cell-level Wilcoxon test (m = 500 cells/donor, ρ = 0.050, DEFF = 25.95, 5.09× z-inflation) alongside high-resolution Leiden over-clustering and backward-pointing 2D UMAP RNA-velocity streamlines driven by MURK burst genes (v_fit = -5.00 vs true +3.00 1/h). Reconstruct a rigorous statistical pipeline using Marchenko–Pastur PC bounds, Silhouette checks, donor-level raw-count pseudobulk DE with BH-FDR, and experimental time anchors.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "fcso-11-obj-3",
+        "fcso-12-obj-1",
+        "fcso-13-obj-3"
+      ],
+      "rubric": [
+        {
+          "id": "c4-r1",
+          "criterion": "I diagnosed post-clustering double-dipping and applied Marchenko–Pastur bounds, Leiden refinement, and Silhouette checks in PC space.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "c4-r2",
+          "criterion": "I quantified Kish DEFF (25.95), replaced cell-level pseudoreplication with raw-count pseudobulk NB GLMs, and applied BH-FDR.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "c4-r3",
+          "criterion": "I traced backward velocity arrows to MURK slope bias and required single-gene phase portraits plus metabolic or time-series anchors.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "fcso:project-m5-multimodal-spatial",
+      "prompt": "Case Studio 5 (suggested week 14). Integrate a synthetic CITE-seq / scATAC-seq and spatial transcriptomics tissue study exhibiting ambient unbound ADT background (z_DSB = 4.00 above empty droplets), high scATAC sparsity (TF-IDF = 14.85, FRiP = 55.0%, TSS enrichment = 8.0-fold, adaptive WNN w_ADT = 76.85%), multi-cell 55 μm capture spots (5.94 cells/spot, 27.43% fill fraction, 94.87 μm over-permeabilization diffusion blur), and 18.0-transcript segmentation bleed-through between touching epithelial and macrophage cells. Separate compositional Moran's I (0.60) from true intracellular spatial induction.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "fcso-14-obj-1",
+        "fcso-14-obj-2",
+        "fcso-15-obj-2",
+        "fcso-15-obj-3"
+      ],
+      "rubric": [
+        {
+          "id": "c5-r1",
+          "criterion": "I enforced CLR + DSB empty-droplet denoising on ADTs, FRiP/TSS/LSI-1 hygiene on scATAC-seq, and per-cell adaptive WNN weights.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "c5-r2",
+          "criterion": "I quantified capture-spot multi-cell mixing (5.94 cells/spot), lateral permeabilization blur, and membrane-stain segmentation bleed-through limits.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "c5-r3",
+          "criterion": "I conditioned spatial autocorrelation claims on spot deconvolution (70.0% type A) to separate tissue composition from niche-driven gene regulation.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "fcso:case-6-aging-tissue-qc-scope",
+      "prompt": "Case Studio 6 (suggested week 14). Deliver the final integrative QC and non-clinical scope memo reconciling both synthetic datasets (labs/facs-gating-qc-synthetic.csv and labs/aging-tissue-scrna-qc-synthetic.csv). Quantify the +7.30 pp aged_vehicle mitochondrial jump (11.80% vs 4.50%), ambient RNA soup cytokine inflation (12.0 to 25.0 spurious UMIs), multiplicative end-to-end cell recovery (18.00%), and dissociation-protocol confounding between aged_vehicle and aged_perturbed, and close with an explicit non-clinical, non-diagnostic, non-therapeutic, zero CLIA/CAP/FDA/IRB scope disclaimer.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "fcso-16-obj-1",
+        "fcso-16-obj-2",
+        "fcso-16-obj-3"
+      ],
+      "rubric": [
+        {
+          "id": "c6-r1",
+          "criterion": "I reconciled all replicate/donor counts and cohort means across labs/facs-gating-qc-synthetic.csv and labs/aging-tissue-scrna-qc-synthetic.csv exactly.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "c6-r2",
+          "criterion": "I quantified ambient soup bias, multiplicative 18.00% pipeline recovery, adaptive lineage-aware mito thresholds, and cold-protease protocol confounding.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "c6-r3",
+          "criterion": "I explicitly disclaimed clinical hematology, histopathology diagnostics, GMP cell therapy, longevity therapeutic claims, CLIA/CAP/FDA/IRB certification, and academic credit.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

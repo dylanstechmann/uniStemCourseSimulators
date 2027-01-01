@@ -1,6 +1,6 @@
 # Structural Design & Site Civil Systems
 
-**Maturity: partial. Version: 0.3.1.**
+**Maturity: partial. Version: 0.4.0.**
 
 Upper-division quantitative structural design and site civil engineering connecting ASD/LRFD load combinations and seismic Equivalent Lateral Force (ELF) distributions, Muller-Breslau influence lines and indeterminate beam/frame analysis, reinforced concrete flexural and shear design (Whitney stress block and $V_c + V_s$), structural steel compression buckling (Euler–Johnson $KL/r$) and connections, lateral force-resisting braced and moment frames, Terzaghi shallow-foundation bearing capacity and 1D consolidation settlement, Rankine/Coulomb retaining walls and slope stability, site grading earthwork balancing, Rational and SCS Curve Number stormwater runoff, Modified Puls detention routing and Manning open-channel hydraulics, 2D seepage flow nets and trenching, serviceability monitoring, and coupled facility structural–site trade-offs across synthetic models.
 

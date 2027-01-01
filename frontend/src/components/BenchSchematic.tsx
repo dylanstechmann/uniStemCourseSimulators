@@ -154,8 +154,6 @@ const Wave10CoreScienceSchematic = retryableLazy(async () => {
   const mod = await import("./benchSchematics/wave10CoreScienceViews");
   return {
     default: makeGroupComponent({
-      "afm-indentation-and-cell-traction-triage":
-        mod.buildAfmMechanobiologyView,
       "bomb-calorimetry-and-gas-kinetics-triage": mod.buildCalorimetryGasView,
       "pendulum-gyro-and-forced-oscillator-triage":
         mod.buildForcedOscillatorView,
@@ -175,6 +173,8 @@ const Wave15OpticsMicrofluidicsSchematic = retryableLazy(async () => {
         mod.buildFluorescenceMicroscopeView,
       "microfluidic-droplet-chip-and-bubble-triage":
         mod.buildMicrofluidicDropletView,
+      "afm-indentation-and-cell-traction-triage":
+        mod.buildAfmMechanobiologyView,
     }),
   };
 });
@@ -239,6 +239,41 @@ const Wave20FrontierHardwareSchematic = retryableLazy(async () => {
   };
 });
 
+const Wave21FrontierLabsSchematic = retryableLazy(async () => {
+  const mod = await import("./benchSchematics/wave21FrontierLabsViews");
+  return {
+    default: makeGroupComponent({
+      "flow-cytometry-facs-compensation-and-gating-triage":
+        mod.buildFlowCytometryFacsView,
+      "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage":
+        mod.buildHydrogelDlpBioprinterView,
+      "rtos-can-bus-watchdog-and-jitter-triage": mod.buildRtosCanWatchdogView,
+    }),
+  };
+});
+
+const Wave22ProteinEditingSchematic = retryableLazy(async () => {
+  const mod = await import("./benchSchematics/wave22ProteinEditingViews");
+  return {
+    default: makeGroupComponent({
+      "recombinant-protein-purification-and-sds-page-purity-triage":
+        mod.buildProteinPurificationView,
+      "crispr-rnp-electroporation-editing-efficiency-triage":
+        mod.buildCrisprRnpView,
+    }),
+  };
+});
+
+const Wave22CellTherapySchematic = retryableLazy(async () => {
+  const mod = await import("./benchSchematics/wave22CellTherapyViews");
+  return {
+    default: makeGroupComponent({
+      "car-t-cell-therapy-manufacturing-release-triage":
+        mod.buildCellTherapyManufacturingView,
+    }),
+  };
+});
+
 const GROUP_COMPONENTS: Record<
   SchematicGroup,
   ComponentType<{ run: BenchRun }>
@@ -255,6 +290,9 @@ const GROUP_COMPONENTS: Record<
   "wave18-power-imaging": Wave18PowerImagingSchematic,
   "wave19-analytical-control": Wave19AnalyticalControlSchematic,
   "wave20-frontier-hardware": Wave20FrontierHardwareSchematic,
+  "wave21-frontier-labs": Wave21FrontierLabsSchematic,
+  "wave22-protein-editing": Wave22ProteinEditingSchematic,
+  "wave22-cell-therapy": Wave22CellTherapySchematic,
 };
 
 export default function BenchSchematic({ run }: { run: BenchRun }) {

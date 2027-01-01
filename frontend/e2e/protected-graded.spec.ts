@@ -99,16 +99,38 @@ test("a learner completes a protected graded assignment without ever receiving i
     name: /QA protected homework \(open\)/,
   });
   await expect(openRow).toContainText("open");
-  await expect(
-    page
-      .getByRole("row", { name: /QA protected homework \(past deadline\)/ })
-      .getByRole("button", { name: "Open assignment" }),
-  ).toBeDisabled();
+  const closedRow = page.getByRole("row", {
+    name: /QA protected homework \(past deadline\)/,
+  });
+  const viewClosedResults = closedRow.getByRole("button", {
+    name: "View results",
+  });
+  await expect(viewClosedResults).toBeEnabled();
   await expect(
     page
       .getByRole("row", { name: /QA protected homework \(not yet released\)/ })
       .getByRole("button", { name: "Open assignment" }),
   ).toBeDisabled();
+
+  await viewClosedResults.click();
+  const closedAssignment = page.getByRole("region", {
+    name: "Graded assignment",
+  });
+  await expect(
+    closedAssignment.getByRole("heading", {
+      name: "QA protected homework (past deadline)",
+    }),
+  ).toBeVisible();
+  await expect(closedAssignment).toContainText(
+    "The deadline has passed. No attempts were submitted for this assignment.",
+  );
+  await expect(
+    closedAssignment.getByRole("button", { name: "Submit assignment" }),
+  ).toHaveCount(0);
+  const closedPageText = await page.locator("body").innerText();
+  for (const marker of LEAK_MARKERS) {
+    expect(closedPageText).not.toContain(marker);
+  }
 
   await openRow.getByRole("button", { name: "Open assignment" }).click();
   const assignment = page.getByRole("region", { name: "Graded assignment" });
@@ -241,6 +263,18 @@ test("past-deadline and unreleased protected assignments refuse questions and su
       [`${prefix}:supported-claims`]: { response: [0, 1] },
     },
   });
+  const closedQuestions = await apiCall(
+    page,
+    "/api/v1/assessments/genetics/qa-protected-closed/questions",
+  );
+  expect(closedQuestions.status).toBe(200);
+  const closedPayload = JSON.parse(closedQuestions.text);
+  expect(closedPayload.questions).toEqual([]);
+  expect(closedPayload.assignment_token).toBeNull();
+  expect(closedQuestions.text).not.toContain("qa-protected-closed:");
+  expect(closedQuestions.text).not.toContain(
+    "QA fixture item for qa-protected-closed",
+  );
   const closedSubmission = await apiCall(
     page,
     "/api/v1/assessments/genetics/qa-protected-closed/submissions",
@@ -261,6 +295,7 @@ test("past-deadline and unreleased protected assignments refuse questions and su
   );
   expect(scheduledSubmission.status).toBeGreaterThanOrEqual(400);
   for (const response of [
+    closedQuestions,
     closedSubmission,
     scheduledQuestions,
     scheduledSubmission,

@@ -6040,6 +6040,1658 @@
           "2026-12-25 (0.3.0): Original synthetic non-clinical immunology interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "immunology-16:poisson-extinction-fixedpoint",
+      "type": "numeric",
+      "prompt": "In a synthetic early-infection branching process with Poisson offspring distribution of mean R_0 = 1.80, calculate the extinction probability q (the smallest fixed point of q = exp[R_0(q - 1)]). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.2675700333632336,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Iterate q = exp[R_0(q - 1)] starting from q = 0 until the value settles.",
+        "solution": "Fixed-point iteration for R_0 = 1.80 converges to q = 0.2676.",
+        "lesson_ids": [
+          "immunology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a synthetic Poisson branching process with mean R_0 = 2.40, compute the extinction probability q from q = exp[R_0(q - 1)]. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.12140418022589236,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Iterate q = exp[2.40(q - 1)] from q = 0.",
+              "solution": "Iteration converges to q = 0.1214 for R_0 = 2.40."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "In a synthetic Poisson branching process with mean R_0 = 3.00, compute the extinction probability q from q = exp[R_0(q - 1)]. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.059520209292640375,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Iterate q = exp[3.00(q - 1)] from q = 0.",
+              "solution": "Iteration converges to q = 0.0595 for R_0 = 3.00."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "immunology-16:poisson-establishment",
+      "type": "numeric",
+      "prompt": "In a synthetic early-infection branching process with Poisson offspring mean R_0 = 2.50, calculate the single-founder establishment probability 1 - q, where q = exp[R_0(q - 1)]. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.8926447536092091,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find the extinction fixed point q first, then subtract it from 1.",
+        "solution": "q = 0.1074, so establishment 1 - q = 0.8926 for R_0 = 2.50.",
+        "lesson_ids": [
+          "immunology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a synthetic Poisson branching process with mean R_0 = 2.00, calculate the single-founder establishment probability 1 - q where q solves q = exp[2.00(q - 1)]. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.7968121300200202,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "First find q = 0.2032 by iteration.",
+              "solution": "q = 0.2032, so establishment 1 - q = 0.7968."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "In a synthetic Poisson branching process with mean R_0 = 4.00, calculate the single-founder establishment probability 1 - q where q solves q = exp[4.00(q - 1)]. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.9801725987182216,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "First find q = 0.0198 by iteration.",
+              "solution": "q = 0.0198, so establishment 1 - q = 0.9802."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "immunology-16:geometric-establishment",
+      "type": "numeric",
+      "prompt": "In a synthetic early-infection branching process with a geometric offspring distribution of mean R_0 = 2.40, calculate the single-founder establishment probability 1 - q. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.5833333333333333,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "For geometric offspring with mean R_0 > 1, the extinction fixed point is q = 1 / R_0.",
+        "solution": "q = 1 / 2.40 = 0.4167, so establishment 1 - q = 0.5833.",
+        "lesson_ids": [
+          "immunology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a synthetic geometric-offspring branching process with mean R_0 = 1.50, calculate the single-founder establishment probability 1 - q. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.33333333333333337,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use q = 1 / R_0.",
+              "solution": "q = 1 / 1.50 = 0.6667, so establishment is 0.3333."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "In a synthetic geometric-offspring branching process with mean R_0 = 4.00, calculate the single-founder establishment probability 1 - q. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.75,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use q = 1 / R_0.",
+              "solution": "q = 1 / 4.00 = 0.2500, so establishment is 0.7500."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "immunology-16:pgf-second-iterate",
+      "type": "numeric",
+      "prompt": "A synthetic Poisson branching process has offspring PGF G(s) = exp[R_0(s - 1)] with R_0 = 2.00. Starting from s_0 = 0, calculate the second PGF iterate s_2 = G(G(0)). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.17740333081914023,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute s_1 = exp[R_0(0 - 1)] first, then substitute s_1 into G(s).",
+        "solution": "s_1 = exp(-2.00) = 0.1353; s_2 = exp[2.00(0.1353 - 1)] = 0.1774.",
+        "lesson_ids": [
+          "immunology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic Poisson branching process has PGF G(s) = exp[1.50(s - 1)]. Starting from s_0 = 0, calculate s_2 = G(G(0)). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.3118276150356001,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute s_1 = exp(-1.50) first.",
+              "solution": "s_1 = 0.2231; s_2 = exp[1.50(0.2231 - 1)] = 0.3118."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic Poisson branching process has PGF G(s) = exp[2.50(s - 1)]. Starting from s_0 = 0, calculate s_2 = G(G(0)). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.10078280699281937,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute s_1 = exp(-2.50) first.",
+              "solution": "s_1 = 0.0821; s_2 = exp[2.50(0.0821 - 1)] = 0.1008."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "immunology-16:offspring-variance-extinction-gap",
+      "type": "numeric",
+      "prompt": "Two synthetic branching processes share offspring mean R_0 = 2.00: one is Poisson (q = 0.2032) and one is geometric (q = 1/R_0). Calculate the extinction-probability gap q_geometric - q_poisson. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.2968121300200201,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use the exact geometric fixed point q = 1/2.00 and the Poisson fixed point q = 0.2032.",
+        "solution": "q_geometric = 1 / 2.00 = 0.5000; gap = 0.5000 - 0.2032 = 0.2968.",
+        "lesson_ids": [
+          "immunology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-16:geometric-offspring-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic early-infection branching model uses a geometric offspring distribution with mean R_0 = 3.00. Compute its extinction probability, single-founder establishment probability, and offspring variance, then choose the correct distribution comparison.",
+      "response_fields": [
+        {
+          "id": "q_ext",
+          "type": "numeric",
+          "prompt": "Extinction probability q = 1 / R_0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_est",
+          "type": "numeric",
+          "prompt": "Single-founder establishment probability 1 - q.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "offspring_var",
+          "type": "numeric",
+          "prompt": "Offspring variance sigma^2 = R_0(1 + R_0).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dist_choice",
+          "type": "single_choice",
+          "prompt": "Which statement correctly contrasts geometric and Poisson offspring at identical R_0 = 3.00?",
+          "options": [
+            "Geometric offspring have larger variance and higher extinction probability than Poisson offspring with the same mean.",
+            "Geometric offspring have zero variance so extinction is impossible.",
+            "Poisson offspring always have q = 1 / R_0 at every mean.",
+            "Poisson and geometric offspring always have identical extinction probability at equal R_0."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "immunology-16-objective-1"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "q_ext",
+            "type": "numeric",
+            "answer": 0.3333333333333333,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_est",
+            "type": "numeric",
+            "answer": 0.6666666666666666,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "offspring_var",
+            "type": "numeric",
+            "answer": 12.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dist_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "For geometric offspring q = 1/R_0 and sigma^2 = R_0(1 + R_0); compare with Poisson variance R_0.",
+        "solution": "q = 1 / 3.00 = 0.3333; establishment = 0.6667; variance = 3.00 x 4.00 = 12.00; geometric variance exceeds the Poisson variance 3.00, raising extinction.",
+        "lesson_ids": [
+          "immunology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-16:branching-process-facts",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about stochastic branching-process extinction and establishment in early infection.",
+      "options": [
+        "For a supercritical branching process with R_0 > 1, the extinction probability is the smallest fixed point of G(q) = q in [0, 1).",
+        "For Poisson offspring with mean R_0 = 2.0, the exact extinction probability is q = 1 / R_0 = 0.5000.",
+        "Increasing offspring variance at fixed mean R_0 > 1 increases the extinction probability.",
+        "A deterministic ODE with R_0 > 1 predicts zero early fade-out probability from a single founding cell."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "immunology-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish Poisson from geometric offspring and recall that deterministic ODEs do not carry an extinction probability.",
+        "solution": "Statements 0, 2, and 3 are accurate; statement 1 describes geometric rather than Poisson offspring.",
+        "lesson_ids": [
+          "immunology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-16:deterministic-stochastic-threshold",
+      "type": "single_choice",
+      "prompt": "Why can a synthetic infection have R_0 = 2.000 under a deterministic target-cell ODE yet still fade out after a single founding cell?",
+      "options": [
+        "Deterministic ODEs track continuous mean abundance in large populations, while branching processes track integer lineages that can hit zero by demographic chance even when R_0 > 1.",
+        "Deterministic thresholds require R_0 < 1 for growth, which is opposite to branching processes.",
+        "Branching processes ignore the offspring mean and depend only on variance.",
+        "Deterministic ODEs explicitly include extinction probability whenever R_0 > 1."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "immunology-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare the continuous mean-field trajectory with discrete integer extinction at low copy number.",
+        "solution": "The deterministic ODE has no absorbing zero state and predicts growth for R_0 > 1; the branching process assigns extinction probability q > 0 to a single founder.",
+        "lesson_ids": [
+          "immunology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-16:early-fadeout-concept",
+      "type": "single_choice",
+      "prompt": "A synthetic Poisson branching process has R_0 = 2.000 and one founding infected cell. Which observation best illustrates early fade-out?",
+      "options": [
+        "About 20.32% of single-founder Poisson lineages go extinct soon after inoculation despite R_0 = 2.000 and deterministic exponential growth.",
+        "Every single-founder lineage grows immediately with no chance of extinction because R_0 exceeds 1.",
+        "Fade-out can occur only after target-cell depletion at the peak of infection.",
+        "Poisson and geometric offspring guarantee identical extinction probabilities at every mean."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "immunology-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use q = 0.2032 for Poisson R_0 = 2.000.",
+        "solution": "Extinction probability q = 0.2032 means 20.32% of single-founder Poisson lineages fade out early; geometric offspring give 50.00%.",
+        "lesson_ids": [
+          "immunology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-16:structured-extinction-audit",
+      "type": "structured",
+      "prompt": "Complete the structured analytic audit of synthetic early-infection extinction evidence for Poisson and geometric offspring distributions.",
+      "response_fields": [
+        {
+          "id": "fixed_point_rule",
+          "type": "single_choice",
+          "prompt": "Which extinction fixed-point statement is correct for a supercritical branching process?",
+          "options": [
+            "q is the smallest fixed point of G(q) = q in [0, 1), obtained by iterating from q_0 = 0.",
+            "q = 1 is the only fixed point even when R_0 > 1.",
+            "q must be solved from G'(q) = 0.",
+            "q equals the offspring variance for every distribution."
+          ],
+          "points": 1
+        },
+        {
+          "id": "variance_effect",
+          "type": "single_choice",
+          "prompt": "Two offspring distributions share R_0 = 2.000, but geometric variance is 6.000 versus Poisson variance 2.000. What happens to extinction probability q?",
+          "options": [
+            "Geometric q is larger (0.5000 vs 0.2032), lowering establishment probability.",
+            "Geometric q is smaller because larger variance guarantees survival.",
+            "Both distributions have identical q = 0.5000 because mean R_0 fixes extinction.",
+            "Variance affects only deterministic growth rate, never extinction."
+          ],
+          "points": 1
+        },
+        {
+          "id": "fadeout_interpretation",
+          "type": "single_choice",
+          "prompt": "A single founder with R_0 = 2.000 produces no detectable infection. Which interpretation is most accurate?",
+          "options": [
+            "An early stochastic fade-out is compatible with R_0 > 1 because integer branching lineages can go extinct before deterministic growth dominates.",
+            "The observation proves the true offspring mean was below 1.000.",
+            "The deterministic ODE must be wrong because R_0 cannot exceed 1 in any model.",
+            "Extinction can only happen if target cells were already fully depleted."
+          ],
+          "points": 1
+        },
+        {
+          "id": "scope_limit",
+          "type": "single_choice",
+          "prompt": "Which statement correctly states the limit of this synthetic branching model?",
+          "options": [
+            "It assumes independent lineages with fixed offspring distribution and is not a patient diagnostic, treatment, or vaccine-dosing tool.",
+            "It predicts patient diagnosis and treatment from R_0 alone.",
+            "It proves no real infection can fade out after a single founder.",
+            "It accounts automatically for target-cell depletion and adaptive immunity."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "immunology-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fixed_point_rule",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "variance_effect",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "fadeout_interpretation",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "scope_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "fixed_point_rule",
+            "criterion": "Selects the smallest fixed point of G(q)=q obtained by iterating from zero",
+            "points": 1,
+            "evidence": [
+              "smallest fixed point",
+              "q = G(q)",
+              "iterate from q_0 = 0"
+            ]
+          },
+          {
+            "id": "variance_effect",
+            "criterion": "Recognizes that higher geometric offspring variance raises extinction probability",
+            "points": 1,
+            "evidence": [
+              "geometric q = 0.5000",
+              "Poisson q = 0.2032",
+              "variance 6.000 > 2.000"
+            ]
+          },
+          {
+            "id": "fadeout_interpretation",
+            "criterion": "Interprets early fade-out as demographic stochasticity compatible with R_0 > 1",
+            "points": 1,
+            "evidence": [
+              "demographic stochasticity",
+              "integer extinction",
+              "compatible with R_0 > 1"
+            ]
+          },
+          {
+            "id": "scope_limit",
+            "criterion": "Enforces synthetic non-clinical model boundaries and independent-lineage assumptions",
+            "points": 1,
+            "evidence": [
+              "synthetic non-clinical",
+              "fixed offspring distribution",
+              "no patient diagnosis, treatment, or vaccine dosing"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check the smallest fixed point, compare variances, and separate stochastic fade-out from deterministic thresholds.",
+        "solution": "Supercritical extinction uses the smallest fixed point; geometric q = 0.5000 exceeds Poisson q = 0.2032 at R_0 = 2.000; early fade-out is compatible with R_0 > 1; the model remains synthetic and non-clinical.",
+        "lesson_ids": [
+          "immunology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-16:symbolic-geometric-establishment",
+      "type": "symbolic",
+      "prompt": "In a strictly synthetic early-infection branching model with a geometric offspring distribution of mean R_0 > 1, enter a rational symbolic expression for the single-founder establishment probability 1 - q in terms of R_0.",
+      "points": 2,
+      "objective_ids": [
+        "immunology-16-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "1 - 1 / R_0",
+        "variables": [
+          "R_0"
+        ],
+        "assumptions": {
+          "R_0": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Solve q = 1 / [1 + R_0(1 - q)] for the smallest root and return 1 - q.",
+        "solution": "The roots are q = 1 and q = 1/R_0; for R_0 > 1 the smallest root is q = 1/R_0, so establishment is 1 - 1/R_0 = (R_0 - 1)/R_0.",
+        "lesson_ids": [
+          "immunology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic non-clinical immunology symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-16:graph-establishment-vs-r0",
+      "type": "graph",
+      "prompt": "Using the synthetic non-clinical geometric-offspring branching replicates below (with establishment probability 1 - 1/R_0), compute each mean R_0 condition establishment probability at R_0 = 1.50, 2.00, and 4.00 and plot the three (R_0, 1 - 1/R_0) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Synthetic geometric offspring mean R_0",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "y_axis": {
+          "label": "Mean establishment probability 1 - 1/R_0",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "points": [
+          {
+            "id": "r0_150",
+            "label": "R_0 = 1.50 (near threshold)"
+          },
+          {
+            "id": "r0_200",
+            "label": "R_0 = 2.00 (moderate)"
+          },
+          {
+            "id": "r0_400",
+            "label": "R_0 = 4.00 (high establishment)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "r0_150",
+            "x": 1.5,
+            "values": [
+              0.323,
+              0.333,
+              0.343
+            ]
+          },
+          {
+            "id": "r0_200",
+            "x": 2.0,
+            "values": [
+              0.49,
+              0.5,
+              0.51
+            ]
+          },
+          {
+            "id": "r0_400",
+            "x": 4.0,
+            "values": [
+              0.74,
+              0.75,
+              0.76
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "immunology-16-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "r0_150",
+            "x": 1.5,
+            "y": 0.333,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "r0_200",
+            "x": 2.0,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "r0_400",
+            "x": 4.0,
+            "y": 0.75,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "r0_150_x",
+            "criterion": "Near-threshold R_0 x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "R_0 = 1.50 is placed on the x-axis."
+            ]
+          },
+          {
+            "id": "r0_150_y",
+            "criterion": "Near-threshold mean establishment probability y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.323, 0.333, 0.343] average to 0.333 = 1 - 1/1.50."
+            ]
+          },
+          {
+            "id": "r0_200_x",
+            "criterion": "Moderate R_0 x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "R_0 = 2.00 is placed on the x-axis."
+            ]
+          },
+          {
+            "id": "r0_200_y",
+            "criterion": "Moderate mean establishment probability y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.490, 0.500, 0.510] average to 0.500 = 1 - 1/2.00."
+            ]
+          },
+          {
+            "id": "r0_400_x",
+            "criterion": "High-establishment R_0 x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "R_0 = 4.00 is placed on the x-axis."
+            ]
+          },
+          {
+            "id": "r0_400_y",
+            "criterion": "High-establishment mean probability y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.740, 0.750, 0.760] average to 0.750 = 1 - 1/4.00."
+            ]
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic non-clinical immunology interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 1 - 1/R_0 for R_0 = 1.50, 2.00, and 4.00, then average the replicate values at each fixed x.",
+        "solution": "Establishment probabilities are 1 - 1/1.50 = 0.3333, 1 - 1/2.00 = 0.5000, and 1 - 1/4.00 = 0.7500; the replicate means match these coordinates.",
+        "lesson_ids": [
+          "immunology-16"
+        ],
+        "misconception_ids": []
+      }
+    },
+    {
+      "id": "immunology-17:mutant-generation-probability",
+      "type": "numeric",
+      "prompt": "In a synthetic replication wave, effective mutation probability is u = 1.5 x 10^-5 per replicated genome, burst size is B = 80 virions per infected cell, and infected-cell count is I = 4000 cells. Compute the probability of at least one mutant P_mut = 1 - exp(-u B I). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-17-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.99177025295098,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute the mutation supply Lambda = u * B * I, then evaluate 1 - exp(-Lambda).",
+        "solution": "Lambda = (1.5 x 10^-5) * 80 * 4000 = 4.800; P_mut = 1 - exp(-4.800) = 0.9918.",
+        "lesson_ids": [
+          "immunology-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a synthetic replication wave, u = 1.0 x 10^-5 per replicated genome, B = 100 virions per infected cell, and I = 5000 cells. Compute P_mut = 1 - exp(-u B I). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.9932620530009145,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Lambda = u * B * I = 5.000.",
+              "solution": "P_mut = 1 - exp(-5.000) = 0.9933."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "In a synthetic replication wave, u = 2.0 x 10^-5 per replicated genome, B = 120 virions per infected cell, and I = 2500 cells. Compute P_mut = 1 - exp(-u B I). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.9975212478233336,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Lambda = u * B * I = 6.000.",
+              "solution": "P_mut = 1 - exp(-6.000) = 0.9975."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "immunology-17:mutant-emergence-probability",
+      "type": "numeric",
+      "prompt": "In a synthetic escape model, a replication wave produces Lambda_mu = 2.0 expected mutants, and each mutant has relative selective advantage s = 0.12 with near-critical Poisson-like establishment probability P_est = 2s. Compute the approximate probability of at least one established escape mutant P_escape = [1 - exp(-2.0)] * (2 * 0.12). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.20751953202321294,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate the mutant generation probability and multiply by P_est = 2s.",
+        "solution": "P_mut = 1 - exp(-2.0) = 0.8647; P_est = 2 * 0.12 = 0.2400; P_escape = 0.8647 * 0.2400 = 0.2075.",
+        "lesson_ids": [
+          "immunology-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a synthetic escape model, a replication wave produces Lambda_mu = 5.0 expected mutants and each mutant has s = 0.15 with P_est = 2s. Compute P_escape = [1 - exp(-5.0)] * (2 * 0.15). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.29797861590027436,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "P_mut = 1 - exp(-5.0).",
+              "solution": "P_mut = 0.9933; P_est = 0.3000; P_escape = 0.2980."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "In a synthetic escape model, a replication wave produces Lambda_mu = 1.5 expected mutants and each mutant has s = 0.08 with P_est = 2s. Compute P_escape = [1 - exp(-1.5)] * (2 * 0.08). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.12429917437625124,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "P_mut = 1 - exp(-1.5).",
+              "solution": "P_mut = 0.7769; P_est = 0.1600; P_escape = 0.1243."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "immunology-17:logistic-escape-time",
+      "type": "numeric",
+      "prompt": "In a synthetic two-strain logistic selection model dx/dt = delta_r * x * (1 - x), the mutant starts at frequency x_0 = 0.001, the growth-rate advantage is delta_r = 0.20 day^-1, and the escape threshold is x_target = 0.25. Compute the time-to-escape t = (1/delta_r) * ln[(x_target(1 - x_0)) / (x_0(1 - x_target))] in days. Enter the bare number in days.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 29.04071244990222,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the odds ratio (0.25/0.75)/(0.001/0.999), take its natural log, and divide by 0.20 day^-1.",
+        "solution": "Odds ratio = 333.0; ln(333.0) = 5.8081; t = 5.8081 / 0.20 = 29.04 days.",
+        "lesson_ids": [
+          "immunology-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In a synthetic logistic selection model, x_0 = 0.001, delta_r = 0.20 day^-1, and x_target = 0.50. Compute t = (1/delta_r) * ln[(x_target(1 - x_0))/(x_0(1 - x_target))] in days. Enter the bare number in days.",
+            "solution_spec": {
+              "answer": 34.53377389324277,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "The odds ratio is 999.0.",
+              "solution": "ln(999.0) = 6.9068; t = 6.9068 / 0.20 = 34.53 days."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "In a synthetic logistic selection model, x_0 = 0.005, delta_r = 0.40 day^-1, and x_target = 0.50. Compute t = (1/delta_r) * ln[(x_target(1 - x_0))/(x_0(1 - x_target))] in days. Enter the bare number in days.",
+            "solution_spec": {
+              "answer": 13.23326206181123,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "The odds ratio is 199.0.",
+              "solution": "ln(199.0) = 5.2933; t = 5.2933 / 0.40 = 13.23 days."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "immunology-17:growth-advantage-escape-time",
+      "type": "numeric",
+      "prompt": "In a synthetic two-strain model under antibody pressure, wild-type net growth rate is r_W = 0.10 day^-1 and escape-mutant net growth rate is r_M = 0.40 day^-1. Starting from mutant frequency x_0 = 0.01 and escaping to x_target = 0.50, compute t_esc = (1/(r_M - r_W)) * ln[(x_target(1 - x_0))/(x_0(1 - x_target))] in days. Enter the bare number in days.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 15.3170661671153,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute delta_r = r_M - r_W = 0.30 day^-1, then evaluate the odds-ratio logarithm.",
+        "solution": "delta_r = 0.40 - 0.10 = 0.30 day^-1; odds ratio = 99.0; t_esc = ln(99.0) / 0.30 = 15.32 days.",
+        "lesson_ids": [
+          "immunology-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-17:selective-advantage-ratio",
+      "type": "numeric",
+      "prompt": "In a synthetic two-strain viral escape model, wild-type net growth rate under immune pressure is r_W = 0.20 day^-1 and escape-mutant net growth rate is r_M = 0.50 day^-1. Compute the relative selective advantage s = (r_M - r_W) / r_W. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-17-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.4999999999999998,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Subtract r_W from r_M and divide the difference by r_W.",
+        "solution": "s = (0.50 - 0.20) / 0.20 = 0.30 / 0.20 = 1.50.",
+        "lesson_ids": [
+          "immunology-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-17:antigenic-escape-concept",
+      "type": "single_choice",
+      "prompt": "Which statement best defines neutralization escape in a synthetic within-host viral model under antibody pressure?",
+      "options": [
+        "A mutation reduces antibody binding or neutralization efficiency, effectively lowering the neutralized fraction or raising effective infectivity.",
+        "A mutation increases burst size without changing antibody recognition.",
+        "A mutation deletes all cytotoxic T-cell epitopes while leaving antibody binding unchanged.",
+        "A mutation always increases viral fitness regardless of immune pressure or replication cost."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "immunology-17-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Neutralization escape concerns antibody recognition, whereas CTL escape concerns T-cell epitope recognition; fitness costs may offset escape.",
+        "solution": "Neutralization escape lowers antibody neutralization pressure (theta_Ab) or effective infectivity loss and may carry a replication fitness cost.",
+        "lesson_ids": [
+          "immunology-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-17:model-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about the explicit limits of the synthetic two-strain mutation-selection escape model.",
+      "options": [
+        "The two-strain ODE assumes a single biallelic locus with constant net growth rates and omits recombination and back mutation.",
+        "The branching emergence approximation P_est = 2s applies near criticality for small selective advantage and does not guarantee that a single mutant survives.",
+        "A deterministic two-strain ODE with positive mutant advantage predicts fixation from any x_0 > 0, ignoring stochastic extinction of the first mutant.",
+        "The synthetic model predicts patient diagnosis, treatment response, and vaccine dosing from u and s alone."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "immunology-17-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall the single-locus constant-rate assumptions and the stochastic establishment factor 2s.",
+        "solution": "Statements 0, 1, and 2 are accurate; statement 3 exceeds the non-clinical synthetic boundary.",
+        "lesson_ids": [
+          "immunology-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-17:mutation-supply-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic within-host replication wave has mutation probability u = 5.0 x 10^-6 per replicated genome, burst size B = 200 virions per infected cell, infected-cell count I = 3000 cells, and mutant relative selective advantage s = 0.10. Compute the replication supply terms and choose the correct interpretation.",
+      "response_fields": [
+        {
+          "id": "n_rep",
+          "type": "numeric",
+          "prompt": "Total replication events N_rep = B * I.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mean_mutants",
+          "type": "numeric",
+          "prompt": "Expected mutant count Lambda_mu = u * B * I.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_mut",
+          "type": "numeric",
+          "prompt": "Probability of at least one mutant P_mut = 1 - exp(-Lambda_mu).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "supply_choice",
+          "type": "single_choice",
+          "prompt": "Which statement correctly interprets this synthetic mutation supply?",
+          "options": [
+            "A high mutation supply does not imply certain escape because each new mutant still faces stochastic extinction, with near-critical P_est = 2s.",
+            "Because Lambda_mu exceeds 1, every mutant is guaranteed to establish and fix.",
+            "Mutation supply depends only on burst size B and not on infected-cell count I.",
+            "Mutation supply equals the time-to-escape in days without any selection term."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "immunology-17-objective-1"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "n_rep",
+            "type": "numeric",
+            "answer": 600000.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mean_mutants",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_mut",
+            "type": "numeric",
+            "answer": 0.950212931632136,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "supply_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute N_rep = 200 * 3000, Lambda_mu = u * N_rep, and P_mut = 1 - exp(-Lambda_mu).",
+        "solution": "N_rep = 6.0 x 10^5; Lambda_mu = 3.000; P_mut = 1 - exp(-3.000) = 0.9502; high supply still faces per-mutant stochastic extinction with P_est = 2s.",
+        "lesson_ids": [
+          "immunology-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-17:structured-escape-audit",
+      "type": "structured",
+      "prompt": "Complete the structured analytic audit of a synthetic two-strain within-host escape dossier before interpreting whether a mutant lineage establishes.",
+      "response_fields": [
+        {
+          "id": "branching_establishment",
+          "type": "single_choice",
+          "prompt": "For a single escape mutant with relative advantage s = 0.15 and Poisson-like near-critical offspring, which statement gives the correct establishment interpretation?",
+          "options": [
+            "P_est = 2s = 0.3000, so most single mutants still go extinct stochastically.",
+            "P_est = 1.0000 because any mutant with s > 0 must establish.",
+            "P_est = s/2 = 0.0750 because variance doubles establishment.",
+            "P_est = 0.0000 because the mutant is not yet at fixation."
+          ],
+          "points": 1
+        },
+        {
+          "id": "det_vs_stochastic",
+          "type": "single_choice",
+          "prompt": "A mutant has delta_r = 0.15 day^-1 and x_0 = 0.002. How do the deterministic ODE and branching approximation differ?",
+          "options": [
+            "The ODE predicts logistic rise to fixation, while branching predicts only about 30% establishment per mutant and thus possible early loss.",
+            "Both predict immediate fixation with probability 1.000 at t = 0.",
+            "The ODE predicts extinction while branching predicts fixation with probability 1.000.",
+            "Neither model can represent a mutant frequency above zero."
+          ],
+          "points": 1
+        },
+        {
+          "id": "antigenic_escape_mechanism",
+          "type": "single_choice",
+          "prompt": "Which pair correctly maps escape mechanisms to model effects under fixed immune pressure?",
+          "options": [
+            "Neutralization escape reduces antibody neutralization (lower theta_Ab or higher effective beta); CTL escape reduces recognition or killing (lower k_E).",
+            "Neutralization escape increases CTL killing; CTL escape increases antibody binding.",
+            "Both mechanisms act only by raising mutation rate u.",
+            "Both mechanisms eliminate all fitness costs automatically."
+          ],
+          "points": 1
+        },
+        {
+          "id": "model_limit_boundary",
+          "type": "single_choice",
+          "prompt": "Which statement properly bounds the two-strain escape model?",
+          "options": [
+            "It is a single-locus, constant-pressure synthetic approximation that excludes recombination, spatial structure, clinical diagnosis, treatment, vaccine dosing, and real-outcome predictions.",
+            "It is a validated clinical tool for patient resistance testing and treatment selection.",
+            "It includes recombination, memory recall, and tissue reservoirs exactly.",
+            "It proves that any observed viral rebound is caused by the modeled escape mutant."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "immunology-17-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "branching_establishment",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "det_vs_stochastic",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "antigenic_escape_mechanism",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "model_limit_boundary",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "branching_establishment",
+            "criterion": "Applies near-critical branching establishment probability P_est = 2s rather than certain fixation",
+            "points": 1,
+            "evidence": [
+              "P_est = 2s = 0.3000",
+              "stochastic extinction",
+              "single mutant"
+            ]
+          },
+          {
+            "id": "det_vs_stochastic",
+            "criterion": "Contrasts deterministic logistic fixation with stochastic loss of a single mutant",
+            "points": 1,
+            "evidence": [
+              "ODE predicts logistic rise",
+              "branching gives about 30% establishment",
+              "possible early loss"
+            ]
+          },
+          {
+            "id": "antigenic_escape_mechanism",
+            "criterion": "Distinguishes antibody neutralization escape from CTL recognition escape model effects",
+            "points": 1,
+            "evidence": [
+              "theta_Ab",
+              "lower k_E",
+              "neutralization vs CTL escape"
+            ]
+          },
+          {
+            "id": "model_limit_boundary",
+            "criterion": "Enforces single-locus constant-pressure synthetic limits and excludes clinical or dosing claims",
+            "points": 1,
+            "evidence": [
+              "single biallelic locus",
+              "constant immune pressure",
+              "no clinical diagnosis, treatment, or vaccine dosing"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use P_est = 2s for a single mutant, distinguish deterministic fixation from stochastic extinction, and keep clinical boundaries explicit.",
+        "solution": "P_est = 0.3000; deterministic ODE predicts fixation while branching allows loss; neutralization escape lowers theta_Ab while CTL escape lowers k_E; the model remains a synthetic single-locus approximation with no clinical use.",
+        "lesson_ids": [
+          "immunology-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-17:symbolic-selective-advantage",
+      "type": "symbolic",
+      "prompt": "In a strictly synthetic two-strain within-host model under fixed immune pressure, wild-type net growth rate is r_W and escape-mutant net growth rate is r_M. Enter a rational symbolic expression for the relative selective advantage s = (r_M - r_W) / r_W in terms of r_M and r_W.",
+      "points": 2,
+      "objective_ids": [
+        "immunology-17-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "(r_M - r_W) / r_W",
+        "variables": [
+          "r_M",
+          "r_W"
+        ],
+        "assumptions": {
+          "r_M": {
+            "positive": true
+          },
+          "r_W": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Subtract r_W from r_M and divide by r_W.",
+        "solution": "s = (r_M - r_W) / r_W = r_M / r_W - 1, which equals the fractional growth-rate advantage of the mutant over wild type.",
+        "lesson_ids": [
+          "immunology-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic non-clinical immunology symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-17:graph-escape-time-vs-advantage",
+      "type": "graph",
+      "prompt": "Using the synthetic non-clinical logistic escape replicates below (time-to-escape t_esc = (1/delta_r) * ln[(0.50(1 - 0.001))/(0.001(1 - 0.50))] from x_0 = 0.001 to x_target = 0.50), compute each mean time-to-escape at delta_r = 0.10, 0.20, and 0.40 day^-1 and plot the three (delta_r, t_esc) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Synthetic growth-rate advantage delta_r (1/day)",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "y_axis": {
+          "label": "Mean time-to-escape (days)",
+          "minimum": 0,
+          "maximum": 80
+        },
+        "points": [
+          {
+            "id": "dr_010",
+            "label": "delta_r = 0.10 day^-1"
+          },
+          {
+            "id": "dr_020",
+            "label": "delta_r = 0.20 day^-1"
+          },
+          {
+            "id": "dr_040",
+            "label": "delta_r = 0.40 day^-1"
+          }
+        ],
+        "observations": [
+          {
+            "id": "dr_010",
+            "x": 0.1,
+            "values": [
+              68.377,
+              69.068,
+              69.758
+            ]
+          },
+          {
+            "id": "dr_020",
+            "x": 0.2,
+            "values": [
+              34.188,
+              34.534,
+              34.879
+            ]
+          },
+          {
+            "id": "dr_040",
+            "x": 0.4,
+            "values": [
+              17.094,
+              17.267,
+              17.44
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "immunology-17-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "dr_010",
+            "x": 0.1,
+            "y": 69.06766666666665,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "dr_020",
+            "x": 0.2,
+            "y": 34.53366666666667,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "dr_040",
+            "x": 0.4,
+            "y": 17.267,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "dr_010_x",
+            "criterion": "Escape-time condition x-coordinate for delta_r = 0.10 day^-1",
+            "points": 0.5,
+            "evidence": [
+              "The condition is located at delta_r = 0.10 day^-1."
+            ]
+          },
+          {
+            "id": "dr_010_y",
+            "criterion": "Mean time-to-escape y-coordinate for delta_r = 0.10 day^-1",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [68.377, 69.068, 69.758] average to 69.068 days."
+            ]
+          },
+          {
+            "id": "dr_020_x",
+            "criterion": "Escape-time condition x-coordinate for delta_r = 0.20 day^-1",
+            "points": 0.5,
+            "evidence": [
+              "The condition is located at delta_r = 0.20 day^-1."
+            ]
+          },
+          {
+            "id": "dr_020_y",
+            "criterion": "Mean time-to-escape y-coordinate for delta_r = 0.20 day^-1",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [34.188, 34.534, 34.879] average to 34.534 days."
+            ]
+          },
+          {
+            "id": "dr_040_x",
+            "criterion": "Escape-time condition x-coordinate for delta_r = 0.40 day^-1",
+            "points": 0.5,
+            "evidence": [
+              "The condition is located at delta_r = 0.40 day^-1."
+            ]
+          },
+          {
+            "id": "dr_040_y",
+            "criterion": "Mean time-to-escape y-coordinate for delta_r = 0.40 day^-1",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [17.094, 17.267, 17.44] average to 17.267 days."
+            ]
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic non-clinical immunology interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate t_esc = (1/delta_r) * ln(999) for each growth-rate advantage and average the replicate times.",
+        "solution": "With odds ratio 999 and ln(999) = 6.9068, delta_r = 0.10 gives 69.07 days, 0.20 gives 34.53 days, and 0.40 gives 17.27 days.",
+        "lesson_ids": [
+          "immunology-17"
+        ],
+        "misconception_ids": []
+      }
+    },
+    {
+      "id": "immunology-17:two-strain-ode-regime",
+      "type": "single_choice",
+      "prompt": "In a synthetic two-strain ODE, wild-type growth is suppressed at r_W = -0.20 day^-1 while an escape mutant grows at r_M = 0.30 day^-1. Which interpretation is correct?",
+      "options": [
+        "The mutant-to-wild-type ratio grows at delta_r = 0.50 day^-1, but a single mutant lineage can still be lost stochastically before it establishes.",
+        "Total pathogen load must already be growing at 0.30 day^-1 before the mutant can increase.",
+        "Because wild type declines, the mutant ratio also declines unless both strains grow.",
+        "Stochastic extinction is impossible once r_M exceeds zero."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "immunology-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute the growth-rate difference r_M - r_W and remember the branching establishment barrier for a single mutant.",
+        "solution": "delta_r = 0.30 - (-0.20) = 0.50 day^-1; the mutant ratio rises even as total load may fall, but a single mutant still faces extinction probability near 1 - 2s.",
+        "lesson_ids": [
+          "immunology-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

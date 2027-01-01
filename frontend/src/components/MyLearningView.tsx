@@ -11,6 +11,10 @@ import type {
   Enrollment,
   LearningCourseSummary,
 } from "../types";
+import {
+  buildStudyPortfolioMarkdown,
+  downloadStudyPortfolioMarkdown,
+} from "../portfolioExport";
 import { MaturityBadge } from "./MaturityBadge";
 import {
   DownloadTrackPlanButton,
@@ -46,6 +50,8 @@ export function MyLearningView({
   const idPrefix = useId();
   const { status: trackStatus, report: reportTrackStatus } =
     useTransientStatus<string>();
+  const { status: portfolioStatus, report: reportPortfolioStatus } =
+    useTransientStatus<"portfolio">();
   const cardRefs = useRef<Map<string, HTMLElement>>(new Map());
   const tracksHeadingRef = useRef<HTMLHeadingElement>(null);
   const emptyExploreLinkRef = useRef<HTMLAnchorElement>(null);
@@ -208,6 +214,24 @@ export function MyLearningView({
     (emptyExploreLinkRef.current ?? tracksHeadingRef.current)?.focus();
   }, [activeTrackProgress, pinnedTrackIdSet]);
 
+  function handleDownloadPortfolio() {
+    const markdown = buildStudyPortfolioMarkdown({
+      courses,
+      enrollments,
+      learningSummary,
+      summaryUnavailable,
+      bookmarks,
+      pinnedTrackIds,
+      degreeTracks,
+    });
+    const ok = downloadStudyPortfolioMarkdown(markdown);
+    reportPortfolioStatus(
+      ok ? "downloaded" : "failed",
+      ok ? "Downloaded study portfolio as Markdown." : "Download failed",
+      "portfolio",
+    );
+  }
+
   function handlePinToggle(
     track: DegreeTrack,
     isPinned: boolean,
@@ -232,6 +256,27 @@ export function MyLearningView({
     <>
       <span className="eyebrow">Your enrolled packages</span>
       <h1>My learning</h1>
+      <div className="portfolio-toolbar">
+        <button
+          type="button"
+          className="copy-button"
+          onClick={handleDownloadPortfolio}
+          data-downloaded={
+            portfolioStatus.state === "downloaded" ? "" : undefined
+          }
+          data-failed={portfolioStatus.state === "failed" ? "" : undefined}
+        >
+          Download portfolio (.md)
+        </button>
+        <span
+          className="copy-status portfolio-status"
+          aria-live="polite"
+          aria-atomic="true"
+          data-state={portfolioStatus.state}
+        >
+          {portfolioStatus.message}
+        </span>
+      </div>
       {!hasSession && (
         <p className="notice">
           <a href="#/account">Start a guest session or sign in</a> to save

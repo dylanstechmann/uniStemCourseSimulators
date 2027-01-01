@@ -1,8 +1,8 @@
 # Wet-lab practice track: layer outlines
 
-Drafted with AI assistance on 2026-10-30 as a planning record for the [wet-lab practice plan](WET_LAB_PRACTICE_PLAN.md). These are outlines, not instruction: no lesson below exists yet unless marked as drafted or built, and nothing here has been reviewed by a laboratory professional, a biosafety officer or a certifying body. Scope sources are named for each layer; public-domain US federal works may be adapted with attribution, and everything else is link-only.
+Drafted with AI assistance on 2026-10-30 as a planning record for the [wet-lab practice plan](WET_LAB_PRACTICE_PLAN.md). These are outlines, not instruction: layers 0–4 are built at the versions shown, while later layers remain outlines, and nothing here has been reviewed by a laboratory professional, a biosafety officer or a certifying body. Scope sources are named for each layer; public-domain US federal works may be adapted with attribution, and everything else is link-only.
 
-## Layer 0: `lab-measurement` (built, 0.3.0)
+## Layer 0: `lab-measurement` (built, 0.3.1)
 
 Six lessons: concentration and solution preparation; dilutions and dilution series; measuring volume and checking pipettes; balances and weighing; pH measurement and buffer preparation; spectrophotometry and standard curves. Bench protocols: micropipette gravimetric verification; decimal dilutions and the aerobic plate count.
 
@@ -21,7 +21,7 @@ Scope: BMBL 6th edition (Sections II–IV, Appendices A, B, C, H), OSHA 29 CFR 1
 
 Currently `0.3.0` with 74 practice items (including Wave 6M numeric and Wave 18D symbolic/graph additions), 32 cards, a self-check case, an optional iPSC biosafety plan project and a crosswalk against the ABSA CBSP examination outline. Still planned: an SDS and label protocol.
 
-## Layer 2: `cell-culture-practice` (eight-lesson partial, 0.7.0; all outlined lessons written)
+## Layer 2: `cell-culture-practice` (eight-lesson partial, 0.8.0; all outlined lessons written)
 
 Scope: BMBL Appendix H (human and primate cells); FDA aseptic-processing guidance; Geraghty et al. cell-line guidelines (link only); ISSCR *Standards for Human Stem Cell Use in Research* (2023, link only, used in lesson 7); manufacturer-neutral practice. Candidate open protocols are to be checked one by one for license and parameters.
 
@@ -44,7 +44,7 @@ The adherent-passage protocol is built with 15 actions and 16 checkpoints for in
 
 The hemocytometer protocol is built with synthetic non-human fields, interactive top/left versus bottom/right boundary decisions, stain classification, two-chamber tallies and calculations for viable-cell concentration, viability and Poisson counting uncertainty. Its geometry, dilution and acceptance ranges are declared simulation values, not a reproduced manufacturer protocol. Lesson 4 cites Marienfeld counting-chamber documents for geometry, Student (1907) for Poisson counting error, Strober (2015) for trypan blue and BMBL Appendix H pp. 466–468. Protocol 0.1.1 narrows the generated concentration to 0.5–1.5 × 10⁶ cells/mL so that a correctly mixed twofold field stays inside the 20–80-cell range; under 0.1.0 most runs exceeded it, and the density checkpoint could not be met without failing the dilution checkpoint.
 
-The package `cell-culture-practice` 0.7.0 now contains all eight outlined lessons with KaTeX `latex-with-text-alternative` mathematical rendering (upgraded in Wave 19D), 100 practice items and 132 points (including Wave 18D symbolic and fixed-axis graph additions), 32 cards, eight zero-point self-check cases and a source crosswalk; it has no project. Lesson 5 adds a 13-action/15-checkpoint synthetic freeze/thaw model with presentation-only number formatting and quarantine pending QC. Lesson 6 adds a nine-action/13-checkpoint contamination model requiring all five linked flasks to be inspected and quarantined before interventions and a learner-recorded STR match for reviewed clear release. Lesson 7 adds a 12-action/17-checkpoint synthetic hPSC maintenance model with public pre-score evidence, current-day completion locks, independent QC request gates and terminal missed-feed accounting. Lesson 8 adds synthetic three-table lot genealogy, PDL repair and ALCOA handoff with no bench protocol, model, simulator link or checkpoint count. All seven protocols and every lesson remain synthetic and physically unvalidated. No protocol or lesson here establishes human-cell handling competency.
+The package `cell-culture-practice` 0.8.0 now contains all eight outlined lessons with KaTeX `latex-with-text-alternative` mathematical rendering (upgraded in Wave 19D), 102 practice items and 138 points (including Wave 18D symbolic and fixed-axis graph additions and Wave 21D structured analytic-rubric additions), 32 cards, eight zero-point self-check cases and a source crosswalk; it has no project. Lesson 5 adds a 13-action/15-checkpoint synthetic freeze/thaw model with presentation-only number formatting and quarantine pending QC. Lesson 6 adds a nine-action/13-checkpoint contamination model requiring all five linked flasks to be inspected and quarantined before interventions and a learner-recorded STR match for reviewed clear release. Lesson 7 adds a 12-action/17-checkpoint synthetic hPSC maintenance model with public pre-score evidence, current-day completion locks, independent QC request gates and terminal missed-feed accounting. Lesson 8 adds synthetic three-table lot genealogy, PDL repair and ALCOA handoff with no bench protocol, model, simulator link or checkpoint count. All seven protocols and every lesson remain synthetic and physically unvalidated. No protocol or lesson here establishes human-cell handling competency.
 
 ## Layer 3: `molecular-lab-practice` (outline only)
 
@@ -61,11 +61,11 @@ Scope: ASCP BOC MB(ASCP) examination content guideline, molecular techniques and
 | 7. Contamination control and one-way workflow | pre- and post-amplification areas, UNG, decontamination, monitoring | Trace the source of amplicon contamination |
 | 8. Assay validation and troubleshooting | accuracy, precision, LOD, reportable range, controls and proficiency testing | — |
 
-## Layer 4: `lab-quality-systems` (outline only)
+## Layer 4: `lab-quality-systems` (built, 0.1.0)
 
 Scope: ASCP MB laboratory-operations section (link only); 21 CFR Part 58 (GLP) and 42 CFR Part 493 (CLIA), both US federal works.
 
-Lessons: documentation and notebooks (ALCOA principles of record integrity); SOP and document control; equipment qualification, calibration and maintenance records; quality control and proficiency testing; deviations, investigations and corrective and preventive action; competency assessment and training records; test-system categories (RUO, ASR, IVD, LDT) and who regulates them.
+Built as a 14-lesson, 14-block `0.1.0` partial package: record integrity and documentation (ALCOA-plus, review, retention, attribution), SOP and document control, change control and training linkage, equipment qualification/calibration/maintenance, equipment-investigation arithmetic, QC and proficiency testing, QC arithmetic and rule limits, deviations/nonconformities/investigations, CAPA, competency assessment and training records, training/competency audit arithmetic, test-system categories (RUO, ASR, IVD, LDT) and the regulators, and an integrated quality-system audit capstone. It ships four synthetic lab tables, 84 formative items, 56 retrieval cards, 6 self-assessment cases and a capstone project guide, and links no bench protocol. Authorship is AI-assisted and unreviewed; the lessons are awareness-level systems reasoning and make no compliance, legal or accreditation determination.
 
 ## Layer 5 and the MB applications package
 

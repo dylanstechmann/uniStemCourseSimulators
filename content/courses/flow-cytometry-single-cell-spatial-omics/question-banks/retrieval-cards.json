@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "flow-cytometry-single-cell-spatial-omics",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "fcso-1-card-1",
+      "lesson_id": "fcso-1",
+      "objective_ids": [
+        "fcso-1-obj-1"
+      ],
+      "front": "How does centerline velocity relate to area-averaged velocity in fully developed circular Poiseuille flow?",
+      "back": "In a circular laminar duct, parabolic Poiseuille velocity peaks at the centerline with v_max = 2 v_bar = 2 Q_tot / (π R²)."
+    },
+    {
+      "id": "fcso-1-card-2",
+      "lesson_id": "fcso-1",
+      "objective_ids": [
+        "fcso-1-obj-1"
+      ],
+      "front": "Write the exact coaxial sheath-core radius formula for circular laminar flow.",
+      "back": "Conserving parabolic sample flux yields r_c = R sqrt(1 − sqrt(1 − Q_s / Q_tot)), approximating R sqrt(Q_s / (2 Q_tot)) when Q_s << Q_tot."
+    },
+    {
+      "id": "fcso-1-card-3",
+      "lesson_id": "fcso-1",
+      "objective_ids": [
+        "fcso-1-obj-2"
+      ],
+      "front": "Define the optical transit-time pulse width of a cell crossing a focused laser waist.",
+      "back": "A cell of diameter d_cell moving at local velocity v(r) across beam height w_b produces pulse duration Δt = (w_b + d_cell) / v(r)."
+    },
+    {
+      "id": "fcso-1-card-4",
+      "lesson_id": "fcso-1",
+      "objective_ids": [
+        "fcso-1-obj-2"
+      ],
+      "front": "Why does boosting sample differential pressure degrade fluorescence coefficient of variation?",
+      "back": "Higher Q_s widens core radius r_c, pushing cells into slower off-axis streamlines and dimmer Gaussian beam wings, broadening pulse areas."
+    },
+    {
+      "id": "fcso-1-card-5",
+      "lesson_id": "fcso-1",
+      "objective_ids": [
+        "fcso-1-obj-3"
+      ],
+      "front": "How does wall shear stress scale with circular nozzle radius R at fixed total flow rate Q_tot?",
+      "back": "Wall shear stress τ_w = 4 μ Q_tot / (π R³) scales inversely with R³, so halving nozzle radius increases shear stress eightfold."
+    },
+    {
+      "id": "fcso-2-card-1",
+      "lesson_id": "fcso-2",
+      "objective_ids": [
+        "fcso-2-obj-1"
+      ],
+      "front": "Define the dimensionless Mie size parameter x for a particle illuminated in aqueous sheath.",
+      "back": "Mie size parameter x = π d n_m / λ_0 compares particle circumference to light wavelength in medium n_m, separating Rayleigh and Mie regimes."
+    },
+    {
+      "id": "fcso-2-card-2",
+      "lesson_id": "fcso-2",
+      "objective_ids": [
+        "fcso-2-obj-1"
+      ],
+      "front": "Why do dead or permeabilized cells drop in Forward Scatter even before shrinking substantially?",
+      "back": "Cytosolic protein efflux lowers internal refractive index n_p toward aqueous sheath n_m, collapsing relative refractive contrast m = n_p / n_m."
+    },
+    {
+      "id": "fcso-2-card-3",
+      "lesson_id": "fcso-2",
+      "objective_ids": [
+        "fcso-2-obj-2"
+      ],
+      "front": "Give the peak centerline irradiance of an elliptical Gaussian cytometer laser beam.",
+      "back": "Total power P distributed across 1/e² semi-axes w_x and w_y produces peak centerline irradiance I_0 = 2 P / (π w_x w_y)."
+    },
+    {
+      "id": "fcso-2-card-4",
+      "lesson_id": "fcso-2",
+      "objective_ids": [
+        "fcso-2-obj-2"
+      ],
+      "front": "How does a gel-coupled objective numerical aperture NA determine isotropic fluorescence collection fraction?",
+      "back": "With half-angle sin θ = NA / n_m, the collected solid-angle fraction equals f_Ω = (1 − cos θ) / 2 = (1 − sqrt(1 − (NA / n_m)²)) / 2."
+    },
+    {
+      "id": "fcso-2-card-5",
+      "lesson_id": "fcso-2",
+      "objective_ids": [
+        "fcso-2-obj-3"
+      ],
+      "front": "What happens in a spatially separated multi-laser cytometer if a partial clog slows jet velocity?",
+      "back": "Slower axial speed increases real transit time Δz / v_max past the fixed electronic laser delay, causing secondary-laser fluorescence dropout."
+    },
+    {
+      "id": "fcso-3-card-1",
+      "lesson_id": "fcso-3",
+      "objective_ids": [
+        "fcso-3-obj-1"
+      ],
+      "front": "Write the photoelectron shot-noise CV formula including detector excess multiplication noise F.",
+      "back": "In the photon-limited regime, CV_shot = sqrt(F / N_pe), so quadrupling primary photoelectrons N_pe halves relative shot-noise spread."
+    },
+    {
+      "id": "fcso-3-card-2",
+      "lesson_id": "fcso-3",
+      "objective_ids": [
+        "fcso-3-obj-1"
+      ],
+      "front": "How does vacuum PMT electron gain scale with high-voltage bias V across n dynodes?",
+      "back": "Cascading n dynodes yields power-law gain scaling G_2 / G_1 = (V_2 / V_1)^α with α = k n (typically α ≈ 6–8 for 10-stage PMTs)."
+    },
+    {
+      "id": "fcso-3-card-3",
+      "lesson_id": "fcso-3",
+      "objective_ids": [
+        "fcso-3-obj-2"
+      ],
+      "front": "Define the cytometry Stain Index metric and explain why it uses robust negative dispersion.",
+      "back": "SI = (MFI_pos − MFI_neg) / (2 rSD_neg) quantifies signal separation over baseline spread while resisting distortion from outlier debris."
+    },
+    {
+      "id": "fcso-3-card-4",
+      "lesson_id": "fcso-3",
+      "objective_ids": [
+        "fcso-3-obj-3"
+      ],
+      "front": "Why do silicon APDs outperform conventional multialkali PMTs in far-red 750–850 nm channels?",
+      "back": "Silicon retains ~70% quantum efficiency in the far red versus ~10% for multialkali photocathodes, outweighing the APD's modestly higher F."
+    },
+    {
+      "id": "fcso-3-card-5",
+      "lesson_id": "fcso-3",
+      "objective_ids": [
+        "fcso-3-obj-3"
+      ],
+      "front": "Why does Stain Index turn downward at excessively high antibody concentrations during titration?",
+      "back": "Once specific epitopes saturate, excess antibody binds nonspecifically to negative cells, raising MFI_neg and widening rSD_neg."
+    },
+    {
+      "id": "fcso-4-card-1",
+      "lesson_id": "fcso-4",
+      "objective_ids": [
+        "fcso-4-obj-1"
+      ],
+      "front": "How is off-diagonal spillover element S_ij computed from a single-stained reference control?",
+      "back": "S_ij = ΔMFI_i^(j) / ΔMFI_j^(j) divides background-subtracted secondary detector median shift by primary detector median shift."
+    },
+    {
+      "id": "fcso-4-card-2",
+      "lesson_id": "fcso-4",
+      "objective_ids": [
+        "fcso-4-obj-1"
+      ],
+      "front": "State the exact 2-channel fluorescence compensation formula for true intensity X_1.",
+      "back": "Inverting Y_1 = X_1 + s_21 X_2 and Y_2 = s_12 X_1 + X_2 gives X_1 = (Y_1 − s_21 Y_2) / (1 − s_12 s_21) when det S ≠ 0."
+    },
+    {
+      "id": "fcso-4-card-3",
+      "lesson_id": "fcso-4",
+      "objective_ids": [
+        "fcso-4-obj-2"
+      ],
+      "front": "Why does exact fluorescence compensation still leave broadened trumpet spread on bright populations?",
+      "back": "Matrix inversion cancels mean spillover bias, whereas independent Poisson detector variances add positively as Σ (C_jk)² σ_y,k²."
+    },
+    {
+      "id": "fcso-4-card-4",
+      "lesson_id": "fcso-4",
+      "objective_ids": [
+        "fcso-4-obj-2"
+      ],
+      "front": "Define the Spillover Spreading Matrix element SSM from dye 1 into detector 2.",
+      "back": "SSM_1_to_2 = sqrt(σ_pos,2² − σ_neg,2²) / sqrt(ΔMFI_1) normalizes excess spreading SD by square-root primary brightness."
+    },
+    {
+      "id": "fcso-4-card-5",
+      "lesson_id": "fcso-4",
+      "objective_ids": [
+        "fcso-4-obj-3"
+      ],
+      "front": "Why are symmetric negative compensated intensities around zero mathematically expected?",
+      "back": "Zero-mean photon shot noise on truly negative cells fluctuates equally above and below zero after spillover subtraction; truncating biases medians."
+    },
+    {
+      "id": "fcso-5-card-1",
+      "lesson_id": "fcso-5",
+      "objective_ids": [
+        "fcso-5-obj-1"
+      ],
+      "front": "List the four standard technical QC gates executed before biological lineage gating.",
+      "back": "Sequential QC runs Time stability, FSC/SSC debris exclusion, FSC-A/FSC-H singlet discrimination, and Live/Dead viability exclusion."
+    },
+    {
+      "id": "fcso-5-card-2",
+      "lesson_id": "fcso-5",
+      "objective_ids": [
+        "fcso-5-obj-1"
+      ],
+      "front": "Why do end-to-end cell doublets deviate upward off the FSC-A versus FSC-H diagonal?",
+      "back": "End-to-end doublets maintain similar peak height H yet stretch transit width W, elevating integrated Area A = c_p H W relative to H."
+    },
+    {
+      "id": "fcso-5-card-3",
+      "lesson_id": "fcso-5",
+      "objective_ids": [
+        "fcso-5-obj-2"
+      ],
+      "front": "What is a Fluorescence-Minus-One control and why does it beat an unstained tube for gate placement?",
+      "back": "An FMO tube includes every panel fluorophore except channel j, reproducing exact cellular autofluorescence and multicolor spreading in j."
+    },
+    {
+      "id": "fcso-5-card-4",
+      "lesson_id": "fcso-5",
+      "objective_ids": [
+        "fcso-5-obj-2"
+      ],
+      "front": "What governs Poisson counting CV when quantifying a rare 0.05% subpopulation?",
+      "back": "Relative counting precision CV_count = 1 / sqrt(N_pos) depends strictly on the absolute count of target positive events collected."
+    },
+    {
+      "id": "fcso-5-card-5",
+      "lesson_id": "fcso-5",
+      "objective_ids": [
+        "fcso-5-obj-3"
+      ],
+      "front": "Why must intracellular fixation panels stain with fixable amine viability dyes before fixation?",
+      "back": "Detergent permeabilization makes all fixed cells permeable to PI/7-AAD, whereas pre-fixation amine dyes covalently record pre-fixation death."
+    },
+    {
+      "id": "fcso-6-card-1",
+      "lesson_id": "fcso-6",
+      "objective_ids": [
+        "fcso-6-obj-1"
+      ],
+      "front": "State the optimal Rayleigh–Plateau capillary jet breakup wavelength for a nozzle of diameter d_n.",
+      "back": "Fastest capillary instability grows at λ_opt ≈ 4.508 d_n, setting piezo drop-drive frequency f_d = v_jet / λ and drop delay L_b / λ."
+    },
+    {
+      "id": "fcso-6-card-2",
+      "lesson_id": "fcso-6",
+      "objective_ids": [
+        "fcso-6-obj-2"
+      ],
+      "front": "Write the Purity-mode FACS recovery yield law for non-target occupancy λ_nt and envelope M.",
+      "back": "A target survives without a non-target coincidence abort with Poisson zero-arrival probability Y = exp(−λ_nt M)."
+    },
+    {
+      "id": "fcso-6-card-3",
+      "lesson_id": "fcso-6",
+      "objective_ids": [
+        "fcso-6-obj-2"
+      ],
+      "front": "Contrast Purity mode, Yield mode, and Single-Cell mode in electrostatic FACS sorting.",
+      "back": "Purity aborts target–contaminant conflicts; Yield sorts all targets maximizing recovery; Single-Cell aborts any neighbor for 1 cell/well."
+    },
+    {
+      "id": "fcso-6-card-4",
+      "lesson_id": "fcso-6",
+      "objective_ids": [
+        "fcso-6-obj-2"
+      ],
+      "front": "Write the rational formula for sorted target purity P given rates r_t, r_n, and leak fraction eps.",
+      "back": "Sorted purity equals accepted targets over total collected events: P = r_t / (r_t + eps × r_n), dropping sharply when targets are rare."
+    },
+    {
+      "id": "fcso-6-card-5",
+      "lesson_id": "fcso-6",
+      "objective_ids": [
+        "fcso-6-obj-3"
+      ],
+      "front": "How does switching from a 70 um nozzle to a 100–130 um nozzle protect large fragile cells?",
+      "back": "Wider nozzles run at much lower sheath pressure and shear while keeping cell-to-nozzle ratio below 25% for stable capillary breakoff."
+    },
+    {
+      "id": "fcso-7-card-1",
+      "lesson_id": "fcso-7",
+      "objective_ids": [
+        "fcso-7-obj-1"
+      ],
+      "front": "Compare Ordinary Least Squares and Poisson Weighted Least Squares in spectral cytometry unmixing.",
+      "back": "WLS minimizes (y − M a)ᵀ W (y − M a) with inverse-variance weights W = Σ_y⁻¹, down-weighting noisy high-photon channels to cut spreading."
+    },
+    {
+      "id": "fcso-7-card-2",
+      "lesson_id": "fcso-7",
+      "objective_ids": [
+        "fcso-7-obj-2"
+      ],
+      "front": "Give the exact 2-fluorophore Variance Inflation Factor and condition number for cosine similarity c.",
+      "back": "For unit-norm spectra with dot product c, VIF = 1 / (1 − c²) and Euclidean condition number κ_2(M) = sqrt((1 + c) / (1 − c))."
+    },
+    {
+      "id": "fcso-7-card-3",
+      "lesson_id": "fcso-7",
+      "objective_ids": [
+        "fcso-7-obj-2"
+      ],
+      "front": "Why can two fluorophores with identical primary emission peaks still separate in spectral cytometry?",
+      "back": "Capturing 40–64 detectors across multiple lasers exploits secondary-laser cross-excitation and tail differences to keep columns linearly independent."
+    },
+    {
+      "id": "fcso-7-card-4",
+      "lesson_id": "fcso-7",
+      "objective_ids": [
+        "fcso-7-obj-3"
+      ],
+      "front": "What diagnostic signal does the orthogonal residual norm ||y − M a_hat||_2 provide when D > K?",
+      "back": "Nonzero orthogonal residuals expose unmodeled tissue autofluorescence signatures, degraded tandem controls, or detector saturation."
+    },
+    {
+      "id": "fcso-7-card-5",
+      "lesson_id": "fcso-7",
+      "objective_ids": [
+        "fcso-7-obj-3"
+      ],
+      "front": "Why can adding too many tissue autofluorescence endmembers hurt spectral panel sensitivity?",
+      "back": "If an extracted autofluorescence vector closely aligns with a real fluorophore (c > 0.95), its VIF explodes and amplifies noise in that marker."
+    },
+    {
+      "id": "fcso-8-card-1",
+      "lesson_id": "fcso-8",
+      "objective_ids": [
+        "fcso-8-obj-1"
+      ],
+      "front": "Distinguish unconditional droplet multiplet fraction from conditional occupied-droplet multiplet rate.",
+      "back": "Unconditional P(k >= 2) includes empty droplets; conditional R_mult = [1 − e^(−λ)(1 + λ)] / (1 − e^(−λ)) ≈ λ / 2 gives sequenced doublets."
+    },
+    {
+      "id": "fcso-8-card-2",
+      "lesson_id": "fcso-8",
+      "objective_ids": [
+        "fcso-8-obj-1"
+      ],
+      "front": "At what Poisson loading λ does unconditional singlet occupancy peak, and why do labs load lower?",
+      "back": "λ e^(−λ) peaks at λ = 1 (36.79%), but occupied droplets at λ = 1 suffer 41.8% multiplets, forcing labs down near λ ≈ 0.10."
+    },
+    {
+      "id": "fcso-8-card-3",
+      "lesson_id": "fcso-8",
+      "objective_ids": [
+        "fcso-8-obj-2"
+      ],
+      "front": "How do close-packed deformable hydrogel beads overcome the dual-Poisson capture bottleneck?",
+      "back": "Close-packed deformable beads enter droplets semi-periodically at ~80% single-bead fill instead of ~9% Poisson bead fill, jumping capture ~9-fold."
+    },
+    {
+      "id": "fcso-8-card-4",
+      "lesson_id": "fcso-8",
+      "objective_ids": [
+        "fcso-8-obj-3"
+      ],
+      "front": "How do you recover true total doublet rate from observed mixed-species droplets in a barnyard run?",
+      "back": "With species proportions p and 1 − p, invisible homotypic pairs scale true rate via R_true = R_obs / (2 p (1 − p)), doubling R_obs at 50:50."
+    },
+    {
+      "id": "fcso-8-card-5",
+      "lesson_id": "fcso-8",
+      "objective_ids": [
+        "fcso-8-obj-3"
+      ],
+      "front": "Why do physical cell clumps produce doublet rates far higher than Poisson λ / 2 predictions?",
+      "back": "Pre-existing cell aggregates violate independent random cell arrival at the junction, injecting super-Poisson multiplets into droplets."
+    },
+    {
+      "id": "fcso-9-card-1",
+      "lesson_id": "fcso-9",
+      "objective_ids": [
+        "fcso-9-obj-1"
+      ],
+      "front": "Write the occupancy formula for expected distinct observed UMIs E[U_obs] under tag collisions.",
+      "back": "Drawing K molecules uniformly from M = 4^L UMI tags yields E[U_obs] = M [1 − (1 − 1/M)^K] ≈ M (1 − e^(−K/M))."
+    },
+    {
+      "id": "fcso-9-card-2",
+      "lesson_id": "fcso-9",
+      "objective_ids": [
+        "fcso-9-obj-1"
+      ],
+      "front": "What minimum pairwise Hamming distance d_H allows unambiguous 1-bp cell-barcode error correction?",
+      "back": "A whitelist with minimum pairwise Hamming distance d_H = 3 guarantees unambiguous single-base substitution correction since (3 − 1)/2 = 1."
+    },
+    {
+      "id": "fcso-9-card-3",
+      "lesson_id": "fcso-9",
+      "objective_ids": [
+        "fcso-9-obj-2"
+      ],
+      "front": "Define sequencing saturation S(R) and marginal new-UMI yield dU/dR under Lander–Waterman sampling.",
+      "back": "With U(R) = U_max (1 − e^(−R/U_max)), saturation equals S = 1 − U(R)/R and marginal discovery per extra read decays as dU/dR = e^(−R/U_max)."
+    },
+    {
+      "id": "fcso-9-card-4",
+      "lesson_id": "fcso-9",
+      "objective_ids": [
+        "fcso-9-obj-3"
+      ],
+      "front": "How do directional Hamming-1 UMI merging rules prevent base-calling errors from inflating counts?",
+      "back": "Rare 1-bp-mutant satellite UMIs sharing the same (Cell Barcode, Gene) are merged into abundant parent UMIs satisfying N_parent >= 2 N_child − 1."
+    },
+    {
+      "id": "fcso-9-card-5",
+      "lesson_id": "fcso-9",
+      "objective_ids": [
+        "fcso-9-obj-3"
+      ],
+      "front": "How do unique dual indexes (UDI) mitigate index hopping on patterned sequencing flow cells?",
+      "back": "Free adapter priming swaps typically alter only one index, so requiring matched P5 and P7 unique index pairs discards hopped reads cleanly."
+    },
+    {
+      "id": "fcso-10-card-1",
+      "lesson_id": "fcso-10",
+      "objective_ids": [
+        "fcso-10-obj-1"
+      ],
+      "front": "Why can naive CP10K library-size normalization create fake downregulation in plasma B cells?",
+      "back": "Massive immunoglobulin mRNA expansion doubles total UMI sum L_i, cutting apparent CP10K expression of unchanged housekeeping genes in half."
+    },
+    {
+      "id": "fcso-10-card-2",
+      "lesson_id": "fcso-10",
+      "objective_ids": [
+        "fcso-10-obj-2"
+      ],
+      "front": "Write the Negative Binomial mean-variance law and exact zero-count probability for UMI counts.",
+      "back": "Var(Y) = μ + α μ² combines Poisson shot noise (μ) with biological overdispersion (α μ²), yielding P(Y = 0) = (1 + α μ)^(−1/α)."
+    },
+    {
+      "id": "fcso-10-card-3",
+      "lesson_id": "fcso-10",
+      "objective_ids": [
+        "fcso-10-obj-2"
+      ],
+      "front": "Why are Negative Binomial Pearson residuals preferred over ln(1 + s X / L_i) for variance stabilization?",
+      "back": "Pearson residuals z_gi = (X_gi − μ_hat) / sqrt(μ_hat + α_hat μ_hat²) normalize baseline variance near 1 across both low and high counts."
+    },
+    {
+      "id": "fcso-10-card-4",
+      "lesson_id": "fcso-10",
+      "objective_ids": [
+        "fcso-10-obj-3"
+      ],
+      "front": "Why do single-cell pipelines restrict PCA to the top 2000–3000 Highly Variable Genes?",
+      "back": "Discarding ~18000 low-variance noise genes improves signal-to-noise ratio in PC space and focuses neighbor graphs on biological markers."
+    },
+    {
+      "id": "fcso-10-card-5",
+      "lesson_id": "fcso-10",
+      "objective_ids": [
+        "fcso-10-obj-3"
+      ],
+      "front": "Why did droplet UMI datasets refute earlier claims that scRNA-seq requires strong zero-inflation hurdles?",
+      "back": "Negative Binomial capture sampling predicts empirical UMI zero fractions accurately; excess zeros in Smart-seq2 came largely from PCR bias."
+    },
+    {
+      "id": "fcso-11-card-1",
+      "lesson_id": "fcso-11",
+      "objective_ids": [
+        "fcso-11-obj-1"
+      ],
+      "front": "State the Marchenko–Pastur pure-noise upper eigenvalue edge for an n-by-p standardized matrix.",
+      "back": "For isotropic noise variance σ² and aspect ratio β = p / n, random eigenvalues stay below λ_+ = σ² (1 + sqrt(p / n))²."
+    },
+    {
+      "id": "fcso-11-card-2",
+      "lesson_id": "fcso-11",
+      "objective_ids": [
+        "fcso-11-obj-1"
+      ],
+      "front": "How is the Shared Nearest Neighbor Jaccard edge weight calculated between two cells with k neighbors?",
+      "back": "Sharing s mutual neighbors out of k each yields union size 2 k − s and Jaccard similarity J = s / (2 k − s), pruning weak bridges."
+    },
+    {
+      "id": "fcso-11-card-3",
+      "lesson_id": "fcso-11",
+      "objective_ids": [
+        "fcso-11-obj-2"
+      ],
+      "front": "What algorithmic flaw in Louvain clustering does the Leiden algorithm repair?",
+      "back": "Greedy Louvain moves can leave disconnected or poorly connected communities; Leiden adds a refinement step guaranteeing well-connected clusters."
+    },
+    {
+      "id": "fcso-11-card-4",
+      "lesson_id": "fcso-11",
+      "objective_ids": [
+        "fcso-11-obj-3"
+      ],
+      "front": "Define the Silhouette coefficient s_i and explain how it diagnoses arbitrary over-clustering.",
+      "back": "s_i = (b_i − a_i) / max(a_i, b_i) compares nearest-other-cluster distance b_i to intra-cluster distance a_i, collapsing toward 0 on fake splits."
+    },
+    {
+      "id": "fcso-11-card-5",
+      "lesson_id": "fcso-11",
+      "objective_ids": [
+        "fcso-11-obj-3"
+      ],
+      "front": "What is post-clustering double-dipping and why does it inflate single-cell marker p-values?",
+      "back": "Testing differential expression between clusters on the same genes used to separate them selects maximal random noise, creating tiny fake p-values."
+    },
+    {
+      "id": "fcso-12-card-1",
+      "lesson_id": "fcso-12",
+      "objective_ids": [
+        "fcso-12-obj-1"
+      ],
+      "front": "Write Kish's design effect formula for m cells per donor with intraclass correlation rho.",
+      "back": "DEFF = 1 + (m − 1) ρ quantifies true variance inflation over naive independence and inflates cell-level z-statistics by sqrt(DEFF)."
+    },
+    {
+      "id": "fcso-12-card-2",
+      "lesson_id": "fcso-12",
+      "objective_ids": [
+        "fcso-12-obj-1"
+      ],
+      "front": "What is the asymptotic effective sample size limit as cells per donor m grow huge at fixed donor count n?",
+      "back": "n_eff = n m / [1 + (m − 1) ρ] saturates strictly at n / ρ, proving that adding independent biological donors beats sequencing more cells per donor."
+    },
+    {
+      "id": "fcso-12-card-3",
+      "lesson_id": "fcso-12",
+      "objective_ids": [
+        "fcso-12-obj-2"
+      ],
+      "front": "How does donor-level pseudobulk aggregation construct valid inputs for Negative Binomial GLMs?",
+      "back": "Summing raw integer UMI counts across all cells of a target cell type within each independent biological donor preserves NB variance modeling."
+    },
+    {
+      "id": "fcso-12-card-4",
+      "lesson_id": "fcso-12",
+      "objective_ids": [
+        "fcso-12-obj-2"
+      ],
+      "front": "Write the Benjamini–Hochberg adjusted FDR q-value formula across G tested genes.",
+      "back": "For sorted p-values p_(1) <= ... <= p_(G), q_(k) = min_(j >= k) min(1, p_(j) G / j) bounds expected false discovery proportion."
+    },
+    {
+      "id": "fcso-12-card-5",
+      "lesson_id": "fcso-12",
+      "objective_ids": [
+        "fcso-12-obj-3"
+      ],
+      "front": "Why can no statistical model rescue a study where all treated donors were processed in Batch 1 and controls in Batch 2?",
+      "back": "Complete collinearity between condition and batch makes the design matrix rank-deficient, rendering biology and batch strictly unidentifiable."
+    },
+    {
+      "id": "fcso-13-card-1",
+      "lesson_id": "fcso-13",
+      "objective_ids": [
+        "fcso-13-obj-1"
+      ],
+      "front": "Why is static snapshot pseudotime directionally unidentifiable without external prior information?",
+      "back": "Any undirected principal curve or diffusion manifold looks identical traversed forward or backward unless anchored by a root or time series."
+    },
+    {
+      "id": "fcso-13-card-2",
+      "lesson_id": "fcso-13",
+      "objective_ids": [
+        "fcso-13-obj-2"
+      ],
+      "front": "Write the coupled splicing ODEs and instantaneous RNA velocity equation for unspliced u and spliced s.",
+      "back": "du/dt = α − β u and ds/dt = β u − γ s give steady-state slope u_ss / s_ss = γ / β and velocity v = β u − γ s."
+    },
+    {
+      "id": "fcso-13-card-3",
+      "lesson_id": "fcso-13",
+      "objective_ids": [
+        "fcso-13-obj-2"
+      ],
+      "front": "How does the phase-portrait position relative to the steady-state diagonal distinguish induction from repression?",
+      "back": "Cells above the diagonal (u > (γ / β) s) have v > 0 (transcriptional induction); cells below have v < 0 (transcriptional repression)."
+    },
+    {
+      "id": "fcso-13-card-4",
+      "lesson_id": "fcso-13",
+      "objective_ids": [
+        "fcso-13-obj-3"
+      ],
+      "front": "How do multi-rate kinetics (MURK) genes cause RNA velocity arrows to point backward?",
+      "back": "A late transcriptional boost tilts naive single-rate steady-state slope γ_fit too high, flipping positive induction into negative v_fit."
+    },
+    {
+      "id": "fcso-13-card-5",
+      "lesson_id": "fcso-13",
+      "objective_ids": [
+        "fcso-13-obj-3"
+      ],
+      "front": "Why can sleek 2D UMAP RNA-velocity streamlines be misleading even when underlying kinetics fail?",
+      "back": "Cosine k-NN transition kernels smooth vectors strictly onto existing 2D neighbors, masking noisy or contradictory single-gene phase portraits."
+    },
+    {
+      "id": "fcso-14-card-1",
+      "lesson_id": "fcso-14",
+      "objective_ids": [
+        "fcso-14-obj-1"
+      ],
+      "front": "Define Centered Log-Ratio (CLR) normalization for a P-protein CITE-seq ADT vector.",
+      "back": "CLR_ip = ln((x_ip + 1) / g_i) divides each pseudocounted protein count by the cell's geometric mean g_i = (Π (x_ip + 1))^(1/P)."
+    },
+    {
+      "id": "fcso-14-card-2",
+      "lesson_id": "fcso-14",
+      "objective_ids": [
+        "fcso-14-obj-1"
+      ],
+      "front": "What does DSB empty-droplet denoising measure and correct in CITE-seq datasets?",
+      "back": "DSB estimates ambient unbound antibody log-mean and SD in empty droplets and converts cell signals into background-referenced z-scores."
+    },
+    {
+      "id": "fcso-14-card-3",
+      "lesson_id": "fcso-14",
+      "objective_ids": [
+        "fcso-14-obj-2"
+      ],
+      "front": "Define scATAC-seq TF-IDF weighting and explain why LSI Component 1 is usually excluded.",
+      "back": "TF-IDF multiplies per-cell peak frequency c_ij / L_i by rarity weight ln(1 + N / n_j); LSI-1 tracks total nuclear fragment depth L_i."
+    },
+    {
+      "id": "fcso-14-card-4",
+      "lesson_id": "fcso-14",
+      "objective_ids": [
+        "fcso-14-obj-2"
+      ],
+      "front": "How does Weighted Nearest Neighbor (WNN) combine RNA and ADT modalities adaptively per cell?",
+      "back": "WNN converts each cell's cross-modality prediction affinities into softmax weights w_ADT = exp(a_ADT) / [exp(a_RNA) + exp(a_ADT)]."
+    },
+    {
+      "id": "fcso-14-card-5",
+      "lesson_id": "fcso-14",
+      "objective_ids": [
+        "fcso-14-obj-3"
+      ],
+      "front": "Why does chromatin accessibility in scATAC-seq often correlate weakly with simultaneous mRNA levels?",
+      "back": "Pioneer factors prime distal enhancers hours to days ahead of transcriptional bursts, creating asynchronous chromatin–mRNA kinetics."
+    },
+    {
+      "id": "fcso-15-card-1",
+      "lesson_id": "fcso-15",
+      "objective_ids": [
+        "fcso-15-obj-1"
+      ],
+      "front": "Write the hexagonal capture-array areal fill fraction for spot diameter d_s and pitch p.",
+      "back": "With spot area A_s = π (d_s / 2)² and hexagonal Voronoi tile A_hex = (sqrt(3)/2) p², fill fraction equals A_s / A_hex (~27.4% at 55/100 μm)."
+    },
+    {
+      "id": "fcso-15-card-2",
+      "lesson_id": "fcso-15",
+      "objective_ids": [
+        "fcso-15-obj-1"
+      ],
+      "front": "How does excessive tissue permeabilization time blur spatial transcriptomics maps?",
+      "back": "Released mRNA spreads laterally with 2D RMS diffusion radius r_rms = sqrt(4 D t_perm), smearing transcripts across histological borders."
+    },
+    {
+      "id": "fcso-15-card-3",
+      "lesson_id": "fcso-15",
+      "objective_ids": [
+        "fcso-15-obj-2"
+      ],
+      "front": "What causes cell-segmentation bleed-through artifacts in subcellular imaging spatial assays?",
+      "back": "Over-expanded nuclear polygon masks misassign boundary transcripts from touching neighbor cells, creating fake hybrid cell states."
+    },
+    {
+      "id": "fcso-15-card-4",
+      "lesson_id": "fcso-15",
+      "objective_ids": [
+        "fcso-15-obj-3"
+      ],
+      "front": "Write the global Moran's I spatial autocorrelation formula for centered spot values z_i.",
+      "back": "I = (N / S_0) [Σ w_ij z_i z_j / Σ z_i²] ranges near +1 for clustered domains, −1/(N−1) under spatial randomness, and −1 for checkerboards."
+    },
+    {
+      "id": "fcso-15-card-5",
+      "lesson_id": "fcso-15",
+      "objective_ids": [
+        "fcso-15-obj-3"
+      ],
+      "front": "Why does a high spot-level Moran's I not prove cell-intrinsic niche gene regulation?",
+      "back": "Constitutive cell-type markers yield high Moran's I whenever distinct tissue zones differ in cell-type composition rather than intracellular regulation."
+    },
+    {
+      "id": "fcso-16-card-1",
+      "lesson_id": "fcso-16",
+      "objective_ids": [
+        "fcso-16-obj-1"
+      ],
+      "front": "Write the expected spurious ambient RNA UMI count E[X_G,amb] inside an intact droplet.",
+      "back": "An intact cell capturing L_tot UMIs with ambient soup fraction ρ_amb and soup marker share c_amb receives L_tot ρ_amb c_amb false UMIs."
+    },
+    {
+      "id": "fcso-16-card-2",
+      "lesson_id": "fcso-16",
+      "objective_ids": [
+        "fcso-16-obj-1"
+      ],
+      "front": "Physically, why does harsh tissue dissociation raise mito_pct while simultaneously lowering median_umi?",
+      "back": "Compromised plasma membranes leak soluble cytosolic mRNAs into ambient buffer while retaining membrane-enclosed mitochondria inside cell ghosts."
+    },
+    {
+      "id": "fcso-16-card-3",
+      "lesson_id": "fcso-16",
+      "objective_ids": [
+        "fcso-16-obj-2"
+      ],
+      "front": "Why does a rigid universal mito_pct < 5% cutoff fail in heart, liver, or kidney single-cell atlases?",
+      "back": "Healthy energy-intensive cardiomyocytes and renal tubule cells naturally exhibit 15–35% mitochondrial reads, requiring lineage-aware adaptive MAD gates."
+    },
+    {
+      "id": "fcso-16-card-4",
+      "lesson_id": "fcso-16",
+      "objective_ids": [
+        "fcso-16-obj-2"
+      ],
+      "front": "How can dissociation survivor bias be distinguished from genuine age-related cell depletion?",
+      "back": "Compare whole-cell scRNA-seq proportions against snap-frozen single-nucleus snRNA-seq or intact-section spatial transcriptomics."
+    },
+    {
+      "id": "fcso-16-card-5",
+      "lesson_id": "fcso-16",
+      "objective_ids": [
+        "fcso-16-obj-3"
+      ],
+      "front": "What non-clinical scope boundaries govern the synthetic aging-tissue QC audit in this course?",
+      "back": "All CSV profiles are synthetic-original unreviewed formative teaching models carrying zero clinical diagnostic, therapeutic longevity, or FDA/CLIA/IRB claims."
+    }
+  ]
+}

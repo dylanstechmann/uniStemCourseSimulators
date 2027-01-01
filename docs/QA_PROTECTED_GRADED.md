@@ -17,9 +17,11 @@ items are labelled QA fixtures, and every private solution contains a sentinel s
 `frontend/e2e/protected-graded.spec.ts` (Playwright, Chromium) then drives the real frontend and API:
 
 1. A registered learner creates an account, enrolls, and opens the course's assessment plan, which
-   states that answers are protected. The past-deadline and unreleased assignments cannot be opened.
-   A separate check verifies that guest sessions are refused protected graded question delivery and
-   submissions with HTTP `403` (registered account required).
+   states that answers are protected. Unreleased (`upcoming`) assignments stay disabled and cannot be
+   opened, while past-deadline (`closed`) assignments expose an enabled `"View results"` button
+   (server-side submissions stay refused, and zero-attempt closed protected assignments omit private
+   question bodies). A separate check verifies that guest sessions are refused protected graded
+   question delivery and submissions with HTTP `403` (registered account required).
 2. The open assignment passes an automated accessibility scan (axe, WCAG 2.1 A and AA rules).
 3. An incomplete submission is stopped in the browser and does not use an attempt.
 4. Attempt 1 (wrong control, a number without its unit, an overclaim) scores 0 of 6 with the expected

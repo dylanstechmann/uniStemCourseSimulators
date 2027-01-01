@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "numerical-methods",
   "title": "Numerical Methods for Scientific Computing",
-  "description": "Quantitative first-principles numerical methods linking IEEE-754 binary64 error and conditioning, bracketing/fixed-point/Newton/secant root finding, LU/Cholesky/QR/SVD solvers, Jacobi/Gauss-Seidel/CG/QR eigenvalue iterations, Lagrange/Newton/Chebyshev interpolation, cubic splines, Richardson differentiation and Gauss-Legendre quadrature, explicit/adaptive Runge-Kutta and stiff A/L-stable BDF ODE solvers, multivariate Newton/BFGS optimization, FFT aliasing and spectral derivatives, and finite-difference PDE stability across synthetic models. Original, unreviewed, and formative-only.",
+  "description": "Quantitative first-principles numerical methods linking IEEE-754 binary64 error and conditioning, bracketing/fixed-point/Newton/secant root finding, LU/Cholesky/QR/SVD and sparse CSC/CSR storage with fill-reducing elimination orderings, Jacobi/Gauss-Seidel/CG/QR and Arnoldi/GMRES Krylov iterations, Lagrange/Newton/Chebyshev interpolation, cubic splines, Richardson differentiation and Gauss-Legendre quadrature, explicit/adaptive Runge-Kutta and stiff A/L-stable BDF ODE solvers, multivariate Newton/BFGS optimization, FFT aliasing and spectral derivatives, and finite-difference PDE stability across synthetic models. Original, unreviewed, and formative-only.",
   "domain": "Computing",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.3.1",
+  "version": "0.5.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -16,7 +16,8 @@
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Numerical Methods for Scientific Computing course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV solver-trace virtual lab, 1 optional coupled PDE/solver audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
       "2026-12-19 (0.2.0): Wave 6G quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 18.330 / 18.335 / Trefethen-Bau / Burden-Faires rigor), quantitative scaling and regime tables, and floating-point/solver confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 seeded variants), 12 retrieval cards (68 -> 80), and deepened Case studio rubric covering truncation-vs-roundoff h_opt separation, normal-equation kappa(A^T A) vs QR/SVD conditioning diagnostics, and stiff explicit-vs-L-stable BDF step-limit audits. Remains partial, unreviewed, and formative-only.",
-      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on Forward Euler stability amplification factor and second-order Richardson extrapolation; 2 interactive SVG coordinate-graph checks on global truncation error scaling vs. step size h and Forward Euler discrete amplitude decay vs. step index; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-certified/non-clinical scope exclusions."
+      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on Forward Euler stability amplification factor and second-order Richardson extrapolation; 2 interactive SVG coordinate-graph checks on global truncation error scaling vs. step size h and Forward Euler discrete amplitude decay vs. step index; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-certified/non-clinical scope exclusions.",
+      "2027-01-01 (0.5.0): Added two bounded lessons closing documented gaps: numerical-methods-17 (sparse CSC/CSR storage arithmetic, elimination-graph fill model, symbolic elimination tree, and natural/banded vs AMD/nested-dissection ordering comparisons on small synthetic grids) and numerical-methods-18 (Arnoldi/Hessenberg decomposition, GMRES least-squares residual minimization, restart behavior, and CG comparison on a synthetic nonsymmetric system). Added 22 original practice items (119 -> 141, including 2 structured analytic-rubric items and 8 seeded variants, 34 -> 42 variants), 8 retrieval cards (80 -> 88), 6 lesson objectives (51 -> 57), and 2 modules (17 -> 19) within the existing 14-week calendar. Remains partial, unreviewed, formative-only, with null workload and explicit non-certification/clinical model limits."
     ]
   },
   "prerequisites": {
@@ -44,7 +45,7 @@
     },
     {
       "id": "numerical-methods-outcome-2",
-      "description": "Formulate direct and iterative linear solvers (LU with partial pivoting, Cholesky, QR, truncated SVD, Jacobi/Gauss-Seidel, Conjugate Gradient) and eigenvalue iterations with explicit FLOP cost and conditioning bounds.",
+      "description": "Formulate direct and iterative linear solvers (sparse CSC/CSR storage, fill-reducing elimination orderings, LU with partial pivoting, Cholesky, QR, truncated SVD, Jacobi/Gauss-Seidel, Conjugate Gradient, Arnoldi/GMRES) and eigenvalue iterations with explicit FLOP/storage cost and conditioning bounds.",
       "bloom": "analyze"
     },
     {
@@ -476,6 +477,54 @@
       "course_outcome_ids": [
         "numerical-methods-outcome-6"
       ]
+    },
+    {
+      "id": "numerical-methods-17-objective-1",
+      "description": "Represent sparse matrices in CSC/CSR format and compute storage slot and index-array counts.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "numerical-methods-outcome-2"
+      ]
+    },
+    {
+      "id": "numerical-methods-17-objective-2",
+      "description": "Model symmetric Gaussian elimination as vertex elimination on a pattern graph and count fill edges and symbolic factor nonzeros.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "numerical-methods-outcome-2"
+      ]
+    },
+    {
+      "id": "numerical-methods-17-objective-3",
+      "description": "Compare natural/banded, RCM, AMD-style, and nested-dissection-style orderings on small synthetic graphs and interpret model limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "numerical-methods-outcome-2"
+      ]
+    },
+    {
+      "id": "numerical-methods-18-objective-1",
+      "description": "Construct Arnoldi/Hessenberg decompositions using orthogonalization and compute Hessenberg entries.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "numerical-methods-outcome-2"
+      ]
+    },
+    {
+      "id": "numerical-methods-18-objective-2",
+      "description": "Formulate GMRES as a Krylov least-squares residual minimization and carry out explicit GMRES/Arnoldi steps.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "numerical-methods-outcome-2"
+      ]
+    },
+    {
+      "id": "numerical-methods-18-objective-3",
+      "description": "Analyze Krylov convergence and GMRES restart behavior and compare with CG on synthetic nonsymmetric systems.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "numerical-methods-outcome-2"
+      ]
     }
   ],
   "duration": {
@@ -516,10 +565,12 @@
         "week": 4,
         "title": "Direct Linear Solvers: LU, Pivoting & Cholesky",
         "lesson_ids": [
-          "numerical-methods-4"
+          "numerical-methods-4",
+          "numerical-methods-17"
         ],
         "assessment_ids": [
-          "numerical-methods-4-practice"
+          "numerical-methods-4-practice",
+          "numerical-methods-17-practice"
         ]
       },
       {
@@ -536,10 +587,12 @@
         "week": 6,
         "title": "Iterative Solvers & Eigenvalue Algorithms",
         "lesson_ids": [
-          "numerical-methods-6"
+          "numerical-methods-6",
+          "numerical-methods-18"
         ],
         "assessment_ids": [
-          "numerical-methods-6-practice"
+          "numerical-methods-6-practice",
+          "numerical-methods-18-practice"
         ]
       },
       {
@@ -635,7 +688,7 @@
   "workload": {
     "estimated_total_hours": null,
     "estimated_hours_per_week": null,
-    "basis": "Unmeasured proposed scope for partial version 0.2.0; total and weekly learner hours are intentionally null until empirically observed."
+    "basis": "Unmeasured proposed scope for partial version 0.5.0; total and weekly learner hours are intentionally null until empirically observed."
   },
   "modules": [
     {
@@ -1124,7 +1177,8 @@
             "numerical-methods-13:lab-reconciliation",
             "numerical-methods-13:lab-provenance-select",
             "numerical-methods-13:nm05-missing-rule",
-            "numerical-methods-13:nm01-grid-sweep"
+            "numerical-methods-13:nm01-grid-sweep",
+            "numerical-methods-13:convergence-stability-conditioning-audit-structured"
           ],
           "card_ids": [
             "numerical-methods-13-card-1",
@@ -1274,6 +1328,90 @@
             "numerical-methods-16-card-2",
             "numerical-methods-16-card-3",
             "numerical-methods-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numerical-methods-module-18",
+      "title": "Sparse Matrices: CSC/CSR Storage, Elimination Graphs, Fill-In & Fill-Reducing Orderings",
+      "source_ids": [
+        "numerical-methods-ref-mit-18-335j",
+        "numerical-methods-ref-mit-18-335j-syllabus",
+        "numerical-methods-ref-mit-18-085",
+        "numerical-methods-ref-libretexts-scicomp"
+      ],
+      "lessons": [
+        {
+          "id": "numerical-methods-17",
+          "title": "Sparse Matrices: CSC/CSR Storage, Elimination Graphs, Fill-In & Fill-Reducing Orderings",
+          "reading": "modules/16-sparse-matrices-elimination-fill.md",
+          "worked_example": "On a synthetic 3×3 five-point grid (n = 9, 12 edges, nnz(A) = 33), natural elimination adds 8 fill edges giving nnz(L) = 9 + 12 + 8 = 29 and symbolic work sum d_j^2 = 54, while greedy min-degree creates 5 fill edges with nnz(L) = 26 and work 39; a 4×4 tridiagonal CSC matrix with nnz = 10 stores 2(10) + 4 + 1 = 25 slots.",
+          "objectives": [
+            "numerical-methods-17-objective-1",
+            "numerical-methods-17-objective-2",
+            "numerical-methods-17-objective-3"
+          ],
+          "question_ids": [
+            "numerical-methods-17:csc-storage-slots",
+            "numerical-methods-17:grid-natural-fill",
+            "numerical-methods-17:nnz-cholesky-factor",
+            "numerical-methods-17:grid-bandwidth",
+            "numerical-methods-17:ordering-fill-table",
+            "numerical-methods-17:elimination-graph-clique",
+            "numerical-methods-17:ordering-selection",
+            "numerical-methods-17:graph-model-facts",
+            "numerical-methods-17:csc-csr-facts",
+            "numerical-methods-17:csc-storage-expression",
+            "numerical-methods-17:sparse-storage-fill-audit-structured"
+          ],
+          "card_ids": [
+            "numerical-methods-17-card-1",
+            "numerical-methods-17-card-2",
+            "numerical-methods-17-card-3",
+            "numerical-methods-17-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numerical-methods-module-19",
+      "title": "Krylov Methods & GMRES: Arnoldi/Hessenberg Decomposition, Least-Squares Residuals, Restarts & CG Comparison",
+      "source_ids": [
+        "numerical-methods-ref-mit-18-335j",
+        "numerical-methods-ref-mit-18-335j-syllabus",
+        "numerical-methods-ref-mit-18-085-syllabus",
+        "numerical-methods-ref-libretexts-scicomp"
+      ],
+      "lessons": [
+        {
+          "id": "numerical-methods-18",
+          "title": "Krylov Methods & GMRES: Arnoldi/Hessenberg Decomposition, Least-Squares Residuals, Restarts & CG Comparison",
+          "reading": "modules/17-krylov-arnoldi-gmres.md",
+          "worked_example": "For A = [[4,1,0],[-1,3,1],[0,-1,2]] and q1 = [1,0,0]^T, Arnoldi gives h11 = 4 and h21 = 1; GMRES uses y1 = 4/17 with one-step residual 1/sqrt(17) = 0.2425, and the two-step H2 gives residual 1/sqrt(186) = 0.0733 before exact termination at step 3, while CG requires SPD and A^T A squares kappa to 3.6408.",
+          "objectives": [
+            "numerical-methods-18-objective-1",
+            "numerical-methods-18-objective-2",
+            "numerical-methods-18-objective-3"
+          ],
+          "question_ids": [
+            "numerical-methods-18:arnoldi-subdiagonal",
+            "numerical-methods-18:gmres-one-step-residual",
+            "numerical-methods-18:gmres-restart-cycles",
+            "numerical-methods-18:gmres-restart-contraction",
+            "numerical-methods-18:cg-gmres-comparison-table",
+            "numerical-methods-18:gmres-restart-behavior",
+            "numerical-methods-18:arnoldi-orthogonality",
+            "numerical-methods-18:arnoldi-gmres-facts",
+            "numerical-methods-18:cg-gmres-contrast",
+            "numerical-methods-18:gmres-coefficient-expression",
+            "numerical-methods-18:arnoldi-gmres-step-audit-structured"
+          ],
+          "card_ids": [
+            "numerical-methods-18-card-1",
+            "numerical-methods-18-card-2",
+            "numerical-methods-18-card-3",
+            "numerical-methods-18-card-4"
           ]
         }
       ]
@@ -1591,9 +1729,10 @@
         "numerical-methods-13:lab-reconciliation",
         "numerical-methods-13:lab-provenance-select",
         "numerical-methods-13:nm05-missing-rule",
-        "numerical-methods-13:nm01-grid-sweep"
+        "numerical-methods-13:nm01-grid-sweep",
+        "numerical-methods-13:convergence-stability-conditioning-audit-structured"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "numerical-methods-14-practice",
@@ -1708,6 +1847,62 @@
       "objective_ids": [],
       "question_ids": [],
       "points": 0
+    },
+    {
+      "id": "numerical-methods-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Sparse Matrices: CSC/CSR Storage, Elimination Graphs, Fill-In & Fill-Reducing Orderings practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "numerical-methods-17-objective-1",
+        "numerical-methods-17-objective-2",
+        "numerical-methods-17-objective-3",
+        "numerical-methods-outcome-2"
+      ],
+      "question_ids": [
+        "numerical-methods-17:csc-storage-slots",
+        "numerical-methods-17:grid-natural-fill",
+        "numerical-methods-17:nnz-cholesky-factor",
+        "numerical-methods-17:grid-bandwidth",
+        "numerical-methods-17:ordering-fill-table",
+        "numerical-methods-17:elimination-graph-clique",
+        "numerical-methods-17:ordering-selection",
+        "numerical-methods-17:graph-model-facts",
+        "numerical-methods-17:csc-csr-facts",
+        "numerical-methods-17:csc-storage-expression",
+        "numerical-methods-17:sparse-storage-fill-audit-structured"
+      ],
+      "points": 18
+    },
+    {
+      "id": "numerical-methods-18-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Krylov Methods & GMRES: Arnoldi/Hessenberg Decomposition, Least-Squares Residuals, Restarts & CG Comparison practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "numerical-methods-18-objective-1",
+        "numerical-methods-18-objective-2",
+        "numerical-methods-18-objective-3",
+        "numerical-methods-outcome-2"
+      ],
+      "question_ids": [
+        "numerical-methods-18:arnoldi-subdiagonal",
+        "numerical-methods-18:gmres-one-step-residual",
+        "numerical-methods-18:gmres-restart-cycles",
+        "numerical-methods-18:gmres-restart-contraction",
+        "numerical-methods-18:cg-gmres-comparison-table",
+        "numerical-methods-18:gmres-restart-behavior",
+        "numerical-methods-18:arnoldi-orthogonality",
+        "numerical-methods-18:arnoldi-gmres-facts",
+        "numerical-methods-18:cg-gmres-contrast",
+        "numerical-methods-18:gmres-coefficient-expression",
+        "numerical-methods-18:arnoldi-gmres-step-audit-structured"
+      ],
+      "points": 18
     }
   ],
   "grading_policy": {
@@ -1763,10 +1958,20 @@
       "version": "0.3.1",
       "date": "2026-12-28",
       "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2027-01-01",
+      "summary": "Wave 22D: added 1 three-criterion structured analytic-rubric item (3 points; 118 -> 119 practice items) to numerical-methods-13. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.5.0",
+      "date": "2027-01-01",
+      "summary": "Added 2 bounded lessons closing documented scope-crosswalk gaps: numerical-methods-17 on sparse CSC/CSR storage count arithmetic, elimination-graph fill-in, symbolic elimination trees, and natural/banded vs AMD/nested-dissection orderings on synthetic grids; numerical-methods-18 on Arnoldi/Hessenberg decomposition, GMRES least-squares residual minimization, restart behavior, and CG comparison on a synthetic nonsymmetric system. Expanded to 19 modules/lessons, 57 lesson objectives, 141 practice items (including 2 new structured analytic-rubric items and 8 new seeded variants; 42 variants total), and 88 retrieval cards. Remains partial, unreviewed, formative-only with null workload and explicit non-certification model limits."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.5.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All matrices, error norms, stability traces, and PDE configurations are synthetic teaching models rather than production benchmarks.",
     "Safety-critical software certification (DO-178C, IEC 62304, nuclear/aerospace qualification), clinical translation protocols, FDA/EMA regulatory approval pathways, IND/NDA filings, drug commercialization, clinical trial execution, and human or patient dosing calculations are explicitly out of scope.",

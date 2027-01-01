@@ -1,0 +1,1706 @@
+{
+  "schema_version": "1.0",
+  "id": "flow-cytometry-single-cell-spatial-omics",
+  "title": "Flow Cytometry, FACS, Single-Cell & Spatial Multi-Omics",
+  "description": "First-principles quantitative flow cytometry, electrostatic fluorescence-activated cell sorting (FACS), droplet single-cell transcriptomics, multimodal single-cell integration, and spatial multi-omics spanning laminar hydrodynamic sheath-core focusing and Poiseuille transit-time physics, Mie/Fraunhofer forward and side scatter optics, Gaussian laser irradiance, Stokes energy loss, and serial dichroic/bandpass filter cascades, PMT/APD dynode gain, photoelectron shot noise, and Stain Index titration optimization, multicolor fluorescence spillover matrix inversion and Poisson compensation spreading error (SSM), hierarchical gating, FSC-A/FSC-H doublet exclusion, viability dyes, and FMO quantile controls, Rayleigh–Plateau FACS droplet breakup, drop-delay timing, Purity vs. Yield Poisson coincidence aborts, and electrostatic deflection, full-spectrum flow cytometry with heteroscedastic WLS unmixing conditioning (cosine similarity, VIF, condition number κ_2, autofluorescence residuals), microfluidic droplet Poisson loading, hydrogel bead packing, and barnyard doublet inversion, UMI collision occupancy statistics and Lander–Waterman sequencing saturation, count normalization, compositional size-factor bias, Negative Binomial Pearson residuals, and HVG selection, PCA Marchenko–Pastur noise bounds, SNN Jaccard graphs, Leiden modularity, and over-clustering diagnostics, donor-level pseudobulk differential expression versus cell-level pseudoreplication (Kish ICC design effects and BH-FDR), trajectory pseudotime and spliced/unspliced RNA velocity MURK limitations, CITE-seq CLR/DSB denoising, scATAC-seq TF-IDF/FRiP/TSS QC, and WNN adaptive weighting, spatial transcriptomics capture-spot resolution, lateral diffusion blur, segmentation bleed-through, spot deconvolution, and Moran's I autocorrelation, plus an integrative synthetic aging-tissue cytometry and single-cell QC audit. Personal hobby/learning open-source STEM project developed with substantial AI assistance; strictly original, computational, synthetic, unreviewed, formative-only, non-clinical, non-diagnostic, and non-therapeutic with zero clinical hematology, histopathology, GMP sorting, or CLIA/CAP/FDA/IRB claims.",
+  "domain": "Life sciences",
+  "level": "Year 4 / Graduate",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-29 (0.2.0): Initial AI-assisted original Flow Cytometry, FACS, Single-Cell & Spatial Multi-Omics course package across 14 proposed weeks (16 modules, 16 lessons, 48 lesson objectives mapped to 6 course outcomes, 120 practice items including 18 seeded authored-variants-v1 numeric items, 5 four-criterion structured items, 2 AST-allowlisted SymPy symbolic items, 2 fixed-axis coordinate-graph items, and 2 CSV file_upload items backed by synthetic datasets in labs/, 80 retrieval cards with plain-text fronts, and 6 zero-point Case Studio self-assessments). Personal hobby/learning STEM project; strictly computational, synthetic, non-clinical, non-diagnostic, and non-therapeutic with zero clinical hematology, GMP sorting, histopathology, CLIA/CAP/FDA/IRB certification, academic credit, or HR credentialing, and link-only third-party references; no external prose, figures, problems, or clinical datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "cell-biology",
+      "immunology",
+      "optics-photonics-microscopy",
+      "epigenetics-multiomics-aging-biomarkers",
+      "statistics"
+    ],
+    "recommended_course_ids": [
+      "linear-algebra",
+      "microfluidics-lab-on-a-chip",
+      "geroscience"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Eukaryotic cell structure, plasma membranes, transcription/splicing, and organelle biology (or completion of cell-biology)",
+      "Leukocyte lineages, surface markers, antibody–antigen binding, and immune states (or completion of immunology)",
+      "Geometric and wave optics, diffraction, fluorescence Stokes shifts, and optical filtering (or completion of optics-photonics-microscopy)",
+      "Chromatin accessibility, transcriptomic/epigenetic biomarkers, and multi-omic aging hallmarks (or completion of epigenetics-multiomics-aging-biomarkers)",
+      "Probability distributions (Poisson, Negative Binomial), hypothesis testing, variance, and FDR control (or completion of statistics)"
+    ],
+    "statement": "Recommended sequence: Cell Biology, Immunology, Optics, Photonics & Microscopy, Epigenetics, Multi-Omics & Aging Biomarkers, and Statistics; recommended Linear Algebra, Microfluidics & Lab-on-a-Chip, and Geroscience. These project-planned dependencies do not establish university admission, credit transfer, clinical licensure, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "fcso-outcome-1",
+      "description": "Formulate flow-cytometry fluidics, scatter optics, bandpass/dichroic photon budgets, PMT/APD shot-noise gain, and Stain Index resolution from first principles.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "fcso-outcome-2",
+      "description": "Solve fluorescence spillover linear algebra, compensation spreading error, spectral unmixing conditioning, hierarchical doublet/FMO gating, and electrostatic FACS droplet-sorting purity–yield trade-offs.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "fcso-outcome-3",
+      "description": "Quantify microfluidic droplet Poisson loading, multiplet capture trade-offs, UMI collision statistics, sequencing saturation planning, count normalization, variance stabilization, and HVG selection.",
+      "bloom": "apply"
+    },
+    {
+      "id": "fcso-outcome-4",
+      "description": "Evaluate single-cell dimensionality reduction (PCA, k-NN graphs, Leiden/Louvain modularity), pseudobulk vs. cell-level pseudoreplication differential expression, FDR control, and trajectory/RNA-velocity identifiability limits.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "fcso-outcome-5",
+      "description": "Integrate multimodal single-cell assays (CITE-seq ADT/RNA, scATAC-seq fragment sparsity) and spatial transcriptomics resolution, segmentation bleed-through, and Moran's I tissue autocorrelation models.",
+      "bloom": "apply"
+    },
+    {
+      "id": "fcso-outcome-6",
+      "description": "Conduct an end-to-end synthetic aging-tissue cytometry and single-cell QC audit using CSV verification, confounding diagnostics, and strict non-clinical, non-diagnostic computational scope boundaries.",
+      "bloom": "evaluate"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "fcso-1-obj-1",
+      "description": "Derive and compute Hagen–Poiseuille parabolic velocity profiles, Reynolds number laminarity, and exact coaxial sheath-core radius r_c.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-1"
+      ]
+    },
+    {
+      "id": "fcso-1-obj-2",
+      "description": "Compute centerline interrogation speed, laser transit-time pulse width, and off-axis core-edge velocity dispersion.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-1"
+      ]
+    },
+    {
+      "id": "fcso-1-obj-3",
+      "description": "Evaluate wall shear stress scaling, laminar entrance/inertial breakdown regimes, and acoustic pre-focusing advantages.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fcso-outcome-1"
+      ]
+    },
+    {
+      "id": "fcso-2-obj-1",
+      "description": "Distinguish forward scatter (FSC) and side scatter (SSC) via the Mie size parameter x and relative refractive-index contrast.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fcso-outcome-1"
+      ]
+    },
+    {
+      "id": "fcso-2-obj-2",
+      "description": "Compute elliptical Gaussian laser irradiance, Stokes thermal energy loss, objective solid-angle capture, and serial filter-stack transmittance.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-1"
+      ]
+    },
+    {
+      "id": "fcso-2-obj-3",
+      "description": "Diagnose multi-laser pinhole delay drift, OD 6 scatter leakage, and sub-micron vesicle swarm detection artifacts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fcso-outcome-1"
+      ]
+    },
+    {
+      "id": "fcso-3-obj-1",
+      "description": "Compute PMT power-law dynode gain scaling, photoelectron shot-noise CV, and quadrature shot plus electronic noise.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-1"
+      ]
+    },
+    {
+      "id": "fcso-3-obj-2",
+      "description": "Evaluate Stain Index resolution and plot antibody titration peak curves across sub-saturating and over-titrated doses.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-1"
+      ]
+    },
+    {
+      "id": "fcso-3-obj-3",
+      "description": "Compare silicon APD vs. multialkali PMT far-red SNR and optimize voltration plateaus without ADC saturation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fcso-outcome-1"
+      ]
+    },
+    {
+      "id": "fcso-4-obj-1",
+      "description": "Construct column-normalized single-stain spillover matrices and solve exact 2 × 2 and K × K fluorescence compensation systems.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-2"
+      ]
+    },
+    {
+      "id": "fcso-4-obj-2",
+      "description": "Propagate Poisson photon variance through inverse spillover matrices to quantify compensation spreading SD and SSM entries.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fcso-outcome-2"
+      ]
+    },
+    {
+      "id": "fcso-4-obj-3",
+      "description": "Diagnose manual over-compensation bias, tandem-dye lot mismatch, and bright-vs-dim panel design rules.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fcso-outcome-2"
+      ]
+    },
+    {
+      "id": "fcso-5-obj-1",
+      "description": "Compute sequential hierarchical gating yields, FSC-A/FSC-H pulse-geometry doublet shifts, and viability-dye exclusion logic.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-2"
+      ]
+    },
+    {
+      "id": "fcso-5-obj-2",
+      "description": "Calculate Fluorescence-Minus-One (FMO) 99th-percentile boundaries under spreading error and rare-event Poisson counting CV.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-2"
+      ]
+    },
+    {
+      "id": "fcso-5-obj-3",
+      "description": "Reconcile synthetic flow-cytometry replicate QC CSV tables while separating descriptive QC summaries from causal inference.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fcso-outcome-2"
+      ]
+    },
+    {
+      "id": "fcso-6-obj-1",
+      "description": "Compute Rayleigh–Plateau droplet spacing, drop-delay timing, and electrostatic breakoff calibration sensitivity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-2"
+      ]
+    },
+    {
+      "id": "fcso-6-obj-2",
+      "description": "Evaluate Purity-mode Poisson coincidence abort yields, rational sort-purity algebra, and rare-population sort durations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fcso-outcome-2"
+      ]
+    },
+    {
+      "id": "fcso-6-obj-3",
+      "description": "Compute electrostatic plate deflection kinematics and balance nozzle diameter against decompression shear stress.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-2"
+      ]
+    },
+    {
+      "id": "fcso-7-obj-1",
+      "description": "Formulate overdetermined full-spectrum OLS and heteroscedastic Poisson WLS unmixing estimators.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-2"
+      ]
+    },
+    {
+      "id": "fcso-7-obj-2",
+      "description": "Compute cosine Similarity Index, exact Variance Inflation Factor (VIF), and spectral matrix condition number κ_2(M).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fcso-outcome-2"
+      ]
+    },
+    {
+      "id": "fcso-7-obj-3",
+      "description": "Incorporate multi-signature tissue autofluorescence extraction and interpret orthogonal spectral residual norms.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fcso-outcome-2"
+      ]
+    },
+    {
+      "id": "fcso-8-obj-1",
+      "description": "Compute spherical droplet volume, Poisson occupancy probabilities, and conditional occupied-droplet multiplet rates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-3"
+      ]
+    },
+    {
+      "id": "fcso-8-obj-2",
+      "description": "Contrast close-packed deformable hydrogel bead loading against the dual-Poisson capture bottleneck.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fcso-outcome-3"
+      ]
+    },
+    {
+      "id": "fcso-8-obj-3",
+      "description": "Invert two-species barnyard mixtures for invisible homotypic doublets and diagnose cell-clumping or settling drift.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fcso-outcome-3"
+      ]
+    },
+    {
+      "id": "fcso-9-obj-1",
+      "description": "Compute cell-barcode Hamming correction bounds and occupancy-problem UMI collision compression across tag lengths.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-3"
+      ]
+    },
+    {
+      "id": "fcso-9-obj-2",
+      "description": "Evaluate Lander–Waterman sequencing saturation curves and marginal new-UMI discovery yield per additional read.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-3"
+      ]
+    },
+    {
+      "id": "fcso-9-obj-3",
+      "description": "Plan raw sequencing read budgets and diagnose 1-bp phantom UMIs, PCR chimeras, and flow-cell index hopping.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fcso-outcome-3"
+      ]
+    },
+    {
+      "id": "fcso-10-obj-1",
+      "description": "Compute CP10K log-normalized expression and quantify compositional library-size distortion under dominant lineage transcripts.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-3"
+      ]
+    },
+    {
+      "id": "fcso-10-obj-2",
+      "description": "Evaluate Negative Binomial mean–variance scaling, exact zero-count probabilities, and standardized Pearson residuals.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-3"
+      ]
+    },
+    {
+      "id": "fcso-10-obj-3",
+      "description": "Select Highly Variable Genes by residual variance while accounting for clipping limits and technical capture noise.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fcso-outcome-3"
+      ]
+    },
+    {
+      "id": "fcso-11-obj-1",
+      "description": "Compute PCA explained variance shares, Marchenko–Pastur random-matrix noise ceilings, and SNN Jaccard edge weights.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-4"
+      ]
+    },
+    {
+      "id": "fcso-11-obj-2",
+      "description": "Evaluate resolution-scaled Leiden modularity contributions and explain why Leiden repairs Louvain's disconnected-community bug.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fcso-outcome-4"
+      ]
+    },
+    {
+      "id": "fcso-11-obj-3",
+      "description": "Diagnose Silhouette over-clustering collapse, UMAP global-distance distortion, and post-clustering double-dipping.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fcso-outcome-4"
+      ]
+    },
+    {
+      "id": "fcso-12-obj-1",
+      "description": "Derive Kish intraclass-correlation design effects, effective sample size limits, and cell-level pseudoreplication z-inflation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fcso-outcome-4"
+      ]
+    },
+    {
+      "id": "fcso-12-obj-2",
+      "description": "Aggregate donor-level raw UMI pseudobulk counts and compute log2 fold changes and Benjamini–Hochberg FDR q-values.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-4"
+      ]
+    },
+    {
+      "id": "fcso-12-obj-3",
+      "description": "Design balanced multi-donor studies maximizing effective sample size and diagnose batch–condition collinearity.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fcso-outcome-4"
+      ]
+    },
+    {
+      "id": "fcso-13-obj-1",
+      "description": "Formulate diffusion pseudotime ordering, directional root unidentifiability, and coupled spliced/unspliced RNA velocity ODEs.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fcso-outcome-4"
+      ]
+    },
+    {
+      "id": "fcso-13-obj-2",
+      "description": "Compute instantaneous RNA velocity, mRNA degradation half-life, induction transients, and cosine transition similarities.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-4"
+      ]
+    },
+    {
+      "id": "fcso-13-obj-3",
+      "description": "Diagnose multi-rate kinetics (MURK) arrow reversals, 3' intronic priming bias, and 2D UMAP streamline hallucinations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fcso-outcome-4"
+      ]
+    },
+    {
+      "id": "fcso-14-obj-1",
+      "description": "Compute CITE-seq Centered Log-Ratio (CLR), empty-droplet DSB denoising z-scores, and scATAC-seq TF-IDF weights.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-5"
+      ]
+    },
+    {
+      "id": "fcso-14-obj-2",
+      "description": "Evaluate scATAC-seq FRiP, TSS enrichment, LSI-1 depth confounding, and per-cell adaptive WNN softmax modality weights.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-5"
+      ]
+    },
+    {
+      "id": "fcso-14-obj-3",
+      "description": "Diagnose chromatin priming lags, ADT titration saturation, and unpaired diagonal over-alignment artifacts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fcso-outcome-5"
+      ]
+    },
+    {
+      "id": "fcso-15-obj-1",
+      "description": "Compute spatial capture-array areal fill fraction, expected cells per spot, and lateral permeabilization diffusion blur.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-5"
+      ]
+    },
+    {
+      "id": "fcso-15-obj-2",
+      "description": "Quantify cell-segmentation bleed-through contamination and linear two-cell-type spot deconvolution fractions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-5"
+      ]
+    },
+    {
+      "id": "fcso-15-obj-3",
+      "description": "Compute global Moran's I autocorrelation and separate cell-type compositional anatomy from intrinsic niche regulation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "fcso-outcome-5"
+      ]
+    },
+    {
+      "id": "fcso-16-obj-1",
+      "description": "Quantify ambient RNA soup contamination counts, post-sequencing QC retention, multiplicative end-to-end recovery, and CSV cohort summaries.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "fcso-outcome-6"
+      ]
+    },
+    {
+      "id": "fcso-16-obj-2",
+      "description": "Diagnose dissociation-stress mitochondrial leakage, survivor bias, and protocol-confounded cohort shifts in aging tissues.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fcso-outcome-6"
+      ]
+    },
+    {
+      "id": "fcso-16-obj-3",
+      "description": "Enforce strict non-clinical, non-diagnostic, non-therapeutic synthetic computational scope boundaries across multi-omic audits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "fcso-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Hydrodynamic focusing, sheath-core laminar geometry & transit-time width",
+        "lesson_ids": [
+          "fcso-1"
+        ],
+        "assessment_ids": [
+          "fcso-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Forward/side scatter optics, laser excitation & bandpass/dichroic filter stacks",
+        "lesson_ids": [
+          "fcso-2"
+        ],
+        "assessment_ids": [
+          "fcso-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "PMT/APD gain, shot noise, dynamic range & Stain Index optimization",
+        "lesson_ids": [
+          "fcso-3"
+        ],
+        "assessment_ids": [
+          "fcso-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Spectral overlap, spillover matrix algebra & compensation spreading error",
+        "lesson_ids": [
+          "fcso-4"
+        ],
+        "assessment_ids": [
+          "fcso-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Hierarchical gating, doublet discrimination (FSC-A/FSC-H), viability & FMO controls",
+        "lesson_ids": [
+          "fcso-5"
+        ],
+        "assessment_ids": [
+          "fcso-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Electrostatic droplet sorting (FACS): drop delay, purity vs yield & coincidence aborts",
+        "lesson_ids": [
+          "fcso-6"
+        ],
+        "assessment_ids": [
+          "fcso-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Spectral flow cytometry & weighted least-squares unmixing conditioning",
+        "lesson_ids": [
+          "fcso-7"
+        ],
+        "assessment_ids": [
+          "fcso-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Microfluidic droplet encapsulation: Poisson loading, singlet capture & multiplets",
+        "lesson_ids": [
+          "fcso-8"
+        ],
+        "assessment_ids": [
+          "fcso-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Barcoding, UMI collision statistics & library saturation / sequencing depth planning",
+        "lesson_ids": [
+          "fcso-9"
+        ],
+        "assessment_ids": [
+          "fcso-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Single-cell count normalization, variance stabilization & highly variable gene selection",
+        "lesson_ids": [
+          "fcso-10"
+        ],
+        "assessment_ids": [
+          "fcso-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Dimensionality reduction (PCA, k-NN graphs, Leiden/Louvain) & over-clustering diagnostics",
+        "lesson_ids": [
+          "fcso-11"
+        ],
+        "assessment_ids": [
+          "fcso-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Differential expression in single-cell experiments: pseudobulk vs pseudoreplication & FDR",
+        "lesson_ids": [
+          "fcso-12"
+        ],
+        "assessment_ids": [
+          "fcso-12-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Trajectory inference, RNA velocity limitations & multimodal CITE-seq / scATAC-seq integration",
+        "lesson_ids": [
+          "fcso-13",
+          "fcso-14"
+        ],
+        "assessment_ids": [
+          "fcso-13-practice",
+          "fcso-14-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Spatial transcriptomics resolution/bleed-through & integrative aging-tissue QC audit",
+        "lesson_ids": [
+          "fcso-15",
+          "fcso-16"
+        ],
+        "assessment_ids": [
+          "fcso-15-practice",
+          "fcso-16-qc-audit",
+          "fcso-case-studio-project",
+          "fcso-case-studio-audit"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic CSV reconciliation, and Case Studio durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-1",
+      "title": "Hydrodynamic Focusing, Sheath-Core Laminar Geometry & Transit-Time Width",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-1",
+          "title": "Hydrodynamic Focusing, Sheath-Core Laminar Geometry & Transit-Time Width",
+          "reading": "modules/01-hydrodynamic-focusing-sheath-core-laminar-geometry.md",
+          "worked_example": "In a 200.0 μm circular quartz cuvette at 10.0 mL/min aqueous PBS sheath, mean flow speed equals 5.305 m/s, centerline Poiseuille speed reaches 10.61 m/s (Reynolds number 1061, strictly laminar), sample rates of 60.0 and 240.0 μL/min produce exact parabolic core radii of 5.481 μm and 10.99 μm, a 10.0 μm lymphocyte crosses a 15.0 μm laser waist in 2.500 μs, wall shear stress equals 212.2 Pa, and a 20.0 μm core edge retains 96.00% of centerline speed.",
+          "objectives": [
+            "fcso-1-obj-1",
+            "fcso-1-obj-2",
+            "fcso-1-obj-3"
+          ],
+          "question_ids": [
+            "fcso-1:core-stream-radius",
+            "fcso-1:centerline-poiseuille-velocity",
+            "fcso-1:channel-reynolds-number",
+            "fcso-1:transit-pulse-width",
+            "fcso-1:off-axis-velocity-cv-audit",
+            "fcso-1:laminar-fluidics-select",
+            "fcso-1:acoustic-focusing-advantage"
+          ],
+          "card_ids": [
+            "fcso-1-card-1",
+            "fcso-1-card-2",
+            "fcso-1-card-3",
+            "fcso-1-card-4",
+            "fcso-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-2",
+      "title": "Forward/Side Scatter Optics, Laser Excitation & Bandpass/Dichroic Filter Stacks",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-2",
+          "title": "Forward/Side Scatter Optics, Laser Excitation & Bandpass/Dichroic Filter Stacks",
+          "reading": "modules/02-scatter-optics-laser-excitation-and-filter-stacks.md",
+          "worked_example": "Illuminated at 488 nm in aqueous sheath (refractive index 1.333), a 10.0 μm lymphocyte has Mie size parameter 85.81 versus 1.716 for a 200 nm vesicle; a 50 mW laser focused to 40 by 10 μm reaches 79.58 W/mm² peak irradiance, 488-to-525 nm Stokes shift dissipates 0.1791 eV, an NA 1.20 objective collects 28.23% of isotropic emission, three 92% dichroics plus an 85% bandpass and 90% fiber pass 59.57%, and 120 μm laser spacing at 8.00 m/s requires 15.00 μs delay.",
+          "objectives": [
+            "fcso-2-obj-1",
+            "fcso-2-obj-2",
+            "fcso-2-obj-3"
+          ],
+          "question_ids": [
+            "fcso-2:mie-size-parameter",
+            "fcso-2:gaussian-beam-irradiance",
+            "fcso-2:stokes-shift-energy-loss",
+            "fcso-2:filter-cascade-transmittance",
+            "fcso-2:laser-pinhole-delay-audit",
+            "fcso-2:scatter-optics-select",
+            "fcso-2:violet-ssc-small-particles"
+          ],
+          "card_ids": [
+            "fcso-2-card-1",
+            "fcso-2-card-2",
+            "fcso-2-card-3",
+            "fcso-2-card-4",
+            "fcso-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-3",
+      "title": "PMT/APD Gain, Shot Noise, Dynamic Range & Stain Index Optimization",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-3",
+          "title": "PMT/APD Gain, Shot Noise, Dynamic Range & Stain Index Optimization",
+          "reading": "modules/03-pmt-apd-gain-shot-noise-and-stain-index.md",
+          "worked_example": "A PMT with excess noise factor 1.44 drops shot-noise CV from 6.000% at 400 photoelectrons to 3.000% at 1600 photoelectrons, a 10% voltage step (500 to 550 V, exponent 7.0) raises gain 1.949-fold, medians 12400 and 400 with rSD 150 yield Stain Index 40.00 (titration replicates peak at 42.0 at 4.0 μg/mL vs. 18.0 and 28.0), quadrature photoelectron noise equals 23.98, and a 780 nm silicon APD beats a multialkali PMT by 2.185-fold in SNR.",
+          "objectives": [
+            "fcso-3-obj-1",
+            "fcso-3-obj-2",
+            "fcso-3-obj-3"
+          ],
+          "question_ids": [
+            "fcso-3:photoelectron-shot-noise-cv",
+            "fcso-3:pmt-dynode-gain-ratio",
+            "fcso-3:stain-index-resolution",
+            "fcso-3:quadrature-photoelectron-noise",
+            "fcso-3:graph-stain-index-titration",
+            "fcso-3:apd-vs-pmt-far-red-audit",
+            "fcso-3:detector-voltration-select",
+            "fcso-3:voltration-plateau-physics"
+          ],
+          "card_ids": [
+            "fcso-3-card-1",
+            "fcso-3-card-2",
+            "fcso-3-card-3",
+            "fcso-3-card-4",
+            "fcso-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-4",
+      "title": "Spectral Overlap, Spillover Matrix Algebra & Compensation Spreading Error",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-4",
+          "title": "Spectral Overlap, Spillover Matrix Algebra & Compensation Spreading Error",
+          "reading": "modules/04-spectral-overlap-spillover-algebra-and-spreading-error.md",
+          "worked_example": "Single-stain FITC spillover reaches 22.00% (8800 over 40000) or 35.00% under a wider bandpass filter; inverting a reciprocal 2-by-2 spillover matrix (determinant 0.975) maps raw (20000, 9000) to compensated (19590, 4103) and (20000, 6950) to X_2 = 2000.0, one-way 25% spillover from a 900-SD bright channel broadens a 180-SD dim channel to 288.1 SD in quadrature, and primary ΔMFI 16000 with 260 vs. 100 SD gives SSM equal to 1.897.",
+          "objectives": [
+            "fcso-4-obj-1",
+            "fcso-4-obj-2",
+            "fcso-4-obj-3"
+          ],
+          "question_ids": [
+            "fcso-4:single-stain-spillover-pct",
+            "fcso-4:two-channel-compensated-x1",
+            "fcso-4:two-channel-compensated-x2",
+            "fcso-4:symbolic-two-channel-compensation",
+            "fcso-4:spillover-spreading-sd",
+            "fcso-4:ssm-panel-design-audit",
+            "fcso-4:compensation-rules-select",
+            "fcso-4:manual-compensation-trap"
+          ],
+          "card_ids": [
+            "fcso-4-card-1",
+            "fcso-4-card-2",
+            "fcso-4-card-3",
+            "fcso-4-card-4",
+            "fcso-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-5",
+      "title": "Hierarchical Gating, Doublet Discrimination (FSC-A/FSC-H), Viability & FMO Controls",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-5",
+          "title": "Hierarchical Gating, Doublet Discrimination (FSC-A/FSC-H), Viability & FMO Controls",
+          "reading": "modules/05-hierarchical-gating-doublets-viability-and-fmo-controls.md",
+          "worked_example": "Sequential Time (95%), Leukocyte (72%), Singlet (92%), Live (88%), and CD3+ (45%) gates retain 24.92% of root events (dropping to 16.99% at 60% viability), an end-to-end doublet stretching width from 2.50 to 4.50 μs raises Area-to-Height ratio to 1.800, an FMO spreading SD of 280 sets the 99th-percentile threshold at 671.4, 250 rare positive events carry 6.325% Poisson CV, and the synthetic gating CSV averages 88.50%, 74.40%, and 82.00% viable singlets.",
+          "objectives": [
+            "fcso-5-obj-1",
+            "fcso-5-obj-2",
+            "fcso-5-obj-3"
+          ],
+          "question_ids": [
+            "fcso-5:hierarchical-gating-root-pct",
+            "fcso-5:doublet-area-height-ratio",
+            "fcso-5:fmo-99th-quantile-gate",
+            "fcso-5:csv-facs-gating-qc-upload",
+            "fcso-5:gating-controls-structured",
+            "fcso-5:rare-event-poisson-cv-audit",
+            "fcso-5:gating-controls-select",
+            "fcso-5:fixable-vs-intercalator-dye"
+          ],
+          "card_ids": [
+            "fcso-5-card-1",
+            "fcso-5-card-2",
+            "fcso-5-card-3",
+            "fcso-5-card-4",
+            "fcso-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-6",
+      "title": "Electrostatic Droplet Sorting (FACS): Drop Delay, Purity vs Yield & Coincidence Abort Rates",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-6",
+          "title": "Electrostatic Droplet Sorting (FACS): Drop Delay, Purity vs Yield & Coincidence Abort Rates",
+          "reading": "modules/06-electrostatic-droplet-sorting-facs-purity-yield.md",
+          "worked_example": "A 70 μm jet at 20.0 m/s and 80.0 kHz spaces droplets 250.0 μm apart so a 7.50 mm breakoff equals 30.00 drops (375.0 μs delay); on a 60.0 kHz sorter with 5% targets and 1.50-drop purity mask, boosting event rate from 12.0 to 24.0 kHz slashes Purity-mode recovery from 75.20% to 56.55%, a 6.00 pC droplet deflects 6.000 mm in 1.00 ms, and collecting 50000 rare 2% cells at 10 kHz and 80% yield takes 312.5 s.",
+          "objectives": [
+            "fcso-6-obj-1",
+            "fcso-6-obj-2",
+            "fcso-6-obj-3"
+          ],
+          "question_ids": [
+            "fcso-6:purity-mode-poisson-yield",
+            "fcso-6:drop-delay-count",
+            "fcso-6:electrostatic-deflection-mm",
+            "fcso-6:rare-cell-sort-duration",
+            "fcso-6:symbolic-facs-sort-purity",
+            "fcso-6:drop-delay-flight-time-audit",
+            "fcso-6:facs-sorting-select",
+            "fcso-6:single-cell-vs-yield-mask"
+          ],
+          "card_ids": [
+            "fcso-6-card-1",
+            "fcso-6-card-2",
+            "fcso-6-card-3",
+            "fcso-6-card-4",
+            "fcso-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-7",
+      "title": "Spectral Flow Cytometry & Weighted Least-Squares Unmixing Conditioning",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-7",
+          "title": "Spectral Flow Cytometry & Weighted Least-Squares Unmixing Conditioning",
+          "reading": "modules/07-spectral-flow-cytometry-and-wls-unmixing.md",
+          "worked_example": "Two unit-norm spectral signatures (0.80, 0.60, 0.00) and (0.60, 0.80, 0.00) have cosine similarity 0.9600, driving Variance Inflation Factor to 12.76 and Euclidean condition number to 7.000 (versus VIF 1.563 and condition number 2.000 after redesigning to similarity 0.600); 3-detector OLS unmixes (8000, 12000, 8000) to exact 10000.0 per dye, WLS weights clean channels 25-fold above noisy peaks, and residual vector (300, 400) flags norm 500.0.",
+          "objectives": [
+            "fcso-7-obj-1",
+            "fcso-7-obj-2",
+            "fcso-7-obj-3"
+          ],
+          "question_ids": [
+            "fcso-7:two-dye-vif-inflation",
+            "fcso-7:cosine-similarity-index",
+            "fcso-7:spectral-condition-number",
+            "fcso-7:three-detector-ols-unmixing",
+            "fcso-7:spectral-unmixing-structured",
+            "fcso-7:autofluorescence-residual-audit",
+            "fcso-7:spectral-unmixing-select",
+            "fcso-7:wls-weight-ratio-choice"
+          ],
+          "card_ids": [
+            "fcso-7-card-1",
+            "fcso-7-card-2",
+            "fcso-7-card-3",
+            "fcso-7-card-4",
+            "fcso-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-8",
+      "title": "Microfluidic Droplet Encapsulation: Poisson Loading (λ), Singlet Capture & Multiplet Trade-offs",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-8",
+          "title": "Microfluidic Droplet Encapsulation: Poisson Loading (λ), Singlet Capture & Multiplet Trade-offs",
+          "reading": "modules/08-microfluidic-droplet-encapsulation-poisson-loading.md",
+          "worked_example": "A 50.0 μm spherical droplet encloses 65450 μm³ (65.45 pL); conditional occupied-droplet multiplets rise from 4.917% at λ = 0.100 to 14.25% at λ = 0.300 while 100000 droplets with 80% close-packed hydrogel beads capture 7239 and 13100 singlets at λ = 0.100 and 0.200 (versus 0.8187% dual-Poisson capture), replicate singlet curves track 16.4%, 32.9%, and 36.8% up to λ = 1.0, and 3.20% barnyard mixtures imply 6.40% true doublets.",
+          "objectives": [
+            "fcso-8-obj-1",
+            "fcso-8-obj-2",
+            "fcso-8-obj-3"
+          ],
+          "question_ids": [
+            "fcso-8:conditional-multiplet-rate",
+            "fcso-8:hydrogel-captured-singlets",
+            "fcso-8:spherical-droplet-volume",
+            "fcso-8:barnyard-true-multiplet-rate",
+            "fcso-8:graph-poisson-singlet-curve",
+            "fcso-8:dual-poisson-bottleneck-audit",
+            "fcso-8:droplet-poisson-select",
+            "fcso-8:cell-settling-drift"
+          ],
+          "card_ids": [
+            "fcso-8-card-1",
+            "fcso-8-card-2",
+            "fcso-8-card-3",
+            "fcso-8-card-4",
+            "fcso-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-9",
+      "title": "Barcoding, UMI Collision Statistics & Library Saturation / Sequencing Depth Planning",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-9",
+          "title": "Barcoding, UMI Collision Statistics & Library Saturation / Sequencing Depth Planning",
+          "reading": "modules/09-barcoding-umi-collisions-and-sequencing-saturation.md",
+          "worked_example": "For 2048 true cDNA molecules, a short 6-bp UMI (4096 tags) compresses observed counts to 1611.8 UMIs whereas a 10-bp UMI (1048576 tags) recovers 2046.0 UMIs; at 20000 mapped reads over 10000 captured molecules, Lander–Waterman saturation reaches 56.77% and marginal discovery falls to 4.979% at 3-fold depth; profiling 8000 cells at 40000 usable reads and 64% mapping requires 500.0 million raw reads, and 1000 reads at 0.002 per-base error yield 19.82 mutated reads.",
+          "objectives": [
+            "fcso-9-obj-1",
+            "fcso-9-obj-2",
+            "fcso-9-obj-3"
+          ],
+          "question_ids": [
+            "fcso-9:umi-collision-occupancy",
+            "fcso-9:lander-waterman-saturation",
+            "fcso-9:marginal-umi-discovery",
+            "fcso-9:sequencing-read-budget",
+            "fcso-9:umi-sequencing-error-audit",
+            "fcso-9:barcoding-saturation-select",
+            "fcso-9:pcr-chimera-barcode-swap"
+          ],
+          "card_ids": [
+            "fcso-9-card-1",
+            "fcso-9-card-2",
+            "fcso-9-card-3",
+            "fcso-9-card-4",
+            "fcso-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-10",
+      "title": "Single-Cell Count Normalization, Variance Stabilization & Highly Variable Gene Selection",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-10",
+          "title": "Single-Cell Count Normalization, Variance Stabilization & Highly Variable Gene Selection",
+          "reading": "modules/10-single-cell-normalization-variance-stabilization-hvg.md",
+          "worked_example": "An 18-UMI gene scales under CP10K natural-log normalization to 3.434 at 6000 total UMIs versus 4.511 at 2000 UMIs; Negative Binomial dispersion 0.150 at mean 20.0 gives variance 80.00 (Fano factor 4.00), mean 1.00 with dispersion 0.500 yields 44.44% exact zeros without separate zero-inflation, observed count 14.0 against mean 4.00 and dispersion 0.250 produces Pearson residual 3.536, and doubling library size via immunoglobulin expression cuts housekeeping CP10K by 50.00%.",
+          "objectives": [
+            "fcso-10-obj-1",
+            "fcso-10-obj-2",
+            "fcso-10-obj-3"
+          ],
+          "question_ids": [
+            "fcso-10:library-size-lognorm",
+            "fcso-10:nb-overdispersed-variance",
+            "fcso-10:nb-zero-probability",
+            "fcso-10:nb-pearson-residual",
+            "fcso-10:compositional-bias-audit",
+            "fcso-10:normalization-hvg-select",
+            "fcso-10:residual-clipping-tradeoff"
+          ],
+          "card_ids": [
+            "fcso-10-card-1",
+            "fcso-10-card-2",
+            "fcso-10-card-3",
+            "fcso-10-card-4",
+            "fcso-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-11",
+      "title": "Dimensionality Reduction (PCA, k-NN Graphs, Leiden/Louvain Clustering) & Over-Clustering Diagnostics",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-11",
+          "title": "Dimensionality Reduction (PCA, k-NN Graphs, Leiden/Louvain Clustering) & Over-Clustering Diagnostics",
+          "reading": "modules/11-dimensionality-reduction-pca-knn-leiden-clustering.md",
+          "worked_example": "For 2000 standardized HVGs, the Marchenko–Pastur random-matrix noise edge sits at 2.250 across 8000 cells and rises to 4.000 across 2000 cells, the top 15 signal PCs capture 31.50% of standardized variance, 12 mutual neighbors out of k = 20 each give SNN Jaccard weight 42.86%, an internal community with 180 edges and degree sum 400 inside a 500-edge graph contributes 0.2000 to modularity at γ = 1.0, and distances 3.20 vs. 8.00 give Silhouette width 0.6000.",
+          "objectives": [
+            "fcso-11-obj-1",
+            "fcso-11-obj-2",
+            "fcso-11-obj-3"
+          ],
+          "question_ids": [
+            "fcso-11:marchenko-pastur-edge",
+            "fcso-11:snn-jaccard-weight",
+            "fcso-11:leiden-modularity-contribution",
+            "fcso-11:silhouette-coefficient",
+            "fcso-11:pca-variance-umap-audit",
+            "fcso-11:clustering-diagnostics-select",
+            "fcso-11:double-dipping-remedy"
+          ],
+          "card_ids": [
+            "fcso-11-card-1",
+            "fcso-11-card-2",
+            "fcso-11-card-3",
+            "fcso-11-card-4",
+            "fcso-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-12",
+      "title": "Differential Expression in Single-Cell Experiments: Pseudobulk vs Cell-Level Pseudoreplication & FDR",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-12",
+          "title": "Differential Expression in Single-Cell Experiments: Pseudobulk vs Cell-Level Pseudoreplication & FDR",
+          "reading": "modules/12-differential-expression-pseudobulk-pseudoreplication-fdr.md",
+          "worked_example": "With donor intraclass correlation 0.050, Kish's design effect hits 25.95 at 500 cells/donor (inflating naive cell-level z-statistics 5.094-fold) and climbs to 50.95 at 1000 cells/donor; pseudobulk counts of 240 vs. 60 CPM give log2 fold change 2.000, rank-15 raw p = 0.000250 across 12000 genes adjusts to Benjamini–Hochberg q = 0.2000, and profiling 12 donors by 500 cells achieves 3.947-fold higher effective sample size than 3 donors by 2000 cells at identical read cost.",
+          "objectives": [
+            "fcso-12-obj-1",
+            "fcso-12-obj-2",
+            "fcso-12-obj-3"
+          ],
+          "question_ids": [
+            "fcso-12:icc-design-effect",
+            "fcso-12:pseudobulk-log2-fc",
+            "fcso-12:bh-fdr-qvalue",
+            "fcso-12:pseudobulk-de-structured",
+            "fcso-12:donor-vs-cells-power-audit",
+            "fcso-12:pseudobulk-fdr-select",
+            "fcso-12:naive-z-inflation-factor"
+          ],
+          "card_ids": [
+            "fcso-12-card-1",
+            "fcso-12-card-2",
+            "fcso-12-card-3",
+            "fcso-12-card-4",
+            "fcso-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-13",
+      "title": "Trajectory Inference, Pseudotime & Spliced/Unspliced RNA Velocity Limitations",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-13",
+          "title": "Trajectory Inference, Pseudotime & Spliced/Unspliced RNA Velocity Limitations",
+          "reading": "modules/13-trajectory-inference-pseudotime-and-rna-velocity.md",
+          "worked_example": "Under coupled splicing kinetics (β = 1.00 1/h, γ = 0.250 1/h), an inducing cell at u = 12.0, s = 28.0 exhibits velocity +5.00 1/h while a repressing cell at u = 4.00, s = 40.0 yields −6.00 1/h; degradation rate 0.350 1/h gives mRNA half-life 1.980 h, step induction reaches 6.321 at 0.500 h, cosine alignment between (3, 4) and (4, 3) equals 0.9600, and MURK over-fitting reverses true +3.00 1/h into −5.00 1/h.",
+          "objectives": [
+            "fcso-13-obj-1",
+            "fcso-13-obj-2",
+            "fcso-13-obj-3"
+          ],
+          "question_ids": [
+            "fcso-13:instantaneous-rna-velocity",
+            "fcso-13:mrna-degradation-halflife",
+            "fcso-13:unspliced-induction-transient",
+            "fcso-13:velocity-cosine-similarity",
+            "fcso-13:murk-velocity-reversal-audit",
+            "fcso-13:trajectory-velocity-select",
+            "fcso-13:causal-clock-validation"
+          ],
+          "card_ids": [
+            "fcso-13-card-1",
+            "fcso-13-card-2",
+            "fcso-13-card-3",
+            "fcso-13-card-4",
+            "fcso-13-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-14",
+      "title": "Multimodal Single-Cell Assays (CITE-seq, scATAC-seq) & Cross-Modality Alignment",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-14",
+          "title": "Multimodal Single-Cell Assays (CITE-seq, scATAC-seq) & Cross-Modality Alignment",
+          "reading": "modules/14-multimodal-single-cell-cite-seq-scatac-alignment.md",
+          "worked_example": "A 4-protein CITE-seq panel (99, 9, 9, 0) yields Centered Log-Ratio 2.303 for marker 1 (rising to 4.030 at 999 counts) and DSB empty-droplet z-score 4.000 above ambient mean 2.20; in scATAC-seq, 2 fragments inside a 5000-fragment nucleus open in 250 of 10000 nuclei score TF-IDF 14.85, 7920 peak reads out of 14400 achieve 55.00% FRiP (with 8.0-fold TSS enrichment), and WNN softmax affinities 1.60 vs. 2.80 assign 76.85% weight to ADT.",
+          "objectives": [
+            "fcso-14-obj-1",
+            "fcso-14-obj-2",
+            "fcso-14-obj-3"
+          ],
+          "question_ids": [
+            "fcso-14:cite-seq-clr-transform",
+            "fcso-14:scatac-tfidf-score",
+            "fcso-14:scatac-frip-pct",
+            "fcso-14:wnn-softmax-weight",
+            "fcso-14:multimodal-integration-structured",
+            "fcso-14:dsb-empty-droplet-audit",
+            "fcso-14:multimodal-omics-select",
+            "fcso-14:lsi-component-1-exclusion"
+          ],
+          "card_ids": [
+            "fcso-14-card-1",
+            "fcso-14-card-2",
+            "fcso-14-card-3",
+            "fcso-14-card-4",
+            "fcso-14-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-15",
+      "title": "Spatial Transcriptomics: Capture Spot Resolution, Cell Segmentation Bleed-Through & Tissue Autocorrelation",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-15",
+          "title": "Spatial Transcriptomics: Capture Spot Resolution, Cell Segmentation Bleed-Through & Tissue Autocorrelation",
+          "reading": "modules/15-spatial-transcriptomics-resolution-segmentation-autocorrelation.md",
+          "worked_example": "A 55.0 μm circular capture spot on 100.0 μm hexagonal pitch covers 27.43% areal fill and averages 5.940 cells/spot at 0.00250 cells/μm² (dropping to 0.1964 cells/spot at 10.0 μm diameter); 900 s permeabilization at 2.50 μm²/s blurs transcripts across 94.87 μm, 15% boundary misassignment of a 120-transcript neighbor injects 18.00 false counts, a 6-spot segregated transect yields exact Moran's I = 0.6000, and composite expression 76.0 deconvolves to 70.00% cell type A.",
+          "objectives": [
+            "fcso-15-obj-1",
+            "fcso-15-obj-2",
+            "fcso-15-obj-3"
+          ],
+          "question_ids": [
+            "fcso-15:spot-expected-cells",
+            "fcso-15:hexagonal-fill-fraction",
+            "fcso-15:lateral-diffusion-blur-radius",
+            "fcso-15:morans-i-linear-niche",
+            "fcso-15:spot-deconvolution-composition-audit",
+            "fcso-15:spatial-transcriptomics-select",
+            "fcso-15:segmentation-bleedthrough-mitigation"
+          ],
+          "card_ids": [
+            "fcso-15-card-1",
+            "fcso-15-card-2",
+            "fcso-15-card-3",
+            "fcso-15-card-4",
+            "fcso-15-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-cytometry-single-cell-spatial-omics-module-16",
+      "title": "Integrative Single-Cell & Cytometry QC Audit (Synthetic Aging Tissue Perturbation Dataset)",
+      "source_ids": [
+        "fcso-mit-20-320",
+        "fcso-ncbi-cell-tools",
+        "fcso-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "fcso-16",
+          "title": "Integrative Single-Cell & Cytometry QC Audit (Synthetic Aging Tissue Perturbation Dataset) — Project Guide",
+          "reading": "assignments/cytometry-single-cell-aging-qc-project-guide.md",
+          "worked_example": "Ambient soup contamination at 12.0% and 25.0% injects 12.00 and 25.00 spurious cytokine UMIs into an unexpressing 4000-UMI stromal cell, sequential 18% mito and 7% doublet filters retain 76.26% of barcodes, coupled FACS-to-scRNA-seq stage yields compound to 18.00% end-to-end recovery, and reconciling labs/aging-tissue-scrna-qc-synthetic.csv yields cohort means (4.50%, 5300), (11.80%, 3500), and (7.10%, 4700) with a +7.30 pp aged_vehicle mitochondrial surge.",
+          "objectives": [
+            "fcso-16-obj-1",
+            "fcso-16-obj-2",
+            "fcso-16-obj-3"
+          ],
+          "question_ids": [
+            "fcso-16:ambient-soup-spurious-umis",
+            "fcso-16:sequential-qc-retention-pct",
+            "fcso-16:end-to-end-pipeline-yield",
+            "fcso-16:csv-aging-scrna-qc-upload",
+            "fcso-16:aging-qc-audit-structured",
+            "fcso-16:mito-excess-confounding-audit",
+            "fcso-16:integrative-qc-select",
+            "fcso-16:survivor-bias-crosscheck"
+          ],
+          "card_ids": [
+            "fcso-16-card-1",
+            "fcso-16-card-2",
+            "fcso-16-card-3",
+            "fcso-16-card-4",
+            "fcso-16-card-5"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "fcso-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Hydrodynamic Focusing, Sheath-Core Laminar Geometry & Transit-Time Width practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "fcso-1-obj-1",
+        "fcso-1-obj-2",
+        "fcso-1-obj-3",
+        "fcso-outcome-1"
+      ],
+      "question_ids": [
+        "fcso-1:core-stream-radius",
+        "fcso-1:centerline-poiseuille-velocity",
+        "fcso-1:channel-reynolds-number",
+        "fcso-1:transit-pulse-width",
+        "fcso-1:off-axis-velocity-cv-audit",
+        "fcso-1:laminar-fluidics-select",
+        "fcso-1:acoustic-focusing-advantage"
+      ],
+      "points": 9
+    },
+    {
+      "id": "fcso-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Forward/Side Scatter Optics, Laser Excitation & Bandpass/Dichroic Filter Stacks practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "fcso-2-obj-1",
+        "fcso-2-obj-2",
+        "fcso-2-obj-3",
+        "fcso-outcome-1"
+      ],
+      "question_ids": [
+        "fcso-2:mie-size-parameter",
+        "fcso-2:gaussian-beam-irradiance",
+        "fcso-2:stokes-shift-energy-loss",
+        "fcso-2:filter-cascade-transmittance",
+        "fcso-2:laser-pinhole-delay-audit",
+        "fcso-2:scatter-optics-select",
+        "fcso-2:violet-ssc-small-particles"
+      ],
+      "points": 9
+    },
+    {
+      "id": "fcso-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "PMT/APD Gain, Shot Noise, Dynamic Range & Stain Index Optimization practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "fcso-3-obj-1",
+        "fcso-3-obj-2",
+        "fcso-3-obj-3",
+        "fcso-outcome-1"
+      ],
+      "question_ids": [
+        "fcso-3:photoelectron-shot-noise-cv",
+        "fcso-3:pmt-dynode-gain-ratio",
+        "fcso-3:stain-index-resolution",
+        "fcso-3:quadrature-photoelectron-noise",
+        "fcso-3:graph-stain-index-titration",
+        "fcso-3:apd-vs-pmt-far-red-audit",
+        "fcso-3:detector-voltration-select",
+        "fcso-3:voltration-plateau-physics"
+      ],
+      "points": 12
+    },
+    {
+      "id": "fcso-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Spectral Overlap, Spillover Matrix Algebra & Compensation Spreading Error practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "fcso-4-obj-1",
+        "fcso-4-obj-2",
+        "fcso-4-obj-3",
+        "fcso-outcome-2"
+      ],
+      "question_ids": [
+        "fcso-4:single-stain-spillover-pct",
+        "fcso-4:two-channel-compensated-x1",
+        "fcso-4:two-channel-compensated-x2",
+        "fcso-4:symbolic-two-channel-compensation",
+        "fcso-4:spillover-spreading-sd",
+        "fcso-4:ssm-panel-design-audit",
+        "fcso-4:compensation-rules-select",
+        "fcso-4:manual-compensation-trap"
+      ],
+      "points": 11
+    },
+    {
+      "id": "fcso-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Hierarchical Gating, Doublet Discrimination (FSC-A/FSC-H), Viability & FMO Controls practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "fcso-5-obj-1",
+        "fcso-5-obj-2",
+        "fcso-5-obj-3",
+        "fcso-outcome-2"
+      ],
+      "question_ids": [
+        "fcso-5:hierarchical-gating-root-pct",
+        "fcso-5:doublet-area-height-ratio",
+        "fcso-5:fmo-99th-quantile-gate",
+        "fcso-5:csv-facs-gating-qc-upload",
+        "fcso-5:gating-controls-structured",
+        "fcso-5:rare-event-poisson-cv-audit",
+        "fcso-5:gating-controls-select",
+        "fcso-5:fixable-vs-intercalator-dye"
+      ],
+      "points": 18
+    },
+    {
+      "id": "fcso-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Electrostatic Droplet Sorting (FACS): Drop Delay, Purity vs Yield & Coincidence Abort Rates practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "fcso-6-obj-1",
+        "fcso-6-obj-2",
+        "fcso-6-obj-3",
+        "fcso-outcome-2"
+      ],
+      "question_ids": [
+        "fcso-6:purity-mode-poisson-yield",
+        "fcso-6:drop-delay-count",
+        "fcso-6:electrostatic-deflection-mm",
+        "fcso-6:rare-cell-sort-duration",
+        "fcso-6:symbolic-facs-sort-purity",
+        "fcso-6:drop-delay-flight-time-audit",
+        "fcso-6:facs-sorting-select",
+        "fcso-6:single-cell-vs-yield-mask"
+      ],
+      "points": 11
+    },
+    {
+      "id": "fcso-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Spectral Flow Cytometry & Weighted Least-Squares Unmixing Conditioning practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "fcso-7-obj-1",
+        "fcso-7-obj-2",
+        "fcso-7-obj-3",
+        "fcso-outcome-2"
+      ],
+      "question_ids": [
+        "fcso-7:two-dye-vif-inflation",
+        "fcso-7:cosine-similarity-index",
+        "fcso-7:spectral-condition-number",
+        "fcso-7:three-detector-ols-unmixing",
+        "fcso-7:spectral-unmixing-structured",
+        "fcso-7:autofluorescence-residual-audit",
+        "fcso-7:spectral-unmixing-select",
+        "fcso-7:wls-weight-ratio-choice"
+      ],
+      "points": 13
+    },
+    {
+      "id": "fcso-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Microfluidic Droplet Encapsulation: Poisson Loading (λ), Singlet Capture & Multiplet Trade-offs practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "fcso-8-obj-1",
+        "fcso-8-obj-2",
+        "fcso-8-obj-3",
+        "fcso-outcome-3"
+      ],
+      "question_ids": [
+        "fcso-8:conditional-multiplet-rate",
+        "fcso-8:hydrogel-captured-singlets",
+        "fcso-8:spherical-droplet-volume",
+        "fcso-8:barnyard-true-multiplet-rate",
+        "fcso-8:graph-poisson-singlet-curve",
+        "fcso-8:dual-poisson-bottleneck-audit",
+        "fcso-8:droplet-poisson-select",
+        "fcso-8:cell-settling-drift"
+      ],
+      "points": 12
+    },
+    {
+      "id": "fcso-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Barcoding, UMI Collision Statistics & Library Saturation / Sequencing Depth Planning practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "fcso-9-obj-1",
+        "fcso-9-obj-2",
+        "fcso-9-obj-3",
+        "fcso-outcome-3"
+      ],
+      "question_ids": [
+        "fcso-9:umi-collision-occupancy",
+        "fcso-9:lander-waterman-saturation",
+        "fcso-9:marginal-umi-discovery",
+        "fcso-9:sequencing-read-budget",
+        "fcso-9:umi-sequencing-error-audit",
+        "fcso-9:barcoding-saturation-select",
+        "fcso-9:pcr-chimera-barcode-swap"
+      ],
+      "points": 9
+    },
+    {
+      "id": "fcso-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Single-Cell Count Normalization, Variance Stabilization & Highly Variable Gene Selection practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "fcso-10-obj-1",
+        "fcso-10-obj-2",
+        "fcso-10-obj-3",
+        "fcso-outcome-3"
+      ],
+      "question_ids": [
+        "fcso-10:library-size-lognorm",
+        "fcso-10:nb-overdispersed-variance",
+        "fcso-10:nb-zero-probability",
+        "fcso-10:nb-pearson-residual",
+        "fcso-10:compositional-bias-audit",
+        "fcso-10:normalization-hvg-select",
+        "fcso-10:residual-clipping-tradeoff"
+      ],
+      "points": 9
+    },
+    {
+      "id": "fcso-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Dimensionality Reduction (PCA, k-NN Graphs, Leiden/Louvain Clustering) & Over-Clustering Diagnostics practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "fcso-11-obj-1",
+        "fcso-11-obj-2",
+        "fcso-11-obj-3",
+        "fcso-outcome-4"
+      ],
+      "question_ids": [
+        "fcso-11:marchenko-pastur-edge",
+        "fcso-11:snn-jaccard-weight",
+        "fcso-11:leiden-modularity-contribution",
+        "fcso-11:silhouette-coefficient",
+        "fcso-11:pca-variance-umap-audit",
+        "fcso-11:clustering-diagnostics-select",
+        "fcso-11:double-dipping-remedy"
+      ],
+      "points": 9
+    },
+    {
+      "id": "fcso-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Differential Expression in Single-Cell Experiments: Pseudobulk vs Cell-Level Pseudoreplication & FDR practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "fcso-12-obj-1",
+        "fcso-12-obj-2",
+        "fcso-12-obj-3",
+        "fcso-outcome-4"
+      ],
+      "question_ids": [
+        "fcso-12:icc-design-effect",
+        "fcso-12:pseudobulk-log2-fc",
+        "fcso-12:bh-fdr-qvalue",
+        "fcso-12:pseudobulk-de-structured",
+        "fcso-12:donor-vs-cells-power-audit",
+        "fcso-12:pseudobulk-fdr-select",
+        "fcso-12:naive-z-inflation-factor"
+      ],
+      "points": 12
+    },
+    {
+      "id": "fcso-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Trajectory Inference, Pseudotime & Spliced/Unspliced RNA Velocity Limitations practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "fcso-13-obj-1",
+        "fcso-13-obj-2",
+        "fcso-13-obj-3",
+        "fcso-outcome-4"
+      ],
+      "question_ids": [
+        "fcso-13:instantaneous-rna-velocity",
+        "fcso-13:mrna-degradation-halflife",
+        "fcso-13:unspliced-induction-transient",
+        "fcso-13:velocity-cosine-similarity",
+        "fcso-13:murk-velocity-reversal-audit",
+        "fcso-13:trajectory-velocity-select",
+        "fcso-13:causal-clock-validation"
+      ],
+      "points": 9
+    },
+    {
+      "id": "fcso-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Multimodal Single-Cell Assays (CITE-seq, scATAC-seq) & Cross-Modality Alignment practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "fcso-14-obj-1",
+        "fcso-14-obj-2",
+        "fcso-14-obj-3",
+        "fcso-outcome-5"
+      ],
+      "question_ids": [
+        "fcso-14:cite-seq-clr-transform",
+        "fcso-14:scatac-tfidf-score",
+        "fcso-14:scatac-frip-pct",
+        "fcso-14:wnn-softmax-weight",
+        "fcso-14:multimodal-integration-structured",
+        "fcso-14:dsb-empty-droplet-audit",
+        "fcso-14:multimodal-omics-select",
+        "fcso-14:lsi-component-1-exclusion"
+      ],
+      "points": 13
+    },
+    {
+      "id": "fcso-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Spatial Transcriptomics: Capture Spot Resolution, Cell Segmentation Bleed-Through & Tissue Autocorrelation practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "fcso-15-obj-1",
+        "fcso-15-obj-2",
+        "fcso-15-obj-3",
+        "fcso-outcome-5"
+      ],
+      "question_ids": [
+        "fcso-15:spot-expected-cells",
+        "fcso-15:hexagonal-fill-fraction",
+        "fcso-15:lateral-diffusion-blur-radius",
+        "fcso-15:morans-i-linear-niche",
+        "fcso-15:spot-deconvolution-composition-audit",
+        "fcso-15:spatial-transcriptomics-select",
+        "fcso-15:segmentation-bleedthrough-mitigation"
+      ],
+      "points": 9
+    },
+    {
+      "id": "fcso-16-qc-audit",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Integrative Single-Cell & Cytometry QC Audit (Synthetic Aging Tissue Perturbation Dataset) data-analysis QC audit",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "fcso-16-obj-1",
+        "fcso-16-obj-2",
+        "fcso-16-obj-3",
+        "fcso-outcome-6"
+      ],
+      "question_ids": [
+        "fcso-16:ambient-soup-spurious-umis",
+        "fcso-16:sequential-qc-retention-pct",
+        "fcso-16:end-to-end-pipeline-yield",
+        "fcso-16:csv-aging-scrna-qc-upload",
+        "fcso-16:aging-qc-audit-structured",
+        "fcso-16:mito-excess-confounding-audit",
+        "fcso-16:integrative-qc-select",
+        "fcso-16:survivor-bias-crosscheck"
+      ],
+      "points": 21
+    },
+    {
+      "id": "fcso-case-studio-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Case Studio multi-stage cytometry, single-cell & spatial metrology audits (Cases 1–5; ungraded self-check)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "fcso-case-studio-audit",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Integrative synthetic aging-tissue cytometry & single-cell QC audit plus non-clinical scope memo (Case 6; ungraded self-check)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade, academic credit, clinical certification, or HR credential is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/facs-gating-qc-synthetic.csv",
+    "labs/aging-tissue-scrna-qc-synthetic.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-29",
+      "summary": "Initial AI-assisted original Flow Cytometry, FACS, Single-Cell & Spatial Multi-Omics course package across 14 proposed weeks (16 modules, 16 lessons, 48 lesson objectives, 120 practice items with 18 seeded variants, 5 four-criterion structured items, 2 symbolic items, 2 fixed-axis graph items, 2 CSV file_upload items backed by synthetic datasets in labs/, 80 retrieval cards, and 6 Case Studio self-checks). Remains partial, unreviewed, formative-only, strictly computational and synthetic, and non-clinical/non-diagnostic/non-therapeutic."
+    }
+  ],
+  "limitations": [
+    "This package is a personal hobby/learning open-source STEM project developed with substantial AI assistance; it is an unreviewed, formative-only educational simulation (version 0.2.0) and provides no academic credit, university equivalency, clinical licensure, or HR credentialing.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All flow-cytometry parameters, optical benches, spillover matrices, FACS yields, droplet counts, single-cell QC metrics, spatial arrays, and CSV tables are strictly synthetic-original computational teaching models rather than patient clinical FCS files, human tissue biopsies, or diagnostic sequencing cohorts.",
+    "Strictly computational, synthetic, non-clinical, non-diagnostic, and non-therapeutic: this package makes zero clinical hematology or MRD diagnostic claims, zero GMP clinical cell-sorting or CAR-T manufacturing specifications, zero clinical histopathology claims, zero wet-lab BSL-2/3 aerosol sorting or Class 3B/4 laser alignment SOPs, and zero CLIA, CAP, FDA, IVD, or IRB regulatory claims.",
+    "Full 3D Navier–Stokes nozzle CFD solvers, raw FASTQ/BCL binary alignment pipelines, and GPU deep generative batch-integration models are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances (with tight complement-scaled tolerances on near-100% percentage outcomes)."
+  ],
+  "intentionally_omitted": [
+    "Clinical hematology flow-cytometry SOPs, leukemia/lymphoma minimal residual disease (MRD) diagnosis, clinical histopathology biopsy reporting, and patient biomarker interpretation.",
+    "Clinical GMP cell sorting, human CAR-T or hematopoietic stem-cell therapy manufacturing, anti-aging/longevity therapeutic protocols, and CLIA, CAP, FDA, IVD, or IRB regulatory clearance.",
+    "Wet-lab biosafety-cabinet / BSL-2/3 live-pathogen aerosol sorting procedures, high-voltage PMT/sorter hardware servicing, Class 3B/4 laser eye-safety licensing, and commercial reagent kit SOPs.",
+    "Summative graded examinations, protected assessment keys, academic credit, HR credentialing, and qualified human subject-matter review."
+  ]
+}

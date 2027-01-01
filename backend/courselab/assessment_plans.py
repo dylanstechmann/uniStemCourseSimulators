@@ -1,6 +1,7 @@
 """Enrollment-pinned assessment plans and immutable graded-source archives."""
 
 import hashlib
+import logging
 
 from fastapi import HTTPException
 from sqlalchemy import select
@@ -16,6 +17,9 @@ from .assessment import (
 from .config import Settings
 from .content import ContentInvalid, ContentMissing, ContentRepository
 from .db import AssessmentInstance, AssessmentPlan, AssessmentSourceArchive, Enrollment
+from .logging_config import sanitize_log_value
+
+logger = logging.getLogger(__name__)
 
 
 class AssessmentPlanService:
@@ -163,28 +167,50 @@ class AssessmentPlanService:
             policy_json=policy,
             snapshot_sha256=canonical_digest(snapshot),
         )
-        db.add(plan)
-        db.flush()
-        for item in normalized_assessments:
-            db.add(
-                AssessmentInstance(
-                    plan_id=plan.id,
-                    assessment_id=item["id"],
-                    assessment_type=item["type"],
-                    mode=item["mode"],
-                    title=item.get("title"),
-                    category_id=item.get("category_id"),
-                    week=item.get("week"),
-                    points=float(item["points"]),
-                    source_path=item["path"],
-                    source_sha256=item["_source_sha256"],
-                    objective_ids=item.get("objective_ids", []),
-                    question_ids=item.get("question_ids", []),
-                    release_at=utc_datetime(item.get("release_at")),
-                    due_at=utc_datetime(item.get("due_at")),
-                    attempt_limit=item.get("attempt_limit"),
-                    attempt_scoring=item["attempt_scoring"],
+        try:
+            with db.begin_nested():
+                db.add(plan)
+                db.flush()
+                for item in normalized_assessments:
+                    db.add(
+                        AssessmentInstance(
+                            plan_id=plan.id,
+                            assessment_id=item["id"],
+                            assessment_type=item["type"],
+                            mode=item["mode"],
+                            title=item.get("title"),
+                            category_id=item.get("category_id"),
+                            week=item.get("week"),
+                            points=float(item["points"]),
+                            source_path=item["path"],
+                            source_sha256=item["_source_sha256"],
+                            objective_ids=item.get("objective_ids", []),
+                            question_ids=item.get("question_ids", []),
+                            release_at=utc_datetime(item.get("release_at")),
+                            due_at=utc_datetime(item.get("due_at")),
+                            attempt_limit=item.get("attempt_limit"),
+                            attempt_scoring=item["attempt_scoring"],
+                        )
+                    )
+                db.flush()
+        except IntegrityError:
+            existing = db.scalar(
+                select(AssessmentPlan).where(
+                    AssessmentPlan.enrollment_id == enrollment.id,
+                    AssessmentPlan.content_version == enrollment.content_version,
                 )
             )
-        db.flush()
+            if existing is not None:
+                logger.info(
+                    "assessment_plan_conflict_recovered course_id=%s content_version=%s",
+                    sanitize_log_value(enrollment.course_id),
+                    sanitize_log_value(enrollment.content_version),
+                )
+                return existing
+            logger.warning(
+                "assessment_plan_integrity_error course_id=%s content_version=%s",
+                sanitize_log_value(enrollment.course_id),
+                sanitize_log_value(enrollment.content_version),
+            )
+            raise
         return plan

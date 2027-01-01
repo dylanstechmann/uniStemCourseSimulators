@@ -6369,6 +6369,1462 @@
           "2026-12-28 (0.4.0): Wave 20D-2 original synthetic physical chemistry four-criterion structured analytic-rubric item authored with AI assistance; no external problem, code or dataset imported."
         ]
       }
+    },
+    {
+      "id": "physical-chemistry-17:mode-count-nonlinear",
+      "type": "numeric",
+      "prompt": "A synthetic nonlinear polyatomic molecule with N = 5 atoms is modeled as a rigid equilibrium framework. Using the vibrational mode-counting formula for nonlinear molecules, calculate the number of internal vibrational normal modes. Enter the exact integer value only.",
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-17-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 9,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "For a nonlinear molecule subtract three translations and three rotations from 3N.",
+        "solution": "For N = 5 nonlinear atoms, f_vib = 3N - 6 = 3(5) - 6 = 9 modes.",
+        "lesson_ids": [
+          "physical-chemistry-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "modes-nonlinear-02",
+            "prompt": "A synthetic nonlinear cluster with N = 7 atoms is modeled as a rigid equilibrium framework. Using the nonlinear vibrational mode-counting formula, calculate the number of internal vibrational normal modes. Enter the exact integer value only.",
+            "solution_spec": {
+              "answer": 15,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply f_vib = 3N - 6 to N = 7 nonlinear atoms.",
+              "solution": "For N = 7 nonlinear atoms, f_vib = 3(7) - 6 = 15 modes.",
+              "lesson_ids": [
+                "physical-chemistry-17"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-17:mode-count-linear",
+      "type": "numeric",
+      "prompt": "A synthetic linear chain molecule has N = 4 atoms arranged along one internuclear axis. Calculate the number of internal vibrational normal modes using the linear mode-counting rule. Enter the exact integer value only.",
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-17-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 7,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "A linear molecule has only two rotational degrees of freedom, so subtract five external modes from 3N.",
+        "solution": "For N = 4 linear atoms, f_vib = 3N - 5 = 3(4) - 5 = 7 modes.",
+        "lesson_ids": [
+          "physical-chemistry-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "modes-linear-02",
+            "prompt": "A synthetic linear chain molecule has N = 5 atoms arranged along one internuclear axis. Calculate the number of internal vibrational normal modes using the linear mode-counting rule. Enter the exact integer value only.",
+            "solution_spec": {
+              "answer": 10,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply f_vib = 3N - 5 to N = 5 linear atoms.",
+              "solution": "For N = 5 linear atoms, f_vib = 3(5) - 5 = 10 modes.",
+              "lesson_ids": [
+                "physical-chemistry-17"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-17:c2v-reduction-a1",
+      "type": "numeric",
+      "prompt": "A synthetic bent triatomic in C2v symmetry has 3N Cartesian characters (E, C2, sigma_v(xz), sigma_v'(yz)) = (9, -1, 3, 1). Using n(A1) = (1/h) sum_g N_g chi(g) chi_A1(g) with h = 4, calculate the multiplicity of the A1 irrep. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Insert the C2v A1 characters (1, 1, 1, 1) into the reduction formula and divide by h = 4.",
+        "solution": "n(A1) = (1/4)[9(1) + (-1)(1) + 3(1) + 1(1)] = 12/4 = 3.",
+        "lesson_ids": [
+          "physical-chemistry-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "c2v-a1-02",
+            "prompt": "For the same synthetic C2v 3N representation with characters (E, C2, sigma_v(xz), sigma_v'(yz)) = (9, -1, 3, 1), calculate the multiplicity of B2 using B2 characters (1, -1, -1, 1) and h = 4. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 2,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (1/4)[9(1) + (-1)(-1) + 3(-1) + 1(1)].",
+              "solution": "n(B2) = (1/4)[9 + 1 - 3 + 1] = 8/4 = 2.",
+              "lesson_ids": [
+                "physical-chemistry-17"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-17:c2v-species-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze two synthetic triatomic classification records using standard point-group mode counting: (A) nonlinear H2O (N = 3, C2v); (B) linear CO2 (N = 3, D_infinity_h). Enter numeric values as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "physical-chemistry-17-objective-1",
+        "physical-chemistry-17-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "h2o_mode_count",
+          "type": "numeric",
+          "prompt": "Number of internal vibrational normal modes for nonlinear H2O using 3N - 6.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "co2_mode_count",
+          "type": "numeric",
+          "prompt": "Number of internal vibrational normal modes for linear CO2 using 3N - 5.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "co2_symmetric_stretch_type",
+          "type": "single_choice",
+          "prompt": "Which D_infinity_h symmetry label describes the totally symmetric stretching mode of CO2?",
+          "options": [
+            "Sigma_g+",
+            "Sigma_u+",
+            "Pi_u",
+            "Sigma_g-"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "h2o_mode_count",
+            "type": "numeric",
+            "answer": 3,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "co2_mode_count",
+            "type": "numeric",
+            "answer": 4,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "co2_symmetric_stretch_type",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use 3N - 6 for nonlinear H2O and 3N - 5 for linear CO2; the symmetric stretch preserves inversion parity.",
+        "solution": "H2O has 3(3) - 6 = 3 modes; CO2 has 3(3) - 5 = 4 modes; the CO2 symmetric stretch is Sigma_g+ (Raman-active, IR-inactive).",
+        "lesson_ids": [
+          "physical-chemistry-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-17:symmetry-reasoning-select",
+      "type": "multiple_select",
+      "prompt": "Which statements correctly describe survey-level polyatomic normal-mode symmetry and character-table reasoning for synthetic molecules?",
+      "options": [
+        "A nonlinear N-atom molecule has 3N - 6 vibrational modes after removing three translations and three rotations.",
+        "A linear N-atom molecule has 3N - 5 vibrational modes because only two rotations are removed.",
+        "Every irreducible representation of a C2v molecule is one-dimensional, so doubly degenerate bends occur in C2v as well as in D_infinity_h.",
+        "For a reducible representation, the multiplicity n_i = (1/h) sum_g N_g chi(g) chi_i(g) uses the group order h and class sizes N_g."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "physical-chemistry-17-objective-1",
+        "physical-chemistry-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the linear rotational subtraction, the dimensionality of C2v irreps, and the normalization of the reduction formula.",
+        "solution": "Nonlinear and linear counts remove 6 and 5 external modes respectively; C2v has only one-dimensional irreps, so degeneracy requires higher-dimensional irreps such as Pi in D_infinity_h; the reduction formula weights characters by class size and 1/h.",
+        "lesson_ids": [
+          "physical-chemistry-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-17:h2o-bend-symmetry",
+      "type": "single_choice",
+      "prompt": "In the standard C2v orientation of H2O with the C2 axis along z and the molecular plane xz, the symmetric bending normal mode transforms as which symmetry species?",
+      "options": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-17-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "The bend is invariant under every C2v operation in this orientation.",
+        "solution": "The H-O-H angle bend is unchanged by E, C2(z), sigma_v(xz), and sigma_v'(yz), so it transforms as A1.",
+        "lesson_ids": [
+          "physical-chemistry-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-17:co2-bend-symmetry",
+      "type": "single_choice",
+      "prompt": "How is the doubly degenerate bending vibration of linear centrosymmetric CO2 (D_infinity_h) classified in the standard character-table labels?",
+      "options": [
+        "Pi_u",
+        "Sigma_g+",
+        "Sigma_u+",
+        "Pi_g"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-17-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "The bend changes sign under inversion and has unit projection of vibrational angular momentum on the molecular axis.",
+        "solution": "The CO2 bend is doubly degenerate with ungerade inversion parity, so it is labeled Pi_u.",
+        "lesson_ids": [
+          "physical-chemistry-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-17:symbolic-mode-count-nonlinear",
+      "type": "symbolic",
+      "prompt": "For a synthetic nonlinear molecule containing N atoms, enter a symbolic expression for the number of internal vibrational normal modes in terms of N only.",
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-17-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "3*N - 6",
+        "variables": [
+          "N"
+        ],
+        "assumptions": {
+          "N": {
+            "positive": true,
+            "integer": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Start from 3N Cartesian coordinates and subtract three translations plus three rotations.",
+        "solution": "The nonlinear vibrational mode count is 3*N - 6; for N = 3 it gives 3 modes.",
+        "lesson_ids": [
+          "physical-chemistry-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-17:graph-c2v-species-counts",
+      "type": "graph",
+      "prompt": "For a synthetic C2v triatomic audit with 3N characters (9, -1, 3, 1), three synthetic annotator passes report irrep multiplicities for A1, B1, and B2. Average each pass set and plot the three (species index, mean multiplicity) coordinates at x = 1 (A1), x = 2 (B1), and x = 3 (B2).",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Symmetry species index (1 = A1, 2 = B1, 3 = B2)",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "y_axis": {
+          "label": "Mean irrep multiplicity from synthetic audit passes",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "points": [
+          {
+            "id": "a1_mult",
+            "label": "A1 multiplicity (x = 1)"
+          },
+          {
+            "id": "b1_mult",
+            "label": "B1 multiplicity (x = 2)"
+          },
+          {
+            "id": "b2_mult",
+            "label": "B2 multiplicity (x = 3)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "a1_mult",
+            "x": 1,
+            "values": [
+              2.9,
+              3.0,
+              3.1
+            ]
+          },
+          {
+            "id": "b1_mult",
+            "x": 2,
+            "values": [
+              2.94,
+              3.0,
+              3.06
+            ]
+          },
+          {
+            "id": "b2_mult",
+            "x": 3,
+            "values": [
+              1.96,
+              2.0,
+              2.04
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "physical-chemistry-17-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "a1_mult",
+            "x": 1,
+            "y": 3.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.03
+          },
+          {
+            "id": "b1_mult",
+            "x": 2,
+            "y": 3.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.03
+          },
+          {
+            "id": "b2_mult",
+            "x": 3,
+            "y": 2.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.03
+          }
+        ],
+        "rubric": [
+          {
+            "id": "a1_mult_x",
+            "criterion": "A1 species x coordinate",
+            "points": 0.5,
+            "evidence": [
+              "A1 multiplicity is plotted at species index x = 1."
+            ]
+          },
+          {
+            "id": "a1_mult_y",
+            "criterion": "A1 mean multiplicity",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2.90, 3.00, 3.10] average to 3.00, matching n(A1) = 3."
+            ]
+          },
+          {
+            "id": "b1_mult_x",
+            "criterion": "B1 species x coordinate",
+            "points": 0.5,
+            "evidence": [
+              "B1 multiplicity is plotted at species index x = 2."
+            ]
+          },
+          {
+            "id": "b1_mult_y",
+            "criterion": "B1 mean multiplicity",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2.94, 3.00, 3.06] average to 3.00, matching n(B1) = 3."
+            ]
+          },
+          {
+            "id": "b2_mult_x",
+            "criterion": "B2 species x coordinate",
+            "points": 0.5,
+            "evidence": [
+              "B2 multiplicity is plotted at species index x = 3."
+            ]
+          },
+          {
+            "id": "b2_mult_y",
+            "criterion": "B2 mean multiplicity",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.96, 2.00, 2.04] average to 2.00, matching n(B2) = 2."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average each replicate triplet and check against the C2v reduction multiplicities 3, 3, and 2.",
+        "solution": "The mean coordinates are (1, 3.00), (2, 3.00), and (3, 2.00), consistent with n(A1) = 3, n(B1) = 3, and n(B2) = 2 from characters (9, -1, 3, 1).",
+        "lesson_ids": [
+          "physical-chemistry-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-17:character-table-orthogonality",
+      "type": "numeric",
+      "prompt": "For the C2v point group with order h = 4, evaluate the squared norm sum_g chi_A1(g)^2 using the A1 characters (E, C2, sigma_v(xz), sigma_v'(yz)) = (1, 1, 1, 1). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Square each of the four characters and add them.",
+        "solution": "sum_g chi_A1(g)^2 = 1^2 + 1^2 + 1^2 + 1^2 = 4 = h.",
+        "lesson_ids": [
+          "physical-chemistry-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "orth-02",
+            "prompt": "For C2v irreps A2 = (1, 1, -1, -1) and B2 = (1, -1, -1, 1), evaluate the orthogonality inner product sum_g chi_A2(g) chi_B2(g). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply corresponding characters in the order (E, C2, sigma_v(xz), sigma_v'(yz)) and sum.",
+              "solution": "sum_g chi_A2(g) chi_B2(g) = 1(1) + 1(-1) + (-1)(-1) + (-1)(1) = 1 - 1 + 1 - 1 = 0, confirming orthogonality.",
+              "lesson_ids": [
+                "physical-chemistry-17"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-17:synthetic-triatomic-classification",
+      "type": "single_choice",
+      "prompt": "A synthetic bent triatomic XY2 has C2v symmetry with the C2 axis along z and the molecular plane xz. Its three vibrational normal modes reduce to which set of symmetry species?",
+      "options": [
+        "2A1 + B1",
+        "A1 + A2 + B1",
+        "2B1 + A2",
+        "3A1"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-17-objective-2",
+        "physical-chemistry-17-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Reduce the 3N representation to 3A1 + A2 + 3B1 + 2B2, then subtract translations A1 + B1 + B2 and rotations A2 + B1 + B2.",
+        "solution": "Subtracting the six external modes leaves 2A1 + B1: two A1 modes and one B1 asymmetric stretch.",
+        "lesson_ids": [
+          "physical-chemistry-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-17:linear-external-dof",
+      "type": "single_choice",
+      "prompt": "For a linear N-atom molecule, how many Cartesian degrees of freedom are removed as external translations-plus-rotations before counting vibrations?",
+      "options": [
+        "5 (three translations and two rotations)",
+        "6 (three translations and three rotations)",
+        "3 (three translations only)",
+        "4 (two translations and two rotations)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-17-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Rotation about the internuclear axis does not change a linear molecule's nuclear coordinates.",
+        "solution": "A linear molecule has three translations and only two rotations, so 5 external degrees of freedom are removed, leaving 3N - 5 vibrations.",
+        "lesson_ids": [
+          "physical-chemistry-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-18:depolarization-from-invariants",
+      "type": "numeric",
+      "prompt": "A synthetic totally symmetric Raman band has isotropic polarizability derivative invariant a = 2.40 arbitrary units and anisotropy gamma = 1.80 arbitrary units. Using rho = 3*gamma^2/(45*a^2 + 4*gamma^2), calculate the depolarization ratio rho. Enter the dimensionless numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-18-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.03571428571428572,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 3*gamma^2 in the numerator and 45*a^2 + 4*gamma^2 in the denominator.",
+        "solution": "rho = 3(1.80)^2 / [45(2.40)^2 + 4(1.80)^2] = 9.72 / 272.16 = 0.03571.",
+        "lesson_ids": [
+          "physical-chemistry-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "depol-inv-02",
+            "prompt": "A second synthetic totally symmetric Raman band has isotropic invariant a = 1.80 arbitrary units and anisotropy gamma = 1.50 arbitrary units. Using rho = 3*gamma^2/(45*a^2 + 4*gamma^2), calculate rho. Enter the dimensionless numerical value only.",
+            "solution_spec": {
+              "answer": 0.04360465116279069,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate the numerator 3(1.50)^2 and denominator 45(1.80)^2 + 4(1.50)^2.",
+              "solution": "rho = 3(1.50)^2 / [45(1.80)^2 + 4(1.50)^2] = 6.75 / 154.8 = 0.04360.",
+              "lesson_ids": [
+                "physical-chemistry-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-18:anisotropy-ratio-from-rho",
+      "type": "numeric",
+      "prompt": "A synthetic Raman band has measured depolarization ratio rho = 0.300. Using rho = 3*gamma^2/(45*a^2 + 4*gamma^2) with a > 0, calculate the anisotropy-to-isotropic ratio gamma/a. Enter the dimensionless numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-18-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2.7386127875258306,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Rearrange to gamma^2/a^2 = 45*rho/(3 - 4*rho), then take the positive square root.",
+        "solution": "gamma/a = sqrt(45(0.300)/(3 - 4(0.300))) = sqrt(13.5/1.8) = sqrt(7.5) = 2.739.",
+        "lesson_ids": [
+          "physical-chemistry-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "aniso-02",
+            "prompt": "A synthetic Raman band has measured depolarization ratio rho = 0.500. Using rho = 3*gamma^2/(45*a^2 + 4*gamma^2) with a > 0, calculate gamma/a. Enter the dimensionless numerical value only.",
+            "solution_spec": {
+              "answer": 4.743416490252569,
+              "unit": "",
+              "tolerance": 0.03,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use gamma/a = sqrt(45*rho/(3 - 4*rho)) with rho = 0.500.",
+              "solution": "gamma/a = sqrt(45(0.500)/(3 - 4(0.500))) = sqrt(22.5/1.0) = sqrt(22.5) = 4.743.",
+              "lesson_ids": [
+                "physical-chemistry-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-18:depolarization-from-intensities",
+      "type": "numeric",
+      "prompt": "A synthetic Raman band measured at 90 degrees from an isotropic sample has parallel scattered intensity I_parallel = 240.0 counts and perpendicular scattered intensity I_perp = 60.0 counts under linearly polarized excitation. Calculate the depolarization ratio rho = I_perp/I_parallel. Enter the dimensionless numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-18-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.25,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the perpendicular intensity by the parallel intensity.",
+        "solution": "rho = 60.0 / 240.0 = 0.250.",
+        "lesson_ids": [
+          "physical-chemistry-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "depol-int-02",
+            "prompt": "A synthetic Raman band measured at 90 degrees from an isotropic sample has parallel intensity I_parallel = 210.0 counts and perpendicular intensity I_perp = 90.0 counts. Calculate rho = I_perp/I_parallel. Enter the dimensionless numerical value only.",
+            "solution_spec": {
+              "answer": 0.42857142857142855,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide 90.0 by 210.0.",
+              "solution": "rho = 90.0 / 210.0 = 0.4286.",
+              "lesson_ids": [
+                "physical-chemistry-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-18:ir-raman-activity-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze synthetic IR/Raman activity records for two triatomics in the harmonic Placzek model: (A) linear centrosymmetric CO2 (D_infinity_h, modes Sigma_g+ + Sigma_u+ + Pi_u); (B) bent H2O (C2v, modes 2A1 + B1). Enter numeric counts as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "physical-chemistry-18-objective-1",
+        "physical-chemistry-18-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "co2_ir_active_mode_count",
+          "type": "numeric",
+          "prompt": "Number of IR-active normal modes in CO2, counting both components of the doubly degenerate Pi_u bend.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "h2o_ir_active_mode_count",
+          "type": "numeric",
+          "prompt": "Number of IR-active normal modes in H2O, counting each nondegenerate mode once.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "co2_symmetric_stretch_activity",
+          "type": "single_choice",
+          "prompt": "Which statement correctly describes the CO2 Sigma_g+ symmetric stretch under the centrosymmetric mutual-exclusion rule?",
+          "options": [
+            "Sigma_g+ is Raman-active only; centrosymmetric mutual exclusion forbids IR activity",
+            "Sigma_g+ is IR-active only and Raman-inactive",
+            "Sigma_g+ is both IR-active and Raman-active because it is a high-frequency stretch",
+            "Sigma_g+ is inactive in both IR and Raman spectroscopy"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "co2_ir_active_mode_count",
+            "type": "numeric",
+            "answer": 3,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "h2o_ir_active_mode_count",
+            "type": "numeric",
+            "answer": 3,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "co2_symmetric_stretch_activity",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Count 1 Sigma_u+ plus 2 Pi_u components for CO2; H2O's 2A1 + B1 modes all match x, y, or z.",
+        "solution": "CO2 has 1 + 2 = 3 IR-active modes and its Sigma_g+ stretch is Raman-only by mutual exclusion; H2O has 3 IR-active modes (2A1 + B1).",
+        "lesson_ids": [
+          "physical-chemistry-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-18:selection-rules-select",
+      "type": "multiple_select",
+      "prompt": "Which statements correctly describe IR/Raman selection rules and polarizability tensor components within the harmonic Placzek model?",
+      "options": [
+        "IR absorption requires a nonzero derivative of the electric dipole moment along the normal coordinate, transforming as x, y, or z.",
+        "Ordinary nonresonant Raman activity requires a nonzero derivative of the symmetric polarizability tensor, with components transforming as quadratic functions such as x^2, xy, and xz.",
+        "In a centrosymmetric molecule, every vibrational mode is both IR- and Raman-active provided it has A1g symmetry.",
+        "Antisymmetric polarizability components transform like rotations and are not part of the ordinary symmetric Raman tensor used for mutual-exclusion classification."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "physical-chemistry-18-objective-1",
+        "physical-chemistry-18-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Match linear functions to IR, symmetric quadratic functions to ordinary Raman, and check g/u parity under inversion.",
+        "solution": "IR couples to vector dipole derivatives, ordinary Raman to symmetric quadratic polarizability derivatives, and centrosymmetric g modes are IR-forbidden; antisymmetric tensor parts transform as rotations and are excluded from the ordinary Raman tensor.",
+        "lesson_ids": [
+          "physical-chemistry-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-18:polarizability-component-symmetry",
+      "type": "single_choice",
+      "prompt": "In the C2v character table, which symmetric quadratic polarizability component transforms as the B1 irrep?",
+      "options": [
+        "x^2",
+        "xy",
+        "xz",
+        "yz"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-18-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2
+      },
+      "feedback": {
+        "hint": "Inspect the quadratic-functions column of the C2v table for the B1 row.",
+        "solution": "The C2v table lists xz (along with the linear function x) in the B1 row, so xz transforms as B1.",
+        "lesson_ids": [
+          "physical-chemistry-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-18:centrosymmetric-mutual-exclusion",
+      "type": "single_choice",
+      "prompt": "Which statement correctly applies the centrosymmetric mutual-exclusion rule to a synthetic D_infinity_h triatomic such as CO2 in the harmonic Placzek limit?",
+      "options": [
+        "g-parity modes may be Raman-active but not IR-active, while u-parity modes may be IR-active but not Raman-active.",
+        "All g modes are both IR- and Raman-active because inversion preserves the electric dipole.",
+        "u modes are Raman-active through antisymmetric quadratic components.",
+        "Mutual exclusion applies only to molecular rotations and not to vibrational modes."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-18-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "The dipole operator is odd (u) under inversion while the polarizability tensor is even (g).",
+        "solution": "Inversion parity makes dipole derivatives nonzero only for u modes and polarizability derivatives nonzero only for g modes, so IR and Raman activities are mutually exclusive in centrosymmetric molecules.",
+        "lesson_ids": [
+          "physical-chemistry-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-18:depolarization-limit",
+      "type": "single_choice",
+      "prompt": "A synthetic Raman band measured on an isotropic sample with linearly polarized excitation has depolarization ratio rho = 0.750. Which assignment is most consistent within the harmonic Placzek model?",
+      "options": [
+        "A nontotally symmetric mode with isotropic invariant a = 0, such as a B1 or B2 mode in C2v.",
+        "A totally symmetric mode with a large isotropic invariant and zero anisotropy.",
+        "An IR-only mode excluded from Raman scattering by mutual exclusion.",
+        "A band with a negative isotropic polarizability derivative that reverses the sign of rho."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-18-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "The value 0.750 is the upper bound reached when a = 0 in rho = 3*gamma^2/(45*a^2 + 4*gamma^2).",
+        "solution": "rho = 0.750 corresponds to a = 0, the signature of a nontotally symmetric mode; totally symmetric modes have a nonzero isotropic invariant and rho below 0.750.",
+        "lesson_ids": [
+          "physical-chemistry-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-18:symbolic-depolarization-ratio",
+      "type": "symbolic",
+      "prompt": "For a synthetic Raman band with isotropic tensor invariant a > 0 and anisotropy gamma > 0, enter the symbolic expression for the depolarization ratio rho in terms of a and gamma under the harmonic Placzek model.",
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-18-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "3*gamma**2 / (45*a**2 + 4*gamma**2)",
+        "variables": [
+          "a",
+          "gamma"
+        ],
+        "assumptions": {
+          "a": {
+            "positive": true
+          },
+          "gamma": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "The perpendicular intensity scales as 3*gamma^2 and the parallel intensity as 45*a^2 + 4*gamma^2.",
+        "solution": "The depolarization ratio is rho = 3*gamma**2 / (45*a**2 + 4*gamma**2), which equals 3/4 when a = 0.",
+        "lesson_ids": [
+          "physical-chemistry-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-18:graph-depolarization-intensity",
+      "type": "graph",
+      "prompt": "For synthetic Raman bands with anisotropy-to-isotropic ratios gamma/a = 0.00, 1.00, and 2.00, three replicate depolarization measurements are listed at x = 0, 1, and 2. Average each replicate set and plot the three (gamma/a, mean rho) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Anisotropy-to-isotropic ratio gamma/a",
+          "minimum": 0,
+          "maximum": 2.5
+        },
+        "y_axis": {
+          "label": "Mean depolarization ratio rho",
+          "minimum": 0,
+          "maximum": 0.3
+        },
+        "points": [
+          {
+            "id": "ratio_0",
+            "label": "gamma/a = 0.00"
+          },
+          {
+            "id": "ratio_1",
+            "label": "gamma/a = 1.00"
+          },
+          {
+            "id": "ratio_2",
+            "label": "gamma/a = 2.00"
+          }
+        ],
+        "observations": [
+          {
+            "id": "ratio_0",
+            "x": 0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "ratio_1",
+            "x": 1,
+            "values": [
+              0.06,
+              0.0612,
+              0.0624
+            ]
+          },
+          {
+            "id": "ratio_2",
+            "x": 2,
+            "values": [
+              0.193,
+              0.196,
+              0.201
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "physical-chemistry-18-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "ratio_0",
+            "x": 0,
+            "y": 0.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.002
+          },
+          {
+            "id": "ratio_1",
+            "x": 1,
+            "y": 0.0612,
+            "x_tolerance": 0,
+            "y_tolerance": 0.002
+          },
+          {
+            "id": "ratio_2",
+            "x": 2,
+            "y": 0.19666666666666666,
+            "x_tolerance": 0,
+            "y_tolerance": 0.002
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ratio_0_x",
+            "criterion": "Zero anisotropy ratio x coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The gamma/a = 0.00 band is plotted at x = 0."
+            ]
+          },
+          {
+            "id": "ratio_0_y",
+            "criterion": "Zero anisotropy ratio mean depolarization",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.000, 0.000, 0.000] average to rho = 0.000 when gamma = 0."
+            ]
+          },
+          {
+            "id": "ratio_1_x",
+            "criterion": "Unit anisotropy ratio x coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The gamma/a = 1.00 band is plotted at x = 1."
+            ]
+          },
+          {
+            "id": "ratio_1_y",
+            "criterion": "Unit anisotropy ratio mean depolarization",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.0600, 0.0612, 0.0624] average to 0.0612, matching 3/(45+4) = 3/49."
+            ]
+          },
+          {
+            "id": "ratio_2_x",
+            "criterion": "Doubled anisotropy ratio x coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The gamma/a = 2.00 band is plotted at x = 2."
+            ]
+          },
+          {
+            "id": "ratio_2_y",
+            "criterion": "Doubled anisotropy ratio mean depolarization",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.193, 0.196, 0.201] average to 0.1967, matching 12/61 from the depolarization formula."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average each replicate triplet and compare with rho = 3*gamma^2/(45*a^2 + 4*gamma^2) at gamma/a = 0, 1, 2.",
+        "solution": "The mean coordinates are (0, 0.0000), (1, 0.0612), and (2, 0.1967), consistent with rho = 3/(45+4) and 12/(45+16) for ratio-squared values 1 and 4.",
+        "lesson_ids": [
+          "physical-chemistry-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-18:normal-mode-selection-depolarization-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion audit of polyatomic normal-mode symmetry and IR/Raman selection-rule reasoning for synthetic triatomics using the standard C2v axis convention with C2 along z and the molecular plane xz.",
+      "response_fields": [
+        {
+          "id": "xy2_mode_classification",
+          "type": "single_choice",
+          "points": 1,
+          "prompt": "For a synthetic bent triatomic XY2 (C2v, N = 3, 3N characters (E, C2, sigma_v, sigma_v') = (9, -1, 3, 1)), which mode count and vibrational symmetry decomposition are correct?",
+          "options": [
+            "3 modes with Gamma_vib = 2A1 + B1 after removing A1 + A2 + 2B1 + 2B2 external modes",
+            "6 modes with Gamma_vib = 3A1 + A2 + 3B1 + 2B2 because all 3N coordinates are vibrations",
+            "4 modes with Gamma_vib = Sigma_g+ + Sigma_u+ + Pi_u because the molecule is treated as linear",
+            "3 modes with Gamma_vib = A1 + A2 + B2 after removing only translations"
+          ]
+        },
+        {
+          "id": "h2o_co2_activity",
+          "type": "single_choice",
+          "points": 1,
+          "prompt": "Which statement correctly contrasts IR and Raman activity for H2O (C2v, 2A1 + B1) and CO2 (D_infinity_h, Sigma_g+ + Sigma_u+ + Pi_u)?",
+          "options": [
+            "In H2O both A1 and B1 are IR- and Raman-active because z/quadratic A1 and x/xz B1 are available, whereas CO2 Sigma_g+ is Raman-only and Sigma_u+/Pi_u are IR-only by mutual exclusion",
+            "In H2O only A1 modes are Raman-active, whereas CO2 shows every mode in both IR and Raman because it is linear",
+            "In H2O A1 modes are IR-only and B1 is Raman-only, whereas CO2 Sigma_g+ is both IR- and Raman-active",
+            "Both molecules obey mutual exclusion because both contain a C2 axis"
+          ]
+        },
+        {
+          "id": "depolarization_arithmetic",
+          "type": "single_choice",
+          "points": 1,
+          "prompt": "A synthetic totally symmetric Raman band has measured intensities I_parallel = 250.0 counts and I_perp = 50.0 counts. Using rho = 3*gamma^2/(45*a^2 + 4*gamma^2), which depolarization ratio and anisotropy ratio gamma/a (a > 0) are correct?",
+          "options": [
+            "rho = 0.200 and gamma/a = sqrt(9.0/2.2) = 2.023",
+            "rho = 5.000 and gamma/a becomes imaginary from a negative denominator",
+            "rho = 0.750 and gamma/a diverges because a = 0",
+            "rho = 0.200 and gamma/a = sqrt(2.2/9.0) = 0.494"
+          ]
+        },
+        {
+          "id": "model_limits_scope",
+          "type": "single_choice",
+          "points": 1,
+          "prompt": "Which statement correctly identifies the model limits and non-operational scope of this symmetry and depolarization audit?",
+          "options": [
+            "The audit assumes harmonic fundamentals, Placzek far-from-resonance Raman scattering, and isotropic samples; real spectra may show anharmonic, resonance, solvent, or surface effects, and the synthetic exercise makes no instrument-operating or clinical/regulatory claim",
+            "The audit establishes certified spectrometer calibration and proves that forbidden bands can never appear in any real spectrum",
+            "Resonance Raman and surface-enhanced Raman always obey the same depolarization ratio limits without modification, and the exercise qualifies analytical laboratory operations",
+            "The audit provides clinical diagnostic selection rules and regulatory validation for pharmaceutical vibrational testing"
+          ]
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "physical-chemistry-17-objective-3",
+        "physical-chemistry-18-objective-1",
+        "physical-chemistry-18-objective-2",
+        "physical-chemistry-18-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "xy2_mode_classification",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "h2o_co2_activity",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "depolarization_arithmetic",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "model_limits_scope",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "xy2_mode_classification",
+            "criterion": "Correct C2v mode count and irrep subtraction",
+            "points": 1,
+            "evidence": [
+              "3N - 6 = 3 modes; (9, -1, 3, 1) reduces to 3A1 + A2 + 3B1 + 2B2; subtracting A1 + A2 + 2B1 + 2B2 leaves 2A1 + B1."
+            ]
+          },
+          {
+            "id": "h2o_co2_activity",
+            "criterion": "Correct IR/Raman activity and mutual-exclusion contrast",
+            "points": 1,
+            "evidence": [
+              "H2O A1 matches z and quadratic functions while B1 matches x and xz, so all modes are both active; CO2 Sigma_g+ is Raman-only and Sigma_u+/Pi_u are IR-only."
+            ]
+          },
+          {
+            "id": "depolarization_arithmetic",
+            "criterion": "Correct depolarization and anisotropy-ratio arithmetic",
+            "points": 1,
+            "evidence": [
+              "rho = 50.0/250.0 = 0.200; gamma/a = sqrt(45*0.200/(3 - 4*0.200)) = sqrt(9.0/2.2) = 2.023."
+            ]
+          },
+          {
+            "id": "model_limits_scope",
+            "criterion": "Correct model limits and non-operational scope",
+            "points": 1,
+            "evidence": [
+              "Harmonic and Placzek assumptions fail near resonance or with strong anharmonicity/solvent effects; synthetic formative content makes no instrument, clinical, or regulatory claim."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check the 3N reduction before subtracting six external modes, match irreps to x/y/z and quadratic functions, evaluate rho = 50/250, and state harmonic/Placzek limits.",
+        "solution": "The synthetic XY2 has 3 modes (2A1 + B1); H2O modes are all both IR- and Raman-active while centrosymmetric CO2 is mutually exclusive; rho = 0.200 gives gamma/a = 2.023; real spectra and non-operational boundaries limit the model.",
+        "lesson_ids": [
+          "physical-chemistry-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-18:depolarization-limit-non-total",
+      "type": "numeric",
+      "prompt": "A synthetic nontotally symmetric Raman band has isotropic invariant a = 0 and anisotropy gamma = 2.10 arbitrary units. Using rho = 3*gamma^2/(45*a^2 + 4*gamma^2), calculate the depolarization ratio rho. Enter the dimensionless numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-18-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.75,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "When a = 0, the 45*a^2 term vanishes and the ratio reduces to 3*gamma^2/(4*gamma^2).",
+        "solution": "With a = 0 and gamma = 2.10, rho = 3(2.10)^2 / [0 + 4(2.10)^2] = 3/4 = 0.750.",
+        "lesson_ids": [
+          "physical-chemistry-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic physical chemistry practice item authored with AI assistance for the polyatomic normal-mode symmetry and IR/Raman selection-rule lessons; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "depol-limit-02",
+            "prompt": "A second synthetic nontotally symmetric Raman band has isotropic invariant a = 0 and anisotropy gamma = 3.40 arbitrary units. Using rho = 3*gamma^2/(45*a^2 + 4*gamma^2), calculate rho. Enter the dimensionless numerical value only.",
+            "solution_spec": {
+              "answer": 0.75,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Set a = 0 and simplify the ratio algebraically before inserting gamma.",
+              "solution": "With a = 0 and gamma = 3.40, rho = 3(3.40)^2 / [0 + 4(3.40)^2] = 3/4 = 0.750.",
+              "lesson_ids": [
+                "physical-chemistry-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
     }
   ]
 }

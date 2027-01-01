@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 const fixtures = [
   {
     id: "materials-science",
-    lessonCount: 14,
+    lessonCount: 16,
     learnerResourceCount: 2,
     search: "Materials Science",
     pathway: "Science and Mathematics Foundation",

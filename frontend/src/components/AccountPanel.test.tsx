@@ -192,4 +192,37 @@ describe("AccountPanel browser-local storage isolation and disclosure", () => {
       });
     }
   });
+
+  it("clears previous success messages when a subsequent action fails", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "exportData").mockResolvedValue({ user: { id: "user-1" } });
+    vi.spyOn(api, "logout").mockRejectedValueOnce(new Error("Logout failed"));
+    const originalCreate = URL.createObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: vi.fn().mockReturnValue("blob:ok"),
+    });
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+
+    try {
+      render(<AccountPanel session={signedInSession} onSession={vi.fn()} />);
+      await user.click(
+        screen.getByRole("button", { name: "Export learner data" }),
+      );
+      expect(await screen.findByRole("status")).toHaveTextContent(
+        "Learner data exported.",
+      );
+
+      await user.click(screen.getByRole("button", { name: "Sign out" }));
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "Logout failed",
+      );
+      expect(screen.queryByRole("status")).toBeNull();
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+    }
+  });
 });

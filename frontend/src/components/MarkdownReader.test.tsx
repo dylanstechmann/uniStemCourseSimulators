@@ -220,4 +220,37 @@ describe("MarkdownReader content boundary", () => {
       expect(h2).toHaveAttribute("tabindex", "-1");
     }
   });
+
+  it("demotes Markdown headings by headingOffset and clamps at h6", () => {
+    const markdown = [
+      "# Course Title",
+      "",
+      "## Prerequisites",
+      "",
+      "##### Deep detail",
+    ].join("\n");
+
+    const { container, rerender } = render(
+      <MarkdownReader headingOffset={2}>{markdown}</MarkdownReader>,
+    );
+    expect(container.querySelector("h1")).toBeNull();
+    expect(container.querySelector("h2")).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Course Title", level: 3 }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Prerequisites", level: 4 }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Deep detail", level: 6 }),
+    ).toBeInTheDocument();
+
+    rerender(<MarkdownReader>{markdown}</MarkdownReader>);
+    expect(
+      screen.getByRole("heading", { name: "Course Title", level: 1 }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Prerequisites", level: 2 }),
+    ).toBeInTheDocument();
+  });
 });

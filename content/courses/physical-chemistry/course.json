@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "physical-chemistry",
   "title": "Physical Chemistry",
-  "description": "University-level quantitative physical chemistry connecting real-gas virial and cubic equations of state, fugacity, First/Second/Third Laws, Maxwell relations, phase and reaction equilibrium, Debye-Huckel electrochemistry, quantum postulates and model systems, variational/perturbation approximations, LCAO-MO and Huckel theory, molecular spectroscopy, statistical partition functions, kinetic theory, and Eyring/Lindemann kinetics across synthetic models. Original, unreviewed, and formative-only.",
+  "description": "University-level quantitative physical chemistry connecting real-gas virial and cubic equations of state, fugacity, First/Second/Third Laws, Maxwell relations, phase and reaction equilibrium, Debye-Huckel electrochemistry, quantum postulates and model systems, variational/perturbation approximations, LCAO-MO and Huckel theory, molecular spectroscopy including polyatomic normal-mode symmetry and IR/Raman selection rules, statistical partition functions, kinetic theory, and Eyring/Lindemann kinetics across synthetic models. Original, unreviewed, and formative-only.",
   "domain": "Chemistry",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -17,7 +17,8 @@
       "2026-12-14 (0.1.0): Initial AI-assisted original Physical Chemistry course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV thermo-spectro-kinetic virtual lab, 1 optional coupled reaction-channel project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
       "2026-12-20 (0.2.0): Wave 6I quantitative deepening of modules 01-12 with first-principles KaTeX derivations (virial/fugacity/JT inversion, Euler reciprocity/internal pressure/Kirchhoff/adiabatic work, Carnot/Debye T^3/Boltzmann residual entropy, Legendre/Maxwell/Gibbs-Helmholtz/stability convexity, Gibbs-Duhem/Clausius-Clapeyron/regular solutions/colligative laws, reaction Gibbs/van 't Hoff/Poisson-Boltzmann Debye-Huckel/activity Nernst, quantum postulates/Hermiticity/Robertson-Schrodinger/box eigenstates, harmonic ladder/exact+WKB tunneling/rigid rotor, hydrogenic radial separation/variational/RSPT1-2, H_2^+ LCAO-MO secular/Frost-circle Huckel, dipole selection rules/Morse Birge-Sponer/P-R branches/Franck-Condon, and canonical factorization/Sackur-Tetrode/statistical K(T)/equipartition freeze-out), quantitative regime scaling tables, and experimental confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 variants), 12 retrieval cards (68 -> 80), and deepened physical-chemistry:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload.",
       "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on ideal-gas pressure and van der Waals pressure; 2 interactive SVG coordinate-graph checks on a synthetic real-gas PV isotherm vs. molar volume and a linear van 't Hoff ln K vs. 1000/T plot; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-clinical/non-regulatory scope exclusions.",
-      "2026-12-28 (0.4.0): Wave 20D-2 added 2 original four-criterion structured analytic-rubric items (4 points each; thermo-spectro-Eyring virtual lab trace reconciliation audit in Lesson 13 and Eyring/Morse/virial/Lindemann model-identifiability discrimination audit in Lesson 16; 118 -> 120 items, 177 -> 185 practice points) while preserving partial, unreviewed, formative-only status, 34 seeded numeric variants, and non-clinical/non-regulatory scope exclusions."
+      "2026-12-28 (0.4.0): Wave 20D-2 added 2 original four-criterion structured analytic-rubric items (4 points each; thermo-spectro-Eyring virtual lab trace reconciliation audit in Lesson 13 and Eyring/Morse/virial/Lindemann model-identifiability discrimination audit in Lesson 16; 118 -> 120 items, 177 -> 185 practice points) while preserving partial, unreviewed, formative-only status, 34 seeded numeric variants, and non-clinical/non-regulatory scope exclusions.",
+      "2027-01-01 (0.5.0): Wave 24 added two bounded spectroscopy-extension lessons closing documented gaps: module 18 (physical-chemistry-17, polyatomic normal modes, point-group symmetry, character-table reduction, H2O/CO2/synthetic triatomic classification) and module 19 (physical-chemistry-18, IR/Raman transition-dipole vs polarizability-derivative selection rules, symmetric/antisymmetric tensor components, centrosymmetric mutual exclusion, and depolarization arithmetic). Added 24 public practice items (120 -> 144; 8 seeded numeric variants, 1 new four-criterion structured analytic-rubric audit, 2 data-interpretation, 1 symbolic, 1 graph, 2 multiple-select, 9 single-choice; points 185 -> 222), 8 retrieval cards (80 -> 88), 6 lesson objectives (51 -> 57), 1 outcome (6 -> 7), and 2 practice assessments (19 -> 21) placed in week 11 of the existing 14-week calendar. Remains partial, unreviewed, formative-only, and null workload."
     ]
   },
   "prerequisites": {
@@ -65,6 +66,11 @@
       "id": "physical-chemistry-outcome-6",
       "description": "Reconcile synthetic thermo-spectroscopic-kinetic trace CSVs, screen coupled reaction-channel candidates against multi-domain constraints, and distinguish model identifiability from clinical, regulatory, or operational claims.",
       "bloom": "create"
+    },
+    {
+      "id": "physical-chemistry-outcome-7",
+      "description": "Classify polyatomic vibrational modes by point-group symmetry and apply IR/Raman transition-dipole, polarizability-tensor, mutual-exclusion, and depolarization selection-rule models at survey level.",
+      "bloom": "analyze"
     }
   ],
   "lesson_objectives": [
@@ -475,6 +481,57 @@
       "course_outcome_ids": [
         "physical-chemistry-outcome-6"
       ]
+    },
+    {
+      "id": "physical-chemistry-17-objective-1",
+      "description": "Count polyatomic vibrational normal modes using 3N-6 (nonlinear) and 3N-5 (linear) after removing external translations and rotations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "physical-chemistry-outcome-4",
+        "physical-chemistry-outcome-7"
+      ]
+    },
+    {
+      "id": "physical-chemistry-17-objective-2",
+      "description": "Reduce a 3N Cartesian displacement representation with C2v character-table orthogonality and subtract translational and rotational irreps.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "physical-chemistry-outcome-7"
+      ]
+    },
+    {
+      "id": "physical-chemistry-17-objective-3",
+      "description": "Assign symmetry-adapted stretches and bends for H2O, CO2, and a synthetic triatomic within survey-level symmetry limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "physical-chemistry-outcome-7"
+      ]
+    },
+    {
+      "id": "physical-chemistry-18-objective-1",
+      "description": "Apply transition-dipole and polarizability-derivative selection rules to classify IR-active and Raman-active polyatomic modes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "physical-chemistry-outcome-4",
+        "physical-chemistry-outcome-7"
+      ]
+    },
+    {
+      "id": "physical-chemistry-18-objective-2",
+      "description": "Apply the centrosymmetric mutual-exclusion rule and distinguish symmetric from antisymmetric polarizability tensor components.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "physical-chemistry-outcome-4",
+        "physical-chemistry-outcome-7"
+      ]
+    },
+    {
+      "id": "physical-chemistry-18-objective-3",
+      "description": "Compute Raman depolarization ratios from tensor invariants or parallel/perpendicular intensities and interpret model-limit deviations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "physical-chemistry-outcome-7"
+      ]
     }
   ],
   "duration": {
@@ -583,12 +640,16 @@
       },
       {
         "week": 11,
-        "title": "Molecular spectroscopy: microwave, anharmonic Morse IR & Franck-Condon",
+        "title": "Molecular spectroscopy: microwave, anharmonic Morse IR, Franck-Condon & polyatomic symmetry selection rules",
         "lesson_ids": [
-          "physical-chemistry-11"
+          "physical-chemistry-11",
+          "physical-chemistry-17",
+          "physical-chemistry-18"
         ],
         "assessment_ids": [
-          "physical-chemistry-11-practice"
+          "physical-chemistry-11-practice",
+          "physical-chemistry-17-practice",
+          "physical-chemistry-18-practice"
         ]
       },
       {
@@ -1278,6 +1339,90 @@
           ]
         }
       ]
+    },
+    {
+      "id": "physical-chemistry-module-18",
+      "title": "Polyatomic Normal Modes, Point-Group Symmetry & Vibrational Classification",
+      "source_ids": [
+        "physical-chemistry-ref-mit-5-61-syllabus",
+        "physical-chemistry-ref-mit-5-61-notes",
+        "physical-chemistry-ref-libretexts-pchem"
+      ],
+      "lessons": [
+        {
+          "id": "physical-chemistry-17",
+          "title": "Polyatomic Normal Modes, Point-Group Symmetry & Vibrational Classification",
+          "reading": "modules/16-polyatomic-normal-modes-symmetry.md",
+          "worked_example": "For a synthetic bent triatomic XY2 (C2v, N = 3, nonlinear), 3N-6 = 3 modes; its 3N characters (E, C2, σv, σv') = (9, -1, 3, 1) reduce to 3A1 + A2 + 3B1 + 2B2, and subtracting translations (A1 + B1 + B2) and rotations (A2 + B1 + B2) leaves 2A1 + B1, while linear CO2 (3N-5 = 4) gives Σg+ + Σu+ + Πu.",
+          "objectives": [
+            "physical-chemistry-17-objective-1",
+            "physical-chemistry-17-objective-2",
+            "physical-chemistry-17-objective-3"
+          ],
+          "question_ids": [
+            "physical-chemistry-17:mode-count-nonlinear",
+            "physical-chemistry-17:mode-count-linear",
+            "physical-chemistry-17:c2v-reduction-a1",
+            "physical-chemistry-17:c2v-species-table",
+            "physical-chemistry-17:symmetry-reasoning-select",
+            "physical-chemistry-17:h2o-bend-symmetry",
+            "physical-chemistry-17:co2-bend-symmetry",
+            "physical-chemistry-17:symbolic-mode-count-nonlinear",
+            "physical-chemistry-17:graph-c2v-species-counts",
+            "physical-chemistry-17:character-table-orthogonality",
+            "physical-chemistry-17:synthetic-triatomic-classification",
+            "physical-chemistry-17:linear-external-dof"
+          ],
+          "card_ids": [
+            "physical-chemistry-17-card-1",
+            "physical-chemistry-17-card-2",
+            "physical-chemistry-17-card-3",
+            "physical-chemistry-17-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "physical-chemistry-module-19",
+      "title": "IR/Raman Selection Rules, Mutual Exclusion & Depolarization",
+      "source_ids": [
+        "physical-chemistry-ref-mit-5-61-syllabus",
+        "physical-chemistry-ref-mit-5-61-notes",
+        "physical-chemistry-ref-libretexts-pchem"
+      ],
+      "lessons": [
+        {
+          "id": "physical-chemistry-18",
+          "title": "IR/Raman Selection Rules, Mutual Exclusion & Depolarization",
+          "reading": "modules/17-ir-raman-selection-rules-depolarization.md",
+          "worked_example": "For a synthetic C2v triatomic A1 symmetric stretch with tensor invariants a = 2.40 and γ = 1.80 arbitrary units, ρ = 3γ²/(45a² + 4γ²) = 9.72/272.16 = 0.0357, well below the 0.750 limit, whereas a nontotally symmetric B1 mode with a = 0 gives ρ = 0.750; in CO2, centrosymmetric mutual exclusion makes Σg+ Raman-only and Σu+, Πu IR-only.",
+          "objectives": [
+            "physical-chemistry-18-objective-1",
+            "physical-chemistry-18-objective-2",
+            "physical-chemistry-18-objective-3"
+          ],
+          "question_ids": [
+            "physical-chemistry-18:depolarization-from-invariants",
+            "physical-chemistry-18:anisotropy-ratio-from-rho",
+            "physical-chemistry-18:depolarization-from-intensities",
+            "physical-chemistry-18:ir-raman-activity-table",
+            "physical-chemistry-18:selection-rules-select",
+            "physical-chemistry-18:polarizability-component-symmetry",
+            "physical-chemistry-18:centrosymmetric-mutual-exclusion",
+            "physical-chemistry-18:depolarization-limit",
+            "physical-chemistry-18:symbolic-depolarization-ratio",
+            "physical-chemistry-18:graph-depolarization-intensity",
+            "physical-chemistry-18:normal-mode-selection-depolarization-audit-structured",
+            "physical-chemistry-18:depolarization-limit-non-total"
+          ],
+          "card_ids": [
+            "physical-chemistry-18-card-1",
+            "physical-chemistry-18-card-2",
+            "physical-chemistry-18-card-3",
+            "physical-chemistry-18-card-4"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -1691,6 +1836,66 @@
       "points": 13
     },
     {
+      "id": "physical-chemistry-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Polyatomic Normal Modes, Point-Group Symmetry & Vibrational Classification practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "physical-chemistry-17-objective-1",
+        "physical-chemistry-17-objective-2",
+        "physical-chemistry-17-objective-3",
+        "physical-chemistry-outcome-4",
+        "physical-chemistry-outcome-7"
+      ],
+      "question_ids": [
+        "physical-chemistry-17:mode-count-nonlinear",
+        "physical-chemistry-17:mode-count-linear",
+        "physical-chemistry-17:c2v-reduction-a1",
+        "physical-chemistry-17:c2v-species-table",
+        "physical-chemistry-17:symmetry-reasoning-select",
+        "physical-chemistry-17:h2o-bend-symmetry",
+        "physical-chemistry-17:co2-bend-symmetry",
+        "physical-chemistry-17:symbolic-mode-count-nonlinear",
+        "physical-chemistry-17:graph-c2v-species-counts",
+        "physical-chemistry-17:character-table-orthogonality",
+        "physical-chemistry-17:synthetic-triatomic-classification",
+        "physical-chemistry-17:linear-external-dof"
+      ],
+      "points": 17
+    },
+    {
+      "id": "physical-chemistry-18-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "IR/Raman Selection Rules, Mutual Exclusion & Depolarization practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "physical-chemistry-18-objective-1",
+        "physical-chemistry-18-objective-2",
+        "physical-chemistry-18-objective-3",
+        "physical-chemistry-outcome-4",
+        "physical-chemistry-outcome-7"
+      ],
+      "question_ids": [
+        "physical-chemistry-18:depolarization-from-invariants",
+        "physical-chemistry-18:anisotropy-ratio-from-rho",
+        "physical-chemistry-18:depolarization-from-intensities",
+        "physical-chemistry-18:ir-raman-activity-table",
+        "physical-chemistry-18:selection-rules-select",
+        "physical-chemistry-18:polarizability-component-symmetry",
+        "physical-chemistry-18:centrosymmetric-mutual-exclusion",
+        "physical-chemistry-18:depolarization-limit",
+        "physical-chemistry-18:symbolic-depolarization-ratio",
+        "physical-chemistry-18:graph-depolarization-intensity",
+        "physical-chemistry-18:normal-mode-selection-depolarization-audit-structured",
+        "physical-chemistry-18:depolarization-limit-non-total"
+      ],
+      "points": 20
+    },
+    {
       "id": "physical-chemistry-integrative-project",
       "type": "project",
       "mode": "self-assessment",
@@ -1771,10 +1976,15 @@
       "version": "0.4.1",
       "date": "2026-12-28",
       "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.5.0",
+      "date": "2027-01-01",
+      "summary": "Wave 24 added two bounded spectroscopy-extension lessons closing documented gaps in polyatomic normal modes/symmetry (physical-chemistry-17, module 18) and IR/Raman selection rules/depolarization (physical-chemistry-18, module 19), with 24 new practice items (120 -> 144; 8 new seeded variants, 1 new four-criterion structured rubric, 2 data-interpretation, 1 symbolic, 1 graph, 2 multiple-select, 9 single-choice; 185 -> 222 points), 8 retrieval cards (80 -> 88), 6 objectives (51 -> 57), 1 outcome (6 -> 7), and 2 practice assessments (19 -> 21) placed in week 11. Remains partial, unreviewed, formative-only, with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.4.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.5.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All gases, thermodynamic constants, quantum potentials, spectroscopic constants, and kinetic traces are synthetic teaching models rather than experimental bench measurements.",
     "Clinical translation protocols, FDA/EMA/IND/NDA regulatory approval pathways, drug distribution or commercialization, human/patient dosing calculations, and hazardous wet-lab synthesis recipes are strictly out of scope.",

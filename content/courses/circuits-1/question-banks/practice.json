@@ -5809,6 +5809,230 @@
           "2026-12-24 (0.3.0): Original synthetic electrical circuits interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "circuits-1-13:thevenin-rc-phasor-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion DC Thevenin, RC transient, and AC phasor reconciliation audit across labs/circuits-lab-traces.csv (records CK01–CK06, r-sweep and c-sweep).",
+      "response_fields": [
+        {
+          "id": "ck04_rc_tau_mismatch_diagnosis",
+          "type": "single_choice",
+          "prompt": "In CK04 (R_s = 24.0 Ohm, C = 10.0 uF, V_th = 15.0 V, R_th = 50.0 Ohm, R_L = 100.0 Ohm), how does predicted tau_RC compare with measured_rc_tau_ms = 0.620 ms, and do the DC and AC channels agree?",
+          "options": [
+            "tau_pred = 0.620 ms matches the log identically, while DC V_L fails divider reconciliation",
+            "tau_pred = 0.480 ms sits 1.29x below 0.620 ms, and AC power fails reconciliation",
+            "tau_pred = 0.240 ms sits 2.58x below logged 0.620 ms (diagnosing unmodeled stray capacitance or added step resistance), while DC V_L = 10.000 V and AC P = 3.541 W reconcile cleanly",
+            "tau_pred = 2.400 ms exceeds logged 0.620 ms because C is in microfarads rather than nanofarads"
+          ],
+          "points": 1
+        },
+        {
+          "id": "ck05_unrecorded_power_preservation",
+          "type": "single_choice",
+          "prompt": "Record CK05 carries a blank measured_real_power_w cell (evidence_status = power-channel-unrecorded). Which reconciliation action preserves integrity?",
+          "options": [
+            "Keep CK05's measured AC power explicitly unrecorded (never imputing 0.0 W, which would falsely imply zero dissipation or an open circuit) while retaining reconciled V_L = 11.250 V, tau_RC = 0.480 ms, and phase angle theta = 0.8961 rad",
+            "Fill measured_real_power_w = 0.0000 W so all six records contribute to mean AC dissipation",
+            "Copy CK06's 6.0000 W into CK05 because both use V_rms = 12.0 V and R_s = 24.0 Ohm",
+            "Drop CK05's DC and transient rows because an unrecorded AC wattmeter invalidates all channels"
+          ],
+          "points": 1
+        },
+        {
+          "id": "correlated_sweep_and_resonance_check",
+          "type": "single_choice",
+          "prompt": "Why does CK06 log pf_angle_rad = 0.000000 at omega = 1000 rad/s, and how must run_family provenance and scope be bounded?",
+          "options": [
+            "CK06 has zero series resistance, and CK01–CK06 represent six independent board samples suitable for safety certification",
+            "In CK06, omega*L = 80.0 Ohm cancels 1/(omega*C) = 80.0 Ohm (exact series resonance, P = 6.000 W); r-sweep (CK01–CK03) and c-sweep (CK04–CK06) are correlated sweeps rather than independent trials, conferring no hardware test procedure or UL/IEC safety certification",
+            "In CK06, inductive reactance exceeds capacitive reactance by 24.0 Ohm, and averaging CK01–CK03 validates hardware power efficiency",
+            "CK06 is open-circuited at omega = 1000 rad/s, confirming zero real power transfer"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "circuits-1-13-objective-1",
+        "circuits-1-13-objective-2",
+        "circuits-1-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ck04_rc_tau_mismatch_diagnosis",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "ck05_unrecorded_power_preservation",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "correlated_sweep_and_resonance_check",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ck04_rc_tau_mismatch_diagnosis",
+            "criterion": "Computes CK04 tau_pred = 0.240 ms vs logged 0.620 ms (2.58x mismatch) while verifying DC V_L = 10.000 V and AC P = 3.541 W.",
+            "points": 1,
+            "evidence": [
+              "CK04 tau_pred = 24.0*10.0e-3 = 0.240 ms vs logged 0.620 ms (2.58x slower)",
+              "CK04 V_L = 10.000 V and AC P = 3.541 W reconcile cleanly"
+            ]
+          },
+          {
+            "id": "ck05_unrecorded_power_preservation",
+            "criterion": "Preserves blank CK05 AC power without zero-imputation while retaining reconciled DC, RC, and phase channels.",
+            "points": 1,
+            "evidence": [
+              "CK05 measured_real_power_w kept unrecorded (never 0.0 W)",
+              "CK05 V_L = 11.250 V, tau_RC = 0.480 ms, theta = 0.8961 rad retained"
+            ]
+          },
+          {
+            "id": "correlated_sweep_and_resonance_check",
+            "criterion": "Explains CK06 series resonance (80.0 Ohm cancellation, P = 6.000 W) and enforces correlated-sweep and non-certification boundaries.",
+            "points": 1,
+            "evidence": [
+              "CK06: omega*L = 1/(omega*C) = 80.0 Ohm -> theta = 0, P = 12^2/24 = 6.000 W",
+              "r-sweep and c-sweep are correlated sweeps; no hardware test procedure or UL/IEC certification"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check tau = R_s*C in milliseconds for CK04, keep blank CK05 power unrecorded rather than 0 W, and verify omega*L vs 1/(omega*C) in CK06.",
+        "solution": "In CK04, tau_pred = 24.0 * 10.0 * 10^(-3) = 0.240 ms sits 2.58x below logged 0.620 ms while DC V_L = 10.000 V and AC P = 3.541 W reconcile. In CK05, blank AC power remains unrecorded rather than 0.0 W while V_L = 11.250 V, tau = 0.480 ms, and theta = arctan(30/24) = 0.8961 rad are retained. In CK06, omega*L = 1/(omega*C) = 80.0 Ohm gives zero phase and P = 6.000 W. Both sweeps are correlated synthetic runs providing no hardware qualification or safety certification.",
+        "lesson_ids": [
+          "circuits-1-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-16:blackbox-identifiability-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion black-box circuit identifiability and orthogonal-probing audit for synthetic one-port networks.",
+      "response_fields": [
+        {
+          "id": "two_load_thevenin_inversion",
+          "type": "single_choice",
+          "prompt": "A linear DC one-port measures V_L = 10.0 V across R_L = 50.0 Ohm, leaving (V_th, R_th) degenerate along a line. Adding a second reading V_L = 15.0 V across R_L = 150.0 Ohm yields which unique Thevenin equivalent?",
+          "options": [
+            "V_th = 15.0 V and R_th = 25.0 Ohm",
+            "V_th = 20.0 V and R_th = 50.0 Ohm (solving 10*(1 + R_th/50) = 15*(1 + R_th/150))",
+            "V_th = 25.0 V and R_th = 75.0 Ohm",
+            "Two load resistors still cannot identify V_th without an open-circuit meter"
+          ],
+          "points": 1
+        },
+        {
+          "id": "two_frequency_lc_reactance_break",
+          "type": "single_choice",
+          "prompt": "Series RLC candidates M1 (R = 30.0 Ohm, L = 40.0 mH, C = 50.0 uF) and M2 (30.0 Ohm, 60.0 mH, 25.0 uF) tie at omega_1 = 1000 rad/s (Z = 30.0 + j20.0 Ohm). What impedance magnitudes result at omega_2 = 2000 rad/s?",
+          "options": [
+            "Both stay tied at |Z| = 76.16 Ohm because doubling omega scales reactance identically",
+            "|Z_M1| = 104.40 Ohm and |Z_M2| = 76.16 Ohm",
+            "|Z_M1| = 70.00 Ohm and |Z_M2| = 100.00 Ohm (dropping series resistance R = 30.0 Ohm)",
+            "|Z_M1| = 76.16 Ohm (X = +70.0 Ohm) vs |Z_M2| = 104.40 Ohm (X = +100.0 Ohm), breaking the tie by 28.25 Ohm"
+          ],
+          "points": 1
+        },
+        {
+          "id": "port_equivalence_vs_topology_boundary",
+          "type": "single_choice",
+          "prompt": "Even after multi-load and multi-frequency probes uniquely identify lumped port parameters, what physical and scope boundary remains?",
+          "options": [
+            "Port identifiability assumes linear, time-invariant, noise-free behavior, cannot prove internal physical topology (such as Delta vs Y or distributed parasitics) without teardown or broadband spectroscopy, and grants no safety or regulatory certification",
+            "Recovering (R, L, C) at two frequencies proves the internal circuit contains exactly three ideal physical components",
+            "Unique Thevenin inversion certifies thermal dissipation limits under fault short-circuit loads",
+            "Varying op-amp feedback ratio beta replaces UL/IEC compliance testing for power hardware"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "circuits-1-16-objective-1",
+        "circuits-1-16-objective-2",
+        "circuits-1-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "two_load_thevenin_inversion",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "two_frequency_lc_reactance_break",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "port_equivalence_vs_topology_boundary",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "two_load_thevenin_inversion",
+            "criterion": "Inverts two DC load readings (10.0 V at 50 Ohm, 15.0 V at 150 Ohm) uniquely to V_th = 20.0 V and R_th = 50.0 Ohm.",
+            "points": 1,
+            "evidence": [
+              "10*(1 + R_th/50) = 15*(1 + R_th/150) -> R_th = 50.0 Ohm",
+              "V_th = 10*(1 + 50/50) = 20.0 V"
+            ]
+          },
+          {
+            "id": "two_frequency_lc_reactance_break",
+            "criterion": "Computes omega_2 = 2000 rad/s impedance separation between M1 (76.16 Ohm) and M2 (104.40 Ohm), a 28.25 Ohm gap.",
+            "points": 1,
+            "evidence": [
+              "M1: X = 80 - 10 = +70.0 Ohm -> |Z_M1| = sqrt(30^2 + 70^2) = 76.16 Ohm",
+              "M2: X = 120 - 20 = +100.0 Ohm -> |Z_M2| = sqrt(30^2 + 100^2) = 104.40 Ohm (gap 28.25 Ohm)"
+            ]
+          },
+          {
+            "id": "port_equivalence_vs_topology_boundary",
+            "criterion": "Separates lumped terminal equivalence from internal physical topology claims and safety certification.",
+            "points": 1,
+            "evidence": [
+              "Assumes LTI noise-free port; cannot prove internal topology without teardown",
+              "No compliance or safety certification established"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Solve the two-load voltage-divider pair for (V_th, R_th), compute |Z| = sqrt(R^2 + X^2) at omega_2 = 2000 rad/s, and distinguish port equivalence from physical topology.",
+        "solution": "Solving 10.0*(1 + R_th/50.0) = 15.0*(1 + R_th/150.0) yields R_th = 50.0 Ohm and V_th = 20.0 V. At omega_2 = 2000 rad/s, M1 gives X = +70.0 Ohm and |Z_M1| = 76.16 Ohm, whereas M2 gives X = +100.0 Ohm and |Z_M2| = 104.40 Ohm (28.25 Ohm separation). Lumped port identifiability assumes noise-free LTI behavior, never proves physical internal topology without teardown, and establishes no safety certification.",
+        "lesson_ids": [
+          "circuits-1-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

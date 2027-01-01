@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "statistical-quantum-physics",
   "title": "Statistical Mechanics & Quantum Physics",
-  "description": "Quantitative Year 3 statistical mechanics and quantum physics linking microstate multiplicities and Boltzmann entropy, canonical and grand-canonical partition functions, Maxwell-Boltzmann speeds and equipartition, Bose-Einstein condensation, Planck radiation, Debye phonons, Sommerfeld Fermi gases, wave-particle duality and uncertainty, 1D Schrödinger wells, harmonic oscillator ladder operators, WKB tunneling, angular momentum and hydrogenic orbitals, spin-1/2 Zeeman perturbation theory, quantum density matrices, semiconductor carrier statistics, and coupled cryogenic quantum-semiconductor screening across synthetic models. Original, unreviewed, and formative-only.",
+  "description": "Quantitative Year 3 statistical mechanics and quantum physics linking microstate multiplicities and Boltzmann entropy, canonical and grand-canonical partition functions, Maxwell-Boltzmann speeds and equipartition, Bose-Einstein condensation, Planck radiation, Debye phonons, Sommerfeld Fermi gases, wave-particle duality and uncertainty, 1D Schrödinger wells, harmonic oscillator ladder operators, WKB tunneling, angular momentum and hydrogenic orbitals, spin-1/2 Zeeman perturbation theory, addition of angular momenta and Clebsch–Gordan coupling, hydrogenic fine structure and Fermi's golden rule, quantum density matrices, semiconductor carrier statistics, and coupled cryogenic quantum-semiconductor screening across synthetic models. Original, unreviewed, and formative-only.",
   "domain": "Physics",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -17,7 +17,8 @@
       "2026-12-14 (0.1.0): Initial AI-assisted original Statistical Mechanics & Quantum Physics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV cryogenic/spectral/tunneling virtual lab, 1 optional coupled cryogenic bandgap project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
       "2026-12-20 (0.2.0): Wave 6I quantitative deepening of core reading modules 01-12 with step-by-step first-principles KaTeX derivations (MIT 8.04 / 8.05 / 8.044 / Kardar / Griffiths / Schroeder depth), quantitative scaling and regime comparison tables, and model-breakdown/experimental-confounder subsections; reconciled M06 worked-example CODATA arithmetic (T_c = 3.984 × 10⁻⁷ K, E_F = 7.044 eV, T_F = 81,740 K, C_V,el = 0.1506 J/(mol·K)); added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and deepened Case studio criteria covering Debye-T³ vs. Sommerfeld-linear heat-capacity separation, WKB barrier-height/width identifiability, and canonical-vs-quantum-degenerate crossover diagnostics. Remains partial, unreviewed, and formative-only.",
       "2026-12-23 (0.3.0): Wave 13B-2 expansion added 4 original formative items (2 bounded rational-expression symbolic items covering 1D infinite-well transition energy ratio and two-level canonical excited-state population, plus 2 interactive SVG graph items covering quantized square-well energy ratios and Fermi-Dirac occupancy; 114 -> 118 total practice items, preserving 17 seeded variants) while keeping partial, unreviewed, formative-only status and null workload.",
-      "2026-12-28 (0.4.0): Wave 20D-3 added 2 original multi-criterion structured analytic-rubric items (4 points each; 118 -> 120 total public practice items, 17 variants preserved) on 1D barrier tunneling / WKB Fowler-Nordheim / Ramsauer-Townsend resonances (Lesson 10) and quantum density-matrix purity / von Neumann entropy / semiconductor carrier statistics (Lesson 14) while preserving partial, unreviewed, formative-only status and strict non-cleanroom / non-dosimetry / non-clinical scope exclusions."
+      "2026-12-28 (0.4.0): Wave 20D-3 added 2 original multi-criterion structured analytic-rubric items (4 points each; 118 -> 120 total public practice items, 17 variants preserved) on 1D barrier tunneling / WKB Fowler-Nordheim / Ramsauer-Townsend resonances (Lesson 10) and quantum density-matrix purity / von Neumann entropy / semiconductor carrier statistics (Lesson 14) while preserving partial, unreviewed, formative-only status and strict non-cleanroom / non-dosimetry / non-clinical scope exclusions.",
+      "2027-01-01 (0.5.0): Added lessons 18 (addition of angular momenta and Clebsch–Gordan coupling) and 19 (fine structure and Fermi's golden rule), six objectives, 24 practice items (120 -> 144; two structured analytic-rubric, two symbolic, two graph, two data-interpretation, and eight new seeded variants raising variants 17 -> 25), eight retrieval cards (80 -> 88), and new link-only MIT OCW 8.06 comparator mapping; all new numbers are synthetic teaching models."
     ]
   },
   "prerequisites": {
@@ -58,7 +59,7 @@
     },
     {
       "id": "statistical-quantum-physics-outcome-4",
-      "description": "Evaluate rectangular-barrier and WKB tunneling transmissions, orbital angular momentum and hydrogenic radial/spectral states, spin-1/2 Zeeman precession, and non-degenerate or degenerate perturbation shifts.",
+      "description": "Evaluate rectangular-barrier and WKB tunneling transmissions, orbital angular momentum and hydrogenic radial/spectral states, spin-1/2 Zeeman precession, Clebsch–Gordan coupled-basis expansions, fine-structure spin–orbit shifts, and non-degenerate, degenerate, or first-order time-dependent perturbation results including Fermi's golden rule.",
       "bloom": "apply"
     },
     {
@@ -480,6 +481,54 @@
       "course_outcome_ids": [
         "statistical-quantum-physics-outcome-6"
       ]
+    },
+    {
+      "id": "statistical-quantum-physics-18-objective-1",
+      "description": "Couple two angular momenta, count allowed total-j multiplets and coupled states, and expand coupled states in the uncoupled product basis using Clebsch–Gordan coefficients.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-18-objective-2",
+      "description": "Check normalization, orthogonality, and m = m_1 + m_2 selection rules for two spin-1/2 singlet/triplet and ell = 1 plus spin-1/2 expansions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-18-objective-3",
+      "description": "Compute coupled-basis projection expectations, measurement probabilities, and L·S matrix elements from Clebsch–Gordan coefficients.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-19-objective-1",
+      "description": "Evaluate coupled-basis L·S eigenvalues and leading-order fine-structure level shifts and splittings in a synthetic hydrogen-like model.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-19-objective-2",
+      "description": "Derive first-order time-dependent transition amplitudes, transition matrix elements, final-state densities, and Fermi golden-rule rates.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-19-objective-3",
+      "description": "Compute decay rates, lifetimes, energy widths, and branching fractions while stating weak-perturbation and synthetic-model limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "statistical-quantum-physics-outcome-4"
+      ]
     }
   ],
   "duration": {
@@ -598,13 +647,17 @@
       },
       {
         "week": 12,
-        "title": "Week 12: Spin-1/2, Perturbation Theory & Synthetic Quantum-Thermal Virtual Lab",
+        "title": "Week 12: Spin-1/2, Perturbation Theory, Angular-Momentum Coupling, Fine Structure & Synthetic Quantum-Thermal Virtual Lab",
         "lesson_ids": [
           "statistical-quantum-physics-12",
+          "statistical-quantum-physics-18",
+          "statistical-quantum-physics-19",
           "statistical-quantum-physics-13"
         ],
         "assessment_ids": [
           "statistical-quantum-physics-12-practice",
+          "statistical-quantum-physics-18-practice",
+          "statistical-quantum-physics-19-practice",
           "statistical-quantum-physics-13-lab"
         ]
       },
@@ -639,7 +692,7 @@
   "workload": {
     "estimated_total_hours": null,
     "estimated_hours_per_week": null,
-    "basis": "Unmeasured partial 0.3.0 formative package; no empirical learner study-time measurement has been performed."
+    "basis": "Unmeasured partial 0.5.0 formative package; no empirical learner study-time measurement has been performed."
   },
   "modules": [
     {
@@ -1266,6 +1319,88 @@
           ]
         }
       ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-18",
+      "title": "Addition of Angular Momenta and Clebsch–Gordan Coupling",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-05-fall-2013-notes",
+        "statistical-quantum-physics-ref-libretexts-quantum"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-18",
+          "title": "Addition of Angular Momenta and Clebsch–Gordan Coupling",
+          "reading": "modules/16-addition-of-angular-momenta-clebsch-gordan.md",
+          "worked_example": "For two spin-1/2 particles the singlet (|↑↓> − |↓↑>)/√2 and triplet (|↑↓> + |↓↑>)/√2 states are normalized because 1/2 + 1/2 = 1 and orthogonal because 1/2 − 1/2 = 0, with <S1·S2>/ħ² = −3/4 and +1/4; for ℓ = 1 coupled to s = 1/2, |3/2,1/2> = √(2/3)|0,↑> + √(1/3)|1,↓> gives P(0,↑) = 2/3, <Lz>/ħ = 1/3, <Sz>/ħ = 1/6, and <L·S>/ħ² = +1/2, with 4 + 2 = 6 coupled states.",
+          "objectives": [
+            "statistical-quantum-physics-18-objective-1",
+            "statistical-quantum-physics-18-objective-2",
+            "statistical-quantum-physics-18-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-18:singlet-triplet-overlap",
+            "statistical-quantum-physics-18:cg-l1s-half-probability",
+            "statistical-quantum-physics-18:coupled-degeneracy-count",
+            "statistical-quantum-physics-18:cg-l1s-coupling-table",
+            "statistical-quantum-physics-18:coupled-basis-select",
+            "statistical-quantum-physics-18:coupled-vs-uncoupled",
+            "statistical-quantum-physics-18:cg-coupling-audit-structured",
+            "statistical-quantum-physics-18:symbolic-ls-coupling",
+            "statistical-quantum-physics-18:cg-l1s-probability-graph",
+            "statistical-quantum-physics-18:cg-lz-expectation",
+            "statistical-quantum-physics-18:singlet-z-correlation",
+            "statistical-quantum-physics-18:jmin-l2-s3half"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-18-card-1",
+            "statistical-quantum-physics-18-card-2",
+            "statistical-quantum-physics-18-card-3",
+            "statistical-quantum-physics-18-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistical-quantum-physics-module-19",
+      "title": "Fine Structure and Fermi's Golden Rule",
+      "source_ids": [
+        "statistical-quantum-physics-ref-mit-8-06-spring-2018-notes",
+        "statistical-quantum-physics-ref-nist-codata"
+      ],
+      "lessons": [
+        {
+          "id": "statistical-quantum-physics-19",
+          "title": "Fine Structure and Fermi's Golden Rule",
+          "reading": "modules/17-fine-structure-fermi-golden-rule.md",
+          "worked_example": "In the synthetic hydrogen-like model (Z = 1, R_y = 13.6057 eV, α = 1/137.036), n = 2 fine-structure shifts are −11.32 μeV for j = 3/2 and −56.60 μeV for j = 1/2, giving a 45.28 μeV splitting; a synthetic golden-rule transition with |M| = 1.00×10⁻⁸ eV and ρ = 5.00×10⁸ eV⁻¹ has rate 4.7729×10⁸ s⁻¹, lifetime 2.095 ns, and width 0.314 μeV, while the spin-degenerate 1 nm³ free-particle box density of states is 6.812 eV⁻¹ at 1.00 eV.",
+          "objectives": [
+            "statistical-quantum-physics-19-objective-1",
+            "statistical-quantum-physics-19-objective-2",
+            "statistical-quantum-physics-19-objective-3"
+          ],
+          "question_ids": [
+            "statistical-quantum-physics-19:fs-ls-expectation",
+            "statistical-quantum-physics-19:fs-hydrogenic-shift",
+            "statistical-quantum-physics-19:fs-hydrogenic-splitting",
+            "statistical-quantum-physics-19:golden-rule-rate",
+            "statistical-quantum-physics-19:golden-rule-lifetime",
+            "statistical-quantum-physics-19:golden-rule-branching-table",
+            "statistical-quantum-physics-19:fs-model-limits-select",
+            "statistical-quantum-physics-19:fs-spin-orbit-splitting-symbolic",
+            "statistical-quantum-physics-19:fs-fine-structure-graph",
+            "statistical-quantum-physics-19:golden-rule-validity",
+            "statistical-quantum-physics-19:dos-spin-degenerate",
+            "statistical-quantum-physics-19:fs-golden-rule-audit-structured"
+          ],
+          "card_ids": [
+            "statistical-quantum-physics-19-card-1",
+            "statistical-quantum-physics-19-card-2",
+            "statistical-quantum-physics-19-card-3",
+            "statistical-quantum-physics-19-card-4"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -1679,6 +1814,64 @@
       "points": 9
     },
     {
+      "id": "statistical-quantum-physics-18-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Addition of Angular Momenta and Clebsch–Gordan Coupling practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "statistical-quantum-physics-18-objective-1",
+        "statistical-quantum-physics-18-objective-2",
+        "statistical-quantum-physics-18-objective-3",
+        "statistical-quantum-physics-outcome-4"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-18:singlet-triplet-overlap",
+        "statistical-quantum-physics-18:cg-l1s-half-probability",
+        "statistical-quantum-physics-18:coupled-degeneracy-count",
+        "statistical-quantum-physics-18:cg-l1s-coupling-table",
+        "statistical-quantum-physics-18:coupled-basis-select",
+        "statistical-quantum-physics-18:coupled-vs-uncoupled",
+        "statistical-quantum-physics-18:cg-coupling-audit-structured",
+        "statistical-quantum-physics-18:symbolic-ls-coupling",
+        "statistical-quantum-physics-18:cg-l1s-probability-graph",
+        "statistical-quantum-physics-18:cg-lz-expectation",
+        "statistical-quantum-physics-18:singlet-z-correlation",
+        "statistical-quantum-physics-18:jmin-l2-s3half"
+      ],
+      "points": 20
+    },
+    {
+      "id": "statistical-quantum-physics-19-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fine Structure and Fermi's Golden Rule practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "statistical-quantum-physics-19-objective-1",
+        "statistical-quantum-physics-19-objective-2",
+        "statistical-quantum-physics-19-objective-3",
+        "statistical-quantum-physics-outcome-4"
+      ],
+      "question_ids": [
+        "statistical-quantum-physics-19:fs-ls-expectation",
+        "statistical-quantum-physics-19:fs-hydrogenic-shift",
+        "statistical-quantum-physics-19:fs-hydrogenic-splitting",
+        "statistical-quantum-physics-19:golden-rule-rate",
+        "statistical-quantum-physics-19:golden-rule-lifetime",
+        "statistical-quantum-physics-19:golden-rule-branching-table",
+        "statistical-quantum-physics-19:fs-model-limits-select",
+        "statistical-quantum-physics-19:fs-spin-orbit-splitting-symbolic",
+        "statistical-quantum-physics-19:fs-fine-structure-graph",
+        "statistical-quantum-physics-19:golden-rule-validity",
+        "statistical-quantum-physics-19:dos-spin-degenerate",
+        "statistical-quantum-physics-19:fs-golden-rule-audit-structured"
+      ],
+      "points": 21
+    },
+    {
       "id": "statistical-quantum-physics-integrative-project",
       "type": "project",
       "mode": "self-assessment",
@@ -1759,20 +1952,27 @@
       "version": "0.4.1",
       "date": "2026-12-28",
       "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.5.0",
+      "date": "2027-01-01",
+      "summary": "Added two original bounded lessons closing the documented angular-momentum coupling and fine-structure/Fermi-golden-rule gaps: lesson 18 develops coupled versus uncoupled bases, degeneracy counting, Clebsch–Gordan expansions for two spin-1/2 and ell = 1 plus spin-1/2, normalization/orthogonality checks, and matrix elements/measurement probabilities; lesson 19 develops coupled-basis L·S spin-orbit splitting, synthetic hydrogen-like fine-structure shifts and splittings, first-order time-dependent perturbation theory, transition matrix elements, final-state density of states, and decay-rate/lifetime/branching arithmetic with explicit synthetic-model limits. Added six lesson objectives, 24 public formative items (two structured analytic-rubric, two symbolic, two graph, two data-interpretation items, plus eight seeded authored-variants-v1 variants), and eight retrieval cards mapped into week 12. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.4.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.5.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All specimen heat capacities, quantum wells, tunnel barriers, spin couplings, and semiconductor parameters are synthetic teaching models rather than experimental laboratory measurements.",
     "Cryogenic liquid handling, superconducting magnet quench safety certification, semiconductor cleanroom fabrication recipes, clinical MRI/X-ray imaging or human biological radiation dosimetry, FDA/EMA regulatory submissions, and commercial hardware distribution are explicitly out of scope.",
     "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
-    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances.",
+    "Fine-structure shifts, Clebsch–Gordan expansions, and Fermi golden-rule decay rates are idealized leading-order synthetic teaching models rather than experimental spectroscopy, measured device lifetime, or metrology data."
   ],
   "intentionally_omitted": [
     "Cryostat or superconducting magnet operational safety certification and cleanroom semiconductor fabrication recipes.",
     "Clinical MRI/X-ray diagnostic protocols, human radiation dosimetry, FDA/EMA regulatory approval pathways, and commercial device distribution.",
     "Relativistic quantum field theory, renormalization-group critical exponents, and multi-electron ab-initio Hartree-Fock / DFT code.",
-    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review.",
+    "Full QED Lamb-shift and hyperfine spectroscopy, multi-electron Hartree–Fock/DFT, and non-perturbative open-system master-equation dynamics."
   ]
 }

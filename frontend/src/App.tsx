@@ -1,7 +1,16 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { api, ApiError, errorMessage } from "./api";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { api, ApiError, errorMessage, isAbortError } from "./api";
+import { benchCatalog } from "./benchCatalog";
 import { stripFilterQueryParams } from "./filterQuery";
 import { retryableLazy } from "./retryableLazy";
+import { studyToolCatalog } from "./studyToolCatalog";
 import type {
   CourseSummary,
   CurriculumMap,
@@ -126,6 +135,8 @@ export default function App() {
     readPinnedTrackIds(),
   );
   const [error, setError] = useState("");
+  const [learnerErrorCount, setLearnerErrorCount] = useState(0);
+  const [retryingLearnerData, setRetryingLearnerData] = useState(false);
   const [startupError, setStartupError] = useState("");
   const [startupAttempt, setStartupAttempt] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -143,6 +154,9 @@ export default function App() {
   );
   const effectiveTheme = resolveTheme(themePreference, systemTheme);
   const mainRef = useRef<HTMLElement>(null);
+  const learnerAbortRef = useRef<AbortController | null>(null);
+  const learnerRetryButtonRef = useRef<HTMLButtonElement>(null);
+  const retryingLearnerDataRef = useRef(false);
   const quickJumpRef = useRef<HTMLDialogElement>(null);
   const hasMountedRef = useRef(false);
   const prevRouteRef = useRef(route);
@@ -250,12 +264,16 @@ export default function App() {
     return () => window.removeEventListener("hashchange", update);
   }, []);
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController();
     setLoading(true);
     setStartupError("");
-    Promise.all([api.session(), api.courses(), api.curriculum()])
+    Promise.all([
+      api.session({ signal: controller.signal }),
+      api.courses({ signal: controller.signal }),
+      api.curriculum({ signal: controller.signal }),
+    ])
       .then(([session, courses, curriculum]) => {
-        if (active) {
+        if (!controller.signal.aborted) {
           setSession(session);
           setSessionReady(true);
           setCourses(courses);
@@ -263,26 +281,28 @@ export default function App() {
         }
       })
       .catch((error) => {
-        if (active) setStartupError(errorMessage(error));
+        if (!controller.signal.aborted && !isAbortError(error)) {
+          setStartupError(errorMessage(error));
+        }
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [startupAttempt]);
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController();
     api
-      .sources()
+      .sources({ signal: controller.signal })
       .then((nextSources) => {
-        if (active) {
+        if (!controller.signal.aborted) {
           setSources(nextSources);
         }
       })
       .catch((reason: unknown) => {
-        if (!active) return;
+        if (controller.signal.aborted || isAbortError(reason)) return;
         console.warn(
           "Unable to load source registry",
           reason instanceof ApiError
@@ -294,9 +314,60 @@ export default function App() {
         setSources([]);
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [startupAttempt]);
+  const hasUser = Boolean(session.user);
+  const loadLearnerData = useCallback(async (isRetry = false) => {
+    learnerAbortRef.current?.abort();
+    const controller = new AbortController();
+    learnerAbortRef.current = controller;
+    if (isRetry) {
+      retryingLearnerDataRef.current = true;
+      setRetryingLearnerData(true);
+    } else {
+      retryingLearnerDataRef.current = false;
+      setRetryingLearnerData(false);
+      setError("");
+    }
+    try {
+      const [nextEnrollments, nextBookmarks] = await Promise.all([
+        api.enrollments({ signal: controller.signal }),
+        api.bookmarks({ signal: controller.signal }),
+      ]);
+      if (controller.signal.aborted) return;
+      const active = document.activeElement;
+      const shouldRestoreFocus =
+        isRetry &&
+        (!active ||
+          active === document.body ||
+          active === learnerRetryButtonRef.current);
+      setEnrollments(nextEnrollments);
+      setBookmarks(nextBookmarks);
+      setError("");
+      if (shouldRestoreFocus) {
+        const heading = mainRef.current?.querySelector<HTMLElement>("h1");
+        if (heading) {
+          if (!heading.hasAttribute("tabindex")) {
+            heading.setAttribute("tabindex", "-1");
+          }
+          heading.focus();
+        } else {
+          mainRef.current?.focus();
+        }
+      }
+    } catch (reason: unknown) {
+      if (controller.signal.aborted || isAbortError(reason)) return;
+      setError(errorMessage(reason));
+      setLearnerErrorCount((count) => count + 1);
+    } finally {
+      if (learnerAbortRef.current === controller) {
+        learnerAbortRef.current = null;
+        retryingLearnerDataRef.current = false;
+        setRetryingLearnerData(false);
+      }
+    }
+  }, []);
   useEffect(() => {
     setEnrollments([]);
     setBookmarks([]);
@@ -304,26 +375,28 @@ export default function App() {
     setSummaryUnavailable(false);
   }, [session.user?.id]);
   useEffect(() => {
-    let active = true;
-    if (!session.user) {
+    if (!hasUser) {
+      learnerAbortRef.current?.abort();
+      learnerAbortRef.current = null;
+      retryingLearnerDataRef.current = false;
+      setRetryingLearnerData(false);
       setEnrollments([]);
       setBookmarks([]);
+      setError("");
       return;
     }
-    Promise.all([api.enrollments(), api.bookmarks()])
-      .then(([enrollments, bookmarks]) => {
-        if (active) {
-          setEnrollments(enrollments);
-          setBookmarks(bookmarks);
-        }
-      })
-      .catch((error) => {
-        if (active) setError(errorMessage(error));
-      });
+    void loadLearnerData(false);
     return () => {
-      active = false;
+      learnerAbortRef.current?.abort();
+      learnerAbortRef.current = null;
+      retryingLearnerDataRef.current = false;
+      setRetryingLearnerData(false);
     };
-  }, [session.user?.id, session.user?.is_guest]);
+  }, [hasUser, session.user?.id, session.user?.is_guest, loadLearnerData]);
+  function retryLearnerData() {
+    if (!hasUser || retryingLearnerDataRef.current) return;
+    void loadLearnerData(true);
+  }
   useEffect(() => {
     if (!hasMountedRef.current) {
       hasMountedRef.current = true;
@@ -432,7 +505,6 @@ export default function App() {
                   ? "review"
                   : "courses";
   const isLearningPage = page === "learning";
-  const hasUser = Boolean(session.user);
   const enrollmentCount = enrollments.length;
   useEffect(() => {
     if (!hasUser || enrollmentCount === 0) {
@@ -457,10 +529,7 @@ export default function App() {
         setSummaryUnavailable(false);
       })
       .catch((reason: unknown) => {
-        if (
-          controller.signal.aborted ||
-          (reason instanceof Error && reason.name === "AbortError")
-        ) {
+        if (controller.signal.aborted || isAbortError(reason)) {
           return;
         }
         console.warn(
@@ -498,6 +567,71 @@ export default function App() {
       : undefined;
   const routeToolId = page === "tools" ? decode(segments[1]) : undefined;
   const routeProtocolId = page === "bench" ? decode(segments[1]) : undefined;
+  const showCourseGradebook = page === "course" && segments[2] === "gradebook";
+  const showCourseReview = page === "course" && segments[2] === "review";
+  const showCourseCases =
+    page === "course" && segments[lessonSegment] === "cases";
+  useEffect(() => {
+    const appName = "uniStemCourseSimulators";
+    if (startupError) {
+      document.title = `Unable to load · ${appName}`;
+      return;
+    }
+    if (page === "course" && courseId) {
+      const courseTitle =
+        courses.find((item) => item.id === courseId)?.title ?? courseId;
+      if (showCourseGradebook) {
+        document.title = `Practice gradebook · ${courseTitle} · ${appName}`;
+      } else if (showCourseReview) {
+        document.title = `Review queue · ${courseTitle} · ${appName}`;
+      } else if (showCourseCases) {
+        document.title = `Case studio · ${courseTitle} · ${appName}`;
+      } else if (lessonId) {
+        document.title = `Lesson · ${courseTitle} · ${appName}`;
+      } else {
+        document.title = `${courseTitle} · ${appName}`;
+      }
+      return;
+    }
+    if (page === "tools") {
+      const toolTitle = routeToolId
+        ? studyToolCatalog.find((item) => item.id === routeToolId)?.title
+        : undefined;
+      document.title = toolTitle
+        ? `${toolTitle} · Study tools · ${appName}`
+        : `Study tools · ${appName}`;
+      return;
+    }
+    if (page === "bench") {
+      const protocolTitle = routeProtocolId
+        ? benchCatalog.find((item) => item.id === routeProtocolId)?.title
+        : undefined;
+      document.title = protocolTitle
+        ? `${protocolTitle} · Bench practice · ${appName}`
+        : `Bench practice · ${appName}`;
+      return;
+    }
+    const pageTitles: Record<string, string> = {
+      account: "Account and data",
+      learning: "My learning",
+      review: "Daily review",
+      notebook: "My notes",
+      instructor: "Instructor review",
+      courses: "Course catalog",
+    };
+    document.title = `${pageTitles[page] ?? "Course catalog"} · ${appName}`;
+  }, [
+    startupError,
+    page,
+    courseId,
+    courses,
+    showCourseGradebook,
+    showCourseReview,
+    showCourseCases,
+    lessonId,
+    routeToolId,
+    routeProtocolId,
+  ]);
   const simulatorQuery =
     page === "tools" || page === "bench"
       ? stripFilterQueryParams(routeQuery)
@@ -673,9 +807,21 @@ export default function App() {
           className="page-content"
         >
           {error && (
-            <p className="error" role="alert">
-              {error}
-            </p>
+            <div className="error">
+              <p key={learnerErrorCount} role="alert">
+                {error}
+              </p>
+              {hasUser && (
+                <button
+                  ref={learnerRetryButtonRef}
+                  type="button"
+                  aria-disabled={retryingLearnerData}
+                  onClick={retryLearnerData}
+                >
+                  {retryingLearnerData ? "Retrying…" : "Retry"}
+                </button>
+              )}
+            </div>
           )}
           {loading ? (
             <>

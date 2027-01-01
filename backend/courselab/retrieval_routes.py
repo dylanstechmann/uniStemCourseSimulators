@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from .content import CachedRetrievalCard, ContentMissing
 from .db import CardReview, User, now
 from .dependencies import DB, require_csrf, require_enrollment, require_identity
+from .enrollment_queries import load_current_enrollments
 from .retrieval import (
     POLICY_SUMMARY,
     POLICY_VERSION,
@@ -21,7 +22,6 @@ from .retrieval_queries import (
     LatestCardReviewRow,
     build_card_schedule,
     latest_card_reviews_by_digest,
-    load_current_enrollments,
 )
 from .schemas import (
     CardReviewRequest,

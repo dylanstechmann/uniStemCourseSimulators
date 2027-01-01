@@ -1,0 +1,13 @@
+trial_id,config,replicate,latency_us,jitter_us,data_status,notes
+RT01,polling_baseline,1,148.0,62.0,synthetic-original,Software polling loop without DMA or memory pinning
+RT02,polling_baseline,2,152.0,66.0,synthetic-original,Software polling loop without DMA or memory pinning
+RT03,polling_baseline,3,156.0,64.0,synthetic-original,Software polling loop without DMA or memory pinning
+RT04,polling_baseline,4,144.0,68.0,synthetic-original,Software polling loop without DMA or memory pinning
+RT05,irq_unpinned,1,58.0,26.0,synthetic-original,Interrupt-driven acquisition without DMA offload or mlockall
+RT06,irq_unpinned,2,62.0,30.0,synthetic-original,Interrupt-driven acquisition without DMA offload or mlockall
+RT07,irq_unpinned,3,64.0,28.0,synthetic-original,Interrupt-driven acquisition without DMA offload or mlockall
+RT08,irq_unpinned,4,56.0,28.0,synthetic-original,Interrupt-driven acquisition without DMA offload or mlockall
+RT09,dma_mlock_rt,1,17.5,3.6,synthetic-original,Double-buffered DMA with mlockall prefaulted SCHED_FIFO core
+RT10,dma_mlock_rt,2,18.5,4.4,synthetic-original,Double-buffered DMA with mlockall prefaulted SCHED_FIFO core
+RT11,dma_mlock_rt,3,18.0,4.0,synthetic-original,Double-buffered DMA with mlockall prefaulted SCHED_FIFO core
+RT12,dma_mlock_rt,4,18.0,4.0,synthetic-original,Double-buffered DMA with mlockall prefaulted SCHED_FIFO core

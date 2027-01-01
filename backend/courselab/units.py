@@ -129,7 +129,7 @@ _ATOMS = {
 # ASCII-u spellings are accepted as common keyboard alternatives to μ.
 for _alias, _canonical in {
     "um": "μm", "ug": "μg", "us": "μs", "uA": "μA", "umol": "μmol",
-    "uL": "μL", "uM": "μM", "uJ": "μJ",
+    "uL": "μL", "uM": "μM", "uJ": "μJ", "uT": "μT",
 }.items():
     _ATOMS[_alias] = _ATOMS[_canonical]
 

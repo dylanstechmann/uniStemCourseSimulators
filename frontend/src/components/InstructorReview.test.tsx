@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api";
@@ -306,5 +306,200 @@ describe("instructor appeal review", () => {
       undefined,
     );
     await waitFor(() => expect(list).toHaveBeenCalledTimes(2));
+  });
+
+  it("renders h3 review card headings, associates review note helper text via aria-describedby, retries after load errors, and ignores stale overlapping refreshes", async () => {
+    const user = userEvent.setup();
+    let resolveSlowRefresh!: (value: InstructorAppeal[]) => void;
+    const listPractice = vi
+      .spyOn(api, "instructorAppeals")
+      .mockRejectedValueOnce(new Error("Queue temporarily unreachable"))
+      .mockResolvedValueOnce([appeal])
+      .mockImplementationOnce(
+        () =>
+          new Promise<InstructorAppeal[]>((resolve) => {
+            resolveSlowRefresh = resolve;
+          }),
+      )
+      .mockResolvedValueOnce([]);
+    vi.spyOn(api, "instructorGradedAppeals").mockResolvedValue([gradedAppeal]);
+    vi.spyOn(api, "reviewAppeal").mockResolvedValue(appeal);
+    vi.spyOn(api, "reviewGradedAppeal").mockResolvedValue(gradedAppeal);
+
+    render(<InstructorReview />);
+
+    // Load failure displays error with Retry button
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Queue temporarily unreachable");
+    await user.click(screen.getByRole("button", { name: "Retry" }));
+
+    // ReviewCard uses h3 matching GradedReviewCard, and both associate helper text via aria-describedby
+    expect(
+      await screen.findByRole("heading", {
+        name: `Review request from ${appeal.learner}`,
+        level: 3,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: `${gradedAppeal.assessment_title} · request from ${gradedAppeal.learner}`,
+        level: 3,
+      }),
+    ).toBeInTheDocument();
+
+    const noteFields = screen.getAllByLabelText(
+      "Review note (visible to the learner)",
+    );
+    expect(noteFields).toHaveLength(2);
+    for (const field of noteFields) {
+      const describedBy = field.getAttribute("aria-describedby");
+      expect(describedBy).toBeTruthy();
+      expect(document.getElementById(describedBy!)).toHaveTextContent(
+        "At least 10 characters.",
+      );
+    }
+
+    // Trigger first review (starts slow refresh #3), then submit second review (triggers fast refresh #4 returning [])
+    await user.type(
+      noteFields[0],
+      "Reviewed practice control response carefully.",
+    );
+    await user.click(
+      screen.getAllByRole("button", { name: "Record review decision" })[0],
+    );
+    await waitFor(() => expect(listPractice).toHaveBeenCalledTimes(3));
+
+    await user.type(
+      noteFields[1],
+      "Reviewed graded assignment response carefully.",
+    );
+    await user.click(
+      screen.getAllByRole("button", { name: "Record review decision" })[1],
+    );
+    await waitFor(() => expect(listPractice).toHaveBeenCalledTimes(4));
+    expect(
+      screen.queryByRole("heading", {
+        name: `Review request from ${appeal.learner}`,
+      }),
+    ).toBeNull();
+
+    // Resolving the older slow refresh #3 must NOT restore the already-reviewed appeal
+    resolveSlowRefresh([appeal]);
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("heading", {
+          name: `Review request from ${appeal.learner}`,
+        }),
+      ).toBeNull();
+    });
+  });
+
+  it("keeps the Retry button mounted with aria-disabled and Retrying… while in flight and restores focus on recovery", async () => {
+    const user = userEvent.setup();
+    let rejectSecondRetry!: (reason: Error) => void;
+    let resolveThirdRetry!: (value: InstructorAppeal[]) => void;
+
+    const listSpy = vi
+      .spyOn(api, "instructorAppeals")
+      .mockRejectedValueOnce(new Error("Initial queue timeout"))
+      .mockImplementationOnce(
+        () =>
+          new Promise<InstructorAppeal[]>((_resolve, reject) => {
+            rejectSecondRetry = reject;
+          }),
+      )
+      .mockImplementationOnce(
+        () =>
+          new Promise<InstructorAppeal[]>((resolve) => {
+            resolveThirdRetry = resolve;
+          }),
+      );
+    vi.spyOn(api, "instructorGradedAppeals").mockResolvedValue([]);
+
+    render(<InstructorReview />);
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Initial queue timeout");
+    const retryButton = screen.getByRole("button", { name: "Retry" });
+    expect(alert.contains(retryButton)).toBe(false);
+    retryButton.focus();
+    expect(retryButton).toHaveFocus();
+
+    // Clicking Retry keeps the same button mounted with aria-disabled="true" and Retrying…
+    await user.click(retryButton);
+    expect(retryButton).toBeInTheDocument();
+    expect(retryButton).toHaveAttribute("aria-disabled", "true");
+    expect(retryButton).toHaveTextContent("Retrying…");
+    expect(retryButton).toHaveFocus();
+    expect(listSpy).toHaveBeenCalledTimes(2);
+
+    // Clicking the aria-disabled="true" Retry button a second time while pending is suppressed
+    await user.click(retryButton);
+    expect(listSpy).toHaveBeenCalledTimes(2);
+
+    // Repeated failure keeps keyboard focus on the mounted Retry button
+    await act(async () => {
+      rejectSecondRetry(new Error("Still unavailable"));
+    });
+    expect(retryButton).toHaveAttribute("aria-disabled", "false");
+    expect(retryButton).toHaveTextContent("Retry");
+    expect(retryButton).toHaveFocus();
+
+    // Successful retry restores focus to the workspace heading
+    await user.click(retryButton);
+    expect(retryButton).toHaveAttribute("aria-disabled", "true");
+    await act(async () => {
+      resolveThirdRetry([appeal]);
+    });
+    const heading = screen.getByRole("heading", {
+      name: "Human review requests",
+      level: 1,
+    });
+    await waitFor(() => expect(heading).toHaveFocus());
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("does not steal focus to h1 if focus moves elsewhere before a pending retry resolves", async () => {
+    const user = userEvent.setup();
+    let resolveRetry!: (value: InstructorAppeal[]) => void;
+
+    vi.spyOn(api, "instructorAppeals")
+      .mockRejectedValueOnce(new Error("Queue load error"))
+      .mockImplementationOnce(
+        () =>
+          new Promise<InstructorAppeal[]>((resolve) => {
+            resolveRetry = resolve;
+          }),
+      );
+    vi.spyOn(api, "instructorGradedAppeals").mockResolvedValue([]);
+
+    render(
+      <>
+        <button type="button">Outside control</button>
+        <InstructorReview />
+      </>,
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Queue load error",
+    );
+    const retryButton = screen.getByRole("button", { name: "Retry" });
+    await user.click(retryButton);
+    expect(retryButton).toHaveAttribute("aria-disabled", "true");
+
+    const outsideButton = screen.getByRole("button", {
+      name: "Outside control",
+    });
+    outsideButton.focus();
+    expect(outsideButton).toHaveFocus();
+
+    await act(async () => {
+      resolveRetry([appeal]);
+    });
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+    expect(outsideButton).toHaveFocus();
+    expect(
+      screen.getByRole("heading", { name: "Human review requests", level: 1 }),
+    ).not.toHaveFocus();
   });
 });

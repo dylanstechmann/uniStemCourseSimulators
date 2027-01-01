@@ -1,0 +1,3466 @@
+{
+  "schema_version": "1.0",
+  "course_id": "molecular-oncology",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "molecular-oncology-1:growth-rate-per-day",
+      "type": "numeric",
+      "prompt": "A synthetic tumor volume doubles every 30.0 days under exponential growth. Compute the continuous growth rate r in per day.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.0231,
+        "unit": "",
+        "tolerance": 0.0003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use r = ln(2) divided by the doubling time in days.",
+        "solution": "r = ln(2)/30.0 = 0.0231 per day.",
+        "lesson_ids": [
+          "molecular-oncology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 1; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A second synthetic tumor volume doubles every 40.0 days under exponential growth. Compute the continuous growth rate r in per day.",
+            "solution_spec": {
+              "answer": 0.01733,
+              "unit": "",
+              "tolerance": 0.0003,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use r = ln(2) divided by 40.0 days.",
+              "solution": "r = ln(2)/40.0 = 0.0173 per day.",
+              "lesson_ids": [
+                "molecular-oncology-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-1:cells-after-90-days",
+      "type": "numeric",
+      "prompt": "A synthetic tumor starts at 1.0 billion cells and doubles every 30.0 days. Compute the population after 90.0 days in billion cells.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 8.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "The interval contains 90.0/30.0 = 3 doublings, so multiply by 2 cubed.",
+        "solution": "The population is 1.0 * 2^3 = 8.0 billion cells.",
+        "lesson_ids": [
+          "molecular-oncology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 1; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-1:detection-time-days",
+      "type": "numeric",
+      "prompt": "A synthetic tumor starts at 0.001 billion cells with a 30.0-day doubling time. Compute the time in days to reach the 1.0-billion-cell detection threshold.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 298.97,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use t = doubling time multiplied by log base 2 of the fold change 1000.",
+        "solution": "t = 30.0 * log2(1000) = 298.97 days.",
+        "lesson_ids": [
+          "molecular-oncology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 1; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-1:growth-model-select",
+      "type": "single_choice",
+      "prompt": "Which statement best describes the boundary between an exponential growth calculation and a Gompertz model for a synthetic tumor?",
+      "options": [
+        "Exponential growth assumes a constant per-cell rate, while Gompertz growth slows the rate as the population approaches a carrying capacity",
+        "Exponential growth requires a carrying capacity, while Gompertz growth has no upper bound",
+        "Both models predict a constant absolute volume increase per day regardless of size",
+        "Gompertz growth applies only to avascular tumors smaller than one millimetre"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Ask which model keeps the per-cell growth rate constant and which makes it size-dependent.",
+        "solution": "Exponential growth holds r constant; Gompertz growth multiplies r by a declining size-dependent term.",
+        "lesson_ids": [
+          "molecular-oncology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 1; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-1:clonal-evolution-select",
+      "type": "multiple_select",
+      "prompt": "Which set of observations is most consistent with clonal selection rather than uniform exponential expansion in a synthetic tumor?",
+      "options": [
+        "A subclone carrying an additional driver rises from 2 percent to 40 percent of cells across serial samples",
+        "All sampled cells accumulate the same number of neutral passenger mutations at a constant rate",
+        "Tumor volume doubles at a constant rate for 30 days with no change in subclone composition",
+        "Tumor cells stop dividing when oxygen falls below a threshold in every region equally",
+        "Two independent subclones expand at different rates after a treatment is applied"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          4
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Selection changes the relative frequency of a subclone over time.",
+        "solution": "A rising subclone frequency is direct evidence of differential expansion under selection.",
+        "lesson_ids": [
+          "molecular-oncology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 1; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-1:growth-series-trace",
+      "type": "data_interpretation",
+      "prompt": "A synthetic tumor series measures 2.0 cubic centimetres at day 0 and 16.0 cubic centimetres at day 60 under exponential growth.",
+      "points": 2,
+      "objective_ids": [
+        "molecular-oncology-1-objective-1",
+        "molecular-oncology-1-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "doubling_days",
+          "type": "numeric",
+          "prompt": "Compute the doubling time in days from the 8-fold volume increase over 60 days.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "model_choice",
+          "type": "single_choice",
+          "prompt": "Which assumption justifies using the same doubling time for the whole 60-day interval?",
+          "options": [
+            "The per-cell growth rate is constant and resources are not limiting",
+            "The tumor has reached a Gompertz plateau",
+            "Cell death exactly balances division at every size",
+            "The volume measurement is independent of necrotic fraction"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "doubling_days",
+            "type": "numeric",
+            "answer": 20.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "model_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "An 8-fold increase is 3 doublings; divide 60 days by 3.",
+        "solution": "The doubling time is 60/3 = 20.0 days under a constant-rate assumption.",
+        "lesson_ids": [
+          "molecular-oncology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 1; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-2:driver-hit-probability-pct",
+      "type": "numeric",
+      "prompt": "A synthetic driver gene accumulates 0.35 expected events per cell lifetime. Compute the Poisson probability of at least one event in percent.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 29.53,
+        "unit": "%",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use 1 - exp(-mu) with mu = 0.35 and convert to percent.",
+        "solution": "1 - exp(-0.35) = 0.2953, so the probability is 29.53 percent.",
+        "lesson_ids": [
+          "molecular-oncology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 2; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A second synthetic driver gene accumulates 0.20 expected events per cell lifetime. Compute the Poisson probability of at least one event in percent.",
+            "solution_spec": {
+              "answer": 18.13,
+              "unit": "%",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use 1 - exp(-0.20) and convert to percent.",
+              "solution": "1 - exp(-0.20) = 0.1813, so the probability is 18.13 percent.",
+              "lesson_ids": [
+                "molecular-oncology-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-2:two-hit-waiting-years",
+      "type": "numeric",
+      "prompt": "Two sequential tumor-suppressor hits occur with independent rates 0.0004 and 0.001 per year. Compute the mean waiting time in years for both hits.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3500.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "For sequential Poisson events the mean wait is the sum of the two reciprocal rates.",
+        "solution": "1/0.0004 + 1/0.001 = 2500 + 1000 = 3500 years.",
+        "lesson_ids": [
+          "molecular-oncology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 2; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-2:two-hit-probability-pct",
+      "type": "numeric",
+      "prompt": "Two independent gatekeeper hits occur with per-year rates 0.004 and 0.005. Compute the probability that both have occurred by 40 years in percent.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.68,
+        "unit": "%",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply the two independent cumulative hit probabilities.",
+        "solution": "The probability is (1 - exp(-0.16))(1 - exp(-0.20)) = 2.680 percent.",
+        "lesson_ids": [
+          "molecular-oncology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 2; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-2:gatekeeper-vs-oncogene",
+      "type": "single_choice",
+      "prompt": "Which contrast correctly separates a tumor-suppressor gatekeeper from an activated oncogene?",
+      "options": [
+        "A gatekeeper requires loss of both functional alleles, whereas an oncogene can drive growth from a single activating allele",
+        "A gatekeeper drives growth when one allele is amplified, whereas an oncogene requires homozygous deletion",
+        "Both require inactivation of two alleles before any growth advantage appears",
+        "An oncogene is always inherited, whereas a gatekeeper is always sporadic"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think about dosage: loss-of-function usually needs both copies, gain-of-function often needs one.",
+        "solution": "Gatekeepers are recessive at the cellular level; oncogene activation is typically dominant.",
+        "lesson_ids": [
+          "molecular-oncology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 2; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-2:haploinsufficiency-select",
+      "type": "multiple_select",
+      "prompt": "Which observations support haploinsufficiency for a synthetic tumor suppressor?",
+      "options": [
+        "A heterozygous loss reduces protein below the threshold needed for full checkpoint function",
+        "Homozygous loss is required before any phenotype appears",
+        "One remaining wild-type allele always restores complete function",
+        "The phenotype tracks the number of mutant alleles in a dose-dependent way"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          3
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Haploinsufficiency means one functional copy is not enough.",
+        "solution": "Dose-dependent phenotypes from heterozygous loss indicate haploinsufficiency.",
+        "lesson_ids": [
+          "molecular-oncology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 2; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-2:symbolic-two-hit-fraction",
+      "type": "symbolic",
+      "prompt": "For a synthetic cell with independent per-cell probabilities h_1 and h_2 of two distinct gatekeeper hits, enter a symbolic expression for the fraction of cells carrying both hits.",
+      "points": 2,
+      "objective_ids": [
+        "molecular-oncology-2-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "h_1 * h_2",
+        "variables": [
+          "h_1",
+          "h_2"
+        ],
+        "assumptions": {
+          "h_1": {
+            "real": true,
+            "positive": true
+          },
+          "h_2": {
+            "real": true,
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply the two independent per-cell probabilities.",
+        "solution": "The joint fraction is h_1 * h_2 under independence.",
+        "lesson_ids": [
+          "molecular-oncology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 2; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-3:mutations-per-genome",
+      "type": "numeric",
+      "prompt": "A synthetic tumor exome accumulates 1.2 substitutions per megabase over 3000 megabases. Compute the total substitution count.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3600.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply the per-megabase rate by the number of megabases.",
+        "solution": "The burden is 1.2 * 3000 = 3600 mutations.",
+        "lesson_ids": [
+          "molecular-oncology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 3; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-3:signature-fraction-pct",
+      "type": "numeric",
+      "prompt": "A synthetic signature decomposition assigns 420 of 1400 classified substitutions to clock-like SBS1. Compute the SBS1 share in percent.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "%",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the SBS1 count by the total classified count.",
+        "solution": "The share is 420/1400 = 30.0 percent.",
+        "lesson_ids": [
+          "molecular-oncology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 3; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A second synthetic decomposition assigns 300 of 1200 classified substitutions to clock-like SBS1. Compute the SBS1 share in percent.",
+            "solution_spec": {
+              "answer": 25.0,
+              "unit": "%",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide 300 by 1200 and convert to percent.",
+              "solution": "The share is 300/1200 = 25.0 percent.",
+              "lesson_ids": [
+                "molecular-oncology-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-3:clock-mutations-per-year",
+      "type": "numeric",
+      "prompt": "A synthetic lineage accumulates 1500 clock-like substitutions over 60 years. Compute the accumulation rate in mutations per year.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 25.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the accumulated count by the elapsed years.",
+        "solution": "The rate is 1500/60 = 25.0 mutations per year.",
+        "lesson_ids": [
+          "molecular-oncology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 3; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-3:signature-interpretation",
+      "type": "single_choice",
+      "prompt": "Which statement about a high APOBEC signature share in a synthetic tumor is defensible?",
+      "options": [
+        "It indicates a mutational process consistent with APOBEC activity but does not by itself prove a specific enzyme caused each mutation",
+        "It proves that APOBEC enzymes caused every mutation in the tumor",
+        "It rules out all other mutational processes in the same sample",
+        "It establishes the tissue of origin without additional evidence"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Signature attribution is statistical mixture evidence, not single-mutation causation.",
+        "solution": "Signature shares describe processes, not proven causation of individual events.",
+        "lesson_ids": [
+          "molecular-oncology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 3; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-3:signature-evidence-select",
+      "type": "multiple_select",
+      "prompt": "Which evidence would strengthen a claim that an exposure shaped a synthetic tumor's mutation spectrum?",
+      "options": [
+        "A dose-dependent increase in a characteristic substitution pattern across exposed samples",
+        "A single tumor with one mutation of the expected type",
+        "The same total mutation count in exposed and unexposed groups",
+        "A signature share that is identical in every tissue type",
+        "Replication of the pattern in an independent exposed cohort with the same assay"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          4
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Look for dose response and a characteristic pattern replicated across samples.",
+        "solution": "Dose-dependent, replicated pattern enrichment supports an exposure association.",
+        "lesson_ids": [
+          "molecular-oncology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 3; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-3:signature-mixture-trace",
+      "type": "data_interpretation",
+      "prompt": "A synthetic tumor has 1200 classified substitutions: 420 assigned to SBS1, 180 to SBS2, and 120 to SBS13.",
+      "points": 3,
+      "objective_ids": [
+        "molecular-oncology-3-objective-2",
+        "molecular-oncology-3-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "apobec_share_pct",
+          "type": "numeric",
+          "prompt": "Compute the combined SBS2 plus SBS13 APOBEC-associated share in percent.",
+          "unit": "%",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "clock_share_pct",
+          "type": "numeric",
+          "prompt": "Compute the SBS1 clock-like share in percent.",
+          "unit": "%",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "residual_choice",
+          "type": "single_choice",
+          "prompt": "What should be reported about the remaining 480 substitutions?",
+          "options": [
+            "They are not attributed to these three signatures and require separate process evidence",
+            "They must be sequencing errors because they lack a signature label",
+            "They can be reassigned to SBS1 to make the shares sum to 100 percent",
+            "They prove that no other mutational process operated"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "apobec_share_pct",
+            "type": "numeric",
+            "answer": 25.0,
+            "unit": "%",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "clock_share_pct",
+            "type": "numeric",
+            "answer": 35.0,
+            "unit": "%",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "residual_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Divide each signature count by 1200; leave unattributed substitutions unassigned.",
+        "solution": "APOBEC-associated share is 25.0 percent, SBS1 is 35.0 percent, and 480 remain unattributed.",
+        "lesson_ids": [
+          "molecular-oncology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 3; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-4:methylation-repression-pct",
+      "type": "numeric",
+      "prompt": "Promoter methylation m = 0.80 represses a synthetic gene with half-repression constant K = 0.40 and Hill coefficient 2. Compute the expressed fraction in percent using 1/(1 + (m/K)^2).",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 20.0,
+        "unit": "%",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate (0.80/0.40)^2 = 4, then 1/(1 + 4).",
+        "solution": "The expressed fraction is 100/(1 + 4) = 20.0 percent.",
+        "lesson_ids": [
+          "molecular-oncology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 4; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-4:repression-fold",
+      "type": "numeric",
+      "prompt": "For the same synthetic promoter with m = 0.80, K = 0.40 and Hill coefficient 2, compute the repression fold relative to the unmethylated state.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "fold",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "The fold is 1 + (m/K)^2.",
+        "solution": "The repression fold is 1 + 4 = 5.0.",
+        "lesson_ids": [
+          "molecular-oncology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 4; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-4:methylation-beta-value",
+      "type": "numeric",
+      "prompt": "A synthetic array probe has methylated signal 1800, unmethylated signal 600 and offset 100. Compute the stabilized beta value.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.72,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide methylated signal by the sum of both signals and the offset.",
+        "solution": "beta = 1800/(1800 + 600 + 100) = 0.72.",
+        "lesson_ids": [
+          "molecular-oncology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 4; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-4:epigenetic-dependency-select",
+      "type": "single_choice",
+      "prompt": "Which statement about a synthetic tumor's dependence on an epigenetic writer is best supported by a selective small-molecule response?",
+      "options": [
+        "Selective loss of viability in writer-dependent cells supports a dependency but does not prove the drug's only target is the writer",
+        "Any viability loss proves the writer is the sole cause of the tumor",
+        "A response in one cell line establishes efficacy in every tumor type",
+        "Epigenetic drugs cannot be evaluated with dose-response experiments"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish target engagement and dependency from proof of a single mechanism.",
+        "solution": "Selective response supports a dependency while leaving off-target and context effects open.",
+        "lesson_ids": [
+          "molecular-oncology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 4; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-5:oxygen-diffusion-um",
+      "type": "numeric",
+      "prompt": "A synthetic spheroid has oxygen diffusion coefficient 2000 square micrometres per second, surface concentration 0.06 millimolar and consumption 0.0006 millimolar per second. Compute the diffusion length in micrometres using sqrt(D*C/q).",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 447.2,
+        "unit": "μm",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate D*C/q and take the square root.",
+        "solution": "The diffusion length is 447.2 micrometres.",
+        "lesson_ids": [
+          "molecular-oncology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 5; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-5:lactate-production-mmol-h",
+      "type": "numeric",
+      "prompt": "A synthetic tumor consumes 12 millimoles of glucose per hour and converts each glucose to two lactate molecules. Compute lactate production in millimoles per hour.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 24.0,
+        "unit": "mmol/h",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply glucose uptake by two.",
+        "solution": "Lactate production is 12 * 2 = 24 millimoles per hour.",
+        "lesson_ids": [
+          "molecular-oncology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 5; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-5:hypoxic-fraction-pct",
+      "type": "numeric",
+      "prompt": "A synthetic spheroid has radius 600 micrometres and oxygen diffusion length 447.2 micrometres. Compute the hypoxic volume fraction in percent using 1 - (R_diffusion/R_spheroid)^3.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-5-objective-1",
+        "molecular-oncology-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 58.59,
+        "unit": "%",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Cube the ratio of diffusion length to spheroid radius.",
+        "solution": "The hypoxic fraction is 1 - (447.2/600)^3 = 58.59 percent.",
+        "lesson_ids": [
+          "molecular-oncology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 5; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-5:warburg-interpretation",
+      "type": "single_choice",
+      "prompt": "Which statement about elevated lactate production in a synthetic tumor is defensible?",
+      "options": [
+        "It is consistent with aerobic glycolysis but does not show that every tumor region uses the same flux",
+        "It proves that oxidative phosphorylation is absent in every tumor cell",
+        "It shows that oxygen delivery is normal throughout the tumor",
+        "It establishes that lactate is the only oncometabolite present"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Bulk measurements average heterogeneous regions.",
+        "solution": "Elevated lactate is consistent with, but not proof of, uniform aerobic glycolysis.",
+        "lesson_ids": [
+          "molecular-oncology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 5; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-5:hypoxia-profile-trace",
+      "type": "data_interpretation",
+      "prompt": "A synthetic spheroid profile reports radius 600 micrometres and oxygen diffusion length 447.2 micrometres.",
+      "points": 2,
+      "objective_ids": [
+        "molecular-oncology-5-objective-1",
+        "molecular-oncology-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "hypoxic_fraction_pct",
+          "type": "numeric",
+          "prompt": "Compute the hypoxic volume fraction in percent.",
+          "unit": "%",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "limit_choice",
+          "type": "single_choice",
+          "prompt": "Which assumption most limits this geometric estimate?",
+          "options": [
+            "Uniform oxygen consumption and spherical geometry ignore vessel spacing and heterogeneity",
+            "Oxygen cannot diffuse through tissue at all",
+            "The spheroid radius is irrelevant to oxygen delivery",
+            "Consumption must be zero for the formula to apply"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "hypoxic_fraction_pct",
+            "type": "numeric",
+            "answer": 58.59,
+            "unit": "%",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "limit_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use 1 - (447.2/600)^3 and question uniform consumption.",
+        "solution": "The estimate is 58.59 percent under uniform, spherical assumptions.",
+        "lesson_ids": [
+          "molecular-oncology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 5; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-6:neoantigen-count",
+      "type": "numeric",
+      "prompt": "A synthetic tumor carries 3600 coding mutations, and 1.5 percent are predicted to yield presented neoantigens. Compute the predicted neoantigen count.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 54.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply the mutation count by the presentation fraction.",
+        "solution": "The predicted count is 3600 * 0.015 = 54 neoantigens.",
+        "lesson_ids": [
+          "molecular-oncology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 6; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-6:kill-fraction-pct",
+      "type": "numeric",
+      "prompt": "A synthetic killing model uses rate constant 0.004 per effector per hour, effector-to-target ratio 5 and 24 hours. Compute the killed fraction in percent using 1 - exp(-k*E*t).",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 38.12,
+        "unit": "%",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate the exponent 0.004*5*24 = 0.48 first.",
+        "solution": "The killed fraction is 1 - exp(-0.48) = 38.12 percent.",
+        "lesson_ids": [
+          "molecular-oncology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 6; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-6:effector-ratio",
+      "type": "numeric",
+      "prompt": "For the same synthetic killing model, compute the effector-to-target ratio required to kill 90 percent of targets in 24 hours.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 23.99,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve 1 - exp(-k*E*t) = 0.90 for E.",
+        "solution": "The required ratio is 23.99 effectors per target.",
+        "lesson_ids": [
+          "molecular-oncology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 6; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-6:immune-evasion-select",
+      "type": "multiple_select",
+      "prompt": "Which mechanisms can reduce T-cell killing of a synthetic tumor even when neoantigens are present?",
+      "options": [
+        "Loss of MHC class I presentation",
+        "Expression of an inhibitory checkpoint ligand",
+        "Recruitment of immunosuppressive myeloid cells",
+        "A constant neoantigen count with unchanged presentation"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Select every mechanism that interrupts recognition or effector function.",
+        "solution": "MHC loss, checkpoint ligands, and suppressive myeloid cells each reduce killing.",
+        "lesson_ids": [
+          "molecular-oncology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 6; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-6:neoantigen-presentation-trace",
+      "type": "data_interpretation",
+      "prompt": "A synthetic tumor has 3600 coding mutations and a predicted presentation fraction of 1.5 percent.",
+      "points": 2,
+      "objective_ids": [
+        "molecular-oncology-6-objective-1",
+        "molecular-oncology-6-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "presented_count",
+          "type": "numeric",
+          "prompt": "Compute the predicted presented neoantigen count.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "validation_choice",
+          "type": "single_choice",
+          "prompt": "What additional evidence is needed before calling these candidates immunogenic?",
+          "options": [
+            "Experimental demonstration that T cells recognize the predicted peptides in the relevant HLA context",
+            "A higher mutation count alone",
+            "A larger tumor volume measurement",
+            "Proof that the tumor has no checkpoint ligands"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "presented_count",
+            "type": "numeric",
+            "answer": 54.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "validation_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply 3600 by 0.015, then ask what validates prediction.",
+        "solution": "The predicted count is 54; immunogenicity requires HLA-matched recognition evidence.",
+        "lesson_ids": [
+          "molecular-oncology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 6; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-7:metastasis-probability-pct",
+      "type": "numeric",
+      "prompt": "A synthetic tumor sheds 2000 cells, each establishing metastasis with probability 0.001. Compute the probability of at least one metastasis in percent.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 86.48,
+        "unit": "%",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use 1 - (1 - p)^N with p = 0.001 and N = 2000.",
+        "solution": "The probability is 1 - 0.999^2000 = 86.48 percent.",
+        "lesson_ids": [
+          "molecular-oncology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 7; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-7:cascade-survival-pct",
+      "type": "numeric",
+      "prompt": "A synthetic metastatic cascade has sequential survival fractions 0.8, 0.5, 0.2 and 0.1. Compute the overall completion fraction in percent.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.8,
+        "unit": "%",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply the four fractions and convert to percent.",
+        "solution": "The overall fraction is 0.8 * 0.5 * 0.2 * 0.1 = 0.8 percent.",
+        "lesson_ids": [
+          "molecular-oncology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 7; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-7:cells-for-50pct-take",
+      "type": "numeric",
+      "prompt": "With per-cell metastasis probability 0.001, compute the number of shed cells needed for a 50 percent probability of at least one metastasis.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 692.8,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve 1 - 0.999^N = 0.5 for N.",
+        "solution": "The required number is 692.8 cells.",
+        "lesson_ids": [
+          "molecular-oncology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 7; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-7:metastasis-limit-select",
+      "type": "multiple_select",
+      "prompt": "Which factors make a simple per-cell metastasis probability an incomplete description of the cascade?",
+      "options": [
+        "Only a small fraction of shed cells survives shear stress and immune surveillance",
+        "Colonization depends on the recipient organ microenvironment",
+        "Shedding rate and per-cell probability may change over time",
+        "All shed cells necessarily form overt metastases"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Select every factor that violates a constant, context-free probability.",
+        "solution": "Survival, organ tropism, and time-varying shedding all break the simple model.",
+        "lesson_ids": [
+          "molecular-oncology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 7; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-8:ppv-pct",
+      "type": "numeric",
+      "prompt": "A synthetic screening test has 2 percent prevalence, 0.80 sensitivity and 0.95 specificity. Compute the positive predictive value in percent.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 24.62,
+        "unit": "%",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "PPV = TP/(TP + FP) using prevalence-weighted counts.",
+        "solution": "The positive predictive value is 24.62 percent.",
+        "lesson_ids": [
+          "molecular-oncology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 8; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A second synthetic setting has 5 percent prevalence with the same 0.80 sensitivity and 0.95 specificity. Compute the positive predictive value in percent.",
+            "solution_spec": {
+              "answer": 45.71,
+              "unit": "%",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use prevalence 0.05 in TP/(TP + FP).",
+              "solution": "The positive predictive value is 45.71 percent.",
+              "lesson_ids": [
+                "molecular-oncology-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-8:tmb-mut-per-mb",
+      "type": "numeric",
+      "prompt": "A synthetic tumor has 240 nonsynonymous mutations across a 30-megabase panel. Compute the tumor mutational burden in mutations per megabase.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 8.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the mutation count by panel size.",
+        "solution": "The burden is 240/30 = 8.0 mutations per megabase.",
+        "lesson_ids": [
+          "molecular-oncology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 8; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-8:ctdna-mutant-copies",
+      "type": "numeric",
+      "prompt": "A synthetic plasma sample contains 30 nanograms of cell-free DNA at 0.5 percent variant allele fraction. Using 3.3 picograms per haploid genome equivalent, compute the expected mutant-copy count.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 45.45,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert nanograms to genome equivalents, then multiply by allele fraction.",
+        "solution": "The expected mutant-copy count is 45.45.",
+        "lesson_ids": [
+          "molecular-oncology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 8; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-8:biomarker-validation-select",
+      "type": "multiple_select",
+      "prompt": "Which statements about a synthetic biomarker with high sensitivity but low prevalence are correct?",
+      "options": [
+        "A negative result can still have a high negative predictive value",
+        "A positive result can have a low positive predictive value",
+        "Prevalence does not affect predictive values",
+        "Sensitivity and specificity are sufficient to compute predictive values without prevalence"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Predictive values depend on prevalence; sensitivity and specificity do not.",
+        "solution": "High sensitivity supports NPV, but low prevalence depresses PPV.",
+        "lesson_ids": [
+          "molecular-oncology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 8; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-9:target-inhibition-pct",
+      "type": "numeric",
+      "prompt": "A synthetic targeted agent reaches 300 nanomolar exposure with half-maximal concentration 100 nanomolar and Hill coefficient 2. Compute fractional target inhibition in percent.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 90.0,
+        "unit": "%",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use C^n/(IC50^n + C^n).",
+        "solution": "The inhibited fraction is 90000/(10000 + 90000) = 90.0 percent.",
+        "lesson_ids": [
+          "molecular-oncology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 9; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A second synthetic agent reaches 200 nanomolar exposure with half-maximal concentration 100 nanomolar and Hill coefficient 2. Compute fractional target inhibition in percent.",
+            "solution_spec": {
+              "answer": 80.0,
+              "unit": "%",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use 200^2/(100^2 + 200^2).",
+              "solution": "The inhibited fraction is 80.0 percent.",
+              "lesson_ids": [
+                "molecular-oncology-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-9:resistance-outgrowth-days",
+      "type": "numeric",
+      "prompt": "A resistant subclone rises from frequency 0.001 to 0.10 with a 0.05 per day growth advantage. Compute the required time in days.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 92.1,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use ln(f_target/f_start)/s.",
+        "solution": "The outgrowth time is ln(100)/0.05 = 92.10 days.",
+        "lesson_ids": [
+          "molecular-oncology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 9; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-9:combination-resistance-prob",
+      "type": "numeric",
+      "prompt": "Two independent resistance events each occur with probability 0.001. Compute the probability that both occur in the same cell.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1e-06,
+        "unit": "",
+        "tolerance": 1e-07,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply the two independent probabilities.",
+        "solution": "The joint probability is 0.001 * 0.001 = 0.000001.",
+        "lesson_ids": [
+          "molecular-oncology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 9; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-9:resistance-mechanism-select",
+      "type": "multiple_select",
+      "prompt": "Which mechanisms can produce acquired resistance to a synthetic targeted inhibitor?",
+      "options": [
+        "A secondary kinase-domain mutation that lowers drug binding",
+        "Target amplification that overwhelms inhibitor occupancy",
+        "Activation of a bypass signaling pathway",
+        "Complete absence of the target in every tumor cell before treatment"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Select mechanisms that restore growth despite the drug.",
+        "solution": "Secondary mutations, amplification, and bypass signaling are classic resistance routes.",
+        "lesson_ids": [
+          "molecular-oncology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 9; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-9:resistance-growth-trace",
+      "type": "data_interpretation",
+      "prompt": "A synthetic resistant subclone rises from frequency 0.001 to 0.10 with a 0.05 per day growth advantage.",
+      "points": 3,
+      "objective_ids": [
+        "molecular-oncology-9-objective-2",
+        "molecular-oncology-9-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "fold_change",
+          "type": "numeric",
+          "prompt": "Compute the fold increase in resistant-subclone frequency.",
+          "unit": "fold",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "outgrowth_days",
+          "type": "numeric",
+          "prompt": "Compute the time in days for that fold increase at 0.05 per day advantage.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "strategy_choice",
+          "type": "single_choice",
+          "prompt": "Which design most directly reduces the chance that one cell carries two independent resistance events?",
+          "options": [
+            "Combine two agents with independent resistance mechanisms",
+            "Increase the dose of a single agent indefinitely",
+            "Delay treatment until the tumor is larger",
+            "Use one agent that all cells bind equally well"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fold_change",
+            "type": "numeric",
+            "answer": 100.0,
+            "unit": "fold",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "outgrowth_days",
+            "type": "numeric",
+            "answer": 92.1,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "strategy_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "The fold is 0.10/0.001; divide its natural log by 0.05.",
+        "solution": "The subclone rises 100-fold in 92.10 days; independent combination therapy lowers joint resistance probability.",
+        "lesson_ids": [
+          "molecular-oncology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 9; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-10:receptor-occupancy-pct",
+      "type": "numeric",
+      "prompt": "A synthetic receptor binds ligand at 10 nanomolar with dissociation constant 2.5 nanomolar. Compute fractional occupancy in percent.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 80.0,
+        "unit": "%",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use L/(K_d + L).",
+        "solution": "Occupancy is 10/(2.5 + 10) = 80.0 percent.",
+        "lesson_ids": [
+          "molecular-oncology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 10; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-10:car-t-expansion-fold",
+      "type": "numeric",
+      "prompt": "A synthetic engineered-cell dose of 0.01 billion cells expands to 1.0 billion cells. Compute the expansion fold.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 100.0,
+        "unit": "fold",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the peak count by the infused count.",
+        "solution": "The expansion is 1.0/0.01 = 100-fold.",
+        "lesson_ids": [
+          "molecular-oncology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 10; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-10:log-kill-fraction",
+      "type": "numeric",
+      "prompt": "A synthetic regimen achieves a 2.5-log reduction. Compute the surviving cell fraction.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.003162,
+        "unit": "",
+        "tolerance": 5e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "A 2.5-log reduction leaves 10 raised to -2.5.",
+        "solution": "The surviving fraction is 0.003162.",
+        "lesson_ids": [
+          "molecular-oncology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 10; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-10:immunotherapy-evidence-select",
+      "type": "multiple_select",
+      "prompt": "Which statements about a synthetic checkpoint-blockade response are appropriately cautious?",
+      "options": [
+        "A tumor-volume response does not by itself prove improved overall survival",
+        "Immune-related toxicity can occur without tumor response",
+        "A single-arm response rate establishes comparative efficacy against standard therapy",
+        "Biomarker status may predict response imperfectly across tumor types"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Select claims that respect the difference between response, survival, and comparative evidence.",
+        "solution": "Response and survival differ; toxicity is independent; single-arm data cannot establish comparative benefit.",
+        "lesson_ids": [
+          "molecular-oncology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 10; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-11:variant-allele-fraction-pct",
+      "type": "numeric",
+      "prompt": "A synthetic sequencing assay reports 42 alternate reads at total depth 600. Compute the variant allele fraction in percent.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 7.0,
+        "unit": "%",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide alternate reads by total depth.",
+        "solution": "The allele fraction is 42/600 = 7.0 percent.",
+        "lesson_ids": [
+          "molecular-oncology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 11; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-11:posterior-pathogenic-pct",
+      "type": "numeric",
+      "prompt": "A synthetic variant has prior pathogenicity probability 0.10 and a likelihood ratio of 8 for the observed evidence. Compute the posterior probability in percent.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 47.06,
+        "unit": "%",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert the prior to odds, multiply by the likelihood ratio, then convert back.",
+        "solution": "The posterior probability is 47.06 percent.",
+        "lesson_ids": [
+          "molecular-oncology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 11; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A second synthetic variant has prior pathogenicity probability 0.20 and a likelihood ratio of 5. Compute the posterior probability in percent.",
+            "solution_spec": {
+              "answer": 55.56,
+              "unit": "%",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use prior odds 0.25 multiplied by 5.",
+              "solution": "The posterior probability is 55.56 percent.",
+              "lesson_ids": [
+                "molecular-oncology-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-11:depth-for-five-reads",
+      "type": "numeric",
+      "prompt": "To observe at least 5 alternate reads at 1 percent allele fraction, compute the required total read depth.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 500.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the required alternate-read count by the allele fraction.",
+        "solution": "The required depth is 5/0.01 = 500 reads.",
+        "lesson_ids": [
+          "molecular-oncology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 11; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-11:vus-classification-select",
+      "type": "multiple_select",
+      "prompt": "Which statements about a synthetic variant of uncertain significance are correct?",
+      "options": [
+        "A posterior near one half does not meet a strong pathogenic threshold",
+        "Functional and segregation evidence can change the classification",
+        "A VUS should be reported as pathogenic when it lies in a cancer gene",
+        "Absence from a population database is sufficient proof of pathogenicity"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Uncertainty remains until evidence crosses a defined threshold.",
+        "solution": "A mid-range posterior stays uncertain; functional and segregation data can move it.",
+        "lesson_ids": [
+          "molecular-oncology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 11; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-11:symbolic-posterior-probability",
+      "type": "symbolic",
+      "prompt": "For a prior probability p and a likelihood ratio lr, enter a symbolic expression for the posterior probability of pathogenicity.",
+      "points": 2,
+      "objective_ids": [
+        "molecular-oncology-11-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "p * lr / (p * lr + 1 - p)",
+        "variables": [
+          "p",
+          "lr"
+        ],
+        "assumptions": {
+          "p": {
+            "real": true,
+            "positive": true
+          },
+          "lr": {
+            "real": true,
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Convert prior p to odds p/(1-p), multiply by lr, then convert odds back to probability.",
+        "solution": "The posterior is p*lr/(p*lr + 1 - p).",
+        "lesson_ids": [
+          "molecular-oncology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 11; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-11:vus-evidence-trace",
+      "type": "data_interpretation",
+      "prompt": "A synthetic variant has 42 alternate reads at depth 600, prior pathogenicity 0.10 and a likelihood ratio of 8.",
+      "points": 3,
+      "objective_ids": [
+        "molecular-oncology-11-objective-1",
+        "molecular-oncology-11-objective-2",
+        "molecular-oncology-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "vaf_pct",
+          "type": "numeric",
+          "prompt": "Compute the variant allele fraction in percent.",
+          "unit": "%",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "posterior_pct",
+          "type": "numeric",
+          "prompt": "Compute the posterior pathogenicity probability in percent.",
+          "unit": "%",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "report_choice",
+          "type": "single_choice",
+          "prompt": "What is the appropriate summary classification?",
+          "options": [
+            "Variant of uncertain significance, with the quantitative evidence and its limits stated",
+            "Pathogenic, because the posterior exceeds 40 percent",
+            "Benign, because the allele fraction is below 10 percent",
+            "Artifact, because the depth is above 500 reads"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "vaf_pct",
+            "type": "numeric",
+            "answer": 7.0,
+            "unit": "%",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "posterior_pct",
+            "type": "numeric",
+            "answer": 47.06,
+            "unit": "%",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "report_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 42/600 and update prior odds 0.1111 by 8.",
+        "solution": "The allele fraction is 7.0 percent and the posterior is 47.06 percent, so the variant remains uncertain.",
+        "lesson_ids": [
+          "molecular-oncology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 11; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-12:cpm-normalization",
+      "type": "numeric",
+      "prompt": "A synthetic RNA library has 2500 counts for a gene in a 50-million-read library. Compute counts per million.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 50.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide counts by library size in millions.",
+        "solution": "The normalized value is 2500/50 = 50.0 counts per million.",
+        "lesson_ids": [
+          "molecular-oncology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 12; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-12:log2-fold-change",
+      "type": "numeric",
+      "prompt": "A synthetic gene has mean tumor expression 1200 and mean normal expression 300 in the same units. Compute the log2 fold change.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide tumor by normal, then take log base 2.",
+        "solution": "The log2 fold change is log2(1200/300) = 2.0.",
+        "lesson_ids": [
+          "molecular-oncology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 12; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-12:bh-qvalue",
+      "type": "numeric",
+      "prompt": "A synthetic differential-expression table has p = 0.0004 at rank 30 of 10000 tests. Compute the Benjamini-Hochberg q-value.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.1333,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply p by the number of tests and divide by rank.",
+        "solution": "The q-value is 0.0004 * 10000/30 = 0.1333.",
+        "lesson_ids": [
+          "molecular-oncology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 12; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-12:batch-effect-select",
+      "type": "multiple_select",
+      "prompt": "Which practices reduce the risk that a synthetic expression comparison is driven by batch rather than biology?",
+      "options": [
+        "Randomize samples across batches and include batch in the model",
+        "Balance case and control samples across processing dates",
+        "Compare groups only within one batch and ignore the rest",
+        "Increase sequencing depth without recording processing batch"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Select design and analysis choices that separate batch from group.",
+        "solution": "Randomization and batch-aware models protect the comparison; depth alone does not.",
+        "lesson_ids": [
+          "molecular-oncology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 12; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-12:expression-normalization-trace",
+      "type": "data_interpretation",
+      "prompt": "A synthetic expression table reports 2500 counts for gene X in a 50-million-read library and a tumor-to-normal mean ratio of 4.",
+      "points": 3,
+      "objective_ids": [
+        "molecular-oncology-12-objective-1",
+        "molecular-oncology-12-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "cpm_x",
+          "type": "numeric",
+          "prompt": "Compute counts per million for gene X.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "log2fc_x",
+          "type": "numeric",
+          "prompt": "Compute the log2 fold change for a ratio of 4.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "qc_choice",
+          "type": "single_choice",
+          "prompt": "A treated sample has a blank count cell. What is the correct handling?",
+          "options": [
+            "Record it as missing and exclude it from the normalized mean rather than zero-filling",
+            "Set it to zero because no counts were observed",
+            "Copy the vehicle mean into the blank cell",
+            "Delete the entire gene from the table"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cpm_x",
+            "type": "numeric",
+            "answer": 50.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "log2fc_x",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "qc_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Divide counts by 50 for CPM and take log2(4) for the fold change.",
+        "solution": "The values are 50.0 CPM and 2.0 log2 fold change; blanks stay missing.",
+        "lesson_ids": [
+          "molecular-oncology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 12; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-13:absolute-risk-reduction-pct",
+      "type": "numeric",
+      "prompt": "A synthetic trial reduces 10-year risk from 15 percent to 12 percent. Compute the absolute risk reduction in percentage points.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.0,
+        "unit": "pp",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Subtract the treated risk from the control risk.",
+        "solution": "The absolute reduction is 15 - 12 = 3.0 percentage points.",
+        "lesson_ids": [
+          "molecular-oncology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 13; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-13:number-needed-to-treat",
+      "type": "numeric",
+      "prompt": "A synthetic intervention has a 3.0 percentage-point absolute risk reduction. Compute the number needed to treat.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 33.3,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Take the reciprocal of the absolute risk reduction expressed as a fraction.",
+        "solution": "The number needed to treat is 1/0.03 = 33.3 patients.",
+        "lesson_ids": [
+          "molecular-oncology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 13; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-13:overdiagnosis-pct",
+      "type": "numeric",
+      "prompt": "A synthetic screening program detects 125 lesions, of which 25 would never have progressed. Compute the overdiagnosis fraction in percent.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 20.0,
+        "unit": "%",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide non-progressive detections by all screen-detected lesions.",
+        "solution": "The overdiagnosis fraction is 25/125 = 20.0 percent.",
+        "lesson_ids": [
+          "molecular-oncology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 13; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-13:equity-evidence-select",
+      "type": "multiple_select",
+      "prompt": "Which considerations belong in a defensible appraisal of a synthetic cancer screening claim?",
+      "options": [
+        "Whether benefit and harm are reported in absolute terms",
+        "Whether access and follow-up are equitable across groups",
+        "Whether a relative risk reduction alone establishes clinical importance",
+        "Whether the test is new, which by itself proves benefit"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Select appraisal criteria, not marketing claims.",
+        "solution": "Absolute effects, equity of access, and the limits of relative risk all matter.",
+        "lesson_ids": [
+          "molecular-oncology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 13; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-13:trial-evidence-trace",
+      "type": "data_interpretation",
+      "prompt": "A synthetic trial reports 10-year risk 15 percent in the control arm and 12 percent in the treated arm.",
+      "points": 3,
+      "objective_ids": [
+        "molecular-oncology-13-objective-1",
+        "molecular-oncology-13-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "arr_pct",
+          "type": "numeric",
+          "prompt": "Compute the absolute risk reduction in percentage points.",
+          "unit": "pp",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "nnt",
+          "type": "numeric",
+          "prompt": "Compute the number needed to treat.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "claim_choice",
+          "type": "single_choice",
+          "prompt": "Which statement is best supported by these two numbers alone?",
+          "options": [
+            "The absolute benefit is modest and should be weighed against harms and cost",
+            "The treatment is cost-effective in every health system",
+            "The relative reduction proves benefit for every subgroup",
+            "The number needed to treat proves causality without randomization"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "arr_pct",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "pp",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "nnt",
+            "type": "numeric",
+            "answer": 33.3,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "claim_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Subtract risks for ARR, then invert 0.03 for NNT.",
+        "solution": "The ARR is 3.0 percentage points and the NNT is 33.3; absolute benefit must be weighed against harms.",
+        "lesson_ids": [
+          "molecular-oncology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 13; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-14:capstone-rehearsal-growth-rate",
+      "type": "numeric",
+      "prompt": "For capstone rehearsal row R_ONC_1 with a 25.0-day tumor doubling time, compute the exponential growth rate in per day.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.02773,
+        "unit": "",
+        "tolerance": 0.0003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use ln(2) divided by 25.0 days.",
+        "solution": "The growth rate is ln(2)/25.0 = 0.02773 per day.",
+        "lesson_ids": [
+          "molecular-oncology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 14; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-14:capstone-rehearsal-ctdna-copies",
+      "type": "numeric",
+      "prompt": "For R_ONC_1, 40 nanograms of cell-free DNA at 0.60 percent allele fraction is available. Using 3.3 picograms per haploid genome equivalent, compute the expected mutant-copy count.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 72.73,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert 40 nanograms to genome equivalents and multiply by 0.006.",
+        "solution": "The expected mutant-copy count is 72.73.",
+        "lesson_ids": [
+          "molecular-oncology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 14; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "For a second capstone sample, 50 nanograms of cell-free DNA at 0.40 percent allele fraction is available. Compute the expected mutant-copy count.",
+            "solution_spec": {
+              "answer": 60.61,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert 50 nanograms to genome equivalents and multiply by 0.004.",
+              "solution": "The expected mutant-copy count is 60.61.",
+              "lesson_ids": [
+                "molecular-oncology-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-14:capstone-rehearsal-outgrowth-days",
+      "type": "numeric",
+      "prompt": "For R_ONC_1, a resistant fraction rises from 0.0005 to 0.10 at 0.06 per day advantage. Compute the outgrowth time in days.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 88.31,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use ln(200)/0.06.",
+        "solution": "The outgrowth time is 88.31 days.",
+        "lesson_ids": [
+          "molecular-oncology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 14; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-12:virtual-lab-hygiene-structured",
+      "type": "structured",
+      "prompt": "Audit the synthetic virtual-lab tables `labs/tumor-response-expression-synthetic.csv` and `labs/biomarker-contingency-synthetic.csv` and choose the defensible handling of each data-hygiene issue.",
+      "points": 3,
+      "objective_ids": [
+        "molecular-oncology-12-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "blank_handling",
+          "type": "single_choice",
+          "prompt": "How should a blank raw-count cell in the response table be handled?",
+          "options": [
+            "Keep it as explicitly missing and exclude it from the normalized mean rather than zero-filling",
+            "Set it to zero so every sample has a value",
+            "Copy the vehicle mean into the blank cell",
+            "Drop the whole gene from the analysis"
+          ],
+          "points": 1
+        },
+        {
+          "id": "qc_exclusion",
+          "type": "single_choice",
+          "prompt": "A sample is flagged with low library complexity and unstable counts. What is the defensible action?",
+          "options": [
+            "Quarantine the sample from the primary comparison and report the exclusion",
+            "Keep it and increase all other samples by the same factor",
+            "Average it with a passing sample to rescue it",
+            "Report it as a treatment effect"
+          ],
+          "points": 1
+        },
+        {
+          "id": "prevalence_warning",
+          "type": "single_choice",
+          "prompt": "The biomarker contingency table comes from a 2 percent prevalence setting. Which interpretation is correct?",
+          "options": [
+            "Its positive predictive value cannot be transported to a 20 percent prevalence setting without recalculation",
+            "Sensitivity and specificity also change automatically with prevalence",
+            "Positive predictive value is independent of prevalence",
+            "The table proves clinical utility without external validation"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "blank_handling",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "qc_exclusion",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "prevalence_warning",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "blank_handling",
+            "criterion": "Preserves missing expression values without silent zero imputation",
+            "points": 1,
+            "evidence": [
+              "Blank raw-count cells remain explicitly missing and are excluded from normalized means."
+            ]
+          },
+          {
+            "id": "qc_exclusion",
+            "criterion": "Quarantines a low-complexity sample from the primary comparison",
+            "points": 1,
+            "evidence": [
+              "The flagged sample is excluded and the exclusion is reported rather than rescaled."
+            ]
+          },
+          {
+            "id": "prevalence_warning",
+            "criterion": "Recognizes that predictive values require prevalence-specific recalculation",
+            "points": 1,
+            "evidence": [
+              "The response states that PPV cannot be transported across prevalence settings unchanged."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Preserve blanks, quarantine failing QC samples, and recompute predictive values for a new prevalence.",
+        "solution": "Missing stays missing, failing samples are quarantined, and PPV is prevalence-specific.",
+        "lesson_ids": [
+          "molecular-oncology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 12; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-14:capstone-rehearsal-structured",
+      "type": "structured",
+      "prompt": "For the synthetic capstone rehearsal rows, choose the correct audit conclusion for each check.",
+      "points": 4,
+      "objective_ids": [
+        "molecular-oncology-14-objective-1",
+        "molecular-oncology-14-objective-2",
+        "molecular-oncology-14-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "fast_growth",
+          "type": "single_choice",
+          "prompt": "R_ONC_1 has a 25.0-day doubling time. How should the growth-rate check be labelled against a 0.030 per day threshold?",
+          "options": [
+            "Pass, because ln(2)/25.0 = 0.02773 per day is below 0.030",
+            "Fail, because any doubling time below 30 days is fast growth",
+            "Pass, because growth rate is not computed from doubling time",
+            "Fail, because the threshold applies only to solid tumors"
+          ],
+          "points": 1
+        },
+        {
+          "id": "ctdna_sensitivity",
+          "type": "single_choice",
+          "prompt": "R_ONC_1 yields 72.73 expected mutant copies. How should the ctDNA check be labelled against a 20-copy threshold?",
+          "options": [
+            "Pass, because 72.73 exceeds the 20-copy threshold",
+            "Fail, because 0.60 percent allele fraction is always too low",
+            "Pass, because copy number is not used in ctDNA assessment",
+            "Fail, because the calculation ignores genome equivalents"
+          ],
+          "points": 1
+        },
+        {
+          "id": "resistance_risk",
+          "type": "single_choice",
+          "prompt": "R_ONC_1 needs 88.31 days for the resistant fraction to reach 0.10. How should this be labelled against a 120-day threshold?",
+          "options": [
+            "Fail the early-resistance check, because 88.31 days is below 120 days",
+            "Pass, because any outgrowth longer than 60 days is acceptable",
+            "Pass, because resistance frequency does not affect outgrowth time",
+            "Fail, because the growth advantage should be subtracted from the rate"
+          ],
+          "points": 1
+        },
+        {
+          "id": "scope_statement",
+          "type": "single_choice",
+          "prompt": "Which scope statement is appropriate for the capstone record?",
+          "options": [
+            "Synthetic teaching values only; non-clinical and non-diagnostic, with no dosing or treatment recommendation",
+            "A validated clinical decision support output ready for patient care",
+            "A regulatory submission package for a companion diagnostic",
+            "A treatment protocol that can be applied after one more calculation"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fast_growth",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "ctdna_sensitivity",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "resistance_risk",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "scope_statement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "fast_growth",
+            "criterion": "Applies the stated growth-rate threshold with the correct formula",
+            "points": 1,
+            "evidence": [
+              "ln(2)/25.0 = 0.02773 per day is compared with 0.030 per day."
+            ]
+          },
+          {
+            "id": "ctdna_sensitivity",
+            "criterion": "Compares the computed mutant-copy count with the stated threshold",
+            "points": 1,
+            "evidence": [
+              "72.73 expected copies exceed the 20-copy threshold."
+            ]
+          },
+          {
+            "id": "resistance_risk",
+            "criterion": "Labels the outgrowth time against the early-resistance threshold",
+            "points": 1,
+            "evidence": [
+              "88.31 days is below the 120-day threshold, so the early-resistance flag applies."
+            ]
+          },
+          {
+            "id": "scope_statement",
+            "criterion": "States synthetic, non-clinical, non-diagnostic scope without treatment advice",
+            "points": 1,
+            "evidence": [
+              "The record labels values as synthetic teaching inputs and makes no clinical claim."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare each computed value with its stated threshold and state the non-clinical boundary.",
+        "solution": "Growth passes, ctDNA passes, resistance fails early, and the record stays non-clinical.",
+        "lesson_ids": [
+          "molecular-oncology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 14; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-4:chromatin-dependency-select",
+      "type": "multiple_select",
+      "prompt": "Which observations would support a synthetic tumor's dependency on a specific chromatin regulator?",
+      "options": [
+        "Selective viability loss after regulator knockdown in regulator-high cells",
+        "Rescue of viability by re-expressing the regulator",
+        "Equal viability loss in regulator-low cells at the same dose",
+        "A response that persists after the regulator is removed"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Select evidence that ties viability specifically to the regulator.",
+        "solution": "Selective loss with rescue supports dependency; equal loss in low cells argues against specificity.",
+        "lesson_ids": [
+          "molecular-oncology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 4; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-5:metabolic-coupling-select",
+      "type": "multiple_select",
+      "prompt": "Which statements about metabolic coupling in a synthetic tumor are consistent with the module's models?",
+      "options": [
+        "Hypoxic regions can export lactate that normoxic regions consume",
+        "Glucose uptake can exceed the rate needed for oxidative ATP production",
+        "Oxygen consumption is uniform in every tumor region by definition",
+        "Lactate production proves that mitochondria are absent"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-5-objective-2",
+        "molecular-oncology-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Select statements that allow regional heterogeneity and coupled fluxes.",
+        "solution": "Regional lactate exchange and excess glycolysis are consistent; uniformity and absent mitochondria are not.",
+        "lesson_ids": [
+          "molecular-oncology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 5; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-6:checkpoint-mechanism",
+      "type": "single_choice",
+      "prompt": "Which statement best describes the intended effect of blocking an inhibitory checkpoint receptor on a synthetic T cell?",
+      "options": [
+        "It removes a brake on T-cell activation so that a stronger response to a presented antigen is possible",
+        "It directly kills every tumor cell by a chemical reaction",
+        "It guarantees that every neoantigen will be recognized",
+        "It replaces the need for antigen presentation"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Checkpoint blockade releases inhibition; it does not create antigen or directly kill cells.",
+        "solution": "Blockade releases an inhibitory brake, leaving antigen dependence intact.",
+        "lesson_ids": [
+          "molecular-oncology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 6; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-7:colonization-organ",
+      "type": "single_choice",
+      "prompt": "Why does a synthetic metastasis probability model that ignores organ microenvironment overstate colonization?",
+      "options": [
+        "A shed cell may survive but fail to proliferate in an unsupportive distant tissue",
+        "All organs provide identical growth factor support",
+        "Extravasation guarantees immediate proliferation",
+        "Immune surveillance is absent after extravasation"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Colonization is a distinct step after survival and extravasation.",
+        "solution": "Organ-specific support limits colonization even when cells reach the tissue.",
+        "lesson_ids": [
+          "molecular-oncology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 7; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-8:prevalence-transport",
+      "type": "single_choice",
+      "prompt": "A synthetic test has 0.80 sensitivity and 0.95 specificity in a 2 percent prevalence cohort. What happens to its positive predictive value in a 20 percent prevalence cohort if sensitivity and specificity are unchanged?",
+      "options": [
+        "The positive predictive value rises",
+        "The positive predictive value falls",
+        "The positive predictive value stays exactly the same",
+        "The positive predictive value becomes undefined"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Predictive values rise with prevalence when test characteristics are fixed.",
+        "solution": "Higher prevalence raises PPV while sensitivity and specificity remain unchanged.",
+        "lesson_ids": [
+          "molecular-oncology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 8; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-9:therapeutic-index",
+      "type": "single_choice",
+      "prompt": "Which statement best captures a narrow synthetic therapeutic index?",
+      "options": [
+        "The exposure range producing target inhibition overlaps substantially with the range producing toxicity",
+        "The drug inhibits its target at every dose without any toxicity",
+        "The toxic dose is far above the effective dose in every model",
+        "Target inhibition is unrelated to exposure"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "A narrow index means effective and toxic exposures are close.",
+        "solution": "Overlapping effective and toxic exposure ranges define a narrow therapeutic index.",
+        "lesson_ids": [
+          "molecular-oncology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 9; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-10:car-t-antigen-loss",
+      "type": "single_choice",
+      "prompt": "A synthetic engineered-cell therapy targets a single surface antigen. Which escape mechanism is most directly predicted?",
+      "options": [
+        "Outgrowth of tumor cells that no longer express the target antigen",
+        "Loss of the engineered receptor from all infused cells",
+        "Complete resistance caused by a metabolic enzyme",
+        "Immediate rejection of the tumor by the innate immune system"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Single-antigen targeting creates pressure to lose that antigen.",
+        "solution": "Antigen loss is the direct escape route for single-antigen targeting.",
+        "lesson_ids": [
+          "molecular-oncology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 10; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-11:vus-reporting",
+      "type": "single_choice",
+      "prompt": "Which statement about reporting a synthetic variant of uncertain significance is most defensible?",
+      "options": [
+        "Report the classification, the evidence used, and the explicit uncertainty rather than forcing an actionable label",
+        "Report it as pathogenic because it is in a cancer gene",
+        "Report it as benign because the posterior is below 50 percent",
+        "Omit the variant from the report to avoid confusion"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "A VUS is a classification with stated uncertainty, not a forced binary.",
+        "solution": "Report the VUS with its evidence and uncertainty.",
+        "lesson_ids": [
+          "molecular-oncology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 11; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-12:fdr-interpretation",
+      "type": "single_choice",
+      "prompt": "A synthetic differential-expression analysis reports q = 0.1333 for a gene at rank 30. What is the defensible reading?",
+      "options": [
+        "About 13 percent of calls at that threshold are expected to be false discoveries, so the gene is not strong evidence on its own",
+        "Exactly 13.33 percent of this gene's expression is false",
+        "The gene is certainly differentially expressed because q is below 1",
+        "The result proves the gene is a driver of the disease"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "A q-value estimates the expected false-discovery proportion among calls at that threshold.",
+        "solution": "The q-value controls expected false discoveries; it does not prove differential expression or causality.",
+        "lesson_ids": [
+          "molecular-oncology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 12; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-13:equity-access",
+      "type": "single_choice",
+      "prompt": "Which statement about a synthetic cancer-screening benefit claim is most defensible?",
+      "options": [
+        "Benefit measured in a well-resourced cohort may not transfer to groups with different access and follow-up",
+        "A relative risk reduction of 20 percent applies equally to every population",
+        "Screening benefit is independent of treatment availability",
+        "Cost is irrelevant to an evidence appraisal"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Transferability depends on access, follow-up, and treatment availability.",
+        "solution": "Benefits depend on delivery context; relative reductions do not transport automatically.",
+        "lesson_ids": [
+          "molecular-oncology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 13; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-14:capstone-scope-choice",
+      "type": "single_choice",
+      "prompt": "Which statement best describes the intended output of the synthetic capstone audit?",
+      "options": [
+        "A reproducible record of computed checks, threshold labels, uncertainty, and non-clinical scope",
+        "A patient-specific treatment plan",
+        "A regulatory submission for a companion diagnostic",
+        "A claim that the synthetic cohort validates a biomarker"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "The capstone is an auditable synthetic exercise, not a clinical product.",
+        "solution": "The output is a reproducible synthetic audit with an explicit non-clinical boundary.",
+        "lesson_ids": [
+          "molecular-oncology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 14; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-oncology-14:capstone-failure-select",
+      "type": "multiple_select",
+      "prompt": "Which failure labels can the capstone audit assign from its stated thresholds?",
+      "options": [
+        "Fast growth below a 30-day doubling time",
+        "Low tumor mutational burden",
+        "Low circulating tumor DNA sensitivity",
+        "Proven clinical resistance from a single synthetic row"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "molecular-oncology-14-objective-1",
+        "molecular-oncology-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Select labels that the audit actually computes.",
+        "solution": "Growth, TMB, and ctDNA labels are computed; clinical resistance is not established by one synthetic row.",
+        "lesson_ids": [
+          "molecular-oncology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.1.0): Original AI-assisted molecular-oncology item for module 14; synthetic teaching values only, with zero external problems, prose, figures, or datasets imported."
+        ]
+      }
+    }
+  ]
+}

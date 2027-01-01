@@ -28,7 +28,11 @@ export const benchCatalog: BenchProtocolMeta[] = [
     id: "micropipette-gravimetric-verification",
     title: "Gravimetric verification of a 1000 µL micropipette",
     category: "wet-lab-biosafety",
-    courseIds: ["lab-measurement", "analytical-chemistry"],
+    courseIds: [
+      "lab-measurement",
+      "analytical-chemistry",
+      "lab-quality-systems",
+    ],
   },
   {
     id: "decimal-dilution-aerobic-plate-count",
@@ -146,6 +150,8 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "circuits-2",
       "instrumentation-and-sensors",
       "embedded-systems",
+
+      "pcb-design-fabrication",
     ],
   },
   {
@@ -237,6 +243,8 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "materials-science",
       "structural-design-site-systems",
       "precision-manufacturing-open-hardware-fabrication",
+
+      "metallurgy-materials-processing",
     ],
   },
   {
@@ -295,6 +303,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "analytical-chemistry",
       "biochemistry",
       "protein-engineering-structural-bioinformatics",
+      "systems-pharmacology-pkpd-drug-metabolism",
     ],
   },
   {
@@ -336,6 +345,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "cell-biology",
       "physiology",
       "protein-engineering-structural-bioinformatics",
+      "systems-pharmacology-pkpd-drug-metabolism",
     ],
   },
   {
@@ -538,6 +548,8 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "epigenetics-multiomics-aging-biomarkers",
       "cryobiology-biopreservation-low-temperature-biophysics",
       "plasma-physics-fusion-vacuum-cryogenic-systems",
+
+      "molecular-oncology",
     ],
   },
   {
@@ -591,6 +603,81 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "analog-electronics",
       "physics-em",
       "circuits-2",
+    ],
+  },
+  {
+    id: "flow-cytometry-facs-compensation-and-gating-triage",
+    title:
+      "Flow cytometry & FACS compensation, doublet gating & fluidics triage",
+    category: "wet-lab-biosafety",
+    courseIds: [
+      "flow-cytometry-single-cell-spatial-omics",
+      "cell-biology",
+      "immunology",
+      "optics-photonics-microscopy",
+    ],
+  },
+  {
+    id: "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage",
+    title:
+      "Hydrogel DLP bioprinter cure-depth, working curve & nozzle shear triage",
+    category: "automation-electronics-biofab",
+    courseIds: [
+      "polymer-science-hydrogels-biofabrication-3d-printing",
+      "biomaterials",
+      "materials-engineering-fabrication",
+      "bioreactors",
+    ],
+  },
+  {
+    id: "rtos-can-bus-watchdog-and-jitter-triage",
+    title: "RTOS scheduling jitter, CAN bus termination & watchdog triage",
+    category: "automation-electronics-biofab",
+    courseIds: [
+      "operating-systems-realtime-distributed-lab-computing",
+      "embedded-systems",
+      "computer-architecture-embedded-systems",
+      "autonomous-labs-automation",
+    ],
+  },
+  {
+    id: "recombinant-protein-purification-and-sds-page-purity-triage",
+    title:
+      "Recombinant protein purification, SEC polishing & SDS-PAGE purity triage",
+    category: "core-science",
+    courseIds: [
+      "protein-engineering-structural-bioinformatics",
+      "biochemistry",
+      "mass-spectrometry-proteomics-bioanalytical-instrumentation",
+
+      "molecular-lab-practice",
+    ],
+  },
+  {
+    id: "crispr-rnp-electroporation-editing-efficiency-triage",
+    title: "CRISPR RNP electroporation, editing efficiency & viability triage",
+    category: "cell-culture",
+    courseIds: [
+      "gene-therapy",
+      "molecular-biology",
+      "synthetic-biology-genetic-circuits",
+      "genetics",
+
+      "molecular-lab-practice",
+    ],
+  },
+  {
+    id: "car-t-cell-therapy-manufacturing-release-triage",
+    title:
+      "CAR-T cell-therapy manufacturing, expansion & release-awareness triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "biotherapeutic-manufacturing",
+      "immunology",
+      "regenerative-medicine",
+      "bioreactors",
+
+      "molecular-oncology",
     ],
   },
 ];

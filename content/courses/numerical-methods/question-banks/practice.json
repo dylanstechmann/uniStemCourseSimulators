@@ -4475,6 +4475,118 @@
       }
     },
     {
+      "id": "numerical-methods-13:convergence-stability-conditioning-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion audit of synthetic solver records NM01-NM06 in labs/solver-convergence-traces.csv: empirical order degradation, an unrecorded stiff amplification channel, and CG-bound scaling across sweeps.",
+      "response_fields": [
+        {
+          "id": "nm04_order_and_stability",
+          "type": "single_choice",
+          "prompt": "NM04 logs error_coarse = 1.60x10^-4, error_fine = 4.44x10^-5 and theoretical_order = 4.0 at stiff_lambda_dt = 24.0. Which statement is correct?",
+          "options": [
+            "p_emp = 3.604 matches the theoretical 4.0 within rounding, and |R_BE| = 24.0 shows growing amplification",
+            "p_emp = ln(1.60x10^-4 / 4.44x10^-5) / ln(2) = 1.849 shows degraded order against the theoretical 4.0, while Backward Euler still damps with |R_BE| = 1/25 = 0.0400, so order and stability must be reported separately",
+            "p_emp = 1.849 proves the stiff solver is unstable because the amplification ratio equals the observed order",
+            "Order degradation and stiff stability describe the same property, so NM04 must be rejected outright"
+          ],
+          "points": 1
+        },
+        {
+          "id": "nm05_blank_amplification",
+          "type": "single_choice",
+          "prompt": "NM05 leaves measured_be_amp blank with evidence_status = stiff-channel-unrecorded at stiff_lambda_dt = 49.0. Which handling is correct?",
+          "options": [
+            "Keep the measurement unrecorded while noting the model value |R_BE| = 1/(1 + 49.0) = 0.0200; writing 0 would assert infinite damping and presenting 0.0200 as measured would fabricate data",
+            "Fill 0.0000 because Backward Euler is unconditionally stable",
+            "Fill 0.0200 and mark the record complete",
+            "Delete NM05 so the stiff-sweep family has no missing cells"
+          ],
+          "points": 1
+        },
+        {
+          "id": "nm03_nm06_bound_and_provenance",
+          "type": "single_choice",
+          "prompt": "NM03 has kappa = 400 with a CG bound ratio of 3.651x10^-2, and NM06 halves the grid to 0.010 while logging measured_be_amp = 0.0100. Which statement is correct?",
+          "options": [
+            "The bound 0.0365 exceeds 1, so the CG solver diverged, and NM06's 0.0100 amplification means the integration is unstable",
+            "CG iterations scale linearly with kappa, so NM03's 40 iterations should be 400",
+            "NM06's |R_BE| = 0.0100 equals its grid step, proving the amplification ratio is a grid artifact",
+            "The bound 2((sqrt(400) - 1)/(sqrt(400) + 1))^40 = 0.0365 confirms root-kappa iteration scaling, NM06's p_emp = 4.000 and |R_BE| = 0.0100 are consistent, and the grid-sweep and stiff-sweep rows are correlated sweeps rather than independent runs"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "numerical-methods-13-objective-1",
+        "numerical-methods-13-objective-2",
+        "numerical-methods-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "nm04_order_and_stability",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "nm05_blank_amplification",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "nm03_nm06_bound_and_provenance",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "nm04_order_and_stability",
+            "criterion": "Computes the empirical order and separates it from the stiff amplification factor.",
+            "points": 1,
+            "evidence": [
+              "p_emp = ln(3.6036) / ln(2) = 1.849 against a theoretical 4.0",
+              "|R_BE| = 1/(1 + 24.0) = 0.0400 remains damping"
+            ]
+          },
+          {
+            "id": "nm05_blank_amplification",
+            "criterion": "Preserves the blank amplification channel while separating model and measurement.",
+            "points": 1,
+            "evidence": [
+              "|R_BE| = 1/(1 + 49.0) = 0.0200 is a model value only",
+              "Zero would imply infinite damping, which no channel measured"
+            ]
+          },
+          {
+            "id": "nm03_nm06_bound_and_provenance",
+            "criterion": "Verifies the Chebyshev CG bound, the refined-grid order, and the correlated-sweep provenance.",
+            "points": 1,
+            "evidence": [
+              "2((20 - 1)/(20 + 1))^40 = 0.0365 at kappa = 400",
+              "NM06 grid halving keeps p_emp = 4.000 with |R_BE| = 0.0100"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use p_emp = ln(e_coarse/e_fine)/ln(2), form the Chebyshev factor from root kappa, and evaluate the Backward Euler amplification 1/(1 + lambda dt).",
+        "solution": "NM04's empirical order is ln(3.6036)/ln(2) = 1.849 against a theoretical 4.0, while |R_BE| = 1/25 = 0.0400 still damps, so order and stability are separate findings. NM05 keeps its amplification unrecorded, with |R_BE| = 1/50 = 0.0200 as a model value only. The CG bound 2((20 - 1)/(20 + 1))^40 = 0.0365 confirms root-kappa scaling, NM06 halves the grid to keep p_emp = 4.000 and |R_BE| = 0.0100, and both families are correlated synthetic sweeps.",
+        "lesson_ids": [
+          "numerical-methods-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Wave 22D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, rigs, models, and entities are synthetic teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "numerical-methods-14:aliasing-freq",
       "type": "numeric",
       "prompt": "A real cosine wave of frequency f = 215.0 Hz is sampled uniformly at f_s = 120.0 Hz. Compute the apparent aliased frequency f_alias in Hz folded into [0, f_s/2]. Enter the value and unit.",
@@ -6152,6 +6264,1322 @@
           "2026-12-24 (0.3.0): Original synthetic numerical methods interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "numerical-methods-17:csc-storage-slots",
+      "type": "numeric",
+      "prompt": "A 6×6 sparse matrix has 14 stored nonzeros. In standard three-array CSC storage (values, row_ind, col_ptr), how many total array entries are stored across all three arrays? Enter the integer value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-17-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 35,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use 2·nnz + (n + 1) for values, row indices, and column pointers.",
+        "solution": "values and row_ind each hold 14 entries and col_ptr holds 6 + 1 = 7, giving 14 + 14 + 7 = 35 slots.",
+        "lesson_ids": [
+          "numerical-methods-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "csc-02",
+            "prompt": "An 8×8 sparse matrix has 21 stored nonzeros. In standard three-array CSC storage, how many total array entries are stored across values, row_ind, and col_ptr? Enter the integer value only.",
+            "solution_spec": {
+              "answer": 51,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use 2·nnz + (n + 1) with nnz = 21 and n = 8.",
+              "solution": "21 + 21 + 9 = 51 stored array entries.",
+              "lesson_ids": [
+                "numerical-methods-17"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-17:grid-natural-fill",
+      "type": "numeric",
+      "prompt": "A 3×3 five-point grid graph has 9 vertices and 12 undirected edges. Vertices are eliminated in natural row-major order 1,2,...,9; eliminating a vertex connects all of its remaining neighbors into a clique. How many fill edges are created in total? Enter the integer value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 8,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Run vertex elimination in order, adding a fill edge whenever two active neighbors are not yet adjacent.",
+        "solution": "Natural elimination on the 3×3 grid creates 8 fill edges; the elimination degrees are (2,3,3,3,3,3,2,1,0), and summing pairwise additions gives F = 8.",
+        "lesson_ids": [
+          "numerical-methods-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "fill-02",
+            "prompt": "A 2×4 five-point grid graph has 8 vertices and 10 undirected edges. Eliminating vertices in natural row-major order 1,2,...,8 and completing neighbor cliques, how many fill edges are created in total? Enter the integer value only.",
+            "solution_spec": {
+              "answer": 9,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Track each eliminated vertex's active neighbors and count missing neighbor-pair edges.",
+              "solution": "Natural elimination on the 2×4 grid creates 9 fill edges before the last vertex is eliminated.",
+              "lesson_ids": [
+                "numerical-methods-17"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-17:nnz-cholesky-factor",
+      "type": "numeric",
+      "prompt": "A 3×3 five-point grid matrix (n = 9, 12 undirected graph edges) is ordered row by row and eliminated naturally, creating 8 fill edges. How many nonzeros are stored in the lower-triangular Cholesky factor L including the diagonal? Enter the integer value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 29,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "For a symmetric pattern, nnz(L) = n + |E| + fill edges.",
+        "solution": "nnz(L) = 9 + 12 + 8 = 29 lower-factor entries including the diagonal.",
+        "lesson_ids": [
+          "numerical-methods-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "nnz-02",
+            "prompt": "A 2×4 five-point grid matrix (n = 8, 10 undirected graph edges) is numbered row by row and eliminated naturally, creating 9 fill edges. How many nonzeros are stored in the lower-triangular Cholesky factor L including the diagonal? Enter the integer value only.",
+            "solution_spec": {
+              "answer": 27,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Add n, the number of undirected edges, and the fill edges.",
+              "solution": "nnz(L) = 8 + 10 + 9 = 27.",
+              "lesson_ids": [
+                "numerical-methods-17"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-17:grid-bandwidth",
+      "type": "numeric",
+      "prompt": "Consider an m×m five-point grid matrix ordered row by row, with m = 12. What is the bandwidth of the matrix, defined as max |i - j| over all nonzero entries A_ij? Enter the integer value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-17-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 12,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Horizontal neighbors differ by 1 and vertical neighbors differ by m.",
+        "solution": "Vertical neighbors are m indices apart, so the bandwidth of the row-major m×m grid is m = 12.",
+        "lesson_ids": [
+          "numerical-methods-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "bw-02",
+            "prompt": "Consider an m×m five-point grid matrix ordered row by row, with m = 20. What is its bandwidth max |i - j| over all nonzero entries A_ij? Enter the integer value only.",
+            "solution_spec": {
+              "answer": 20,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "The vertical neighbor offset equals the row length m.",
+              "solution": "The maximum index offset between vertical neighbors is m = 20.",
+              "lesson_ids": [
+                "numerical-methods-17"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-17:ordering-fill-table",
+      "type": "data_interpretation",
+      "prompt": "Reconcile the synthetic fill-edge table for three five-point grid graphs: 2×5 ladder (n=10, 13 edges): natural 16, RCM 4, AMD-style 4, ND-style 8; 3×3 grid (n=9, 12 edges): natural 8, RCM 7, AMD-style 5, ND-style 5; 4×4 grid (n=16, 24 edges): natural 27, RCM 22, AMD-style 18, ND-style 18. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "numerical-methods-17-objective-2",
+        "numerical-methods-17-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "nnz_l_4x4_amd",
+          "type": "numeric",
+          "prompt": "Cholesky lower-factor nonzeros nnz(L) including the diagonal for the 4×4 grid under AMD-style ordering (use nnz(L) = n + edges + fill).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fill_ratio_4x4",
+          "type": "numeric",
+          "prompt": "Ratio of natural-ordering fill edges to AMD-style fill edges for the 4×4 grid.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rcm_fill_avoided_ladder",
+          "type": "numeric",
+          "prompt": "Number of fill edges avoided by RCM relative to natural ordering on the 2×5 ladder.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ordering_diag",
+          "type": "single_choice",
+          "prompt": "Which interpretation of the synthetic ordering table is accurate?",
+          "options": [
+            "Fill-reducing orderings lower fill on all three grids, but on the narrow 2×5 ladder RCM and AMD reach 4 fill edges while separator-last ND gives 8, so performance depends on graph topology rather than a universal winner.",
+            "Nested dissection is guaranteed to minimize fill on every graph because separators remove all connections.",
+            "Natural ordering produces the fewest fill edges on the 4×4 grid.",
+            "The fill-edge count equals nnz(L) directly without adding diagonal or existing lower-triangle edges."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "nnz_l_4x4_amd",
+            "type": "numeric",
+            "answer": 58,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fill_ratio_4x4",
+            "type": "numeric",
+            "answer": 1.5,
+            "unit": "",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rcm_fill_avoided_ladder",
+            "type": "numeric",
+            "answer": 12,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ordering_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "nnz_l_4x4_amd",
+            "criterion": "Computes factor nonzeros by adding diagonal and existing lower edges to fill.",
+            "points": 1,
+            "evidence": [
+              "nnz(L) = 16 + 24 + 18 = 58."
+            ]
+          },
+          {
+            "id": "fill_ratio_4x4",
+            "criterion": "Computes the natural-to-AMD fill ratio on the 4×4 grid.",
+            "points": 1,
+            "evidence": [
+              "27 / 18 = 1.5."
+            ]
+          },
+          {
+            "id": "rcm_fill_avoided_ladder",
+            "criterion": "Computes the fill reduction from natural to RCM on the ladder.",
+            "points": 1,
+            "evidence": [
+              "16 - 4 = 12 fill edges avoided."
+            ]
+          },
+          {
+            "id": "ordering_diag",
+            "criterion": "Interprets small-graph ordering performance without universal-optimality claims.",
+            "points": 1,
+            "evidence": [
+              "RCM and AMD give 4 fill edges on the ladder while ND-style gives 8; topology matters on small synthetic graphs."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use nnz(L) = n + edges + fill, take the 4×4 natural-to-AMD ratio, and subtract ladder RCM fill from natural fill.",
+        "solution": "4×4 AMD: 16+24+18=58; ratio 27/18=1.5; ladder RCM avoidance 16-4=12; ordering performance depends on topology and these are synthetic teaching models.",
+        "lesson_ids": [
+          "numerical-methods-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-17:elimination-graph-clique",
+      "type": "single_choice",
+      "prompt": "In the symmetric pattern graph of Gaussian elimination, what happens when a vertex v with k remaining neighbors is eliminated?",
+      "options": [
+        "The remaining neighbors are connected into a clique and v is removed, so missing neighbor pairs become fill edges.",
+        "All edges incident to v are removed and no new edges are added to the remaining graph.",
+        "Only diagonal self-loops are added and no neighbor pairs become adjacent.",
+        "A clique is built among already eliminated vertices so they can be re-eliminated later."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall that eliminating a vertex makes its remaining neighbors mutually adjacent.",
+        "solution": "Elimination deletes v and completes a clique on its active neighbors; each missing neighbor pair is a fill edge.",
+        "lesson_ids": [
+          "numerical-methods-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-17:ordering-selection",
+      "type": "single_choice",
+      "prompt": "For a large 2D five-point grid discretization where dense LU is prohibitive, which statement best describes sparse ordering selection and its model limits?",
+      "options": [
+        "Row-major natural ordering has bandwidth m and O(n^(3/2)) Cholesky nonzeros for an m×m grid, while nested dissection reduces 2D fill to O(n log n) and AMD greedily approximates minimum degree; these are synthetic graph heuristics, not software-qualification evidence.",
+        "Natural ordering always yields the minimum number of fill edges on every sparse graph.",
+        "Nested dissection guarantees zero fill edges on all two-dimensional grids.",
+        "AMD-style ordering requires storing the dense matrix and cannot operate on a sparsity graph."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-17-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare natural bandwidth fill growth with separator-based and min-degree heuristics, and keep the model boundary.",
+        "solution": "Natural grid ordering has O(n^(3/2)) fill; nested dissection and AMD reduce fill but are heuristics on synthetic graphs.",
+        "lesson_ids": [
+          "numerical-methods-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-17:graph-model-facts",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about the elimination graph, symbolic factorization, and fill-reducing orderings.",
+      "options": [
+        "Fill edges are structural zeros of A that become nonzero in L or U, and symbolic elimination predicts their locations without floating-point arithmetic.",
+        "A symmetric permutation P A P^T changes the elimination order and fill pattern while preserving eigenvalues and mapping the solution through permuted variables.",
+        "For natural ordering, the elimination-tree parent of vertex j is the smallest-index neighbor of j in the filled graph restricted to indices greater than j.",
+        "Greedy minimum-degree (AMD-style) ordering is guaranteed to find the globally minimal fill ordering for every sparse graph."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "numerical-methods-17-objective-2",
+        "numerical-methods-17-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate structural symbolic predictions from numerical arithmetic and remember that greedy ordering is a heuristic.",
+        "solution": "Fill prediction, symmetric-permutation invariance, and the elimination-tree parent rule are correct; greedy minimum degree is not globally optimal in general.",
+        "lesson_ids": [
+          "numerical-methods-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-17:csc-csr-facts",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about compressed sparse storage formats and symmetric pattern storage.",
+      "options": [
+        "In CSC storage, column j occupies positions col_ptr[j] through col_ptr[j+1]-1 and row_ind stores the corresponding row indices.",
+        "For an n×n matrix with nnz nonzeros, standard three-array CSC and CSR each use 2·nnz + n + 1 total array slots.",
+        "Storing a symmetric matrix as a full pattern duplicates each off-diagonal nonzero in both triangles, doubling off-diagonal storage relative to a triangular pattern.",
+        "Adding an explicit zero entry to a CSC column necessarily changes the matrix mathematically and cannot affect symbolic fill."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "numerical-methods-17-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check pointer lengths, index grouping, and the difference between stored zeros and matrix values.",
+        "solution": "CSC column pointers, 2·nnz+n+1 slot arithmetic, and full symmetric duplication are correct; explicit stored zeros need not change the mathematical matrix.",
+        "lesson_ids": [
+          "numerical-methods-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-17:csc-storage-expression",
+      "type": "symbolic",
+      "prompt": "A sparse n×n matrix has nnz stored nonzeros. In standard three-array CSC storage, values and row_ind each have nnz entries and col_ptr has n+1 entries. Enter a symbolic expression for the total number of stored array entries across all three arrays in terms of nnz and n.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-17-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "2 * nnz + n + 1",
+        "variables": [
+          "nnz",
+          "n"
+        ],
+        "assumptions": {
+          "nnz": {
+            "real": true
+          },
+          "n": {
+            "real": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Add nnz for values, nnz for row indices, and n+1 for col_ptr.",
+        "solution": "Total entries = nnz + nnz + (n + 1) = 2 * nnz + n + 1.",
+        "lesson_ids": [
+          "numerical-methods-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-17:sparse-storage-fill-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion audit of synthetic sparse-storage and elimination-fill arithmetic for small five-point grids.",
+      "response_fields": [
+        {
+          "id": "csc_slots_choice",
+          "type": "single_choice",
+          "prompt": "A 5×5 matrix has nnz = 11 stored nonzeros. How many total entries are stored across standard three-array CSC values, row_ind, and col_ptr?",
+          "options": [
+            "28",
+            "22",
+            "27",
+            "17"
+          ],
+          "points": 1
+        },
+        {
+          "id": "grid_nnz_choice",
+          "type": "single_choice",
+          "prompt": "A 3×3 five-point grid (n = 9, 12 undirected edges) eliminated naturally has 8 fill edges; a greedy min-degree ordering has 5 fill edges. Which pair gives nnz(L) including the diagonal?",
+          "options": [
+            "Natural nnz(L) = 9 + 12 + 8 = 29; min-degree nnz(L) = 9 + 12 + 5 = 26.",
+            "Natural nnz(L) = 33; min-degree nnz(L) = 33.",
+            "Natural nnz(L) = 21; min-degree nnz(L) = 21.",
+            "Natural nnz(L) = 8; min-degree nnz(L) = 5."
+          ],
+          "points": 1
+        },
+        {
+          "id": "ordering_limit_choice",
+          "type": "single_choice",
+          "prompt": "Which conclusion correctly interprets the synthetic ordering comparison (for example, 4×4 grid fill 27 natural versus 18 AMD-style) and its model limits?",
+          "options": [
+            "Fill-reducing orderings can cut synthetic fill by a factor such as 27/18 = 1.5, but performance depends on topology and these small counts are teaching models, not production benchmarks or software qualification.",
+            "The 4×4 result proves AMD is globally optimal for every sparse matrix.",
+            "Fill count is independent of vertex ordering because elimination preserves the sparsity pattern.",
+            "Small synthetic fill counts qualify a sparse solver for safety-critical deployment."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "csc_slots_choice",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "grid_nnz_choice",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "ordering_limit_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "csc_slots_choice",
+            "criterion": "Applies three-array CSC slot arithmetic 2·nnz + n + 1.",
+            "points": 1,
+            "evidence": [
+              "2·11 + 5 + 1 = 28 total entries."
+            ]
+          },
+          {
+            "id": "grid_nnz_choice",
+            "criterion": "Computes Cholesky factor nonzeros from n, graph edges, and fill edges.",
+            "points": 1,
+            "evidence": [
+              "Natural nnz(L) = 9 + 12 + 8 = 29; min-degree = 9 + 12 + 5 = 26."
+            ]
+          },
+          {
+            "id": "ordering_limit_choice",
+            "criterion": "Separates synthetic fill comparisons from universal or qualification claims.",
+            "points": 1,
+            "evidence": [
+              "27/18 = 1.5 on the synthetic 4×4 grid; ordering performance is topology-dependent and non-certifying."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use 2·nnz+n+1 for CSC, nnz(L)=n+edges+fill for symmetric patterns, and keep small-graph conclusions bounded.",
+        "solution": "CSC needs 2·11+5+1 = 28 slots; natural nnz(L) = 29 versus 26 for min-degree; ratios like 27/18 = 1.5 are synthetic illustrative comparisons only.",
+        "lesson_ids": [
+          "numerical-methods-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "objective_ids": [
+        "numerical-methods-17-objective-1",
+        "numerical-methods-17-objective-2",
+        "numerical-methods-17-objective-3"
+      ],
+      "points": 3
+    },
+    {
+      "id": "numerical-methods-18:arnoldi-subdiagonal",
+      "type": "numeric",
+      "prompt": "Apply one Arnoldi step to A = [[4, 1, 0], [-1, 3, 1], [0, -1, 2]] with q1 = [1, 0, 0]^T. Compute the subdiagonal entry h21 = ||(I - q1 q1^T) A q1||_2. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-18-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute w = A q1, h11 = q1^T w, and the norm of the orthogonal remainder w - h11 q1.",
+        "solution": "A q1 = [4, -1, 0]^T, h11 = 4, and w - 4 q1 = [0, -1, 0]^T has norm 1, so h21 = 1.",
+        "lesson_ids": [
+          "numerical-methods-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "arnoldi-02",
+            "prompt": "Apply one Arnoldi step to A = [[5, 2, 0], [-2, 4, 1], [0, -1, 3]] with q1 = [1, 0, 0]^T. Compute the subdiagonal entry h21 = ||(I - q1 q1^T) A q1||_2. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 2.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute A q1 = [5, -2, 0]^T, remove its q1 component, and take the Euclidean norm.",
+              "solution": "A q1 - 5 q1 = [0, -2, 0]^T has norm 2, so h21 = 2.",
+              "lesson_ids": [
+                "numerical-methods-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-18:gmres-one-step-residual",
+      "type": "numeric",
+      "prompt": "After one Arnoldi step the GMRES least-squares problem is min ||beta e1 - [h11; h21] y1||_2 with beta = 1, h11 = 4, and h21 = 1. Compute the minimum residual norm. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-18-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.24253562503633297,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "The minimizer is y1 = beta h11 / (h11^2 + h21^2), leaving residual beta h21 / sqrt(h11^2 + h21^2).",
+        "solution": "Residual norm = 1·1/sqrt(4^2 + 1^2) = 1/sqrt(17) ≈ 0.242536.",
+        "lesson_ids": [
+          "numerical-methods-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "gmres-02",
+            "prompt": "After one Arnoldi step the GMRES least-squares problem is min ||beta e1 - [h11; h21] y1||_2 with beta = 1, h11 = 3, and h21 = 4. Compute the minimum residual norm. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.8,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate beta h21 / sqrt(h11^2 + h21^2).",
+              "solution": "Residual norm = 1·4/sqrt(3^2 + 4^2) = 4/5 = 0.8.",
+              "lesson_ids": [
+                "numerical-methods-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-18:gmres-restart-cycles",
+      "type": "numeric",
+      "prompt": "In exact arithmetic, GMRES(20) extends the Krylov subspace by at most 20 dimensions per restart cycle. For n = 150, what is the maximum number of restart cycles needed to reach the full Krylov dimension n? Enter the integer value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-18-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 8,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide n by the restart length and round up.",
+        "solution": "ceil(150 / 20) = ceil(7.5) = 8 cycles; seven cycles reach only 140 dimensions.",
+        "lesson_ids": [
+          "numerical-methods-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "restart-02",
+            "prompt": "In exact arithmetic, GMRES(25) extends the Krylov subspace by at most 25 dimensions per restart cycle. For n = 120, what is the maximum number of restart cycles needed to reach the full Krylov dimension n? Enter the integer value only.",
+            "solution_spec": {
+              "answer": 5,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide n by the restart length and round up.",
+              "solution": "ceil(120 / 25) = ceil(4.8) = 5 cycles.",
+              "lesson_ids": [
+                "numerical-methods-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-18:gmres-restart-contraction",
+      "type": "numeric",
+      "prompt": "A synthetic restarted GMRES(20) run reduces its residual norm by a factor of 0.40 per restart cycle. Compute the residual ratio ||r_80|| / ||r_0|| after 4 cycles. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-18-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.0256,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Raise the per-cycle contraction factor to the number of cycles: 0.40^4.",
+        "solution": "0.40^4 = 0.0256.",
+        "lesson_ids": [
+          "numerical-methods-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "restart-contract-02",
+            "prompt": "A synthetic restarted GMRES(15) run reduces its residual norm by a factor of 0.20 per restart cycle. Compute the residual ratio ||r_45|| / ||r_0|| after 3 cycles. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.008,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Raise 0.20 to the number of cycles, 3.",
+              "solution": "0.20^3 = 0.008.",
+              "lesson_ids": [
+                "numerical-methods-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-18:cg-gmres-comparison-table",
+      "type": "data_interpretation",
+      "prompt": "Reconcile a synthetic CG-versus-GMRES comparison for nonsymmetric A = [[4, 1, 0], [-1, 3, 1], [0, -1, 2]] with r0 = [1, 0, 0]^T: GMRES residual norms are 0.242536 at k=1 and 0.073324 at k=2 (zero at k=3), while the normal matrix A^T A has kappa_2 = 3.6408. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "numerical-methods-18-objective-2",
+        "numerical-methods-18-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "gmres_k2_residual",
+          "type": "numeric",
+          "prompt": "Recompute the GMRES residual norm at k=2 from H2 = [[4, -1], [1, 3], [0, 1]] and beta = 1 using 1/sqrt(186), rounded to at least four significant figures.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cg_bound_k2",
+          "type": "numeric",
+          "prompt": "Compute the CG Chebyshev bound factor 2((sqrt(kappa)-1)/(sqrt(kappa)+1))^2 at k=2 for kappa = 3.6408, rounded to at least four significant figures.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "gmres_cg_ratio_k2",
+          "type": "numeric",
+          "prompt": "Compute the ratio of the GMRES k=2 residual norm to the CG k=2 bound computed above.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cg_validity_diag",
+          "type": "single_choice",
+          "prompt": "Why can CG not be applied directly to this nonsymmetric A, and what does the normal-equation workaround cost?",
+          "options": [
+            "CG requires an SPD matrix; applying CG to A^T A restores symmetry and positive definiteness but squares the condition number to kappa(A^T A) = kappa(A)^2 = 3.6408, which can slow convergence and amplify roundoff.",
+            "CG works unchanged on every nonsymmetric matrix and never needs A^T A.",
+            "CG is invalid only because r0 is not an eigenvector of A.",
+            "CG requires a dense matrix and cannot use sparse matrix-vector products."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "gmres_k2_residual",
+            "type": "numeric",
+            "answer": 0.07332355751067665,
+            "unit": "",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cg_bound_k2",
+            "type": "numeric",
+            "answer": 0.19501625498719083,
+            "unit": "",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "gmres_cg_ratio_k2",
+            "type": "numeric",
+            "answer": 0.37598690178668814,
+            "unit": "",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cg_validity_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "gmres_k2_residual",
+            "criterion": "Recomputes the two-step GMRES residual from the Hessenberg least-squares system.",
+            "points": 1,
+            "evidence": [
+              "Residual norm = 1/sqrt(186) = 0.073324."
+            ]
+          },
+          {
+            "id": "cg_bound_k2",
+            "criterion": "Evaluates the CG Chebyshev contraction bound on A^T A at k=2.",
+            "points": 1,
+            "evidence": [
+              "rho = (sqrt(3.6408)-1)/(sqrt(3.6408)+1) = 0.312263 and 2 rho^2 = 0.195016."
+            ]
+          },
+          {
+            "id": "gmres_cg_ratio_k2",
+            "criterion": "Forms the GMRES-to-CG-bound residual ratio.",
+            "points": 1,
+            "evidence": [
+              "0.073324 / 0.195016 = 0.3760."
+            ]
+          },
+          {
+            "id": "cg_validity_diag",
+            "criterion": "Explains CG SPD applicability and normal-equation condition squaring.",
+            "points": 1,
+            "evidence": [
+              "CG requires SPD; A^T A has kappa = 3.6408 = 1.9081^2."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use 1/sqrt(186) for k=2 GMRES, evaluate the Chebyshev bound at kappa=3.6408, then divide.",
+        "solution": "GMRES k=2 residual = 0.073324; CG bound = 0.195016; ratio = 0.3760; CG requires SPD and A^T A squares kappa.",
+        "lesson_ids": [
+          "numerical-methods-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-18:gmres-restart-behavior",
+      "type": "single_choice",
+      "prompt": "Which statement accurately describes restarted GMRES(m) behavior?",
+      "options": [
+        "Restarting discards the previous Krylov basis after m steps, so the residual continues from the current iterate but full-GMRES optimality over the entire Krylov space is lost and convergence can stagnate.",
+        "Restarting enlarges the Krylov subspace indefinitely, so GMRES(m) always terminates in exactly m iterations.",
+        "Restarted GMRES is guaranteed to produce the same iterates as full GMRES at every step.",
+        "Restarting turns GMRES into an equivalent of CG for every nonsymmetric matrix."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-18-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish full Krylov minimization from restarting after m steps.",
+        "solution": "GMRES(m) resets the basis every m steps, bounding memory but allowing stagnation versus full GMRES.",
+        "lesson_ids": [
+          "numerical-methods-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-18:arnoldi-orthogonality",
+      "type": "single_choice",
+      "prompt": "Why do practical Arnoldi implementations often use reorthogonalized modified Gram-Schmidt?",
+      "options": [
+        "Finite-precision Gram-Schmidt loses orthogonality among Krylov basis vectors, which degrades the Arnoldi relation and GMRES residual accuracy; reorthogonalization restores near-machine orthogonality at extra cost.",
+        "Reorthogonalization removes the need for upper Hessenberg form in the projected matrix.",
+        "Reorthogonalization converts the GMRES least-squares step into direct LU factorization of A.",
+        "Reorthogonalization guarantees exact-arithmetic convergence of GMRES in one iteration."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-18-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think about loss of orthogonality in finite precision and its effect on the Hessenberg relation.",
+        "solution": "Reorthogonalization preserves orthonormal V_m and the accuracy of A V_m = V_{m+1} Hbar_m.",
+        "lesson_ids": [
+          "numerical-methods-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-18:arnoldi-gmres-facts",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about Arnoldi decomposition and GMRES least-squares residual minimization.",
+      "options": [
+        "Arnoldi produces an orthonormal basis V_m and an upper Hessenberg matrix Hbar_m satisfying A V_m = V_{m+1} Hbar_m.",
+        "GMRES minimizes ||beta e1 - Hbar_m y||_2 over y, giving residual norm ||r_m|| = min_y ||beta e1 - Hbar_m y||_2.",
+        "A zero subdiagonal entry h_(j+1,j) = 0 indicates an invariant Krylov subspace and exact solution at that step in exact arithmetic.",
+        "GMRES requires A to be symmetric positive definite for the Arnoldi process to be defined."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "numerical-methods-18-objective-1",
+        "numerical-methods-18-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the Arnoldi relation, residual objective, breakdown condition, and matrix-class requirement.",
+        "solution": "Arnoldi/GMRES work for general nonsymmetric matrices; the Hessenberg relation, least-squares residual, and invariant-subspace breakdown are correct.",
+        "lesson_ids": [
+          "numerical-methods-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-18:cg-gmres-contrast",
+      "type": "multiple_select",
+      "prompt": "Select every accurate comparison between CG and GMRES.",
+      "options": [
+        "CG is defined for SPD matrices and minimizes the A-norm of error over Krylov subspaces, while GMRES applies to general nonsymmetric matrices and minimizes the Euclidean residual norm.",
+        "Full GMRES terminates in at most n steps in exact arithmetic, but stores growing Krylov bases and becomes expensive as n grows.",
+        "Restarted GMRES(m) trades memory and orthogonalization cost for potential loss of convergence speed or stagnation.",
+        "For every nonsymmetric system, applying CG to A^T A preserves the same condition number as A and is always cheaper than GMRES."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "numerical-methods-18-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare applicability, norm minimized, memory growth, and the effect of normal equations on conditioning.",
+        "solution": "CG requires SPD and minimizes A-norm error; GMRES minimizes residual and can restart with stagnation risk; A^T A squares the condition number.",
+        "lesson_ids": [
+          "numerical-methods-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-18:gmres-coefficient-expression",
+      "type": "symbolic",
+      "prompt": "After one Arnoldi step, GMRES minimizes ||beta e1 - [h11; h21] y1||_2 over the scalar y1. Enter a symbolic expression for the least-squares coefficient y1 in terms of beta, h11, and h21.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-18-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "(beta * h11) / (h11 * h11 + h21 * h21)",
+        "variables": [
+          "beta",
+          "h11",
+          "h21"
+        ],
+        "assumptions": {
+          "beta": {
+            "real": true
+          },
+          "h11": {
+            "real": true
+          },
+          "h21": {
+            "real": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Minimize (beta - h11 y1)^2 + (0 - h21 y1)^2 with respect to y1.",
+        "solution": "Setting the derivative to zero gives (h11^2 + h21^2) y1 = beta h11, hence y1 = (beta * h11) / (h11^2 + h21^2).",
+        "lesson_ids": [
+          "numerical-methods-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-18:arnoldi-gmres-step-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion audit of one explicit Arnoldi/GMRES step and its CG comparison on a synthetic nonsymmetric 3×3 system.",
+      "response_fields": [
+        {
+          "id": "arnoldi_step_choice",
+          "type": "single_choice",
+          "prompt": "For A = [[4, 1, 0], [-1, 3, 1], [0, -1, 2]] and q1 = [1, 0, 0]^T, which first Arnoldi-step summary is correct?",
+          "options": [
+            "h11 = 4, w_perp = [0, -1, 0]^T, h21 = 1, q2 = [0, -1, 0]^T.",
+            "h11 = 4, h21 = 0, q2 = [0, 0, 1]^T.",
+            "h11 = 1, h21 = 4, q2 = [1, 0, 0]^T.",
+            "h11 = 5, h21 = 1, q2 = [0, 1, 0]^T."
+          ],
+          "points": 1
+        },
+        {
+          "id": "gmres_ls_choice",
+          "type": "single_choice",
+          "prompt": "With beta = 1, the one-step GMRES residual norm is 1/sqrt(17) = 0.2425 and the two-step residual norm from H2 = [[4, -1], [1, 3], [0, 1]] is 1/sqrt(186) = 0.0733. Which statement is correct?",
+          "options": [
+            "Both values equal min_y ||e1 - Hbar_m y||_2; the residual decreases monotonically and reaches zero at step 3 when the 3-dimensional Krylov space becomes full.",
+            "One-step GMRES solves the system exactly because h21 = 1.",
+            "The two-step residual must exceed the one-step residual because the Krylov subspace grew.",
+            "The GMRES residuals equal the CG energy-norm bounds on nonsymmetric A."
+          ],
+          "points": 1
+        },
+        {
+          "id": "restart_cg_limit_choice",
+          "type": "single_choice",
+          "prompt": "Which statement correctly separates full GMRES, restarted GMRES, CG, and model limits for this synthetic example?",
+          "options": [
+            "CG cannot run directly on nonsymmetric A because it requires SPD; applying CG to A^T A squares kappa to 3.6408; restarted GMRES can lose full-GMRES optimality and stagnate; these small synthetic calculations are teaching models, not software qualification.",
+            "CG applies directly to A because A has eigenvalues 3 and 3±i.",
+            "Restarting GMRES always improves convergence relative to full GMRES.",
+            "Synthetic Arnoldi/GMRES arithmetic qualifies a production Krylov solver for safety-critical use."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "arnoldi_step_choice",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "gmres_ls_choice",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "restart_cg_limit_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "arnoldi_step_choice",
+            "criterion": "Computes the first Arnoldi orthogonalization step correctly.",
+            "points": 1,
+            "evidence": [
+              "A q1 = [4, -1, 0]^T, h11 = 4, w_perp = [0, -1, 0]^T, h21 = 1, q2 = [0, -1, 0]^T."
+            ]
+          },
+          {
+            "id": "gmres_ls_choice",
+            "criterion": "Links Hessenberg least-squares residuals to monotone GMRES convergence and exact termination.",
+            "points": 1,
+            "evidence": [
+              "One-step residual 1/sqrt(17) = 0.2425, two-step 1/sqrt(186) = 0.0733, third step 0."
+            ]
+          },
+          {
+            "id": "restart_cg_limit_choice",
+            "criterion": "Distinguishes CG applicability and normal-equation conditioning from GMRES restart behavior and model limits.",
+            "points": 1,
+            "evidence": [
+              "CG requires SPD; kappa(A^T A) = 3.6408; restarting can stagnate; synthetic arithmetic is non-certifying."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute A q1 and orthogonalize, evaluate 1/sqrt(17) and 1/sqrt(186), and check CG's SPD requirement and model boundary.",
+        "solution": "First Arnoldi step gives h11 = 4 and h21 = 1; GMRES residuals fall 0.2425 to 0.0733 to 0; CG requires SPD and A^T A squares kappa to 3.6408; synthetic models carry no certification.",
+        "lesson_ids": [
+          "numerical-methods-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic numerical methods practice item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "objective_ids": [
+        "numerical-methods-18-objective-1",
+        "numerical-methods-18-objective-2",
+        "numerical-methods-18-objective-3"
+      ],
+      "points": 3
     }
   ]
 }

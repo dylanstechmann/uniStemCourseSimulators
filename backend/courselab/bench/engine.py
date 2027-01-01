@@ -66,8 +66,14 @@ def check_parameters(spec: dict, params: Any) -> dict:
             if not isinstance(value, bool):
                 raise ActionRejected(f"{item['label']} must be true or false")
         elif kind in ("number", "integer"):
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
                 raise ActionRejected(f"{item['label']} must be a number")
+            try:
+                is_finite = math.isfinite(value)
+            except OverflowError:
+                is_finite = False
+            if not is_finite:
+                raise ActionRejected(f"{item['label']} must be a finite number")
             if kind == "integer" and int(value) != value:
                 raise ActionRejected(f"{item['label']} must be a whole number")
             if not item["min"] <= value <= item["max"]:

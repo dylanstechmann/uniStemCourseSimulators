@@ -1,9 +1,9 @@
 """Materials Science: independent numeric/CSV keys, variants, KaTeX, sources and honest boundaries.
 
-All 54 base numeric answers (24 original, 18 semester-expansion, and 12 v0.3.0
-derivation-level items) plus all 24 seeded alternate-1 variants are recomputed
-from displayed synthetic inputs, with independent misconception and precision-
-boundary checks. Every public CSV derived relationship is recomputed row by row.
+All 64 base numeric answers (24 original, 18 semester-expansion, 12 v0.3.0
+derivation-level items, and 10 v0.6.0 band/junction items) plus all 34 seeded
+alternate-1 variants are recomputed from displayed synthetic inputs, with
+independent misconception and precision-boundary checks. Every public CSV derived relationship is recomputed row by row.
 These are agent-run checks, not scientific, engineering, standards or
 material-approval review.
 """
@@ -216,26 +216,96 @@ DISPLAY_FRAGMENTS = {
     "7:c04-cubic-lattice": "0.356021",
 }
 
+# 10 new v0.6.0 band/tight-binding and junction/diode numeric items:
+# (base_expected, base_wrong, alt_expected, alt_wrong).
+H_BAR = 1.0546e-34
+M_ELECTRON = 9.109e-31
+EV_J = 1.602e-19
+Q_CHARGE = 1.602e-19
+
+NEW_NUMERIC_FORMS = {
+    "15:tight-binding-bandwidth": (
+        4.0 * 0.50,
+        2.0 * 0.50,
+        4.0 * 0.35,
+        2.0 * 0.35,
+    ),
+    "15:zone-boundary-wavevector": (
+        math.pi / 0.40,
+        2.0 * math.pi / 0.40,
+        math.pi / 0.50,
+        2.0 * math.pi / 0.50,
+    ),
+    "15:group-velocity": (
+        2.0 * (0.50 * EV_J) * 0.40e-9 / H_BAR,
+        (0.50 * EV_J) * 0.40e-9 / H_BAR,
+        2.0 * (0.40 * EV_J) * 0.35e-9 / H_BAR,
+        (0.40 * EV_J) * 0.35e-9 / H_BAR,
+    ),
+    "15:effective-mass-ratio": (
+        H_BAR**2 / (2.0 * (0.50 * EV_J) * (0.40e-9) ** 2) / M_ELECTRON,
+        H_BAR**2 / ((0.50 * EV_J) * (0.40e-9) ** 2) / M_ELECTRON,
+        H_BAR**2 / (2.0 * (0.35 * EV_J) * (0.45e-9) ** 2) / M_ELECTRON,
+        H_BAR**2 / ((0.35 * EV_J) * (0.45e-9) ** 2) / M_ELECTRON,
+    ),
+    "15:2d-corner-energy": (
+        4.0 * 0.40,
+        2.0 * 0.40,
+        4.0 * 0.30,
+        2.0 * 0.30,
+    ),
+    "16:symmetric-depletion-width": (
+        2.0 * math.sqrt(1.0e-10 * 0.80 / (Q_CHARGE * 1.0e22)) * 1e9,
+        math.sqrt(1.0e-10 * 0.80 / (Q_CHARGE * 1.0e22)) * 1e9,
+        2.0 * math.sqrt(1.2e-10 * 0.60 / (Q_CHARGE * 1.5e22)) * 1e9,
+        math.sqrt(1.2e-10 * 0.60 / (Q_CHARGE * 1.5e22)) * 1e9,
+    ),
+    "16:built-in-potential": (
+        0.025 * math.log(1.0e22 * 1.0e22 / 1.0e16**2),
+        0.025 * math.log10(1.0e22 * 1.0e22 / 1.0e16**2),
+        0.026 * math.log((2.0e22 * 5.0e21) / (2.0e16) ** 2),
+        0.026 * math.log10((2.0e22 * 5.0e21) / (2.0e16) ** 2),
+    ),
+    "16:depletion-capacitance": (
+        0.5 * math.sqrt(Q_CHARGE * 1.0e-10 * 1.0e22 / 0.80),
+        math.sqrt(Q_CHARGE * 1.0e-10 * 1.0e22 / 0.80),
+        0.5 * math.sqrt(Q_CHARGE * 1.2e-10 * 1.5e22 / 0.60),
+        math.sqrt(Q_CHARGE * 1.2e-10 * 1.5e22 / 0.60),
+    ),
+    "16:ideal-diode-current": (
+        2.0e-12 * (math.exp(0.50 / 0.025) - 1.0),
+        2.0e-12 * (0.50 / 0.025),
+        5.0e-12 * (math.exp(0.52 / 0.026) - 1.0),
+        5.0e-12 * (0.52 / 0.026),
+    ),
+    "16:transistor-current-gain": (
+        6.0e-3 / 50.0e-6,
+        6.0 / 50.0,
+        9.0e-3 / 60.0e-6,
+        9.0 / 60.0,
+    ),
+}
+
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Science", "0.5.1")
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Science", "0.6.0")
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
-    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.5.1"]
+    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.5.1", "0.6.0"]
     assert "partial foundational university survey" in MANIFEST["description"]
     assert MANIFEST["prerequisites"]["course_ids"] == ["general-chemistry-1"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["physics-mechanics", "calculus-1"]
-    assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
-    assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
-    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
-    assert len(BANK) == 102 and len(CARDS) == 54 and len(CASES) == 6
-    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
-    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
-    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 2
-    assert sum(q["points"] for q in BANK.values()) == 126
-    assert sum(1 for q in BANK.values() if "randomization" in q) == 24
+    assert len(MANIFEST["outcomes"]) == 16 and len(OBJECTIVES) == 48
+    assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 16
+    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 3, 1, 1, 1]
+    assert len(BANK) == 126 and len(CARDS) == 62 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 4
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 4
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 4
+    assert sum(q["points"] for q in BANK.values()) == 162
+    assert sum(1 for q in BANK.values() if "randomization" in q) == 34
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
@@ -244,12 +314,16 @@ def test_structure_assessment_links_and_generated_schemas():
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
     extra_questions = {5: 2, 6: 2, 7: 1, 14: 1}
     extra_points = {5: 4, 6: 4, 7: 4, 14: 4}
-    for number, lesson in enumerate(LESSONS, start=1):
+    expected_order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15, 16, 12, 13, 14]
+    for number, lesson in zip(expected_order, LESSONS, strict=True):
         expected_id = f"{CID}-project-guide" if number == 8 else f"{CID}-{number}"
         assert lesson["id"] == expected_id
-        expected_q_count = (6 if number in (7, 8) else 7) + extra_questions.get(number, 0)
-        expected_c_count = 3 if number in (7, 8) else 4
-        expected_pts = (7 if number in (7, 8) else 8) + extra_points.get(number, 0)
+        if number in (15, 16):
+            expected_q_count, expected_c_count, expected_pts = 12, 4, 18
+        else:
+            expected_q_count = (6 if number in (7, 8) else 7) + extra_questions.get(number, 0)
+            expected_c_count = 3 if number in (7, 8) else 4
+            expected_pts = (7 if number in (7, 8) else 8) + extra_points.get(number, 0)
         assert len(lesson["objectives"]) == 3
         assert len(lesson["question_ids"]) == expected_q_count
         assert len(lesson["card_ids"]) == expected_c_count
@@ -292,11 +366,11 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 
 def test_all_numeric_keys_precision_and_misconceptions_are_executable():
     all_numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
-    assert len(all_numeric) == 54
+    assert len(all_numeric) == 64
     derivation_ids = {item_id(key) for key in DERIVATION_NUMERIC_FORMS}
     base_numeric = {
         qid for qid in all_numeric
-        if qid not in derivation_ids and not any(qid.startswith(f"{CID}-{n}:") for n in range(9, 15))
+        if qid not in derivation_ids and not any(qid.startswith(f"{CID}-{n}:") for n in range(9, 17))
     }
     assert base_numeric == {item_id(key) for key in NUMERIC_KEYS}
     assert len(base_numeric) == 24
@@ -317,11 +391,13 @@ def test_all_numeric_keys_precision_and_misconceptions_are_executable():
 
 def test_all_derivation_items_and_seeded_variants_recompute_and_grade():
     variant_qids = {qid for qid, item in BANK.items() if "randomization" in item}
-    expected_variant_qids = {item_id(k) for k in DERIVATION_NUMERIC_FORMS} | {
-        item_id(k) for k in EXISTING_ALTERNATE_VARIANTS
-    }
+    expected_variant_qids = (
+        {item_id(k) for k in DERIVATION_NUMERIC_FORMS}
+        | {item_id(k) for k in EXISTING_ALTERNATE_VARIANTS}
+        | {item_id(k) for k in NEW_NUMERIC_FORMS}
+    )
     assert variant_qids == expected_variant_qids
-    assert len(variant_qids) == 24
+    assert len(variant_qids) == 34
 
     for key, (base_expected, base_wrong, alt_expected, alt_wrong) in DERIVATION_NUMERIC_FORMS.items():
         item = BANK[item_id(key)]
@@ -355,6 +431,23 @@ def test_all_derivation_items_and_seeded_variants_recompute_and_grade():
         assert not grade(resolved, AttemptRequest(response=str(alt_wrong))).correct, key
         assert not grade(resolved, AttemptRequest(response=str(spec["answer"] + 2 * spec["tolerance"]))).correct
         assert not grade(resolved, AttemptRequest(response=str(spec["answer"] - 2 * spec["tolerance"]))).correct
+
+    for key, (base_expected, base_wrong, alt_expected, alt_wrong) in NEW_NUMERIC_FORMS.items():
+        item = BANK[item_id(key)]
+        assert item["randomization"]["seeded"] is True
+        assert item["randomization"]["generator_id"] == "authored-variants-v1"
+        assert [v["id"] for v in item["randomization"]["variants"]] == ["alternate-1"]
+        for vid, expected, wrong in [("base", base_expected, base_wrong), ("alternate-1", alt_expected, alt_wrong)]:
+            resolved = resolve_variant(item, vid)
+            spec = resolved["solution_spec"]
+            assert spec["answer"] == pytest.approx(expected, abs=spec["tolerance"] + 1e-12), (key, vid)
+            assert spec["tolerance"] > 0
+            assert (spec["unit_required"], spec["significant_figures"], spec["dimensions"]) == (False, None, None)
+            assert resolved["prompt"].endswith("Enter the number only.")
+            assert grade(resolved, AttemptRequest(response=str(expected))).correct, (key, vid)
+            assert not grade(resolved, AttemptRequest(response=str(wrong))).correct, (key, vid)
+            assert not grade(resolved, AttemptRequest(response=str(spec["answer"] + 2 * spec["tolerance"]))).correct
+            assert not grade(resolved, AttemptRequest(response=str(spec["answer"] - 2 * spec["tolerance"]))).correct
 
 
 def test_choice_keys_and_partial_credit_are_executable():
@@ -469,14 +562,14 @@ def test_synthetic_selection_csv_recomputes_all_relationships_and_constraints():
 
 
 def test_original_substantive_readings_katex_resources_and_honest_boundaries():
-    assert len(READINGS) == 14
+    assert len(READINGS) == 16
     for lid, text in READINGS.items():
         assert len(text.split()) >= 600, lid
         assert "synthetic" in text.lower() and "fictional" in text.lower(), lid
         assert "unreviewed" in text and "formative-only" in text, lid
 
     core_module_paths = sorted((COURSE / "modules").glob("*.md"))
-    assert len(core_module_paths) == 11
+    assert len(core_module_paths) == 13
     unspaced_mul = re.compile(r"[0-9A-Za-z]\*[0-9A-Za-z]")
     for path in core_module_paths:
         text = path.read_text(encoding="utf-8")
@@ -495,8 +588,8 @@ def test_original_substantive_readings_katex_resources_and_honest_boundaries():
     assert "do not" in READINGS[f"{CID}-7"].lower() or "no instrument" in READINGS[f"{CID}-7"].lower()
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
-    assert "Of the 54 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
-    assert "Twenty-four numeric items" in limitations and "authored-variants-v1" in limitations
+    assert "Of the 64 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
+    assert "Thirty-four numeric items" in limitations and "authored-variants-v1" in limitations
     assert "Statics & Mechanics of Materials" in limitations
 
 
@@ -527,6 +620,16 @@ def test_materials_science_symbolic_and_graph_items_grade():
             "Em + f * (Ef - Em)",
             "f * Em + (1 - f) * Ef",
         ),
+        (
+            f"{CID}-15:symbolic-band-edge-effective-mass",
+            "hbar**2 / (2 * a**2 * t)",
+            "hbar**2 / (t * a**2)",
+        ),
+        (
+            f"{CID}-16:symbolic-common-emitter-gain",
+            "1 / (1 - alpha) - 1",
+            "alpha / (1 + alpha)",
+        ),
     ]
     for qid, equiv_expr, wrong_expr in symbolic_cases:
         item = BANK[qid]
@@ -549,6 +652,8 @@ def test_materials_science_symbolic_and_graph_items_grade():
     for qid in (
         f"{CID}-5:graph-elastic-plastic-stress-strain",
         f"{CID}-6:graph-voigt-modulus-volume-fraction",
+        f"{CID}-15:graph-tight-binding-dispersion",
+        f"{CID}-16:graph-ideal-diode-log-current",
     ):
         item = BANK[qid]
         assert item["type"] == "graph"
@@ -593,5 +698,56 @@ def test_materials_science_structured_items_grade():
         (
             f"{CID}-7:multi-technique-characterization-audit-structured",
             f"{CID}-14:lot-screening-weibull-synthesis-audit-structured",
+            f"{CID}-15:tight-binding-bloch-audit-structured",
+            f"{CID}-16:pn-junction-device-audit-structured",
         ),
     )
+
+
+def test_band_theory_and_junction_arithmetic_match_reading_worked_tables():
+    t_ev, a_nm = 0.50, 0.40
+    assert 4.0 * t_ev == pytest.approx(NEW_NUMERIC_FORMS["15:tight-binding-bandwidth"][0])
+    assert math.pi / a_nm == pytest.approx(NEW_NUMERIC_FORMS["15:zone-boundary-wavevector"][0])
+    v_g = 2.0 * (t_ev * EV_J) * (a_nm * 1e-9) / H_BAR
+    mass_ratio = H_BAR**2 / (2.0 * (t_ev * EV_J) * (a_nm * 1e-9) ** 2) / M_ELECTRON
+    assert v_g == pytest.approx(NEW_NUMERIC_FORMS["15:group-velocity"][0], abs=1e-6)
+    assert mass_ratio == pytest.approx(NEW_NUMERIC_FORMS["15:effective-mass-ratio"][0], abs=1e-12)
+
+    graph15 = BANK[f"{CID}-15:graph-tight-binding-dispersion"]
+    obs15 = {o["id"]: o for o in graph15["graph_spec"]["observations"]}
+    for point in graph15["solution_spec"]["points"]:
+        ka = point["x"] * math.pi
+        assert point["y"] == pytest.approx(-2.0 * t_ev * math.cos(ka), abs=1e-12)
+        mean_y = sum(obs15[point["id"]]["values"]) / len(obs15[point["id"]]["values"])
+        assert mean_y == pytest.approx(point["y"], abs=point["y_tolerance"])
+    assert 4.0 * 0.40 == pytest.approx(NEW_NUMERIC_FORMS["15:2d-corner-energy"][0])
+
+    eps_s, v_bi, doping = 1.0e-10, 0.80, 1.0e22
+    width_m = 2.0 * math.sqrt(eps_s * v_bi / (Q_CHARGE * doping))
+    width_nm = width_m * 1e9
+    peak_field = 2.0 * v_bi / width_m
+    cap_area = eps_s / width_m
+    assert width_nm == pytest.approx(446.9343488, abs=1e-4)
+    assert width_nm == pytest.approx(NEW_NUMERIC_FORMS["16:symmetric-depletion-width"][0], abs=1e-6)
+    assert peak_field == pytest.approx(3.58e6, rel=2e-3)
+    assert cap_area == pytest.approx(2.2375e-4, rel=1e-4)
+    assert cap_area == pytest.approx(NEW_NUMERIC_FORMS["16:depletion-capacitance"][0], abs=1e-12)
+    assert 0.80 / width_m == pytest.approx(1.79e6, rel=2e-3)
+
+    assert 0.025 * math.log(1.0e12) == pytest.approx(0.6907755, abs=1e-6)
+    assert 0.025 * math.log(1.0e12) == pytest.approx(NEW_NUMERIC_FORMS["16:built-in-potential"][0], abs=1e-12)
+    forward_current = 2.0e-12 * (math.exp(0.50 / 0.025) - 1.0)
+    reverse_current = 2.0e-12 * (math.exp(-0.20 / 0.025) - 1.0)
+    assert forward_current == pytest.approx(9.7033e-4, rel=1e-5)
+    assert forward_current == pytest.approx(NEW_NUMERIC_FORMS["16:ideal-diode-current"][0], abs=1e-12)
+    assert reverse_current < 0 and abs(reverse_current) == pytest.approx(2.0e-12, rel=1e-3)
+    assert 6.0e-3 / 50.0e-6 == pytest.approx(120.0)
+    assert 120.0 / 121.0 == pytest.approx(0.9917355, abs=1e-6)
+    assert 6.0 + 0.050 == pytest.approx(6.05)
+
+    graph16 = BANK[f"{CID}-16:graph-ideal-diode-log-current"]
+    obs16 = {o["id"]: o for o in graph16["graph_spec"]["observations"]}
+    for point in graph16["solution_spec"]["points"]:
+        assert point["y"] == pytest.approx(point["x"] / 0.025, abs=1e-12)
+        mean_y = sum(obs16[point["id"]]["values"]) / len(obs16[point["id"]]["values"])
+        assert mean_y == pytest.approx(point["y"], abs=point["y_tolerance"])
