@@ -78,13 +78,13 @@ WAVE20D_BUMPED_VERSIONS = {
     "developmental-biology": "0.4.0",
     "digital-electronics": "0.4.0",
     "gene-therapy": "0.4.0",
-    "materials-science": "0.5.1",
+    "materials-science": "0.6.0",
     "mechanics-of-materials": "0.4.1",
     "medicinal-chemistry": "0.4.1",
     "pharmacology": "0.4.1",
-    "physical-chemistry": "0.4.1",
+    "physical-chemistry": "0.5.0",
     "signals-and-systems": "0.4.1",
-    "statistical-quantum-physics": "0.4.1",
+    "statistical-quantum-physics": "0.5.0",
 }
 
 WAVE20_EXPECTED_PROJECT_IDS = {

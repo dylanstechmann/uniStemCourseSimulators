@@ -73,7 +73,7 @@ EXPECTED_VERSIONS = {
     "materials-engineering-fabrication": "0.6.0",
     "mechanical-design": "0.4.0",
     "microbiology": "0.4.0",
-    "numerical-methods": "0.4.0",
+    "numerical-methods": "0.5.0",
     "precalculus": "0.4.0",
     "statics": "0.4.0",
     "structural-design-site-systems": "0.4.0",
