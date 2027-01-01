@@ -630,6 +630,40 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "autonomous-labs-automation",
     ],
   },
+  {
+    id: "recombinant-protein-purification-and-sds-page-purity-triage",
+    title:
+      "Recombinant protein purification, SEC polishing & SDS-PAGE purity triage",
+    category: "core-science",
+    courseIds: [
+      "protein-engineering-structural-bioinformatics",
+      "biochemistry",
+      "mass-spectrometry-proteomics-bioanalytical-instrumentation",
+    ],
+  },
+  {
+    id: "crispr-rnp-electroporation-editing-efficiency-triage",
+    title: "CRISPR RNP electroporation, editing efficiency & viability triage",
+    category: "cell-culture",
+    courseIds: [
+      "gene-therapy",
+      "molecular-biology",
+      "synthetic-biology-genetic-circuits",
+      "genetics",
+    ],
+  },
+  {
+    id: "car-t-cell-therapy-manufacturing-release-triage",
+    title:
+      "CAR-T cell-therapy manufacturing, expansion & release-awareness triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "biotherapeutic-manufacturing",
+      "immunology",
+      "regenerative-medicine",
+      "bioreactors",
+    ],
+  },
 ];
 
 export function benchCategoryForProtocol(id: string): BenchCategory | null {

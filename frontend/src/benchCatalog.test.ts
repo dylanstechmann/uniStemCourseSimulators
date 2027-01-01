@@ -27,7 +27,7 @@ describe("benchCatalog parity with content/bench/protocols", () => {
       return { id: parsed.id, title: parsed.title };
     });
 
-    expect(benchCatalog).toHaveLength(50);
+    expect(benchCatalog).toHaveLength(53);
     expect(benchCatalog).toHaveLength(diskProtocols.length);
 
     const diskById = new Map(

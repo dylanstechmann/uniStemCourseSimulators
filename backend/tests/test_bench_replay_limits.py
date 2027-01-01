@@ -26,6 +26,9 @@ ENZYME_ID = "enzyme-kinetics-and-uv-vis-unknown-triage"
 FACS_ID = "flow-cytometry-facs-compensation-and-gating-triage"
 DLP_BIOPRINTER_ID = "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage"
 RTOS_CAN_ID = "rtos-can-bus-watchdog-and-jitter-triage"
+PROTEIN_ID = "recombinant-protein-purification-and-sds-page-purity-triage"
+CRISPR_ID = "crispr-rnp-electroporation-editing-efficiency-triage"
+CAR_T_ID = "car-t-cell-therapy-manufacturing-release-triage"
 
 
 @pytest.fixture(scope="module")
@@ -273,6 +276,41 @@ def test_protocol_model_validates_expensive_action_limits(library):
             ],
             act("capture_rtos_jitter_and_isr_trace", tick_period_us=1000.0),
             "trace_bins",
+            24,
+        ),
+        (
+            PROTEIN_ID,
+            [
+                act("verify_purification_biosafety_and_scope"),
+                act("measure_lysate_clarification_and_yield"),
+                act("run_imac_bind_wash_elution", imidazole_elution_mm=300.0),
+            ],
+            act("run_sec_polish", load_volume_pct=3.0),
+            "chromatogram_points",
+            24,
+        ),
+        (
+            CRISPR_ID,
+            [
+                act("verify_rnp_bench_and_scope"),
+                act("assemble_rnp_complex", rnp_molar_ratio=3.0),
+                act("electroporate_rnp_into_cells", pulse_voltage_v=1200.0),
+                act("recover_and_assess_viability", recovery_hours=48.0),
+                act("extract_dna_and_verify_pcr_amplicon", amplicon_size_bp=650.0),
+            ],
+            act("run_indel_heteroduplex_assay"),
+            "trace_points",
+            24,
+        ),
+        (
+            CAR_T_ID,
+            [
+                act("verify_manufacturing_awareness_and_scope"),
+                act("thaw_and_activate_t_cells", bead_to_cell_ratio=1.0),
+                act("transduce_with_model_vector", moi=10.0),
+            ],
+            act("expand_in_instrumented_bioreactor", expansion_days=10.0),
+            "expansion_curve_points",
             24,
         ),
     ],
@@ -563,6 +601,37 @@ def test_bench_rejection_warning_log_omits_client_unknown_names_and_newlines(
             ],
             act("audit_dma_ring_buffer_watermark", burst_frames=32),
         ),
+        (
+            PROTEIN_ID,
+            [
+                act("verify_purification_biosafety_and_scope"),
+                act("measure_lysate_clarification_and_yield"),
+                act("run_imac_bind_wash_elution", imidazole_elution_mm=300.0),
+            ],
+            act("run_sec_polish", load_volume_pct=3.0),
+        ),
+        (
+            CRISPR_ID,
+            [
+                act("verify_rnp_bench_and_scope"),
+                act("assemble_rnp_complex", rnp_molar_ratio=3.0),
+                act("electroporate_rnp_into_cells", pulse_voltage_v=1200.0),
+                act("recover_and_assess_viability", recovery_hours=48.0),
+                act("extract_dna_and_verify_pcr_amplicon", amplicon_size_bp=650.0),
+            ],
+            act("run_indel_heteroduplex_assay"),
+        ),
+        (
+            CAR_T_ID,
+            [
+                act("verify_manufacturing_awareness_and_scope"),
+                act("thaw_and_activate_t_cells", bead_to_cell_ratio=1.0),
+                act("transduce_with_model_vector", moi=10.0),
+                act("expand_in_instrumented_bioreactor", expansion_days=10.0),
+                act("sample_and_count_viability"),
+            ],
+            act("measure_car_expression_by_flow"),
+        ),
     ],
 )
 def test_wave21_expensive_action_limits_return_422_on_26th_call(
@@ -628,6 +697,51 @@ def test_wave21_expensive_action_limits_return_422_on_26th_call(
             ],
             "capture_rtos_jitter_and_isr_trace",
             "trace_bins",
+        ),
+        (
+            PROTEIN_ID,
+            [
+                act("verify_purification_biosafety_and_scope"),
+                act("measure_lysate_clarification_and_yield"),
+                act("run_imac_bind_wash_elution", imidazole_elution_mm=300.0),
+                *[act("run_sec_polish", load_volume_pct=3.0) for _ in range(25)],
+                act("quantify_a280_and_bradford"),
+                *[act("run_sds_page_and_densitometry", acrylamide_pct=12.0, dtt_mm=100.0) for _ in range(25)],
+                *[act("quantify_a280_and_bradford") for _ in range(346)],
+            ],
+            "run_sec_polish",
+            "chromatogram_points",
+        ),
+        (
+            CRISPR_ID,
+            [
+                act("verify_rnp_bench_and_scope"),
+                act("assemble_rnp_complex", rnp_molar_ratio=3.0),
+                act("electroporate_rnp_into_cells", pulse_voltage_v=1200.0),
+                act("recover_and_assess_viability", recovery_hours=48.0),
+                act("extract_dna_and_verify_pcr_amplicon", amplicon_size_bp=650.0),
+                *[act("run_indel_heteroduplex_assay") for _ in range(25)],
+                *[act("quantify_editing_by_ngs", ngs_depth=50000) for _ in range(25)],
+                *[act("survey_predicted_offtarget_sites") for _ in range(345)],
+            ],
+            "run_indel_heteroduplex_assay",
+            "trace_points",
+        ),
+        (
+            CAR_T_ID,
+            [
+                act("verify_manufacturing_awareness_and_scope"),
+                act("thaw_and_activate_t_cells", bead_to_cell_ratio=1.0),
+                act("transduce_with_model_vector", moi=10.0),
+                *[act("expand_in_instrumented_bioreactor", expansion_days=10.0) for _ in range(25)],
+                act("sample_and_count_viability"),
+                *[act("measure_car_expression_by_flow") for _ in range(25)],
+                *[act("run_release_awareness_panel") for _ in range(25)],
+                *[act("audit_chain_of_identity_and_traceability") for _ in range(25)],
+                *[act("sample_and_count_viability") for _ in range(296)],
+            ],
+            "expand_in_instrumented_bioreactor",
+            "expansion_curve_points",
         ),
     ],
 )

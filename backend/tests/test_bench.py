@@ -67,7 +67,7 @@ def test_every_protocol_file_has_a_model_and_loads(library):
     models = library.models()
     assert set(models) == {path.stem for path in (CONTENT / "bench/protocols").glob("*.json")}
     assert set(models) == set(MODELS)
-    assert len(models) == 50
+    assert len(models) == 53
 
 
 def test_cited_sources_exist_in_registry(library):
@@ -1710,6 +1710,9 @@ def test_default_presenter_is_identity_for_every_other_model(library):
         "flow-cytometry-facs-compensation-and-gating-triage",
         "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage",
         "rtos-can-bus-watchdog-and-jitter-triage",
+        "recombinant-protein-purification-and-sds-page-purity-triage",
+        "crispr-rnp-electroporation-editing-efficiency-triage",
+        "car-t-cell-therapy-manufacturing-release-triage",
     }
     for protocol_id in set(MODELS) - custom_presenters:
         model = library.get(protocol_id)

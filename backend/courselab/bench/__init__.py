@@ -21,9 +21,11 @@ from .bsc import BiosafetyCabinetSession
 from .calorimetry_gas_triage import CalorimetryGasTriageModel
 from .catalytic_packed_bed_triage import CatalyticPackedBedTriageModel
 from .cell_count import HemocytometerCount
+from .cell_therapy_manufacturing_triage import CellTherapyManufacturingTriageModel
 from .cleanroom_hepa_cascade_triage import CleanroomHepaCascadeTriageModel
 from .concrete_rebar_qa_triage import ConcreteRebarQaTriageModel
 from .contamination import ContaminationDiagnosis
+from .crispr_rnp_triage import CrisprRnpTriageModel
 from .cryopreservation import CryopreservationRun
 from .cryopreservation_vitrification_triage import (
     CryopreservationVitrificationTriageModel,
@@ -54,6 +56,7 @@ from .passaging import AdherentPassage
 from .pipette import PipetteVerification
 from .plate_count import AerobicPlateCount
 from .power_converter_buck_triage import PowerConverterBuckTriageModel
+from .protein_purification_triage import ProteinPurificationTriageModel
 from .rf_vna_emi_triage import RfVnaEmiTriageModel
 from .robotics_kalman_compliance_triage import (
     RoboticsKalmanComplianceTriageModel,
@@ -91,7 +94,8 @@ MODELS: dict[str, type[ProtocolModel]] = {
         CryopreservationVitrificationTriageModel,
         UhvRgaCryostatTriageModel, RfVnaEmiTriageModel,
         FlowCytometryFacsTriageModel, HydrogelDlpBioprinterTriageModel,
-        RtosCanWatchdogTriageModel,
+        RtosCanWatchdogTriageModel, ProteinPurificationTriageModel,
+        CrisprRnpTriageModel, CellTherapyManufacturingTriageModel,
     )
 }
 
