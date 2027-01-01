@@ -23,7 +23,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | calculus-2 | partial | 24 | 63 | 146 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
 | calculus-3 | partial | 25 | 67 | 161 | 86 | 0 | 0 | 0 | 5 | 0 | 0 |
 | cell-biology | partial | 45 | 69 | 183 | 96 | 0 | 0 | 0 | 4 | 0 | 0 |
-| cell-culture-practice | partial | 8 | 40 | 102 | 32 | 0 | 0 | 0 | 10 | 0 | 0 |
+| cell-culture-practice | partial | 10 | 46 | 127 | 40 | 0 | 0 | 0 | 12 | 0 | 0 |
 | cell-culture-stem-cell-lab | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | cellular-biomechanics | partial | 24 | 64 | 131 | 79 | 0 | 0 | 0 | 7 | 0 | 0 |
 | chemical-engineering-foundations | partial | 14 | 42 | 102 | 54 | 0 | 0 | 0 | 14 | 0 | 0 |
@@ -59,8 +59,9 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | hvac-cleanrooms-environmental-control | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | immunology | partial | 16 | 48 | 112 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
 | instrumentation-and-sensors | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| lab-biosafety | partial | 7 | 24 | 75 | 32 | 0 | 0 | 0 | 4 | 0 | 0 |
-| lab-measurement | partial | 7 | 24 | 75 | 32 | 0 | 0 | 0 | 4 | 0 | 0 |
+| lab-biosafety | partial | 9 | 30 | 99 | 40 | 0 | 0 | 0 | 6 | 0 | 0 |
+| lab-measurement | partial | 9 | 30 | 99 | 40 | 0 | 0 | 0 | 6 | 0 | 0 |
+| lab-quality-systems | partial | 14 | 42 | 84 | 56 | 0 | 0 | 0 | 6 | 0 | 0 |
 | linear-algebra | partial | 22 | 62 | 133 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
 | machine-learning-autonomous-science | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | mass-spectrometry-proteomics-bioanalytical-instrumentation | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -111,7 +112,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | statics | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | statics-materials | partial | 25 | 73 | 159 | 91 | 0 | 0 | 0 | 4 | 0 | 0 |
 | statistical-quantum-physics | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| statistics | partial | 31 | 92 | 183 | 108 | 0 | 0 | 0 | 12 | 0 | 0 |
+| statistics | partial | 33 | 98 | 203 | 116 | 0 | 0 | 0 | 12 | 0 | 0 |
 | stem-cell-biology | partial | 16 | 48 | 114 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
 | structural-design-site-systems | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | synthetic-biology-genetic-circuits | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -121,7 +122,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 | water-resources-closed-loop-environmental-engineering | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 
-Totals: 114 packages, 2129 lessons, 6191 objectives, 14196 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 702 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 115 packages, 2151 lessons, 6257 objectives, 14373 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 714 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

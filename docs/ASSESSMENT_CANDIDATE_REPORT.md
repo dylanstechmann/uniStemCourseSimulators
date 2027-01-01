@@ -25,7 +25,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | calculus-2 | 0.8.1 | partial | unreviewed | formative-only | 0 |
 | calculus-3 | 0.8.1 | partial | unreviewed | formative-only | 0 |
 | cell-biology | 0.62.1 | partial | unreviewed | formative-only | 15 |
-| cell-culture-practice | 0.8.0 | partial | unreviewed | formative-only | 0 |
+| cell-culture-practice | 0.9.0 | partial | unreviewed | formative-only | 0 |
 | cell-culture-stem-cell-lab | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | cellular-biomechanics | 0.6.0 | partial | unreviewed | formative-only | 0 |
 | chemical-engineering-foundations | 0.5.1 | partial | unreviewed | formative-only | 0 |
@@ -61,8 +61,9 @@ No course or candidate is activated by this command. `--check` detects report dr
 | hvac-cleanrooms-environmental-control | 0.2.1 | partial | unreviewed | formative-only | 0 |
 | immunology | 0.3.1 | partial | unreviewed | formative-only | 0 |
 | instrumentation-and-sensors | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| lab-biosafety | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| lab-measurement | 0.4.0 | partial | unreviewed | formative-only | 0 |
+| lab-biosafety | 0.5.0 | partial | unreviewed | formative-only | 0 |
+| lab-measurement | 0.5.0 | partial | unreviewed | formative-only | 0 |
+| lab-quality-systems | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | linear-algebra | 0.6.0 | partial | unreviewed | formative-only | 0 |
 | machine-learning-autonomous-science | 0.2.1 | partial | unreviewed | formative-only | 0 |
 | mass-spectrometry-proteomics-bioanalytical-instrumentation | 0.2.1 | partial | unreviewed | formative-only | 0 |
@@ -113,7 +114,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | statics | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | statics-materials | 0.10.0 | partial | unreviewed | formative-only | 0 |
 | statistical-quantum-physics | 0.4.1 | partial | unreviewed | formative-only | 0 |
-| statistics | 0.10.0 | partial | unreviewed | formative-only | 0 |
+| statistics | 0.11.0 | partial | unreviewed | formative-only | 0 |
 | stem-cell-biology | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | structural-design-site-systems | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | synthetic-biology-genetic-circuits | 0.2.1 | partial | unreviewed | formative-only | 0 |

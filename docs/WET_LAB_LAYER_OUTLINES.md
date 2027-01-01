@@ -1,6 +1,6 @@
 # Wet-lab practice track: layer outlines
 
-Drafted with AI assistance on 2026-10-30 as a planning record for the [wet-lab practice plan](WET_LAB_PRACTICE_PLAN.md). These are outlines, not instruction: no lesson below exists yet unless marked as drafted or built, and nothing here has been reviewed by a laboratory professional, a biosafety officer or a certifying body. Scope sources are named for each layer; public-domain US federal works may be adapted with attribution, and everything else is link-only.
+Drafted with AI assistance on 2026-10-30 as a planning record for the [wet-lab practice plan](WET_LAB_PRACTICE_PLAN.md). These are outlines, not instruction: layers 0–4 are built at the versions shown, while later layers remain outlines, and nothing here has been reviewed by a laboratory professional, a biosafety officer or a certifying body. Scope sources are named for each layer; public-domain US federal works may be adapted with attribution, and everything else is link-only.
 
 ## Layer 0: `lab-measurement` (built, 0.3.1)
 
@@ -61,11 +61,11 @@ Scope: ASCP BOC MB(ASCP) examination content guideline, molecular techniques and
 | 7. Contamination control and one-way workflow | pre- and post-amplification areas, UNG, decontamination, monitoring | Trace the source of amplicon contamination |
 | 8. Assay validation and troubleshooting | accuracy, precision, LOD, reportable range, controls and proficiency testing | — |
 
-## Layer 4: `lab-quality-systems` (outline only)
+## Layer 4: `lab-quality-systems` (built, 0.1.0)
 
 Scope: ASCP MB laboratory-operations section (link only); 21 CFR Part 58 (GLP) and 42 CFR Part 493 (CLIA), both US federal works.
 
-Lessons: documentation and notebooks (ALCOA principles of record integrity); SOP and document control; equipment qualification, calibration and maintenance records; quality control and proficiency testing; deviations, investigations and corrective and preventive action; competency assessment and training records; test-system categories (RUO, ASR, IVD, LDT) and who regulates them.
+Built as a 14-lesson, 14-block `0.1.0` partial package: record integrity and documentation (ALCOA-plus, review, retention, attribution), SOP and document control, change control and training linkage, equipment qualification/calibration/maintenance, equipment-investigation arithmetic, QC and proficiency testing, QC arithmetic and rule limits, deviations/nonconformities/investigations, CAPA, competency assessment and training records, training/competency audit arithmetic, test-system categories (RUO, ASR, IVD, LDT) and the regulators, and an integrated quality-system audit capstone. It ships four synthetic lab tables, 84 formative items, 56 retrieval cards, 6 self-assessment cases and a capstone project guide, and links no bench protocol. Authorship is AI-assisted and unreviewed; the lessons are awareness-level systems reasoning and make no compliance, legal or accreditation determination.
 
 ## Layer 5 and the MB applications package
 
