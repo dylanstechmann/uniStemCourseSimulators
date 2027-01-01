@@ -1065,6 +1065,86 @@
         "statistics-29-objective-3"
       ],
       "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistics-30-card-1",
+      "lesson_id": "statistics-30",
+      "front": "What adds in normal–normal conjugate updating?",
+      "back": "Precisions add: tau_n = tau_0 + n/sigma^2; variances and standard deviations do not add in that posterior formula.",
+      "objective_ids": [
+        "statistics-30-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistics-30-card-2",
+      "lesson_id": "statistics-30",
+      "front": "Posterior predictive variance for one new normal observation",
+      "back": "Var(Y_new | D) = sigma^2 + v_n: observation noise plus current posterior uncertainty in the shared mean.",
+      "objective_ids": [
+        "statistics-30-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistics-30-card-3",
+      "lesson_id": "statistics-30",
+      "front": "How does normal–normal updating differ from Beta–Binomial?",
+      "back": "Normal updating adds prior and data precisions for a continuous mean; Beta–Binomial adds prior successes and failures to Beta counts; both integrate a shared parameter for prediction.",
+      "objective_ids": [
+        "statistics-30-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistics-30-card-4",
+      "lesson_id": "statistics-30",
+      "front": "What does changing the normal prior variance do?",
+      "back": "A tighter prior (smaller v0, larger precision) pulls the posterior mean toward m0 and lowers v_n; a looser prior moves the mean toward the sample mean. Changing the prior does not validate the model.",
+      "objective_ids": [
+        "statistics-30-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistics-31-card-1",
+      "lesson_id": "statistics-31",
+      "front": "Likelihood versus log-likelihood",
+      "back": "Holding data fixed, likelihood multiplies observation contributions; log-likelihood sums their logarithms and turns derivatives into a score. Neither is a probability over theta without a prior.",
+      "objective_ids": [
+        "statistics-31-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistics-31-card-2",
+      "lesson_id": "statistics-31",
+      "front": "Bernoulli MLE and curvature",
+      "back": "For s successes in n trials, p_hat = s/n; ell''(p) = -s/p^2 - (n-s)/(1-p)^2 is negative on (0,1) when both counts are positive.",
+      "objective_ids": [
+        "statistics-31-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistics-31-card-3",
+      "lesson_id": "statistics-31",
+      "front": "Observed versus expected Fisher information",
+      "back": "Observed information J = -ell''(theta_hat) uses realized data; expected information I_n = n E[-partial^2 log f] averages over hypothetical samples; they equal at the Bernoulli MLE but differ elsewhere.",
+      "objective_ids": [
+        "statistics-31-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "statistics-31-card-4",
+      "lesson_id": "statistics-31",
+      "front": "Wald interval limits",
+      "back": "SE = 1/sqrt(J(theta_hat)); the symmetric Wald interval theta_hat ± z SE is asymptotic and can leave the parameter space or fail for small samples and boundary counts.",
+      "objective_ids": [
+        "statistics-31-objective-3"
+      ],
+      "license": "CC-BY-4.0"
     }
   ]
 }
