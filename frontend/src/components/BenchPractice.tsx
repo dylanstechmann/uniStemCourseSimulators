@@ -19,6 +19,10 @@ import {
   benchProtocolsForCourse,
   type BenchCategory,
 } from "../benchCatalog";
+import {
+  buildBenchChecklistMarkdown,
+  downloadBenchChecklistMarkdown,
+} from "../benchChecklistExport";
 import { getTrackCourseIds } from "../curriculumGraph";
 import { downloadTextFile } from "../downloadFile";
 import {
@@ -1059,8 +1063,13 @@ function ProtocolRunner({
   const [protocolErrorCount, setProtocolErrorCount] = useState(0);
   const [protocolRetryKey, setProtocolRetryKey] = useState(0);
   const [protocolRetrying, setProtocolRetrying] = useState(false);
+  const [checklistFeedback, setChecklistFeedback] = useState<{
+    state: "idle" | "downloaded" | "failed";
+    message: string;
+  }>({ state: "idle", message: "" });
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
+  const lastChecklistMessageRef = useRef("");
   const replayAbortRef = useRef<AbortController | null>(null);
   const protocolRetryingRef = useRef(false);
   const retryFocusHeadingRef = useRef(false);
@@ -1087,6 +1096,11 @@ function ProtocolRunner({
     },
     [headingRef],
   );
+
+  useEffect(() => {
+    setChecklistFeedback({ state: "idle", message: "" });
+    lastChecklistMessageRef.current = "";
+  }, [id]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -1190,6 +1204,21 @@ function ProtocolRunner({
     }
   }
 
+  function handleDownloadChecklist() {
+    if (!protocol) return;
+    const markdown = buildBenchChecklistMarkdown(protocol);
+    const ok = downloadBenchChecklistMarkdown(protocol, markdown);
+    let message = ok ? "Downloaded checklist." : "Download failed";
+    if (message === lastChecklistMessageRef.current) {
+      message += "\u00A0";
+    }
+    lastChecklistMessageRef.current = message;
+    setChecklistFeedback({
+      state: ok ? "downloaded" : "failed",
+      message,
+    });
+  }
+
   function start() {
     const parsed = parseReplaySeed(seedInput);
     if (!parsed.ok) {
@@ -1255,6 +1284,27 @@ function ProtocolRunner({
         <p>
           <strong>Scenario.</strong> {protocol.scenario}
         </p>
+        <div className="bench-protocol-actions">
+          <button
+            type="button"
+            className="copy-button"
+            onClick={handleDownloadChecklist}
+            data-downloaded={
+              checklistFeedback.state === "downloaded" ? "" : undefined
+            }
+            data-failed={checklistFeedback.state === "failed" ? "" : undefined}
+          >
+            Download checklist (.md)
+          </button>
+          <span
+            className="copy-status"
+            aria-live="polite"
+            aria-atomic="true"
+            data-state={checklistFeedback.state}
+          >
+            {checklistFeedback.message}
+          </span>
+        </div>
         <div className="bench-start">
           <label htmlFor={modeId}>
             Mode{" "}

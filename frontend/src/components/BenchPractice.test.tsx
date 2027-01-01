@@ -1683,3 +1683,124 @@ describe("bench practice", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 });
+
+describe("bench protocol pre-run checklist download", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("downloads a public-protocol checklist as UTF-8 Markdown with live feedback", async () => {
+    const user = userEvent.setup();
+    const createObjectURL = vi.fn(() => "blob:checklist");
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: createObjectURL,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      value: vi.fn(),
+    });
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    let capturedAnchor: HTMLAnchorElement | null = null;
+    const originalAppend = document.body.append.bind(document.body);
+    vi.spyOn(document.body, "append").mockImplementation((...nodes) => {
+      for (const node of nodes) {
+        if (node instanceof HTMLAnchorElement) capturedAnchor = node;
+      }
+      originalAppend(...nodes);
+    });
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([protocol]);
+    vi.spyOn(api, "benchProtocol").mockResolvedValue(protocol);
+
+    try {
+      const { container } = render(<BenchPractice protocolId={protocol.id} />);
+      const button = await screen.findByRole(
+        "button",
+        { name: "Download checklist (.md)" },
+        { timeout: 5000 },
+      );
+      await user.click(button);
+
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      const blob = (createObjectURL.mock.calls[0] as unknown[])[0] as Blob;
+      expect(blob.type).toBe("text/markdown;charset=utf-8");
+      expect((capturedAnchor as HTMLAnchorElement | null)?.download).toBe(
+        `${protocol.id}-checklist.md`,
+      );
+
+      const status = container.querySelector(
+        ".bench-protocol-actions .copy-status",
+      ) as HTMLElement;
+      expect(status).toHaveAttribute("aria-live", "polite");
+      expect(status).toHaveAttribute("data-state", "downloaded");
+      expect(status).toHaveTextContent("Downloaded checklist.");
+      expect(button).toHaveAttribute("data-downloaded", "");
+
+      const markdown = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blob);
+      });
+      expect(markdown).toContain(
+        "# Gravimetric verification of a 1000 µL micropipette — Pre-Run Checklist",
+      );
+      expect(markdown).toContain("- **Layer:** 0");
+      expect(markdown).toContain("## Pre-run checklist");
+      expect(markdown).toContain("- [ ] Fit a new tip");
+      expect(markdown).toContain("- [ ] Set pipette volume — confirm Volume");
+      expect(markdown).toContain(
+        "- `tanaka-2001-water-density` — Water density.",
+      );
+      expect(markdown).not.toContain("## Debrief");
+      expect(markdown).not.toContain("Checkpoint met");
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+      Object.defineProperty(URL, "revokeObjectURL", {
+        configurable: true,
+        value: originalRevoke,
+      });
+    }
+  });
+
+  it("announces a failed checklist download without throwing", async () => {
+    const user = userEvent.setup();
+    const originalCreate = URL.createObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: vi.fn(() => {
+        throw new Error("Blob blocked");
+      }),
+    });
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([protocol]);
+    vi.spyOn(api, "benchProtocol").mockResolvedValue(protocol);
+
+    try {
+      const { container } = render(<BenchPractice protocolId={protocol.id} />);
+      const button = await screen.findByRole(
+        "button",
+        { name: "Download checklist (.md)" },
+        { timeout: 5000 },
+      );
+      await user.click(button);
+      const status = container.querySelector(
+        ".bench-protocol-actions .copy-status",
+      ) as HTMLElement;
+      expect(status).toHaveAttribute("data-state", "failed");
+      expect(status).toHaveTextContent("Download failed");
+      expect(button).toHaveAttribute("data-failed", "");
+      expect(screen.queryByRole("alert")).toBeNull();
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+    }
+  });
+});
