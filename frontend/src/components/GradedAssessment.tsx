@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { api, errorMessage } from "../api";
+import { api, errorMessage, isAbortError } from "../api";
 import {
   countLexicalSignificantFigures,
   isNumericUnitRequired,
@@ -307,7 +307,11 @@ function GradedQuestion({
                     spellCheck={false}
                     aria-describedby={`graded-${question.id}-${field.id}-help`}
                     placeholder={
-                      field.unit ? `Value with unit · ${field.unit}` : "Value"
+                      field.unit
+                        ? isNumericUnitRequired(field)
+                          ? `Value with unit · ${field.unit}`
+                          : `Value (unit optional · ${field.unit})`
+                        : "Value"
                     }
                   />
                   <small id={`graded-${question.id}-${field.id}-help`}>
@@ -315,7 +319,9 @@ function GradedQuestion({
                       ? `Report exactly ${field.significant_figures} significant figures. `
                       : null}
                     {field.unit
-                      ? `Include a unit compatible with ${field.unit}.`
+                      ? isNumericUnitRequired(field)
+                        ? `Include a unit compatible with ${field.unit}.`
+                        : `Unit optional (${field.unit}); enter a bare number or include a compatible unit.`
                       : "This field has no separate unit; enter the value only."}
                   </small>
                   {field.significant_figures ? (
@@ -531,7 +537,7 @@ export function GradedAssessment({
   enabled,
   history,
   focusHeadingToken = 0,
-  onSubmitted,
+  onSubmit,
   onAppeal,
 }: {
   courseId: string;
@@ -539,7 +545,12 @@ export function GradedAssessment({
   enabled: boolean;
   history: GradedSubmission[];
   focusHeadingToken?: number;
-  onSubmitted: (submission: GradedSubmission) => Promise<void>;
+  onSubmit: (
+    courseId: string,
+    assessmentId: string,
+    answers: Record<string, AssessmentAnswer>,
+    assignmentToken?: string | null,
+  ) => Promise<GradedSubmission>;
   onAppeal: (
     submissionId: string,
     reason: string,
@@ -567,10 +578,18 @@ export function GradedAssessment({
   >(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const handledFocusTokenRef = useRef(0);
+  const loadSessionRef = useRef(0);
+  const busyRef = useRef(false);
+  const nextAttemptAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController();
+    const session = ++loadSessionRef.current;
+    nextAttemptAbortRef.current?.abort();
+    nextAttemptAbortRef.current = null;
+    busyRef.current = false;
     setLoading(true);
+    setBusy(false);
     setError("");
     setAssessment(null);
     setAnswers({});
@@ -582,18 +601,32 @@ export function GradedAssessment({
     setLastSubmittedId(null);
     setSubmittedAssignmentToken(null);
     api
-      .gradedAssessment(courseId, assessmentId)
+      .gradedAssessment(courseId, assessmentId, { signal: controller.signal })
       .then((data) => {
-        if (active) setAssessment(data);
+        if (!controller.signal.aborted && loadSessionRef.current === session) {
+          setAssessment(data);
+        }
       })
       .catch((loadError) => {
-        if (active) setError(errorMessage(loadError));
+        if (
+          !controller.signal.aborted &&
+          !isAbortError(loadError) &&
+          loadSessionRef.current === session
+        ) {
+          setError(errorMessage(loadError));
+        }
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (!controller.signal.aborted && loadSessionRef.current === session) {
+          setLoading(false);
+        }
       });
     return () => {
-      active = false;
+      loadSessionRef.current += 1;
+      controller.abort();
+      nextAttemptAbortRef.current?.abort();
+      nextAttemptAbortRef.current = null;
+      busyRef.current = false;
     };
   }, [courseId, assessmentId]);
 
@@ -627,8 +660,15 @@ export function GradedAssessment({
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!assessment || !enabled || assessment.schedule_status !== "open")
+    if (
+      !assessment ||
+      !enabled ||
+      assessment.schedule_status !== "open" ||
+      busy ||
+      busyRef.current
+    ) {
       return;
+    }
     setError("");
     setShowAllValidation(true);
 
@@ -669,6 +709,8 @@ export function GradedAssessment({
       normalizedAnswers[question.id] = normalized;
     }
 
+    const session = loadSessionRef.current;
+    busyRef.current = true;
     setBusy(true);
     try {
       for (const question of assessment.questions) {
@@ -680,12 +722,14 @@ export function GradedAssessment({
           };
         }
       }
-      const submission = await api.submitGradedAssessment(
+      if (loadSessionRef.current !== session) return;
+      const submission = await onSubmit(
         courseId,
         assessmentId,
         normalizedAnswers,
         assessment.assignment_token,
       );
+      if (loadSessionRef.current !== session) return;
       setAnswers({});
       setUploadFiles({});
       setFileErrors({});
@@ -708,19 +752,33 @@ export function GradedAssessment({
             }
           : current,
       );
-      await onSubmitted(submission);
     } catch (submitError) {
+      if (loadSessionRef.current !== session) return;
       setError(errorMessage(submitError));
     } finally {
-      setBusy(false);
+      if (loadSessionRef.current === session) {
+        busyRef.current = false;
+        setBusy(false);
+      }
     }
   }
 
   async function loadNextAttempt() {
+    if (!enabled || busy || busyRef.current) return;
+    busyRef.current = true;
+    nextAttemptAbortRef.current?.abort();
+    const controller = new AbortController();
+    nextAttemptAbortRef.current = controller;
+    const session = loadSessionRef.current;
     setBusy(true);
     setError("");
     try {
-      const next = await api.gradedAssessment(courseId, assessmentId);
+      const next = await api.gradedAssessment(courseId, assessmentId, {
+        signal: controller.signal,
+      });
+      if (controller.signal.aborted || loadSessionRef.current !== session) {
+        return;
+      }
       setAssessment(next);
       setAnswers({});
       setUploadFiles({});
@@ -729,9 +787,22 @@ export function GradedAssessment({
       setAttemptResetKey((value) => value + 1);
       setSubmittedAssignmentToken(null);
     } catch (loadError) {
+      if (
+        controller.signal.aborted ||
+        isAbortError(loadError) ||
+        loadSessionRef.current !== session
+      ) {
+        return;
+      }
       setError(errorMessage(loadError));
     } finally {
-      setBusy(false);
+      if (nextAttemptAbortRef.current === controller) {
+        nextAttemptAbortRef.current = null;
+        if (loadSessionRef.current === session) {
+          busyRef.current = false;
+          setBusy(false);
+        }
+      }
     }
   }
 
@@ -762,7 +833,9 @@ export function GradedAssessment({
           </p>
           {assessment.schedule_status === "closed" && (
             <p className="notice">
-              The deadline has passed. Saved results remain available below.
+              {assessmentHistory.length > 0
+                ? "The deadline has passed. Saved results remain available below."
+                : "The deadline has passed. No attempts were submitted for this assignment."}
             </p>
           )}
           {assessmentHistory.map((submission) => (

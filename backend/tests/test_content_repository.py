@@ -727,10 +727,12 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
         "track-plasma-fusion-vacuum-cryogenic-engineering",
         "track-neuroscience-neural-engineering-brain-longevity",
         "track-computational-engineering-rf-multiphysics-simulation",
+        "track-systems-pharmacology-single-cell-longevity-therapeutics",
+        "track-realtime-systems-polymer-biofabrication-hardware",
     ]
     assert [track.track_group for track in curriculum.degree_tracks[:4]] == ["mission"] * 4
-    assert [track.track_group for track in curriculum.degree_tracks[4:]] == ["discipline"] * 22
-    assert len(repository.catalog()) == 106
+    assert [track.track_group for track in curriculum.degree_tracks[4:]] == ["discipline"] * 24
+    assert len(repository.catalog()) == 110
     for track in curriculum.degree_tracks:
         assert track.track_group in ("mission", "discipline")
         disclaimer = track.non_credential_disclaimer.lower()
@@ -867,8 +869,9 @@ def test_repository_caches_manifest_catalog_curriculum_and_sources_safely(conten
     assert archived._manifest_cache == {}
 
 
-def test_question_cache_lru_eviction_and_stale_version_cleanup(content_root):
+def test_question_cache_lru_eviction_and_stale_version_cleanup(content_root, monkeypatch):
     repository = ContentRepository(content_root)
+    monkeypatch.setattr(repository, "_MAX_QUESTION_CACHE_ENTRIES", 32)
     base_course = content_root / "courses" / "test-course"
     base_manifest = json.loads((base_course / "course.json").read_text(encoding="utf-8"))
     base_bank = json.loads((base_course / "question-banks" / "practice.json").read_text(encoding="utf-8"))

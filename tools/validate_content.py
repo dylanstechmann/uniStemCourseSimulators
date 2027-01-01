@@ -324,7 +324,12 @@ def apply_schema(
 
 
 def unique_ids(
-    items: list[dict[str, Any]], kind: str, path: Path, report: Report
+    items: list[dict[str, Any]],
+    kind: str,
+    path: Path,
+    report: Report,
+    *,
+    max_length: int | None = None,
 ) -> set[str]:
     ids = [item.get("id") for item in items if isinstance(item, dict)]
     if len(ids) != len(items) or any(
@@ -335,6 +340,14 @@ def unique_ids(
     for value, count in Counter(valid).items():
         if count > 1:
             report.error("duplicate-id", path, f"Duplicate {kind} ID: {value}")
+    if max_length is not None:
+        for value in valid:
+            if len(value) > max_length:
+                report.error(
+                    "id-length",
+                    path,
+                    f"{kind.capitalize()} ID exceeds {max_length} characters ({len(value)}): {value}",
+                )
     return set(valid)
 
 
@@ -1550,7 +1563,7 @@ def validate_course(
             )
         else:
             cards = record["cards"]
-    card_ids = unique_ids(cards, "card", course_path, report)
+    card_ids = unique_ids(cards, "card", course_path, report, max_length=120)
     report.inventory["cards"] += len(cards)
     for card in cards:
         if not isinstance(card, dict):
@@ -1594,7 +1607,7 @@ def validate_course(
             )
         else:
             cases = record["cases"]
-            unique_ids(cases, "case", case_path, report)
+            unique_ids(cases, "case", case_path, report, max_length=120)
             report.inventory["cases"] += len(cases)
             for case in cases:
                 if not isinstance(case, dict):
@@ -1611,6 +1624,10 @@ def validate_course(
                 if not isinstance(case.get("rubric"), list) or not case["rubric"]:
                     report.error(
                         "rubric", case_path, "A case requires explicit rubric criteria."
+                    )
+                else:
+                    unique_ids(
+                        case["rubric"], "case criterion", case_path, report, max_length=120
                     )
     for module in modules:
         check_refs(module["source_ids"], sources, "source", course_path, report)

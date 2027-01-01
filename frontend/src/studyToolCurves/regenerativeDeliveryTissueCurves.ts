@@ -774,6 +774,253 @@ export function buildRegenerativeDeliveryTissueCurve(
       };
     }
 
+    case "pkpd-two-compartment-emax": {
+      const k10 = v.clLh / v.v1L;
+      const k12 = v.qLh / v.v1L;
+      const k21 = v.qLh / v.v2L;
+      const sumK = k10 + k12 + k21;
+      const prodK = k10 * k21;
+      const disc = (k10 - k21) * (k10 - k21) + k12 * (k12 + 2 * k10 + 2 * k21);
+      if (
+        !Number.isFinite(sumK) ||
+        !Number.isFinite(prodK) ||
+        !Number.isFinite(disc) ||
+        disc <= 0
+      )
+        return null;
+      const alpha = 0.5 * (sumK + Math.sqrt(disc));
+      const beta = prodK / alpha;
+      const diff = alpha - beta;
+      if (
+        !Number.isFinite(alpha) ||
+        !Number.isFinite(beta) ||
+        beta <= 0 ||
+        !Number.isFinite(diff) ||
+        diff <= 0
+      )
+        return null;
+      const c0 = v.doseMg / v.v1L;
+      const ampA = (c0 * (alpha - k21)) / diff;
+      const ampB = (c0 * (k21 - beta)) / diff;
+      const tHalfBeta = Math.LN2 / beta;
+      const vSs = v.v1L + v.v2L;
+      const aucInf = v.doseMg / v.clLh;
+      if (
+        !Number.isFinite(c0) ||
+        c0 <= 0 ||
+        !Number.isFinite(ampA) ||
+        !Number.isFinite(ampB) ||
+        !Number.isFinite(tHalfBeta) ||
+        !Number.isFinite(aucInf)
+      )
+        return null;
+
+      const evalC = (t: number) =>
+        ampA * Math.exp(-alpha * t) + ampB * Math.exp(-beta * t);
+      const evalE = (c: number) => {
+        if (c <= 0) return 0;
+        if (c >= v.ec50MgL) return v.eMaxPct / (1 + (v.ec50MgL / c) ** v.hillN);
+        const rn = (c / v.ec50MgL) ** v.hillN;
+        return (v.eMaxPct * rn) / (1 + rn);
+      };
+
+      const tMax = Math.max(3 * tHalfBeta, v.timeH * 1.2, 1e-6);
+      if (!Number.isFinite(tMax) || tMax <= 0) return null;
+      const nPts = 56;
+      const tSet = new Set<number>([0, tMax, v.timeH]);
+      if (tHalfBeta <= tMax) tSet.add(tHalfBeta);
+      for (let i = 1; i < nPts; i += 1) {
+        tSet.add((i / nPts) * tMax);
+      }
+      const tGrid = Array.from(tSet).sort((a, b) => a - b);
+
+      const cPctPts: CurvePoint[] = [];
+      const ePctPts: CurvePoint[] = [];
+      const cMgVals: number[] = [];
+      const eVals: number[] = [];
+      for (const t of tGrid) {
+        const c = evalC(t);
+        const e = evalE(c);
+        if (!Number.isFinite(c) || !Number.isFinite(e)) return null;
+        cPctPts.push({ x: t, y: (100 * c) / c0 });
+        ePctPts.push({ x: t, y: (100 * e) / v.eMaxPct });
+        cMgVals.push(c);
+        eVals.push(e);
+      }
+      const halfLine: CurvePoint[] = [
+        { x: 0, y: 50 },
+        { x: tMax, y: 50 },
+      ];
+      const cActive = evalC(v.timeH);
+      const eActive = evalE(cActive);
+      const cActivePct = (100 * cActive) / c0;
+      const eActivePct = (100 * eActive) / v.eMaxPct;
+      const idxs = sampleIndices(cPctPts.length);
+      return {
+        title: "Two-compartment central concentration C₁(t) & Hill effect E(t)",
+        caption: `Bi-exponential decay (α = ${fmtSci(alpha)} h⁻¹, β = ${fmtSci(beta)} h⁻¹, t₁/₂,β = ${fmtSci(tHalfBeta)} h, V_ss = ${fmtSci(vSs)} L, AUC₀→∞ = ${fmtSci(aucInf)} mg·h/L) yields C₁(${fmtSci(v.timeH)} h) = ${fmtSci(cActive)} mg/L and E(t) = ${fmtSci(eActive)}%. Synthetic probe teaching model only — not clinical dosing.`,
+        xLabel: "Elapsed time t (h)",
+        yLabel: "Normalized % of peak",
+        xMin: 0,
+        xMax: tMax,
+        yMin: 0,
+        yMax: 108,
+        series: [
+          curveSeries(
+            `Central concentration 100·C₁(t)/C₁(0) (C₁(0) = ${fmtSci(c0)} mg/L)`,
+            cPctPts,
+          ),
+          curveSeries(
+            `Hill effect 100·E(t)/E_max (EC₅₀ = ${fmtSci(v.ec50MgL)} mg/L)`,
+            ePctPts,
+            "secondary",
+            "dashed",
+          ),
+          curveSeries(
+            "50% peak / EC₅₀ midpoint reference",
+            halfLine,
+            "tertiary",
+            "dotted",
+          ),
+        ],
+        markers: [
+          curveMarker(
+            `Active t = ${fmtSci(v.timeH)} h: C₁ = ${fmtSci(cActive)} mg/L (${fmtSci(cActivePct)}%)`,
+            v.timeH,
+            cActivePct,
+          ),
+          curveMarker(
+            `Active Hill effect E = ${fmtSci(eActive)}% (${fmtSci(eActivePct)}% of E_max)`,
+            v.timeH,
+            eActivePct,
+            "secondary",
+          ),
+        ],
+        tableHeaders: [
+          "Time t (h)",
+          "C₁(t) (mg/L)",
+          "C₁/C₁(0) (%)",
+          "Effect E(t) (%)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmtSci(cPctPts[idx].x),
+          fmtSci(cMgVals[idx]),
+          fmtSci(cPctPts[idx].y),
+          fmtSci(eVals[idx]),
+        ]),
+      };
+    }
+
+    case "hydrogel-flory-rehner-bioink-shear": {
+      const qv = 1 / v.v2s;
+      const chainRatio = (2 * v.cN * v.mcGmol) / v.mrGmol;
+      if (!Number.isFinite(chainRatio) || chainRatio <= 0) return null;
+      const meshSizeNm =
+        v.v2s ** (-1 / 3) * v.bondLengthNm * Math.sqrt(chainRatio);
+      const rM = v.nozzleRadiusUm * 1e-6;
+      const qM3S = v.flowRateUlS * 1e-9;
+      const meanVelMmS = (qM3S / (Math.PI * rM * rM)) * 1e3;
+      const gammaAppS = (4 * qM3S) / (Math.PI * rM * rM * rM);
+      const gammaTrueS =
+        ((3 * v.flowIndexN + 1) / (4 * v.flowIndexN)) * gammaAppS;
+      const wallShearPa = v.consistencyK * gammaTrueS ** v.flowIndexN;
+      const cdActive =
+        v.doseMjCm2 > v.ecMjCm2
+          ? v.dpUm * Math.log(v.doseMjCm2 / v.ecMjCm2)
+          : 0;
+      const xMax = Math.max(5 * v.ecMjCm2, 1.35 * v.doseMjCm2);
+      if (
+        !Number.isFinite(meshSizeNm) ||
+        !Number.isFinite(meanVelMmS) ||
+        !Number.isFinite(gammaAppS) ||
+        !Number.isFinite(wallShearPa) ||
+        !Number.isFinite(cdActive) ||
+        !Number.isFinite(xMax) ||
+        xMax <= 0
+      )
+        return null;
+
+      const nPts = 52;
+      const eSet = new Set<number>([0, v.ecMjCm2, v.doseMjCm2, xMax]);
+      for (let i = 1; i < nPts; i += 1) {
+        eSet.add((i / nPts) * xMax);
+      }
+      const eGrid = Array.from(eSet).sort((a, b) => a - b);
+      const cdPts: CurvePoint[] = [];
+      const halfDpPts: CurvePoint[] = [];
+      for (const dose of eGrid) {
+        const cd = dose > v.ecMjCm2 ? v.dpUm * Math.log(dose / v.ecMjCm2) : 0;
+        if (!Number.isFinite(cd)) return null;
+        cdPts.push({ x: dose, y: cd });
+        halfDpPts.push({ x: dose, y: 0.5 * cd });
+      }
+      const dpLine: CurvePoint[] = [
+        { x: 0, y: v.dpUm },
+        { x: xMax, y: v.dpUm },
+      ];
+      const yMax = Math.max(cdPts[cdPts.length - 1].y, v.dpUm, cdActive) * 1.1;
+      if (!Number.isFinite(yMax) || yMax <= 0) return null;
+
+      const cureState =
+        v.doseMjCm2 > v.ecMjCm2
+          ? `cured layer C_d = ${fmtSci(cdActive)} μm`
+          : `below gelation threshold E_c = ${fmtSci(v.ecMjCm2)} mJ/cm² (C_d = 0 μm)`;
+      const idxs = sampleIndices(cdPts.length);
+      return {
+        title: "Beer–Lambert DLP photopolymerization cure depth C_d vs. dose E",
+        caption: `Applied dose E = ${fmtSci(v.doseMjCm2)} mJ/cm² gives ${cureState}; halving D_p with photoabsorber halves cure depth for tighter z-control. Paired network & extrusion checks: Q_v = ${fmtSci(qv)}, ξ = ${fmtSci(meshSizeNm)} nm, τ_w = ${fmtSci(wallShearPa)} Pa (γ̇_w,app = ${fmtSci(gammaAppS)} s⁻¹, v_mean = ${fmtSci(meanVelMmS)} mm/s). Synthetic teaching model only.`,
+        xLabel: "Applied DLP exposure dose E (mJ/cm²)",
+        yLabel: "Photopolymer cure depth C_d (μm)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          curveSeries(
+            `Active Jacobs curve C_d(E) (D_p = ${fmtSci(v.dpUm)} μm)`,
+            cdPts,
+          ),
+          curveSeries(
+            `Higher-absorber reference (0.5·D_p = ${fmtSci(0.5 * v.dpUm)} μm)`,
+            halfDpPts,
+            "secondary",
+            "dashed",
+          ),
+          curveSeries(
+            `1× penetration depth D_p = ${fmtSci(v.dpUm)} μm (at E = e·E_c)`,
+            dpLine,
+            "tertiary",
+            "dotted",
+          ),
+        ],
+        markers: [
+          curveMarker(
+            `Active E = ${fmtSci(v.doseMjCm2)} mJ/cm² (C_d = ${fmtSci(cdActive)} μm)`,
+            v.doseMjCm2,
+            cdActive,
+          ),
+          curveMarker(
+            `Critical exposure E_c = ${fmtSci(v.ecMjCm2)} mJ/cm²`,
+            v.ecMjCm2,
+            0,
+            "secondary",
+          ),
+        ],
+        tableHeaders: [
+          "Dose E (mJ/cm²)",
+          "Cure depth C_d (μm)",
+          "0.5·D_p ref (μm)",
+          "Dose ratio E/E_c",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmtSci(cdPts[idx].x),
+          fmtSci(cdPts[idx].y),
+          fmtSci(halfDpPts[idx].y),
+          fmtSci(cdPts[idx].x / v.ecMjCm2),
+        ]),
+      };
+    }
+
     default:
       return null;
   }

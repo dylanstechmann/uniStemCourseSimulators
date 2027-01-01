@@ -81,7 +81,11 @@ export type StudyToolId =
   | "neuro-hodgkin-huxley-cable-length"
   | "algo-complexity-amdahl-roofline-queue"
   | "rf-smith-vswr-friis-link-budget"
-  | "fea-cfd-mesh-gci-cfl-peclet";
+  | "fea-cfd-mesh-gci-cfl-peclet"
+  | "pkpd-two-compartment-emax"
+  | "flow-cytometry-compensation-poisson"
+  | "rtos-rms-edf-schedulability-jitter"
+  | "hydrogel-flory-rehner-bioink-shear";
 
 export type StudyToolCategory =
   "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
@@ -91,7 +95,8 @@ export type StudyToolChunkKey =
   | "foundational-chem-analytical"
   | "regenerative-bio"
   | "regenerative-delivery-tissue"
-  | "autonomous-labs"
+  | "autonomous-robotics"
+  | "autonomous-computing"
   | "facilities-core"
   | "facilities-energy-nuclear";
 
@@ -240,7 +245,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "workspace-overlap",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title: "Shared workspace timing",
     description:
       "Check whether two tasks reserve the same exclusive zone at overlapping times.",
@@ -364,7 +369,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "second-order-control-response",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title: "Second-order step & frequency response",
     description:
       "Compute damped oscillation frequency, percent overshoot, peak time, 2% settling estimate, and resonant peak for a canonical second-order system.",
@@ -378,7 +383,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "adc-quantization-nyquist",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-computing",
     title: "ADC quantization, Nyquist & RC settling",
     description:
       "Calculate ideal LSB step size, RMS quantization noise, sinusoidal SQNR, Nyquist oversampling ratio, and half-LSB sample-and-hold RC settling time.",
@@ -460,7 +465,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "rlc-impedance-resonance",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title: "Series RLC impedance & resonance",
     description:
       "Compute resonant frequency, inductive/capacitive reactances, total impedance magnitude and phase, quality factor Q, and −3 dB bandwidth.",
@@ -469,7 +474,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "opamp-gain-gbw-margin",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title: "Op-amp gain, GBW & slew-rate limit",
     description:
       "Compare signal gain, noise gain, small-signal −3 dB bandwidth, and full-power slew-rate bandwidth for inverting and non-inverting op-amp stages.",
@@ -483,7 +488,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "digital-logic-timing-power",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-computing",
     title: "Digital timing slack & CMOS power",
     description:
       "Evaluate synchronous setup and hold timing slacks, maximum clock frequency, and dynamic CMOS switching power.",
@@ -753,7 +758,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "planar-2link-kinematics-jacobian",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title: "Planar 2-link kinematics & Jacobian",
     description:
       "Compute planar 2-DOF forward kinematics, Jacobian determinant (manipulability), radial reach, and static joint torques from an applied end-effector force.",
@@ -768,7 +773,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "cache-amat-amdahl-roofline",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-computing",
     title: "Cache AMAT, Amdahl & roofline",
     description:
       "Combine Amdahl parallel speedup, two-level cache Average Memory Access Time (AMAT), and roofline ridge-point throughput bounds.",
@@ -874,7 +879,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "bayes-opt-gp-acquisition",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-computing",
     title:
       "Bayesian optimization UCB acquisition, F1/Dice metrics & ridge shrinkage",
     description:
@@ -904,7 +909,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "manufacturing-taylor-mrr-abbe",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title:
       "CNC cutting speed (Taylor life), MRR, roughness & Abbe/thermal error",
     description:
@@ -948,7 +953,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "semiconductor-pn-mosfet-lithography",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-computing",
     title: "MOSFET saturation transfer & Rayleigh lithography resolution",
     description:
       "Compute long-channel MOSFET saturation drain current and transconductance alongside Rayleigh photolithography minimum half-pitch and depth of focus.",
@@ -978,7 +983,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "vision-stereo-depth-ransac",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-computing",
     title: "Stereo vision disparity, depth uncertainty & RANSAC trials",
     description:
       "Compute rectified stereo pixel disparity, quadratic standoff depth uncertainty, lateral pixel footprint, and minimum RANSAC iterations for a target confidence probability.",
@@ -1024,7 +1029,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "power-buck-mosfet-bldc-drive",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title: "Buck converter ripple, MOSFET switching loss & thermal margin",
     description:
       "Compute ideal buck duty cycle, inductor peak-to-peak current ripple and CCM/DCM margin, high-side MOSFET conduction and switching power losses, and steady-state junction temperature margin.",
@@ -1102,7 +1107,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "control-lqr-kalman-mpc-horizon",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title:
       "Optimal control: scalar DARE LQR, steady-state Kalman gain & decay horizon",
     description:
@@ -1145,7 +1150,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "algo-complexity-amdahl-roofline-queue",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-computing",
     title: "Parallel scaling (Amdahl), roofline throughput & M/M/1 queue",
     description:
       "Evaluate Amdahl parallel speedup, roofline attainable GFLOP/s and ridge intensity, and single-server M/M/1 autonomous-lab job queue utilization, mean waiting time, and response time.",
@@ -1183,6 +1188,67 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "fluid-mechanics",
       "mechanics-of-materials",
       "heat-mass-transfer",
+    ],
+  },
+  {
+    id: "pkpd-two-compartment-emax",
+    category: "regenerative",
+    chunk: "regenerative-delivery-tissue",
+    title: "Two-compartment PK & Hill Emax pharmacodynamics",
+    description:
+      "Solve exact linear two-compartment IV bolus macro constants (α, β), terminal half-life, steady-state volume, AUC₀→∞, central concentration C₁(t), and Hill Emax effect for a synthetic probe.",
+    courseIds: [
+      "systems-pharmacology-pkpd-drug-metabolism",
+      "pharmacology",
+      "medicinal-chemistry",
+      "nanomedicine",
+      "geroscience",
+    ],
+  },
+  {
+    id: "flow-cytometry-compensation-poisson",
+    category: "regenerative",
+    chunk: "regenerative-bio",
+    title: "Flow cytometry stain index, spillover & droplet Poisson loading",
+    description:
+      "Compute fluorophore stain index, two-channel fluorescence spillover compensation, and single-cell droplet Poisson empty, singlet, multiplet, and occupied-multiplet fractions.",
+    courseIds: [
+      "flow-cytometry-single-cell-spatial-omics",
+      "cell-biology",
+      "immunology",
+      "optics-photonics-microscopy",
+      "epigenetics-multiomics-aging-biomarkers",
+    ],
+  },
+  {
+    id: "rtos-rms-edf-schedulability-jitter",
+    category: "autonomous-labs",
+    chunk: "autonomous-computing",
+    title: "RTOS RMS/EDF schedulability, exact RTA & ring-buffer headroom",
+    description:
+      "Evaluate total CPU utilization against the Liu–Layland RMS bound and EDF ceiling, compute exact worst-case response times R₁ and R₂ with priority-inversion blocking, and estimate ring-buffer overrun headroom.",
+    courseIds: [
+      "operating-systems-realtime-distributed-lab-computing",
+      "embedded-systems",
+      "computer-architecture-embedded-systems",
+      "algorithms-data-structures-scientific-software",
+      "autonomous-labs-automation",
+    ],
+  },
+  {
+    id: "hydrogel-flory-rehner-bioink-shear",
+    category: "regenerative",
+    chunk: "regenerative-delivery-tissue",
+    title:
+      "Hydrogel mesh size, DLP photopolymer cure depth & bioink wall shear",
+    description:
+      "Estimate hydrogel volumetric swelling ratio and Canal–Peppas mesh size, Beer–Lambert DLP photopolymerization cure depth, and power-law/Herschel–Bulkley bioprinting nozzle wall shear rate and shear stress.",
+    courseIds: [
+      "polymer-science-hydrogels-biofabrication-3d-printing",
+      "biomaterials",
+      "materials-engineering-fabrication",
+      "fluid-mechanics",
+      "bioreactors",
     ],
   },
 ];

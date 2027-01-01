@@ -161,4 +161,12 @@ export const STUDY_TOOL_EQUATIONS: Record<StudyToolId, string> = {
     "|Γ| = |(Z_L − Z₀)/(Z_L + Z₀)|; VSWR = (1 + |Γ|)/(1 − |Γ|); RL = −20 log₁₀|Γ|; η_tx = (1 − |Γ|²)×100%; F_tot = F₁ + (F₂ − 1)/G₁",
   "fea-cfd-mesh-gci-cfl-peclet":
     "e₂₁ = |(φ₁ − φ₂)/φ₁|; GCI₂₁ = F_s e₂₁/(r^p − 1)×100%; φ_ext = φ₁ + (φ₁ − φ₂)/(r^p − 1); CFL = u Δt/Δx; Pe_c = u Δx/α",
+  "pkpd-two-compartment-emax":
+    "k₁₀ = CL/V₁; k₁₂ = Q/V₁; k₂₁ = Q/V₂; α,β = ((k₁₀+k₁₂+k₂₁) ± √Δ)/2; C₁(t) = Ae^(−αt) + Be^(−βt); V_ss = V₁ + V₂; AUC₀→∞ = D/CL; t₁/₂,β = ln(2)/β; E(t) = E_max C₁(t)ⁿ/(EC₅₀ⁿ + C₁(t)ⁿ)",
+  "flow-cytometry-compensation-poisson":
+    "SI = (MFI₊ − MFI₋)/(2 rSD); I₂,comp = I₂ − s₁₂ I₁; P(0) = e^(−λ); P(1) = λe^(−λ); P(≥2) = 1 − (1 + λ)e^(−λ); P(≥2|≥1) = P(≥2)/(1 − e^(−λ))",
+  "rtos-rms-edf-schedulability-jitter":
+    "U = Σ(Cᵢ/Tᵢ); U_LL(n) = n(2^(1/n) − 1); EDF margin = 1 − U; R₁ = C₁ + B₁; R₂ = C₂ + ⌈R₂/T₁⌉C₁; t_overrun = N_buf/(λ_burst − μ_drain)",
+  "hydrogel-flory-rehner-bioink-shear":
+    "Q_v = 1/v₂,s; ξ = v₂,s^(−1/3) l √(2 C_n M_c/M_r); C_d = max(0, D_p ln(E/E_c)); γ̇_w,app = 4Q/(πR³); γ̇_w = ((3n+1)/(4n))γ̇_w,app; τ_w = K γ̇_wⁿ; v_mean = Q/(πR²)",
 };

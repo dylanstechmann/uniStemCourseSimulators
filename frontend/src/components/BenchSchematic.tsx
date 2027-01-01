@@ -239,6 +239,19 @@ const Wave20FrontierHardwareSchematic = retryableLazy(async () => {
   };
 });
 
+const Wave21FrontierLabsSchematic = retryableLazy(async () => {
+  const mod = await import("./benchSchematics/wave21FrontierLabsViews");
+  return {
+    default: makeGroupComponent({
+      "flow-cytometry-facs-compensation-and-gating-triage":
+        mod.buildFlowCytometryFacsView,
+      "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage":
+        mod.buildHydrogelDlpBioprinterView,
+      "rtos-can-bus-watchdog-and-jitter-triage": mod.buildRtosCanWatchdogView,
+    }),
+  };
+});
+
 const GROUP_COMPONENTS: Record<
   SchematicGroup,
   ComponentType<{ run: BenchRun }>
@@ -255,6 +268,7 @@ const GROUP_COMPONENTS: Record<
   "wave18-power-imaging": Wave18PowerImagingSchematic,
   "wave19-analytical-control": Wave19AnalyticalControlSchematic,
   "wave20-frontier-hardware": Wave20FrontierHardwareSchematic,
+  "wave21-frontier-labs": Wave21FrontierLabsSchematic,
 };
 
 export default function BenchSchematic({ run }: { run: BenchRun }) {

@@ -6106,6 +6106,230 @@
           "2026-12-25 (0.3.0): Original synthetic bioethics interactive graph formative item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "bioethics-13:governance-trace-reconciliation-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion quantitative reconciliation audit across labs/bioethics-governance-traces.csv (records BG01–BG06, cohort-alpha and cohort-beta).",
+      "response_fields": [
+        {
+          "id": "bg04_chouldechova_mismatch",
+          "type": "single_choice",
+          "prompt": "In BG04 (p = 0.30, TPR = 0.84, PPV_g = 0.70, n = 1500, epsilon = 0.60), how does Chouldechova's predicted FPR compare with reported_subgroup_fpr = 0.27429, and do the other channels reconcile?",
+          "options": [
+            "FPR_pred is 0.27429, matching the log, while Laplace DP noise std fails reconciliation",
+            "FPR_pred is 0.15429, exposing a +0.12000 false-positive excess in logged 0.27429 incompatible with claimed PPV_g = 0.70, whereas PPV (0.59097) and sigma_DP (0.001571) reconcile",
+            "FPR_pred is 0.36000, showing the log under-reported false positives by 0.08571",
+            "Chouldechova's identity cannot be evaluated when subgroup base rate p = 0.30"
+          ],
+          "points": 1
+        },
+        {
+          "id": "bg05_unrecorded_privacy_preservation",
+          "type": "single_choice",
+          "prompt": "Record BG05 carries blank dp_epsilon_used and reported_dp_noise_std cells (evidence_status = privacy-channel-unrecorded). Which reconciliation policy preserves analytical integrity?",
+          "options": [
+            "Substitute epsilon = 0.00 so the automated pipeline flags zero privacy risk",
+            "Copy epsilon = 0.60 and sigma_DP = 0.001571 from BG04 so all six rows are complete",
+            "Keep BG05's privacy budget and DP noise explicitly unrecorded (never imputing epsilon = 0) while retaining verified PPV = 0.53120 and Chouldechova FPR = 0.14327",
+            "Delete BG05 entirely because a missing privacy channel invalidates its fairness calculation"
+          ],
+          "points": 1
+        },
+        {
+          "id": "correlated_sweep_provenance_boundary",
+          "type": "single_choice",
+          "prompt": "How should an auditor treat the grouping of BG01–BG03 (cohort-alpha) and BG04–BG06 (cohort-beta) and the scope of this trace reconciliation?",
+          "options": [
+            "Treat cohort-alpha and cohort-beta as correlated parameter sweeps sharing fixed (R, alpha, p, PPV_g)—not six independent institutional cohorts—and affirm synthetic, unreviewed, formative-only scope with no IRB, HIPAA/GDPR, or regulatory determination",
+            "Pool all six rows as n = 6 independent hospital cohorts to compute population confidence intervals",
+            "Use passing PPV and FPR checks in BG01–BG03 as institutional ethics board clearance",
+            "Average reported_dp_noise_std across all rows after filling BG05 with zero to certify biobank privacy"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "bioethics-13-objective-1",
+        "bioethics-13-objective-2",
+        "bioethics-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "bg04_chouldechova_mismatch",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "bg05_unrecorded_privacy_preservation",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "correlated_sweep_provenance_boundary",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "bg04_chouldechova_mismatch",
+            "criterion": "Recomputes BG04 Chouldechova FPR_pred = 0.15429 vs logged 0.27429 (+0.12000 excess) while confirming PPV and sigma_DP consistency.",
+            "points": 1,
+            "evidence": [
+              "BG04 FPR_pred = (0.30/0.70)*(0.30/0.70)*0.84 = 0.15429 vs logged 0.27429",
+              "BG04 PPV = 0.59097 and sigma_DP = 0.001571 reconcile"
+            ]
+          },
+          {
+            "id": "bg05_unrecorded_privacy_preservation",
+            "criterion": "Preserves blank BG05 privacy channels without zero-imputation while retaining valid PPV and fairness channels.",
+            "points": 1,
+            "evidence": [
+              "BG05 dp_epsilon_used and sigma_DP kept explicitly unrecorded",
+              "BG05 PPV = 0.53120 and Chouldechova FPR = 0.14327 retained"
+            ]
+          },
+          {
+            "id": "correlated_sweep_provenance_boundary",
+            "criterion": "Enforces correlated-sweep non-independence across cohort-alpha/beta and non-operational formative-only boundaries.",
+            "points": 1,
+            "evidence": [
+              "cohort-alpha and cohort-beta share fixed parameters (not independent replicates)",
+              "No IRB authority, legal compliance, or regulatory determination"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate Chouldechova's FPR = (p/(1-p))*((1-PPV_g)/PPV_g)*TPR on BG04, never substitute zero for blank BG05 epsilon, and keep correlated cohort sweeps separate from independent samples.",
+        "solution": "In BG04, Chouldechova's identity gives FPR_pred = (0.30/0.70)*(0.30/0.70)*0.84 = 0.15429 against logged 0.27429 (+0.12000 discrepancy), while PPV (0.59097) and sigma_DP = sqrt(2)/(1500*0.60) = 0.001571 match. In BG05, blank privacy entries must stay unrecorded rather than set to zero while retaining PPV = 0.53120 and FPR = 0.14327. Both cohort-alpha and cohort-beta are correlated parameter sweeps within a synthetic, unreviewed, formative-only teaching exercise.",
+        "lesson_ids": [
+          "bioethics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "bioethics-16:normative-identifiability-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion normative and statistical identifiability audit for synthetic translational governance models.",
+      "response_fields": [
+        {
+          "id": "ppv_prior_bias_degeneracy",
+          "type": "single_choice",
+          "prompt": "At power 1 - beta = 0.80 and alpha = 0.05, Model M1 (R_1 = 0.25, u_1 = 0.00) and tuned Model M2 (R_2 = 1.9545, u_2 = 0.40) both yield PPV = 0.8000. How does tightening alpha to 0.005 (holding power = 0.80) discriminate them?",
+          "options": [
+            "Both models remain tied at PPV = 0.8000 because prior odds cancel out of alpha tightening",
+            "M1 drops to 0.6208 while M2 jumps to 0.9756 because higher prior odds always beat lower bias",
+            "M1 rises sharply to PPV = 0.9756 (+0.1756), whereas M2 moves only to PPV = 0.8102 (+0.0102) because the u*(1 - alpha) bias floor caps high-bias PPV",
+            "Tightening alpha reduces both models' PPV below 0.5000 when power is held fixed"
+          ],
+          "points": 1
+        },
+        {
+          "id": "atkinson_and_subgroup_probes",
+          "type": "single_choice",
+          "prompt": "Allocations [0.80, 0.40] and [0.60, 0.60] share identical utilitarian mean 0.600, just as two classifiers can tie at 85% overall accuracy. Which orthogonal probe pair resolves both degeneracies quantitatively?",
+          "options": [
+            "Sweep Atkinson inequality aversion eta (giving U_EDE = 0.5657 vs 0.6000 at eta = 1 and 0.5333 vs 0.6000 at eta = 2) and disaggregate confusion matrices by subgroup to test Chouldechova consistency",
+            "Average the two utilities again at eta = 0 and check only overall pooled classifier accuracy",
+            "Drop the lower-scoring subgroup from the allocation vector so both means match 0.800",
+            "Assume 85% overall accuracy guarantees equal subgroup TPR and equal subgroup FPR"
+          ],
+          "points": 1
+        },
+        {
+          "id": "identifiability_governance_boundary",
+          "type": "single_choice",
+          "prompt": "What assumption underlies the alpha-tightening probe and what strict scope boundary governs these bioethics identifiability audits?",
+          "options": [
+            "Holding power fixed at 0.80 requires no sample-size change and establishes binding IRB clearance",
+            "Breaking PPV degeneracy automatically certifies legal evidentiary standards for hospital deployment",
+            "Resolving Atkinson U_EDE selects a single universal normative weight eta for all public policy",
+            "Holding power = 0.80 while tightening alpha assumes larger sample size, and algebraic identifiability in synthetic models establishes no IRB/IACUC ruling, legal standard, or regulatory clearance"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "bioethics-16-objective-1",
+        "bioethics-16-objective-2",
+        "bioethics-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ppv_prior_bias_degeneracy",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "atkinson_and_subgroup_probes",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "identifiability_governance_boundary",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ppv_prior_bias_degeneracy",
+            "criterion": "Quantifies alpha = 0.005 separation between low-bias M1 (PPV = 0.9756) and high-bias M2 (PPV = 0.8102) tied at alpha = 0.05.",
+            "points": 1,
+            "evidence": [
+              "M1: PPV(0.005) = 0.200/(0.200 + 0.005) = 0.9756 (+0.1756)",
+              "M2: PPV(0.005) = 0.8102 (+0.0102) constrained by u*(1 - alpha) bias floor"
+            ]
+          },
+          {
+            "id": "atkinson_and_subgroup_probes",
+            "criterion": "Applies Atkinson eta = 1, 2 sweeps (0.5657 and 0.5333 vs 0.6000) and subgroup confusion-matrix disaggregation to break scalar ties.",
+            "points": 1,
+            "evidence": [
+              "U_EDE(1) = sqrt(0.80*0.40) = 0.5657; U_EDE(2) = 0.5333 vs 0.6000",
+              "Subgroup disaggregation exposes disparities masked by pooled 85% accuracy"
+            ]
+          },
+          {
+            "id": "identifiability_governance_boundary",
+            "criterion": "States the sample-size assumption for constant power and enforces non-operational, non-IRB, non-legal boundaries.",
+            "points": 1,
+            "evidence": [
+              "Fixed power under smaller alpha requires increased sample size",
+              "Synthetic identifiability confers no IRB/IACUC ruling or regulatory clearance"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Recompute Ioannidis PPV at alpha = 0.005 for M1 vs M2, evaluate geometric and harmonic Atkinson U_EDE on [0.80, 0.40], and note the fixed-power sample-size and non-operational boundaries.",
+        "solution": "Tightening alpha from 0.05 to 0.005 at fixed power 0.80 lifts unbiased M1 from 0.8000 to 0.9756 (+0.1756), whereas biased M2 (u = 0.40) moves only to 0.8102 (+0.0102). Sweeping Atkinson eta separates [0.80, 0.40] from [0.60, 0.60] (U_EDE = 0.5657 at eta = 1 and 0.5333 at eta = 2 vs 0.6000), and subgroup disaggregation breaks pooled-accuracy degeneracy. Holding power constant requires larger sample size, and all synthetic diagnostics exclude IRB rulings, legal standards, or regulatory clearance.",
+        "lesson_ids": [
+          "bioethics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

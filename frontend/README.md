@@ -59,20 +59,22 @@ lazy `CourseWorkspace` sub-views: `AssessmentPlanView`, `CaseStudio`,
 on overview and `7 -> 4` on lessons), modularized `DegreeTrackExplorer` extracted
 from `CourseCatalog.tsx`, and unified client export helpers
 (`downloadFile.ts`, `flashcardExport.ts`). It supports guest/account sessions,
-version-pinned enrollment, safe KaTeX-capable lesson reading across all 106
-partial packages, 26 Goal-Driven Degree Tracks, 11 curriculum pathways, 83 Study
-Tools (across 4 UI categories split into 7 internal lazy chunks—`foundationalMathPhysicsTools`,
+version-pinned enrollment, safe KaTeX-capable lesson reading across all 110
+partial packages, 28 Goal-Driven Degree Tracks, 11 curriculum pathways, 87 Study
+Tools (across 4 UI categories split into 8 internal lazy chunks—`foundationalMathPhysicsTools`,
 `foundationalChemAnalyticalTools`, `regenerativeBioTools`,
-`regenerativeDeliveryTissueTools`, `autonomousTools`, `facilitiesCoreTools`, and
-`facilitiesEnergyNuclearTools`—so every lazy tool chunk stays `< 55 kB` raw,
+`regenerativeDeliveryTissueTools`, `autonomousRoboticsTools`,
+`autonomousComputingTools`, `facilitiesCoreTools`, and
+`facilitiesEnergyNuclearTools`—so every lazy tool chunk stays `< 54 kB` raw,
 with client-side `"Pin baseline"` comparison curve overlay and side-by-side
-output delta table), and 47 Bench Practice simulations across 12 lazy WCAG 2.1
-SC 1.4.11 SVG chunks (`wave20FrontierHardwareViews.tsx`).
+output delta table), and 50 Bench Practice simulations across 13 lazy WCAG 2.1
+SC 1.4.11 SVG chunks (`wave21FrontierLabsViews.tsx`).
 
 Implemented learner and instructor workflows include:
 - **`Assessment`:** single-choice, multiple-select, numeric (with a non-leaky
   lexical significant-figure counter and unit enforcement driven by
-  `PublicQuestion.unit_required`), bounded symbolic (with clickable variable
+  `PublicQuestion.unit_required` and `PublicResponseField.unit_required`),
+  bounded symbolic (with clickable variable
   chips from leak-free `PublicQuestion.symbolic_variables` and post-interaction
   syntax pre-check), structured analytic-rubric, data-interpretation, fixed-axis
   graph (with non-blocking inline axis-bounds validation), and bounded CSV
@@ -83,7 +85,7 @@ Implemented learner and instructor workflows include:
   cycle-safe transitive prerequisite path disclosure (`computePrerequisiteClosure`
   in `curriculumGraph.ts`).
 - **`CaseStudio`:** self-assessed case prompts and saved private drafts with
-  Markdown copy/download export across all 106 packages.
+  Markdown copy/download export across all 110 packages.
 - **`DailyReviewHub` (`#/review`) and per-course `ReviewQueueView`:** spaced
   retrieval scheduling via `GET /api/v1/reviews` (server-scoped repeatable
   `?course_id=` degree-track and course filters plus `?limit=` batch cap) and
@@ -109,7 +111,7 @@ Session cookies are HttpOnly. Mutations use the API-issued CSRF token;
 authentication and account ownership are enforced by the backend.
 
 A read mark is a learner self-report. A correct practice result does not assess
-reasoning, mastery, transfer, or course completion. All 106 live catalog
+reasoning, mastery, transfer, or course completion. All 110 live catalog
 packages remain formative-only (`0` shipped graded assignments), so the current
 gradebook aggregates practice evidence and does not display a weighted semester
 course grade. Timed exams, late-penalty policies, objective mastery models,

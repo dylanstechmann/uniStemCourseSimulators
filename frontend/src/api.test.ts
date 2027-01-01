@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { api, ApiError } from "./api";
+import { api, ApiError, isAbortError } from "./api";
 
 describe("API session and ownership boundaries", () => {
   it("uses cookie credentials and CSRF token for a saved learner mutation", async () => {
@@ -86,5 +86,68 @@ describe("API session and ownership boundaries", () => {
       }),
     );
     vi.unstubAllGlobals();
+  });
+
+  it("forwards AbortSignal options across GET helpers and benchReplay", async () => {
+    const fetchMock = vi.fn().mockImplementation(
+      async () =>
+        new Response(JSON.stringify({}), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      const controller = new AbortController();
+      const options = { signal: controller.signal };
+
+      await api.enrollments(options);
+      await api.bookmarks(options);
+      await api.gradedAssessment("genetics", "hw-1", options);
+      await api.practiceAssessment("genetics", "practice-1", options);
+      await api.caseDrafts("genetics", options);
+      await api.courses(options);
+      await api.benchReplay("pipette", 42, "guided", [], options);
+
+      expect(fetchMock).toHaveBeenCalledTimes(7);
+      const expectedPaths = [
+        ["/api/v1/enrollments", "GET"],
+        ["/api/v1/bookmarks", "GET"],
+        ["/api/v1/assessments/genetics/hw-1/questions", "GET"],
+        ["/api/v1/assessments/genetics/practice-1/practice-questions", "GET"],
+        ["/api/v1/case-drafts/genetics", "GET"],
+        ["/api/v1/courses", "GET"],
+        ["/api/v1/bench/protocols/pipette/replay", "POST"],
+      ];
+      for (let i = 0; i < expectedPaths.length; i += 1) {
+        const [url, method] = expectedPaths[i];
+        expect(fetchMock).toHaveBeenNthCalledWith(
+          i + 1,
+          url,
+          expect.objectContaining({
+            method,
+            signal: controller.signal,
+          }),
+        );
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("detects AbortError instances and plain abort objects while rejecting other values", () => {
+    expect(
+      isAbortError(
+        new DOMException("The operation was aborted.", "AbortError"),
+      ),
+    ).toBe(true);
+    expect(isAbortError({ name: "AbortError" })).toBe(true);
+    expect(isAbortError(new Error("Request failed"))).toBe(false);
+    expect(isAbortError(new ApiError("Service unavailable", 503))).toBe(false);
+    expect(isAbortError({ name: "TimeoutError" })).toBe(false);
+    expect(isAbortError(null)).toBe(false);
+    expect(isAbortError(undefined)).toBe(false);
+    expect(isAbortError("AbortError")).toBe(false);
+    expect(isAbortError(404)).toBe(false);
   });
 });

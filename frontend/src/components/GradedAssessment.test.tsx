@@ -1,4 +1,5 @@
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -18,8 +19,12 @@ import { GradedAssessment } from "./GradedAssessment";
 vi.mock("../api", () => ({
   api: {
     gradedAssessment: vi.fn(),
-    submitGradedAssessment: vi.fn(),
   },
+  isAbortError: (error: unknown) =>
+    typeof error === "object" &&
+    error !== null &&
+    "name" in error &&
+    (error as { name?: unknown }).name === "AbortError",
   errorMessage: (error: unknown) =>
     error instanceof Error ? error.message : "Request failed",
 }));
@@ -83,8 +88,7 @@ describe("graded assignment submission", () => {
 
   it("loads safe questions and shows persisted deterministic feedback", async () => {
     vi.mocked(api.gradedAssessment).mockResolvedValue(assessment);
-    vi.mocked(api.submitGradedAssessment).mockResolvedValue(submission);
-    const onSubmitted = vi.fn(async () => undefined);
+    const onSubmit = vi.fn(async () => submission);
     const user = userEvent.setup();
     render(
       <GradedAssessment
@@ -92,7 +96,7 @@ describe("graded assignment submission", () => {
         assessmentId="homework-1"
         enabled
         history={[]}
-        onSubmitted={onSubmitted}
+        onSubmit={onSubmit}
         onAppeal={vi.fn(async () => {
           throw new Error("No appeal expected in this test");
         })}
@@ -104,14 +108,13 @@ describe("graded assignment submission", () => {
     await user.click(screen.getByRole("button", { name: "Submit assignment" }));
 
     await waitFor(() =>
-      expect(api.submitGradedAssessment).toHaveBeenCalledWith(
+      expect(onSubmit).toHaveBeenCalledWith(
         "fixture-course",
         "homework-1",
         { choice: { response: 0 } },
         undefined,
       ),
     );
-    expect(onSubmitted).toHaveBeenCalledWith(submission);
     expect(
       await screen.findByRole("heading", { name: /Attempt 1/ }),
     ).toBeInTheDocument();
@@ -132,7 +135,7 @@ describe("graded assignment submission", () => {
       ...assessment,
       attempt_limit: 1,
     });
-    vi.mocked(api.submitGradedAssessment).mockResolvedValue(submission);
+    const onSubmit = vi.fn(async () => submission);
     const user = userEvent.setup();
     render(
       <GradedAssessment
@@ -140,7 +143,7 @@ describe("graded assignment submission", () => {
         assessmentId="homework-1"
         enabled
         history={[]}
-        onSubmitted={vi.fn(async () => undefined)}
+        onSubmit={onSubmit}
         onAppeal={vi.fn(async () => {
           throw new Error("No appeal expected in this test");
         })}
@@ -183,7 +186,7 @@ describe("graded assignment submission", () => {
           },
         ],
       });
-    vi.mocked(api.submitGradedAssessment).mockResolvedValue(submission);
+    const onSubmit = vi.fn(async () => submission);
     const user = userEvent.setup();
     render(
       <GradedAssessment
@@ -191,7 +194,7 @@ describe("graded assignment submission", () => {
         assessmentId="homework-1"
         enabled
         history={[]}
-        onSubmitted={vi.fn(async () => undefined)}
+        onSubmit={onSubmit}
         onAppeal={vi.fn(async () => {
           throw new Error("No appeal expected in this test");
         })}
@@ -202,7 +205,7 @@ describe("graded assignment submission", () => {
     await user.click(screen.getByRole("radio", { name: "Vehicle" }));
     await user.click(screen.getByRole("button", { name: "Submit assignment" }));
     await waitFor(() =>
-      expect(api.submitGradedAssessment).toHaveBeenCalledWith(
+      expect(onSubmit).toHaveBeenCalledWith(
         "fixture-course",
         "homework-1",
         { choice: { response: 0 } },
@@ -233,7 +236,7 @@ describe("graded assignment submission", () => {
       assignment_token: "last-assignment-token",
       questions: [{ ...assessment.questions[0], variant_id: "base" }],
     });
-    vi.mocked(api.submitGradedAssessment).mockResolvedValue(submission);
+    const onSubmit = vi.fn(async () => submission);
     const user = userEvent.setup();
     render(
       <GradedAssessment
@@ -241,7 +244,7 @@ describe("graded assignment submission", () => {
         assessmentId="homework-1"
         enabled
         history={[]}
-        onSubmitted={vi.fn(async () => undefined)}
+        onSubmit={onSubmit}
         onAppeal={vi.fn(async () => {
           throw new Error("No appeal expected in this test");
         })}
@@ -302,7 +305,7 @@ describe("graded assignment submission", () => {
         assessmentId="homework-1"
         enabled
         history={[failed]}
-        onSubmitted={vi.fn(async () => undefined)}
+        onSubmit={vi.fn(async () => submission)}
         onAppeal={onAppeal}
       />,
     );
@@ -344,7 +347,7 @@ describe("graded assignment submission", () => {
         assessmentId="homework-1"
         enabled
         history={[]}
-        onSubmitted={vi.fn()}
+        onSubmit={vi.fn(async () => submission)}
         onAppeal={vi.fn()}
       />,
     );
@@ -393,7 +396,7 @@ describe("graded assignment submission", () => {
         assessmentId="homework-1"
         enabled
         history={[]}
-        onSubmitted={vi.fn()}
+        onSubmit={vi.fn(async () => submission)}
         onAppeal={vi.fn()}
       />,
     );
@@ -428,7 +431,7 @@ describe("graded assignment submission", () => {
         assessmentId="homework-1"
         enabled
         history={[]}
-        onSubmitted={vi.fn(async () => undefined)}
+        onSubmit={vi.fn(async () => submission)}
         onAppeal={vi.fn()}
       />,
     );
@@ -508,13 +511,14 @@ describe("graded assignment submission", () => {
         },
       ],
     });
+    const onSubmitFirst = vi.fn(async () => submission);
     const firstRender = render(
       <GradedAssessment
         courseId="fixture-course"
         assessmentId="homework-1"
         enabled
         history={[]}
-        onSubmitted={vi.fn(async () => undefined)}
+        onSubmit={onSubmitFirst}
         onAppeal={vi.fn()}
       />,
     );
@@ -540,22 +544,21 @@ describe("graded assignment submission", () => {
     );
     expect(screen.getByRole("alert")).not.toHaveTextContent("numeric-req");
     expect(reqUnitInput).toHaveFocus();
-    expect(api.submitGradedAssessment).not.toHaveBeenCalled();
+    expect(onSubmitFirst).not.toHaveBeenCalled();
 
     await user.type(reqUnitInput, "   ");
     fireEvent.submit(firstRender.container.querySelector("form")!);
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Enter the unit for Question 1 before submitting.",
     );
-    expect(api.submitGradedAssessment).not.toHaveBeenCalled();
+    expect(onSubmitFirst).not.toHaveBeenCalled();
 
     // Padded valid unit trims cleanly on submit
-    vi.mocked(api.submitGradedAssessment).mockResolvedValueOnce(submission);
     await user.clear(reqUnitInput);
     await user.type(reqUnitInput, "  μM  ");
     await user.click(screen.getByRole("button", { name: "Submit assignment" }));
     await waitFor(() =>
-      expect(api.submitGradedAssessment).toHaveBeenCalledWith(
+      expect(onSubmitFirst).toHaveBeenCalledWith(
         "fixture-course",
         "homework-1",
         { "numeric-req": { response: "4.0 μM", unit: "μM" } },
@@ -581,7 +584,7 @@ describe("graded assignment submission", () => {
         },
       ],
     });
-    vi.mocked(api.submitGradedAssessment).mockResolvedValueOnce(submission);
+    const onSubmitSecond = vi.fn(async () => submission);
 
     const secondRender = render(
       <GradedAssessment
@@ -589,7 +592,7 @@ describe("graded assignment submission", () => {
         assessmentId="homework-1"
         enabled
         history={[]}
-        onSubmitted={vi.fn(async () => undefined)}
+        onSubmit={onSubmitSecond}
         onAppeal={vi.fn()}
       />,
     );
@@ -611,7 +614,7 @@ describe("graded assignment submission", () => {
     await user.type(optUnitInput, "   ");
     await user.click(screen.getByRole("button", { name: "Submit assignment" }));
     await waitFor(() =>
-      expect(api.submitGradedAssessment).toHaveBeenCalledWith(
+      expect(onSubmitSecond).toHaveBeenCalledWith(
         "fixture-course",
         "homework-1",
         { "numeric-opt": { response: "4.0 μM", unit: undefined } },
@@ -656,7 +659,7 @@ describe("graded assignment submission", () => {
         assessmentId="homework-1"
         enabled
         history={[]}
-        onSubmitted={vi.fn(async () => undefined)}
+        onSubmit={vi.fn(async () => submission)}
         onAppeal={vi.fn()}
       />,
     );
@@ -699,6 +702,7 @@ describe("graded assignment submission", () => {
         },
       ],
     });
+    const onSubmit = vi.fn();
     const user = userEvent.setup();
     render(
       <GradedAssessment
@@ -706,7 +710,7 @@ describe("graded assignment submission", () => {
         assessmentId="homework-1"
         enabled
         history={[]}
-        onSubmitted={vi.fn(async () => undefined)}
+        onSubmit={onSubmit}
         onAppeal={vi.fn()}
       />,
     );
@@ -748,7 +752,7 @@ describe("graded assignment submission", () => {
     expect(fileInput.files?.length ?? 0).toBe(0);
 
     await user.click(screen.getByRole("button", { name: "Submit assignment" }));
-    expect(api.submitGradedAssessment).not.toHaveBeenCalled();
+    expect(onSubmit).not.toHaveBeenCalled();
     expect(fileInput).toHaveFocus();
 
     // Selecting a valid CSV clears the inline error; then cancelling/emptying clears stored state
@@ -761,7 +765,7 @@ describe("graded assignment submission", () => {
 
     fireEvent.change(fileInput, { target: { files: [] } });
     await user.click(screen.getByRole("button", { name: "Submit assignment" }));
-    expect(api.submitGradedAssessment).not.toHaveBeenCalled();
+    expect(onSubmit).not.toHaveBeenCalled();
     expect(screen.getAllByRole("alert")).toHaveLength(1);
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Choose a CSV file for Question 1 before submitting.",
@@ -781,7 +785,7 @@ describe("graded assignment submission", () => {
         String.fromCharCode(byte),
       ).join(""),
     );
-    vi.mocked(api.submitGradedAssessment).mockResolvedValueOnce({
+    onSubmit.mockResolvedValueOnce({
       ...submission,
       responses: { "csv-q": { response: { content_base64: expectedBase64 } } },
       results: [
@@ -800,7 +804,7 @@ describe("graded assignment submission", () => {
 
     await user.click(screen.getByRole("button", { name: "Submit assignment" }));
     await waitFor(() =>
-      expect(api.submitGradedAssessment).toHaveBeenCalledWith(
+      expect(onSubmit).toHaveBeenCalledWith(
         "fixture-course",
         "homework-1",
         { "csv-q": { response: { content_base64: expectedBase64 } } },
@@ -853,7 +857,7 @@ describe("graded assignment submission", () => {
         },
       ],
     });
-    vi.mocked(api.submitGradedAssessment).mockResolvedValue(submission);
+    const onSubmit = vi.fn(async () => submission);
     const user = userEvent.setup();
     render(
       <GradedAssessment
@@ -861,7 +865,7 @@ describe("graded assignment submission", () => {
         assessmentId="homework-1"
         enabled
         history={[]}
-        onSubmitted={vi.fn(async () => undefined)}
+        onSubmit={onSubmit}
         onAppeal={vi.fn()}
       />,
     );
@@ -877,7 +881,7 @@ describe("graded assignment submission", () => {
     await user.clear(deltaInput);
     await user.type(deltaInput, "   ");
     await user.click(screen.getByRole("button", { name: "Submit assignment" }));
-    expect(api.submitGradedAssessment).not.toHaveBeenCalled();
+    expect(onSubmit).not.toHaveBeenCalled();
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Enter a response for Question 1 before submitting.",
     );
@@ -889,7 +893,7 @@ describe("graded assignment submission", () => {
     await user.selectOptions(conclusionSelect, "0");
     await user.click(screen.getByRole("button", { name: "Submit assignment" }));
     await waitFor(() =>
-      expect(api.submitGradedAssessment).toHaveBeenCalledWith(
+      expect(onSubmit).toHaveBeenCalledWith(
         "fixture-course",
         "homework-1",
         {
@@ -929,7 +933,7 @@ describe("graded assignment submission", () => {
         },
       ],
     });
-    vi.mocked(api.submitGradedAssessment).mockResolvedValue(submission);
+    const onSubmit = vi.fn(async () => submission);
     const user = userEvent.setup();
     render(
       <GradedAssessment
@@ -937,7 +941,7 @@ describe("graded assignment submission", () => {
         assessmentId="homework-1"
         enabled
         history={[]}
-        onSubmitted={vi.fn(async () => undefined)}
+        onSubmit={onSubmit}
         onAppeal={vi.fn()}
       />,
     );
@@ -989,7 +993,7 @@ describe("graded assignment submission", () => {
 
     await user.click(screen.getByRole("button", { name: "Submit assignment" }));
     await waitFor(() =>
-      expect(api.submitGradedAssessment).toHaveBeenCalledWith(
+      expect(onSubmit).toHaveBeenCalledWith(
         "fixture-course",
         "homework-1",
         {
@@ -1015,7 +1019,7 @@ describe("graded assignment submission", () => {
         enabled
         history={[]}
         focusHeadingToken={1}
-        onSubmitted={vi.fn(async () => undefined)}
+        onSubmit={vi.fn(async () => submission)}
         onAppeal={vi.fn()}
       />,
     );
@@ -1037,10 +1041,428 @@ describe("graded assignment submission", () => {
         enabled
         history={[]}
         focusHeadingToken={2}
-        onSubmitted={vi.fn(async () => undefined)}
+        onSubmit={vi.fn(async () => submission)}
         onAppeal={vi.fn()}
       />,
     );
     await waitFor(() => expect(heading).toHaveFocus());
+  });
+
+  it("shows saved results and appeal UI without submission controls on a closed assignment with prior attempts", async () => {
+    vi.mocked(api.gradedAssessment).mockResolvedValue({
+      ...assessment,
+      schedule_status: "closed",
+      attempts_used: 1,
+      assignment_token: "closed-token",
+    });
+    render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[submission]}
+        onSubmit={vi.fn(async () => submission)}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    expect(
+      await screen.findByText(
+        "The deadline has passed. Saved results remain available below.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /Attempt 1: 2 \/ 2 points/ }),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Request human review")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Send for human review" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Submit assignment" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Load next attempt" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("group", { name: "Submit answers" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("renders a clean zero-attempt closed notice with no form when a closed protected assignment returns empty questions", async () => {
+    vi.mocked(api.gradedAssessment).mockResolvedValue({
+      ...assessment,
+      schedule_status: "closed",
+      attempts_used: 0,
+      questions: [],
+    });
+    const { container } = render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        onSubmit={vi.fn(async () => submission)}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    expect(
+      await screen.findByText(
+        "The deadline has passed. No attempts were submitted for this assignment.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/Saved results remain available below/),
+    ).not.toBeInTheDocument();
+    expect(container.querySelector("form")).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: "Submit assignment" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Load next attempt" }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("branches numeric response-field placeholder and help text on unit_required", async () => {
+    vi.mocked(api.gradedAssessment).mockResolvedValue({
+      ...assessment,
+      questions: [
+        {
+          id: "data-fields",
+          type: "data_interpretation",
+          prompt: "Report optional and required field quantities.",
+          options: [],
+          points: 2,
+          learning_objective_ids: ["objective"],
+          assessment_role: "graded",
+          response_fields: [
+            {
+              id: "opt-conc",
+              type: "numeric",
+              prompt: "Optional-unit concentration",
+              options: [],
+              unit: "μM",
+              unit_required: false,
+              points: 1,
+            },
+            {
+              id: "req-conc",
+              type: "numeric",
+              prompt: "Required-unit concentration",
+              options: [],
+              unit: "μM",
+              unit_required: true,
+              points: 1,
+            },
+          ],
+        },
+      ],
+    });
+    render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        onSubmit={vi.fn(async () => submission)}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    await screen.findByText("Report optional and required field quantities.");
+    const optInput = screen.getByLabelText(/Optional-unit concentration/);
+    expect(optInput).toHaveAttribute(
+      "placeholder",
+      "Value (unit optional · μM)",
+    );
+    expect(
+      document.getElementById(optInput.getAttribute("aria-describedby")!),
+    ).toHaveTextContent(
+      "Unit optional (μM); enter a bare number or include a compatible unit.",
+    );
+
+    const reqInput = screen.getByLabelText(/Required-unit concentration/);
+    expect(reqInput).toHaveAttribute("placeholder", "Value with unit · μM");
+    expect(
+      document.getElementById(reqInput.getAttribute("aria-describedby")!),
+    ).toHaveTextContent("Include a unit compatible with μM.");
+  });
+
+  it("aborts pending initial load on assessmentId/courseId switch without role=alert and ignores stale payloads", async () => {
+    const signals: AbortSignal[] = [];
+    let resolveStale!: (value: GradedAssessmentData) => void;
+
+    vi.mocked(api.gradedAssessment)
+      .mockImplementationOnce(
+        (_courseId, _assessmentId, options) =>
+          new Promise<GradedAssessmentData>((_resolve, reject) => {
+            if (options?.signal) {
+              signals.push(options.signal);
+              options.signal.addEventListener("abort", () => {
+                reject(new DOMException("Aborted", "AbortError"));
+              });
+            }
+          }),
+      )
+      .mockImplementationOnce(
+        (_courseId, _assessmentId, options) =>
+          new Promise<GradedAssessmentData>((resolve) => {
+            if (options?.signal) signals.push(options.signal);
+            resolveStale = resolve;
+          }),
+      )
+      .mockResolvedValueOnce({
+        ...assessment,
+        course_id: "course-two",
+        assessment_id: "homework-2",
+        title: "Course Two Homework",
+      });
+
+    const onSubmit = vi.fn(async () => submission);
+    const { rerender } = render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        onSubmit={onSubmit}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    expect(signals).toHaveLength(1);
+    expect(signals[0].aborted).toBe(false);
+
+    // Switch assessmentId while first request is pending -> aborts signal[0] without flashing role="alert"
+    rerender(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-2"
+        enabled
+        history={[]}
+        onSubmit={onSubmit}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    expect(signals[0].aborted).toBe(true);
+    expect(signals).toHaveLength(2);
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    // Switch courseId while second request is pending -> aborts signal[1], renders third payload
+    rerender(
+      <GradedAssessment
+        courseId="course-two"
+        assessmentId="homework-2"
+        enabled
+        history={[]}
+        onSubmit={onSubmit}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    expect(signals[1].aborted).toBe(true);
+    expect(
+      await screen.findByRole("heading", { name: "Course Two Homework" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    // Even if the stale second request resolves late, its payload must be ignored
+    await act(async () => {
+      resolveStale({
+        ...assessment,
+        assessment_id: "homework-2",
+        title: "Stale Course One Homework",
+      });
+    });
+    expect(
+      screen.getByRole("heading", { name: "Course Two Homework" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Stale Course One Homework")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("aborts pending loadNextAttempt on assessmentId switch and unmount without role=alert or clearing busy prematurely", async () => {
+    const user = userEvent.setup();
+    const nextAttemptSignals: AbortSignal[] = [];
+    let rejectFirstNextAttempt!: (reason: Error) => void;
+    let resolveHw2Submit!: (value: GradedSubmission) => void;
+
+    const hw1Assessment: GradedAssessmentData = {
+      ...assessment,
+      assessment_id: "homework-1",
+      title: "Homework One",
+      assignment_token: "token-hw1-1",
+      attempt_limit: 2,
+    };
+    const hw2Assessment: GradedAssessmentData = {
+      ...assessment,
+      assessment_id: "homework-2",
+      title: "Homework Two",
+      assignment_token: "token-hw2-1",
+      attempt_limit: 2,
+    };
+
+    vi.mocked(api.gradedAssessment)
+      .mockResolvedValueOnce(hw1Assessment)
+      .mockImplementationOnce(
+        (_courseId, _assessmentId, options) =>
+          new Promise<GradedAssessmentData>((_resolve, reject) => {
+            if (options?.signal) {
+              nextAttemptSignals.push(options.signal);
+            }
+            rejectFirstNextAttempt = reject;
+          }),
+      )
+      .mockResolvedValueOnce(hw2Assessment)
+      .mockImplementationOnce(
+        (_courseId, _assessmentId, options) =>
+          new Promise<GradedAssessmentData>((_resolve, reject) => {
+            if (options?.signal) {
+              nextAttemptSignals.push(options.signal);
+              options.signal.addEventListener("abort", () => {
+                reject(new DOMException("Aborted", "AbortError"));
+              });
+            }
+          }),
+      );
+
+    const onSubmit = vi
+      .fn<
+        (
+          courseId: string,
+          assessmentId: string,
+          answers: Record<string, unknown>,
+          assignmentToken?: string | null,
+        ) => Promise<GradedSubmission>
+      >()
+      .mockResolvedValueOnce(submission)
+      .mockImplementationOnce(
+        () =>
+          new Promise<GradedSubmission>((resolve) => {
+            resolveHw2Submit = resolve;
+          }),
+      );
+
+    const { rerender, unmount } = render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        onSubmit={onSubmit}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    await screen.findByRole("heading", { name: "Homework One" });
+    await user.click(screen.getByRole("radio", { name: "Vehicle" }));
+    await user.click(screen.getByRole("button", { name: "Submit assignment" }));
+
+    const loadNextBtn = await screen.findByRole("button", {
+      name: "Load next attempt",
+    });
+    await user.click(loadNextBtn);
+    expect(nextAttemptSignals).toHaveLength(1);
+    expect(nextAttemptSignals[0].aborted).toBe(false);
+    expect(
+      screen.getByRole("button", { name: "Loading next attempt…" }),
+    ).toBeDisabled();
+
+    // Switch assessmentId while loadNextAttempt is pending -> aborts signal cleanly
+    rerender(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-2"
+        enabled
+        history={[]}
+        onSubmit={onSubmit}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    expect(nextAttemptSignals[0].aborted).toBe(true);
+    expect(
+      await screen.findByRole("heading", { name: "Homework Two" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    // Start a pending submission on Homework Two, then reject the stale Homework One loadNextAttempt:
+    // the stale finally must NOT clear Homework Two's active busy state or flash an alert.
+    await user.click(screen.getByRole("radio", { name: "Vehicle" }));
+    await user.click(screen.getByRole("button", { name: "Submit assignment" }));
+    expect(
+      screen.getByRole("button", { name: "Saving and grading…" }),
+    ).toBeDisabled();
+
+    await act(async () => {
+      rejectFirstNextAttempt(new DOMException("Aborted", "AbortError"));
+    });
+    expect(
+      screen.getByRole("button", { name: "Saving and grading…" }),
+    ).toBeDisabled();
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    // Finish Homework Two submission, trigger loadNextAttempt, and unmount while pending
+    await act(async () => {
+      resolveHw2Submit({
+        ...submission,
+        id: "submission-hw2-1",
+        assessment_id: "homework-2",
+      });
+    });
+    const hw2LoadNextBtn = await screen.findByRole("button", {
+      name: "Load next attempt",
+    });
+    await user.click(hw2LoadNextBtn);
+    expect(nextAttemptSignals).toHaveLength(2);
+    expect(nextAttemptSignals[1].aborted).toBe(false);
+
+    unmount();
+    expect(nextAttemptSignals[1].aborted).toBe(true);
+  });
+
+  it("suppresses rapid double-submit while onSubmit is pending via synchronous busyRef", async () => {
+    vi.mocked(api.gradedAssessment).mockResolvedValue(assessment);
+    let resolveSubmit!: (value: GradedSubmission) => void;
+    const onSubmit = vi.fn(
+      () =>
+        new Promise<GradedSubmission>((resolve) => {
+          resolveSubmit = resolve;
+        }),
+    );
+    const user = userEvent.setup();
+    const { container } = render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        onSubmit={onSubmit}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    await screen.findByText("Select the matched control.");
+    await user.click(screen.getByRole("radio", { name: "Vehicle" }));
+
+    // Two synchronous form submissions in the same tick before React flushes disabled={busy}
+    const form = container.querySelector("form") as HTMLFormElement;
+    fireEvent.submit(form);
+    fireEvent.submit(form);
+
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(
+      await screen.findByRole("button", { name: "Saving and grading…" }),
+    ).toBeDisabled();
+
+    await act(async () => {
+      resolveSubmit(submission);
+    });
+    expect(
+      await screen.findByRole("heading", { name: /Attempt 1/ }),
+    ).toBeInTheDocument();
   });
 });

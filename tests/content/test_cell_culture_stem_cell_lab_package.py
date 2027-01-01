@@ -14,7 +14,10 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
-from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
+from tests.content._symbolic_graph_helpers import (
+    assert_structured_rubric_items,
+    assert_symbolic_and_graph_items,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/cell-culture-stem-cell-lab"
@@ -387,7 +390,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_cell_culture_stem_cell_lab_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -400,9 +403,10 @@ def test_cell_culture_stem_cell_lab_package_structure_provenance_and_exclusions(
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 120 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
     assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 2
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
     main_case = next(c for c in CASES if c["id"] == f"{CID}:case")
     assert len(main_case["rubric"]) == 7 and all(r["points"] == 0 for r in main_case["rubric"])
@@ -648,5 +652,15 @@ def test_cell_culture_stem_cell_lab_symbolic_and_graph_items_grade():
         (
             f"{CID}-2:graph-hemocytometer-count-vs-dilution",
             f"{CID}-5:graph-parallel-plate-shear-vs-flow",
+        ),
+    )
+
+
+def test_cell_culture_stem_cell_lab_structured_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-13:culture-qc-trace-audit-structured",
+            f"{CID}-16:assay-identifiability-audit-structured",
         ),
     )

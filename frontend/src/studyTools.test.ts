@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import katex from "katex";
 import { describe, expect, it, vi } from "vitest";
@@ -9,10 +9,6 @@ import {
   studyToolChunkForTool,
   studyToolChunkModuleName,
 } from "./studyTools/categoryLoader";
-import {
-  mergeCategorySubmodules,
-  StudyToolMergeError,
-} from "./studyTools/categoryMerge";
 import { studyToolCatalog } from "./studyToolCatalog";
 import { STUDY_TOOL_EQUATIONS } from "./studyToolSearchIndex";
 import {
@@ -346,7 +342,7 @@ describe("scientific study calculations", () => {
 
 describe("materials and chemical engineering study tools", () => {
   it("registers the study tools and their engineering course relationships", () => {
-    expect(studyTools).toHaveLength(83);
+    expect(studyTools).toHaveLength(87);
     expect(
       studyTools.find((tool) => tool.id === "water-storage-interval")
         ?.courseIds,
@@ -783,9 +779,9 @@ describe("storage vs generation dispatch and booking custody tool", () => {
 
 describe("Wave 4 cross-track study tools", () => {
   it("categorizes every tool across the 4 track groups and resolves course-linked tools", () => {
-    expect(studyTools).toHaveLength(83);
+    expect(studyTools).toHaveLength(87);
     expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(
-      106,
+      110,
     );
     const validCategories = new Set(studyToolCategories.map((item) => item.id));
     for (const tool of studyTools) {
@@ -1257,8 +1253,8 @@ describe("radiation detection and measurement study tools", () => {
 });
 
 describe("Wave 13 domain-native study tools", () => {
-  it("reaches 83 tools with expected category counts", () => {
-    expect(studyTools).toHaveLength(83);
+  it("reaches 87 tools with expected category counts", () => {
+    expect(studyTools).toHaveLength(87);
     const counts = Object.fromEntries(
       studyToolCategories.map((cat) => [
         cat.id,
@@ -1267,8 +1263,8 @@ describe("Wave 13 domain-native study tools", () => {
     );
     expect(counts).toEqual({
       foundational: 23,
-      regenerative: 18,
-      "autonomous-labs": 15,
+      regenerative: 21,
+      "autonomous-labs": 16,
       "facilities-nuclear": 27,
     });
   });
@@ -1659,8 +1655,8 @@ describe("Wave 15C-1 new course study tools", () => {
     "bayes-opt-gp-acquisition",
   ];
 
-  it("renders valid strict KaTeX equationTex for all 83 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
-    expect(studyTools).toHaveLength(83);
+  it("renders valid strict KaTeX equationTex for all 87 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
+    expect(studyTools).toHaveLength(87);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {
@@ -1740,6 +1736,7 @@ describe("Wave 15C-1 new course study tools", () => {
       "semiconductor-pn-mosfet-lithography",
       "vision-stereo-depth-ransac",
       "imaging-ct-mri-ultrasound-snr",
+      "flow-cytometry-compensation-poisson",
     ]);
   });
 
@@ -1884,9 +1881,9 @@ describe("Wave 16C-1 new course study tools", () => {
     "hvac-cleanroom-ach-psychrometrics",
   ];
 
-  it("renders strict KaTeX equationTex for all 83 tools, matches studyToolCatalog parity, uses camelCase field IDs, and enforces synthetic/limitations copy without raw E-notation", () => {
-    expect(studyTools).toHaveLength(83);
-    expect(studyToolCatalog).toHaveLength(83);
+  it("renders strict KaTeX equationTex for all 87 tools, matches studyToolCatalog parity, uses camelCase field IDs, and enforces synthetic/limitations copy without raw E-notation", () => {
+    expect(studyTools).toHaveLength(87);
+    expect(studyToolCatalog).toHaveLength(87);
     expect(
       studyTools.map(
         ({ id, category, chunk, title, description, courseIds }) => ({
@@ -2124,11 +2121,11 @@ describe("Wave 17C-1 new course study tools", () => {
     "water-ro-osmotic-uv-disinfection",
   ];
 
-  it("reaches 83 tools covering 106 courses with strict camelCase field IDs, strict KaTeX, catalog parity, and clean synthetic/limitations copy", () => {
-    expect(studyTools).toHaveLength(83);
-    expect(studyToolCatalog).toHaveLength(83);
+  it("reaches 87 tools covering 110 courses with strict camelCase field IDs, strict KaTeX, catalog parity, and clean synthetic/limitations copy", () => {
+    expect(studyTools).toHaveLength(87);
+    expect(studyToolCatalog).toHaveLength(87);
     expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(
-      106,
+      110,
     );
     expect(
       studyTools.map(
@@ -2372,13 +2369,13 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     "epigenetics-methylation-gompertz-clock",
   ];
 
-  it("keeps studyToolCatalog (83 tools, 106 courses) and STUDY_TOOL_EQUATIONS in exact sync with strict KaTeX and camelCase fields", () => {
-    expect(studyToolCatalog).toHaveLength(83);
-    expect(studyTools).toHaveLength(83);
+  it("keeps studyToolCatalog (87 tools, 110 courses) and STUDY_TOOL_EQUATIONS in exact sync with strict KaTeX and camelCase fields", () => {
+    expect(studyToolCatalog).toHaveLength(87);
+    expect(studyTools).toHaveLength(87);
     expect(
       new Set(studyToolCatalog.flatMap((tool) => tool.courseIds)).size,
-    ).toBe(106);
-    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(83);
+    ).toBe(110);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(87);
     for (const tool of studyTools) {
       expect(STUDY_TOOL_EQUATIONS[tool.id]).toBe(tool.equation);
     }
@@ -2629,18 +2626,21 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
       studyToolsForCourse("epigenetics-multiomics-aging-biomarkers").map(
         (t) => t.id,
       ),
-    ).toEqual(["epigenetics-methylation-gompertz-clock"]);
+    ).toEqual([
+      "epigenetics-methylation-gompertz-clock",
+      "flow-cytometry-compensation-poisson",
+    ]);
   });
 
-  it("references only existing disk course directories and covers every authored course across 83 tools", () => {
+  it("references only existing disk course directories and covers every authored course across 87 tools", () => {
     const coursesDir = resolve(process.cwd(), "../content/courses");
     const diskCourses = new Set(
       readdirSync(coursesDir, { withFileTypes: true })
         .filter((entry) => entry.isDirectory())
         .map((entry) => entry.name),
     );
-    expect(diskCourses.size).toBe(106);
-    expect(studyToolCatalog).toHaveLength(83);
+    expect(diskCourses.size).toBe(110);
+    expect(studyToolCatalog).toHaveLength(87);
 
     const coveredCourses = new Set<string>();
     for (const item of studyToolCatalog) {
@@ -2652,29 +2652,37 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     expect(coveredCourses.size).toBe(diskCourses.size);
   });
 
-  it("forbids production source files from importing eager studyTools, studyToolCurves, unsplit category barrels, or merge modules", () => {
+  it("forbids production source files from importing eager studyTools, studyToolCurves, or unsplit category barrels", () => {
     const srcDir = resolve(process.cwd(), "src");
-    const forbiddenBarrels = new Set([
-      resolve(srcDir, "studyTools"),
-      resolve(srcDir, "studyToolCurves"),
-      resolve(srcDir, "studyTools/categoryMerge"),
-      resolve(srcDir, "studyTools/facilitiesTools"),
-      resolve(srcDir, "studyToolCurves/facilitiesCurves"),
-      resolve(srcDir, "studyTools/regenerativeTools"),
-      resolve(srcDir, "studyToolCurves/regenerativeCurves"),
-      resolve(srcDir, "studyTools/foundationalTools"),
-      resolve(srcDir, "studyToolCurves/foundationalCurves"),
-    ]);
-    const excludedFiles = new Set([
-      resolve(srcDir, "studyTools.ts"),
-      resolve(srcDir, "studyToolCurves.ts"),
-      resolve(srcDir, "studyTools/categoryMerge.ts"),
+    const removedCategoryBarrels = [
       resolve(srcDir, "studyTools/facilitiesTools.ts"),
       resolve(srcDir, "studyToolCurves/facilitiesCurves.ts"),
       resolve(srcDir, "studyTools/regenerativeTools.ts"),
       resolve(srcDir, "studyToolCurves/regenerativeCurves.ts"),
       resolve(srcDir, "studyTools/foundationalTools.ts"),
       resolve(srcDir, "studyToolCurves/foundationalCurves.ts"),
+      resolve(srcDir, "studyTools/autonomousTools.ts"),
+      resolve(srcDir, "studyToolCurves/autonomousCurves.ts"),
+    ];
+    for (const removedPath of removedCategoryBarrels) {
+      expect(existsSync(removedPath)).toBe(false);
+    }
+
+    const forbiddenBarrels = new Set([
+      resolve(srcDir, "studyTools"),
+      resolve(srcDir, "studyToolCurves"),
+      resolve(srcDir, "studyTools/facilitiesTools"),
+      resolve(srcDir, "studyToolCurves/facilitiesCurves"),
+      resolve(srcDir, "studyTools/regenerativeTools"),
+      resolve(srcDir, "studyToolCurves/regenerativeCurves"),
+      resolve(srcDir, "studyTools/foundationalTools"),
+      resolve(srcDir, "studyToolCurves/foundationalCurves"),
+      resolve(srcDir, "studyTools/autonomousTools"),
+      resolve(srcDir, "studyToolCurves/autonomousCurves"),
+    ]);
+    const excludedFiles = new Set([
+      resolve(srcDir, "studyTools.ts"),
+      resolve(srcDir, "studyToolCurves.ts"),
     ]);
     const directBarrelPattern =
       /^(?:\.\.?\/)+(?:studyTools|studyToolCurves)(?:\.[cm]?[jt]sx?)?$/;
@@ -2738,9 +2746,9 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
   ];
 
   it("validates strict camelCase fields, strict KaTeX, catalog parity, and clean synthetic/limitations copy for all 4 Wave 19 tools", () => {
-    expect(studyToolCatalog).toHaveLength(83);
-    expect(studyTools).toHaveLength(83);
-    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(83);
+    expect(studyToolCatalog).toHaveLength(87);
+    expect(studyTools).toHaveLength(87);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(87);
 
     const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
     const strictCamelCase = /^[a-z][a-zA-Z0-9]*$/;
@@ -2973,28 +2981,29 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
     ).toEqual(["plasma-lawson-vacuum-conductance"]);
   });
 
-  it("merges split facilities-nuclear submodules while preserving catalog order and API", async () => {
+  it("covers all facilities-nuclear catalog tools across both split chunks with zero duplicates and matching calculations", async () => {
     clearStudyToolChunkCache();
     const [coreMod, energyMod] = await Promise.all([
       loadStudyToolChunkForTool("habitat-ledger"),
       loadStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
     ]);
-    const mod = mergeCategorySubmodules("facilities-nuclear", [
-      coreMod,
-      energyMod,
-    ]);
     const expectedIds = studyToolCatalog
       .filter((meta) => meta.category === "facilities-nuclear")
       .map((meta) => meta.id);
-    expect(mod.category).toBe("facilities-nuclear");
-    expect(mod.specs).toHaveLength(27);
-    expect(mod.specs.map((s) => s.id)).toEqual(expectedIds);
+    const combinedSpecs = [...coreMod.specs, ...energyMod.specs];
+    expect(coreMod.category).toBe("facilities-nuclear");
+    expect(energyMod.category).toBe("facilities-nuclear");
+    expect(combinedSpecs).toHaveLength(27);
+    expect(new Set(combinedSpecs.map((s) => s.id)).size).toBe(27);
+    expect(new Set(combinedSpecs.map((s) => s.id))).toEqual(
+      new Set(expectedIds),
+    );
 
     // Exercises both facilitiesCoreTools (habitat-ledger) and facilitiesEnergyNuclearTools (plasma)
-    for (const id of [
-      "habitat-ledger",
-      "plasma-lawson-vacuum-conductance",
-    ] as StudyToolId[]) {
+    for (const [mod, id] of [
+      [coreMod, "habitat-ledger"],
+      [energyMod, "plasma-lawson-vacuum-conductance"],
+    ] as const) {
       const tool = mod.specs.find((s) => s.id === id)!;
       const input = Object.fromEntries(
         [...tool.fields, ...(tool.controls ?? [])].map((f) => [
@@ -3002,17 +3011,25 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
           f.initial,
         ]),
       );
-      expect(mod.calculate(tool, input).length).toBeGreaterThan(0);
+      const chunkResult = mod.calculate(tool, input);
+      expect(chunkResult.length).toBeGreaterThan(0);
+      expect(chunkResult).toEqual(calculateStudyTool(tool, input));
       expect(mod.buildCurve(tool, input)).not.toBeNull();
     }
     const unknownTool = studyTools.find((t) => t.id === "dilution")!;
-    expect(() => mod.calculate(unknownTool, {})).toThrow(
-      /Unknown facilities-nuclear study tool/,
+    const unknownInput = Object.fromEntries(
+      [...unknownTool.fields, ...(unknownTool.controls ?? [])].map((f) => [
+        f.id,
+        f.initial,
+      ]),
     );
-    expect(mod.buildCurve(unknownTool, {})).toBeNull();
+    expect(() => coreMod.calculate(unknownTool, unknownInput)).toThrow(
+      /Unknown facilities-core study tool/,
+    );
+    expect(coreMod.buildCurve(unknownTool, unknownInput)).toBeNull();
   });
 
-  it("loads only the single required facilities-nuclear sub-chunk per tool and maps all 83 catalog tools with merge integrity errors", async () => {
+  it("loads only the single required facilities-nuclear sub-chunk per tool and maps all 87 catalog tools across 8 chunks with zero duplicates", async () => {
     clearStudyToolChunkCache();
     expect(studyToolChunkForTool("habitat-ledger")).toBe("facilities-core");
     expect(studyToolChunkForTool("plasma-lawson-vacuum-conductance")).toBe(
@@ -3044,32 +3061,37 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
     );
     expect(getCachedStudyToolChunkForTool("habitat-ledger")).toBeNull();
 
-    // Every catalog tool declares a chunk key that matches the loaded chunk specs
+    // Every catalog tool declares a chunk key that matches the loaded chunk specs and calculateStudyTool output
+    const loadedChunks = new Map<string, typeof coreMod>();
     for (const meta of studyToolCatalog) {
       expect(studyToolChunkForTool(meta.id)).toBe(meta.chunk);
       const mod = await loadStudyToolChunkForTool(meta.id);
-      expect(mod.specs.some((spec) => spec.id === meta.id)).toBe(true);
+      loadedChunks.set(meta.chunk, mod);
+      const spec = mod.specs.find((item) => item.id === meta.id);
+      expect(spec).toBeDefined();
+      const input = Object.fromEntries(
+        [...spec!.fields, ...(spec!.controls ?? [])].map((f) => [
+          f.id,
+          f.initial,
+        ]),
+      );
+      expect(calculateStudyTool(spec!, input)).toEqual(
+        mod.calculate(spec!, input),
+      );
     }
 
-    // Merge integrity error throws distinct StudyToolMergeError with static toolId
-    let missingError: unknown;
-    try {
-      mergeCategorySubmodules("facilities-nuclear", []);
-    } catch (err) {
-      missingError = err;
-    }
-    expect(missingError).toBeInstanceOf(StudyToolMergeError);
-    expect((missingError as StudyToolMergeError).toolId).toBe("habitat-ledger");
-
-    let duplicateError: unknown;
-    try {
-      mergeCategorySubmodules("facilities-nuclear", [coreMod, coreMod]);
-    } catch (err) {
-      duplicateError = err;
-    }
-    expect(duplicateError).toBeInstanceOf(StudyToolMergeError);
-    expect((duplicateError as StudyToolMergeError).toolId).toBe(
-      coreMod.specs[0].id,
+    // All 8 submodules cover 100% of studyToolCatalog with zero duplicates and matching order in studyTools
+    expect(loadedChunks.size).toBe(8);
+    const allChunkToolIds = [...loadedChunks.values()].flatMap((mod) =>
+      mod.specs.map((spec) => spec.id),
+    );
+    expect(allChunkToolIds).toHaveLength(studyToolCatalog.length);
+    expect(new Set(allChunkToolIds).size).toBe(studyToolCatalog.length);
+    expect(new Set(allChunkToolIds)).toEqual(
+      new Set(studyToolCatalog.map((meta) => meta.id)),
+    );
+    expect(studyTools.map((tool) => tool.id)).toEqual(
+      studyToolCatalog.map((meta) => meta.id),
     );
 
     // Unregistered tool ID logs static integrity error at console.error and throws
@@ -3096,9 +3118,9 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
   ];
 
   it("validates strict camelCase fields, strict KaTeX, catalog parity, and clean synthetic/limitations copy for all 4 Wave 20 tools", () => {
-    expect(studyToolCatalog).toHaveLength(83);
-    expect(studyTools).toHaveLength(83);
-    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(83);
+    expect(studyToolCatalog).toHaveLength(87);
+    expect(studyTools).toHaveLength(87);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(87);
 
     const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
     const strictCamelCase = /^[a-z][a-zA-Z0-9]*$/;
@@ -3227,7 +3249,10 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
       studyToolsForCourse("algorithms-data-structures-scientific-software").map(
         (t) => t.id,
       ),
-    ).toEqual(["algo-complexity-amdahl-roofline-queue"]);
+    ).toEqual([
+      "algo-complexity-amdahl-roofline-queue",
+      "rtos-rms-edf-schedulability-jitter",
+    ]);
     expect(studyToolsForCourse("programming").map((t) => t.id)).toContain(
       "algo-complexity-amdahl-roofline-queue",
     );
@@ -3333,7 +3358,7 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
     );
   });
 
-  it("splits regenerative and foundational chunks lazily, preserves catalog order on merge, and enforces StudyToolMergeError", async () => {
+  it("splits regenerative and foundational chunks lazily and covers all category catalog tools with zero duplicates", async () => {
     clearStudyToolChunkCache();
     expect(studyToolChunkForTool("neuro-hodgkin-huxley-cable-length")).toBe(
       "regenerative-bio",
@@ -3351,7 +3376,7 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
       "foundational-chem-analytical",
     );
     expect(studyToolChunkForTool("algo-complexity-amdahl-roofline-queue")).toBe(
-      "autonomous-labs",
+      "autonomous-computing",
     );
     expect(studyToolChunkModuleName("regenerative-bio")).toBe(
       "regenerativeBioTools",
@@ -3377,15 +3402,15 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
     const deliveryMod = await loadStudyToolChunkForTool(
       "cryo-vitrification-warming-osmotic",
     );
-    const mergedRegen = mergeCategorySubmodules("regenerative", [
-      bioMod,
-      deliveryMod,
-    ]);
-    expect(mergedRegen.specs).toHaveLength(18);
-    expect(mergedRegen.specs.map((s) => s.id)).toEqual(
-      studyToolCatalog
-        .filter((m) => m.category === "regenerative")
-        .map((m) => m.id),
+    const regenIds = [...bioMod.specs, ...deliveryMod.specs].map((s) => s.id);
+    expect(regenIds).toHaveLength(21);
+    expect(new Set(regenIds).size).toBe(21);
+    expect(new Set(regenIds)).toEqual(
+      new Set(
+        studyToolCatalog
+          .filter((m) => m.category === "regenerative")
+          .map((m) => m.id),
+      ),
     );
 
     // Loading foundational-math-physics must NOT load foundational-chem-analytical
@@ -3398,62 +3423,358 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
     );
     expect(getCachedStudyToolChunkForTool("dilution")).toBeNull();
     const chemAnalytMod = await loadStudyToolChunkForTool("dilution");
-    const mergedFound = mergeCategorySubmodules("foundational", [
-      mathPhysMod,
-      chemAnalytMod,
-    ]);
-    expect(mergedFound.specs).toHaveLength(23);
-    expect(mergedFound.specs.map((s) => s.id)).toEqual(
-      studyToolCatalog
-        .filter((m) => m.category === "foundational")
-        .map((m) => m.id),
+    const foundIds = [...mathPhysMod.specs, ...chemAnalytMod.specs].map(
+      (s) => s.id,
     );
+    expect(foundIds).toHaveLength(23);
+    expect(new Set(foundIds).size).toBe(23);
+    expect(new Set(foundIds)).toEqual(
+      new Set(
+        studyToolCatalog
+          .filter((m) => m.category === "foundational")
+          .map((m) => m.id),
+      ),
+    );
+  });
+});
 
-    // Merge error checks for missing specs, duplicates, and foreign sub.category / spec.category
-    expect(() => mergeCategorySubmodules("regenerative", [])).toThrow(
-      StudyToolMergeError,
+describe("Wave 21 new course study tools & autonomous internal chunk split", () => {
+  const wave21Ids: StudyToolId[] = [
+    "pkpd-two-compartment-emax",
+    "flow-cytometry-compensation-poisson",
+    "rtos-rms-edf-schedulability-jitter",
+    "hydrogel-flory-rehner-bioink-shear",
+  ];
+
+  it("validates strict camelCase fields, strict KaTeX, catalog parity (87 tools), and clean synthetic/limitations copy for all 4 Wave 21 tools", () => {
+    expect(studyToolCatalog).toHaveLength(87);
+    expect(studyTools).toHaveLength(87);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(87);
+
+    const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+    const strictCamelCase = /^[a-z][a-zA-Z0-9]*$/;
+    for (const id of wave21Ids) {
+      const tool = studyTools.find((item) => item.id === id)!;
+      expect(STUDY_TOOL_EQUATIONS[id]).toBe(tool.equation);
+      for (const field of tool.fields) {
+        expect(field.id).toMatch(strictCamelCase);
+      }
+      const html = katex.renderToString(tool.equationTex, {
+        displayMode: true,
+        throwOnError: true,
+        strict: "error",
+      });
+      expect(html).toContain("katex");
+      expect(html).not.toContain("katex-error");
+      expect(tool.assumptions.toLowerCase()).toContain("synthetic");
+      expect(tool.assumptions.toLowerCase()).toContain("non-operational");
+      expect(tool.assumptions.toLowerCase()).toContain("limitations");
+      for (const text of [
+        tool.title,
+        tool.description,
+        tool.equation,
+        tool.assumptions,
+        ...tool.fields.map((field) => field.label),
+      ]) {
+        expect(text).not.toMatch(rawENotation);
+      }
+      for (const row of calculate(id)) {
+        expect(row.label).not.toMatch(rawENotation);
+        expect(row.unit).not.toMatch(rawENotation);
+      }
+    }
+  });
+
+  it("computes two-compartment IV bolus macro constants, AUC, V_ss, C₁(t), and Hill Emax effect with clinical disclaimer", () => {
+    const tool = studyTools.find(
+      (item) => item.id === "pkpd-two-compartment-emax",
+    )!;
+    expect(tool.assumptions.toLowerCase()).toContain("not human clinical");
+
+    const res = calculate("pkpd-two-compartment-emax");
+    const k10 = 0.25;
+    const k12 = 0.5;
+    const k21 = 0.2;
+    const sumK = k10 + k12 + k21;
+    const disc = (k10 - k21) ** 2 + k12 * (k12 + 2 * k10 + 2 * k21);
+    const alpha = 0.5 * (sumK + Math.sqrt(disc));
+    const beta = (k10 * k21) / alpha;
+    const ampA = (10 * (alpha - k21)) / (alpha - beta);
+    const ampB = (10 * (k21 - beta)) / (alpha - beta);
+    const c6 = ampA * Math.exp(-alpha * 6) + ampB * Math.exp(-beta * 6);
+    const e6 = (100 * c6 ** 1.5) / (2.0 ** 1.5 + c6 ** 1.5);
+
+    expect(res[0].value).toBeCloseTo(alpha, 8);
+    expect(res[1].value).toBeCloseTo(beta, 8);
+    expect(res[2].value).toBeCloseTo(Math.LN2 / beta, 6);
+    expect(res[3].value).toBeCloseTo(35, 8);
+    expect(res[4].value).toBeCloseTo(40, 8);
+    expect(res[5].value).toBeCloseTo(c6, 6);
+    expect(res[6].value).toBeCloseTo(e6, 6);
+
+    // At t = 0, C₁(0) = D/V₁ exactly; when C₁(0) = EC₅₀, E(0) = 50% of E_max
+    const atZero = calculate("pkpd-two-compartment-emax", {
+      timeH: "0",
+      ec50MgL: "10",
+    });
+    expect(atZero[5].value).toBeCloseTo(10, 8);
+    expect(atZero[6].value).toBeCloseTo(50, 8);
+
+    // Validation & overflow guards
+    expect(() => calculate("pkpd-two-compartment-emax", { clLh: "0" })).toThrow(
+      /greater than 0/,
     );
     expect(() =>
-      mergeCategorySubmodules("regenerative", [bioMod, bioMod]),
-    ).toThrow(StudyToolMergeError);
-    expect(() => mergeCategorySubmodules("foundational", [])).toThrow(
-      StudyToolMergeError,
+      calculate("pkpd-two-compartment-emax", {
+        clLh: "1e300",
+        v1L: "1e-50",
+      }),
+    ).toThrow(/numeric range/);
+    expect(
+      studyToolsForCourse("systems-pharmacology-pkpd-drug-metabolism").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["pkpd-two-compartment-emax"]);
+    expect(studyToolsForCourse("pharmacology").map((t) => t.id)).toContain(
+      "pkpd-two-compartment-emax",
     );
+  });
+
+  it("computes flow cytometry stain index, Ch2 spillover compensation, and droplet Poisson occupancy", () => {
+    const res = calculate("flow-cytometry-compensation-poisson");
+    const eNeg = Math.exp(-0.1);
+    const pOcc = 1 - eNeg;
+    const p1 = 0.1 * eNeg;
+    const pMulti = pOcc - p1;
+    expect(res[0].value).toBeCloseTo(23.2, 8);
+    expect(res[1].value).toBeCloseTo(800, 8);
+    expect(res[2].value).toBeCloseTo(eNeg * 100, 6);
+    expect(res[3].value).toBeCloseTo(p1 * 100, 6);
+    expect(res[4].value).toBeCloseTo(pMulti * 100, 6);
+    expect(res[5].value).toBeCloseTo((pMulti / pOcc) * 100, 6);
+    expect(res[6].value).toBeCloseTo(100000 * p1, 3);
+
+    // Zero loading yields 100% empty, 0% singlet/multiplet/occupied-multiplet; over-spillover yields signed negative Ch2
+    const zeroLoad = calculate("flow-cytometry-compensation-poisson", {
+      lambda: "0",
+      rawCh2: "500",
+    });
+    expect(zeroLoad[1].value).toBeCloseTo(-1300, 8);
+    expect(zeroLoad[2].value).toBe(100);
+    expect(zeroLoad[3].value).toBe(0);
+    expect(zeroLoad[4].value).toBe(0);
+    expect(zeroLoad[5].value).toBe(0);
+    expect(zeroLoad[6].value).toBe(0);
+
+    // Small-lambda Taylor branch matches occupied multiplet limit lambda/2 smoothly
+    const tinyLoad = calculate("flow-cytometry-compensation-poisson", {
+      lambda: "0.00001",
+    });
+    expect(tinyLoad[5].value).toBeCloseTo(0.0005, 6);
+
+    // Peak singlet loading lambda = 1 gives 100/e % singlets
+    const peakSinglets = calculate("flow-cytometry-compensation-poisson", {
+      lambda: "1",
+    });
+    expect(peakSinglets[3].value).toBeCloseTo(100 * Math.exp(-1), 6);
+
     expect(() =>
-      mergeCategorySubmodules("foundational", [mathPhysMod, mathPhysMod]),
-    ).toThrow(StudyToolMergeError);
+      calculate("flow-cytometry-compensation-poisson", {
+        spilloverFrac: "1.2",
+      }),
+    ).toThrow(/at most 1/);
+    expect(
+      studyToolsForCourse("flow-cytometry-single-cell-spatial-omics").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["flow-cytometry-compensation-poisson"]);
+    expect(studyToolsForCourse("immunology").map((t) => t.id)).toContain(
+      "flow-cytometry-compensation-poisson",
+    );
+  });
 
-    // Foreign sub.category mismatch throws StudyToolMergeError
-    let foreignSubError: unknown;
-    try {
-      mergeCategorySubmodules("regenerative", [mathPhysMod]);
-    } catch (err) {
-      foreignSubError = err;
-    }
-    expect(foreignSubError).toBeInstanceOf(StudyToolMergeError);
-    expect((foreignSubError as StudyToolMergeError).message).toMatch(
-      /Submodule category "foundational" does not match target category "regenerative"/,
+  it("computes RTOS RMS/EDF utilization, Liu–Layland bound, exact RTA R₁/R₂, and ring-buffer overrun headroom", () => {
+    const res = calculate("rtos-rms-edf-schedulability-jitter");
+    expect(res).toHaveLength(7);
+    expect(res[0].value).toBeCloseTo(59, 8);
+    expect(res[1].value).toBeCloseTo(3 * (2 ** (1 / 3) - 1) * 100, 6);
+    expect(res[2].value).toBeCloseTo(41, 8);
+    expect(res[3].value).toBeCloseTo(3, 8);
+    expect(res[4].value).toBeCloseTo(8, 8);
+    expect(res[5].value).toBeCloseTo(40, 8);
+    expect(res[6].value).toBeCloseTo(1.6, 8);
+
+    // Multi-preemption exact RTA: C1=4, T1=10, C2=8 -> R2 = 8 + ceil(8/6)*4 = 16 ms
+    const multiPreempt = calculate("rtos-rms-edf-schedulability-jitter", {
+      c1Ms: "4",
+      c2Ms: "8",
+    });
+    expect(multiPreempt[4].value).toBeCloseTo(16, 8);
+
+    // Exact integer boundary: C1=4, T1=10, C2=6 -> slack1=6 -> 1 preemption, R2=10 ms (no spurious ceiling jump)
+    const exactBoundary = calculate("rtos-rms-edf-schedulability-jitter", {
+      c1Ms: "4",
+      c2Ms: "6",
+    });
+    expect(exactBoundary[4].value).toBeCloseTo(10, 8);
+
+    // Sustainable drain (burst <= drain) omits overrun headroom row and gives negative/zero net fill rate
+    const sustainable = calculate("rtos-rms-edf-schedulability-jitter", {
+      burstRateFps: "60",
+      drainRateFps: "80",
+      taskCount: "1",
+    });
+    expect(sustainable).toHaveLength(6);
+    expect(sustainable[1].value).toBeCloseTo(100, 8);
+    expect(sustainable[5].value).toBeCloseTo(-20, 8);
+
+    // Guards: non-integer taskCount, out-of-order periods, C1 >= T1
+    expect(() =>
+      calculate("rtos-rms-edf-schedulability-jitter", { taskCount: "2.5" }),
+    ).toThrow(/integer/);
+    expect(() =>
+      calculate("rtos-rms-edf-schedulability-jitter", {
+        t1Ms: "30",
+        t2Ms: "20",
+      }),
+    ).toThrow(/Rate-Monotonic/);
+    expect(() =>
+      calculate("rtos-rms-edf-schedulability-jitter", {
+        c1Ms: "10",
+        t1Ms: "10",
+      }),
+    ).toThrow(/strictly less than period/);
+    expect(
+      studyToolsForCourse(
+        "operating-systems-realtime-distributed-lab-computing",
+      ).map((t) => t.id),
+    ).toEqual(["rtos-rms-edf-schedulability-jitter"]);
+    expect(studyToolsForCourse("embedded-systems").map((t) => t.id)).toContain(
+      "rtos-rms-edf-schedulability-jitter",
+    );
+  });
+
+  it("computes hydrogel swelling ratio, Canal–Peppas mesh size, DLP cure depth, and power-law bioink wall shear", () => {
+    const res = calculate("hydrogel-flory-rehner-bioink-shear");
+    const expectedQv = 12.5;
+    const expectedXi =
+      0.08 ** (-1 / 3) * 0.146 * Math.sqrt((2 * 4 * 4400) / 44);
+    const expectedCd = 120 * Math.log(30 / 12);
+    const expectedGammaApp = (4 * 5e-9) / (Math.PI * 200e-6 ** 3);
+    const expectedGammaTrue = ((3 * 0.45 + 1) / (4 * 0.45)) * expectedGammaApp;
+    const expectedTau = 8.0 * expectedGammaTrue ** 0.45;
+    const expectedVel = (5e-9 / (Math.PI * 200e-6 ** 2)) * 1e3;
+
+    expect(res[0].value).toBeCloseTo(expectedQv, 8);
+    expect(res[1].value).toBeCloseTo(expectedXi, 6);
+    expect(res[2].value).toBeCloseTo(expectedCd, 6);
+    expect(res[3].value).toBeCloseTo(expectedGammaApp, 5);
+    expect(res[4].value).toBeCloseTo(expectedGammaTrue, 5);
+    expect(res[5].value).toBeCloseTo(expectedTau, 5);
+    expect(res[6].value).toBeCloseTo(expectedVel, 6);
+
+    // Newtonian limit (n = 1): true shear equals apparent shear; below-threshold dose gives zero cure depth
+    const newtonian = calculate("hydrogel-flory-rehner-bioink-shear", {
+      flowIndexN: "1",
+      doseMjCm2: "10",
+    });
+    expect(newtonian[2].value).toBe(0);
+    expect(newtonian[4].value).toBeCloseTo(newtonian[3].value, 8);
+    expect(newtonian[5].value).toBeCloseTo(8.0 * newtonian[3].value, 5);
+
+    // Dose E = e * E_c yields cure depth C_d = D_p exactly
+    const oneDp = calculate("hydrogel-flory-rehner-bioink-shear", {
+      doseMjCm2: String(12 * Math.E),
+    });
+    expect(oneDp[2].value).toBeCloseTo(120, 6);
+
+    expect(() =>
+      calculate("hydrogel-flory-rehner-bioink-shear", { v2s: "1.2" }),
+    ).toThrow(/at most 1/);
+    expect(() =>
+      calculate("hydrogel-flory-rehner-bioink-shear", { flowIndexN: "2.5" }),
+    ).toThrow(/at most 2/);
+    expect(
+      studyToolsForCourse(
+        "polymer-science-hydrogels-biofabrication-3d-printing",
+      ).map((t) => t.id),
+    ).toEqual(["hydrogel-flory-rehner-bioink-shear"]);
+    expect(studyToolsForCourse("biomaterials").map((t) => t.id)).toContain(
+      "hydrogel-flory-rehner-bioink-shear",
+    );
+  });
+
+  it("splits autonomous-labs into autonomous-robotics and autonomous-computing lazy chunks (8 total chunks) with full catalog coverage", async () => {
+    clearStudyToolChunkCache();
+    expect(studyToolChunkForTool("workspace-overlap")).toBe(
+      "autonomous-robotics",
+    );
+    expect(studyToolChunkForTool("control-lqr-kalman-mpc-horizon")).toBe(
+      "autonomous-robotics",
+    );
+    expect(studyToolChunkForTool("adc-quantization-nyquist")).toBe(
+      "autonomous-computing",
+    );
+    expect(studyToolChunkForTool("rtos-rms-edf-schedulability-jitter")).toBe(
+      "autonomous-computing",
+    );
+    expect(studyToolChunkModuleName("autonomous-robotics")).toBe(
+      "autonomousRoboticsTools",
+    );
+    expect(studyToolChunkModuleName("autonomous-computing")).toBe(
+      "autonomousComputingTools",
     );
 
-    // Foreign spec.category inside a matching-category submodule throws StudyToolMergeError
-    let foreignSpecError: unknown;
-    try {
-      mergeCategorySubmodules("regenerative", [
-        {
-          ...bioMod,
-          specs: [...bioMod.specs, chemAnalytMod.specs[0]],
-        },
-        deliveryMod,
-      ]);
-    } catch (err) {
-      foreignSpecError = err;
+    const uniqueChunks = new Set(studyToolCatalog.map((meta) => meta.chunk));
+    expect(uniqueChunks.size).toBe(8);
+
+    // Loading autonomous-robotics must NOT load autonomous-computing
+    const roboticsMod = await loadStudyToolChunkForTool("workspace-overlap");
+    expect(roboticsMod.specs).toHaveLength(8);
+    expect(
+      getCachedStudyToolChunkForTool("control-lqr-kalman-mpc-horizon"),
+    ).toBe(roboticsMod);
+    expect(
+      getCachedStudyToolChunkForTool("rtos-rms-edf-schedulability-jitter"),
+    ).toBeNull();
+
+    // Loading autonomous-computing caches its 8 tools independently
+    const computingMod = await loadStudyToolChunkForTool(
+      "rtos-rms-edf-schedulability-jitter",
+    );
+    expect(computingMod.specs).toHaveLength(8);
+    expect(getCachedStudyToolChunkForTool("adc-quantization-nyquist")).toBe(
+      computingMod,
+    );
+
+    // Both autonomous submodules cover all 16 autonomous-labs tools with zero duplicates
+    const autoIds = [...roboticsMod.specs, ...computingMod.specs].map(
+      (s) => s.id,
+    );
+    expect(autoIds).toHaveLength(16);
+    expect(new Set(autoIds).size).toBe(16);
+    expect(new Set(autoIds)).toEqual(
+      new Set(
+        studyToolCatalog
+          .filter((m) => m.category === "autonomous-labs")
+          .map((m) => m.id),
+      ),
+    );
+    for (const [mod, id] of [
+      [roboticsMod, "control-lqr-kalman-mpc-horizon"],
+      [computingMod, "rtos-rms-edf-schedulability-jitter"],
+    ] as const) {
+      const tool = mod.specs.find((s) => s.id === id)!;
+      const input = Object.fromEntries(
+        [...tool.fields, ...(tool.controls ?? [])].map((f) => [
+          f.id,
+          f.initial,
+        ]),
+      );
+      const chunkResult = mod.calculate(tool, input);
+      expect(chunkResult.length).toBeGreaterThan(0);
+      expect(chunkResult).toEqual(calculateStudyTool(tool, input));
+      expect(mod.buildCurve(tool, input)).not.toBeNull();
     }
-    expect(foreignSpecError).toBeInstanceOf(StudyToolMergeError);
-    expect((foreignSpecError as StudyToolMergeError).toolId).toBe(
-      chemAnalytMod.specs[0].id,
-    );
-    expect((foreignSpecError as StudyToolMergeError).message).toMatch(
-      /belongs to category "foundational", expected "regenerative"/,
-    );
   });
 });

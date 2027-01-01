@@ -23,6 +23,9 @@ ORIGIN = "http://localhost:8080"
 OSCILLATOR_ID = "pendulum-gyro-and-forced-oscillator-triage"
 AFM_ID = "afm-indentation-and-cell-traction-triage"
 ENZYME_ID = "enzyme-kinetics-and-uv-vis-unknown-triage"
+FACS_ID = "flow-cytometry-facs-compensation-and-gating-triage"
+DLP_BIOPRINTER_ID = "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage"
+RTOS_CAN_ID = "rtos-can-bus-watchdog-and-jitter-triage"
 
 
 @pytest.fixture(scope="module")
@@ -229,9 +232,52 @@ def test_protocol_model_validates_expensive_action_limits(library):
             "trace_points",
             7,
         ),
+        (
+            FACS_ID,
+            [
+                act("verify_facs_biosafety_and_scope"),
+                act("check_sheath_fluidics_and_time_trace"),
+                act("run_cst_bead_qc_check", pmt_voltage_v=500.0),
+            ],
+            act("run_single_stain_compensation_sweep", fitc_to_pe_comp_pct=22.0),
+            "histogram_bins",
+            24,
+        ),
+        (
+            FACS_ID,
+            [
+                act("verify_facs_biosafety_and_scope"),
+                act("check_sheath_fluidics_and_time_trace"),
+                act("run_cst_bead_qc_check", pmt_voltage_v=500.0),
+                act("run_single_stain_compensation_sweep", fitc_to_pe_comp_pct=22.0),
+            ],
+            act("acquire_gated_sample_events", sample_flow_ul_min=20.0),
+            "scatter_points",
+            24,
+        ),
+        (
+            DLP_BIOPRINTER_ID,
+            [
+                act("verify_uv_eye_safety_and_scope"),
+                act("measure_dlp_uv_irradiance"),
+            ],
+            act("run_working_curve_cure_sweep", layer_exposure_s=6.0),
+            "working_curve_points",
+            24,
+        ),
+        (
+            RTOS_CAN_ID,
+            [
+                act("verify_hil_bench_and_safe_scope"),
+                act("measure_can_bus_termination_ohms"),
+            ],
+            act("capture_rtos_jitter_and_isr_trace", tick_period_us=1000.0),
+            "trace_bins",
+            24,
+        ),
     ],
 )
-def test_latest_only_readout_fields_prunes_superseded_arrays_on_all_five_models(
+def test_latest_only_readout_fields_prunes_superseded_arrays(
     library, protocol_id, setup_actions, repeated_action, field_key, expected_len
 ):
     model = library.get(protocol_id)
@@ -436,3 +482,173 @@ def test_bench_rejection_warning_log_omits_client_unknown_names_and_newlines(
         assert "forged=2" not in msg
     assert any('reason="unknown_action"' in msg for msg in warnings)
     assert any("unknown parameter" in msg for msg in warnings)
+
+
+@pytest.mark.parametrize(
+    ("protocol_id", "setup_actions", "limited_action"),
+    [
+        (
+            FACS_ID,
+            [act("verify_facs_biosafety_and_scope")],
+            act("run_cst_bead_qc_check", pmt_voltage_v=500.0),
+        ),
+        (
+            FACS_ID,
+            [
+                act("verify_facs_biosafety_and_scope"),
+                act("run_cst_bead_qc_check", pmt_voltage_v=500.0),
+            ],
+            act("run_single_stain_compensation_sweep", fitc_to_pe_comp_pct=22.0),
+        ),
+        (
+            FACS_ID,
+            [
+                act("verify_facs_biosafety_and_scope"),
+                act("run_cst_bead_qc_check", pmt_voltage_v=500.0),
+                act("run_single_stain_compensation_sweep", fitc_to_pe_comp_pct=22.0),
+            ],
+            act("acquire_gated_sample_events", sample_flow_ul_min=20.0),
+        ),
+        (
+            DLP_BIOPRINTER_ID,
+            [
+                act("verify_uv_eye_safety_and_scope"),
+                act("measure_dlp_uv_irradiance"),
+            ],
+            act("run_working_curve_cure_sweep", layer_exposure_s=6.0),
+        ),
+        (
+            DLP_BIOPRINTER_ID,
+            [
+                act("verify_uv_eye_safety_and_scope"),
+                act("measure_dlp_uv_irradiance"),
+                act("run_working_curve_cure_sweep", layer_exposure_s=6.0),
+            ],
+            act("inspect_perfusable_channel_patency"),
+        ),
+        (
+            DLP_BIOPRINTER_ID,
+            [
+                act("verify_uv_eye_safety_and_scope"),
+                act("measure_dlp_uv_irradiance"),
+                act("run_working_curve_cure_sweep", layer_exposure_s=6.0),
+            ],
+            act("measure_nozzle_shear_viability", dispense_flow_ul_s=10.0),
+        ),
+        (
+            RTOS_CAN_ID,
+            [
+                act("verify_hil_bench_and_safe_scope"),
+                act("measure_can_bus_termination_ohms"),
+            ],
+            act("capture_rtos_jitter_and_isr_trace", tick_period_us=1000.0),
+        ),
+        (
+            RTOS_CAN_ID,
+            [
+                act("verify_hil_bench_and_safe_scope"),
+                act("measure_can_bus_termination_ohms"),
+                act("capture_rtos_jitter_and_isr_trace", tick_period_us=1000.0),
+            ],
+            act("sweep_can_bus_error_frames", can_bitrate_kbps=500),
+        ),
+        (
+            RTOS_CAN_ID,
+            [
+                act("verify_hil_bench_and_safe_scope"),
+                act("measure_can_bus_termination_ohms"),
+                act("capture_rtos_jitter_and_isr_trace", tick_period_us=1000.0),
+                act("sweep_can_bus_error_frames", can_bitrate_kbps=500),
+                act("probe_watchdog_kick_margin", watchdog_window_ms=20.0),
+            ],
+            act("audit_dma_ring_buffer_watermark", burst_frames=32),
+        ),
+    ],
+)
+def test_wave21_expensive_action_limits_return_422_on_26th_call(
+    library, bench_client, protocol_id, setup_actions, limited_action
+):
+    model = library.get(protocol_id)
+    assert model is not None
+    assert model.expensive_action_limits[limited_action["name"]] == 25
+
+    actions = [*setup_actions, *[limited_action for _ in range(26)]]
+    expected_index = len(setup_actions) + 25
+    response = bench_client.post(
+        f"/api/v1/bench/protocols/{protocol_id}/replay",
+        json={"seed": 2, "mode": "practice", "actions": actions},
+    )
+    assert response.status_code == 422
+    payload = response.json()
+    assert payload["rejected_index"] == expected_index
+    assert "exceeded maximum of 25" in payload["detail"]
+
+
+@pytest.mark.parametrize(
+    ("protocol_id", "actions", "trace_action", "trace_key"),
+    [
+        (
+            FACS_ID,
+            [
+                act("verify_facs_biosafety_and_scope"),
+                *[act("run_cst_bead_qc_check", pmt_voltage_v=500.0) for _ in range(25)],
+                *[
+                    act("run_single_stain_compensation_sweep", fitc_to_pe_comp_pct=22.0)
+                    for _ in range(25)
+                ],
+                *[act("acquire_gated_sample_events", sample_flow_ul_min=20.0) for _ in range(25)],
+                *[act("check_sheath_fluidics_and_time_trace") for _ in range(324)],
+            ],
+            "acquire_gated_sample_events",
+            "scatter_points",
+        ),
+        (
+            DLP_BIOPRINTER_ID,
+            [
+                act("verify_uv_eye_safety_and_scope"),
+                act("measure_dlp_uv_irradiance"),
+                *[act("run_working_curve_cure_sweep", layer_exposure_s=6.0) for _ in range(25)],
+                *[act("inspect_perfusable_channel_patency") for _ in range(25)],
+                *[act("measure_nozzle_shear_viability", dispense_flow_ul_s=10.0) for _ in range(25)],
+                *[act("measure_dlp_uv_irradiance") for _ in range(323)],
+            ],
+            "run_working_curve_cure_sweep",
+            "working_curve_points",
+        ),
+        (
+            RTOS_CAN_ID,
+            [
+                act("verify_hil_bench_and_safe_scope"),
+                act("measure_can_bus_termination_ohms"),
+                *[act("capture_rtos_jitter_and_isr_trace", tick_period_us=1000.0) for _ in range(25)],
+                *[act("sweep_can_bus_error_frames", can_bitrate_kbps=500) for _ in range(25)],
+                act("probe_watchdog_kick_margin", watchdog_window_ms=20.0),
+                *[act("audit_dma_ring_buffer_watermark", burst_frames=32) for _ in range(25)],
+                *[act("measure_can_bus_termination_ohms") for _ in range(322)],
+            ],
+            "capture_rtos_jitter_and_isr_trace",
+            "trace_bins",
+        ),
+    ],
+)
+def test_wave21_worst_case_400_action_replay_latency_and_pruning(
+    library, protocol_id, actions, trace_action, trace_key
+):
+    model = library.get(protocol_id)
+    assert model is not None
+    assert len(actions) == 400
+
+    view = replay(model, 5, "practice", actions).view()
+    start = time.perf_counter()
+    view = replay(model, 5, "practice", actions).view()
+    elapsed = time.perf_counter() - start
+
+    assert len(view["log"]) == 400
+    assert elapsed < 2.0, f"Worst-case 400-action {protocol_id} replay took {elapsed:.3f}s"
+
+    trace_entries = [entry for entry in view["log"] if entry["name"] == trace_action]
+    assert len(trace_entries) == 25
+    assert all(trace_key not in entry["events"][0]["data"] for entry in trace_entries[:-1])
+    assert len(trace_entries[-1]["events"][0]["data"][trace_key]) == 24
+
+

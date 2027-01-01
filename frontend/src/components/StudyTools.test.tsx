@@ -566,11 +566,11 @@ describe("materials and chemical engineering tools", () => {
       name: "Filter calculators by track",
     });
     expect(filterGroup).toBeInTheDocument();
-    const allBtn = screen.getByRole("button", { name: /All tools \(83\)/ });
+    const allBtn = screen.getByRole("button", { name: /All tools \(87\)/ });
     expect(allBtn).toHaveAttribute("aria-pressed", "true");
 
     const regenBtn = screen.getByRole("button", {
-      name: /Regenerative & Bioengineering \(18\)/,
+      name: /Regenerative & Bioengineering \(21\)/,
     });
     await user.click(regenBtn);
     expect(regenBtn).toHaveAttribute("aria-pressed", "true");
@@ -630,8 +630,8 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
   });
 
-  it("provides valid KaTeX equationTex for all 83 study tools and renders KaTeX equations cleanly", async () => {
-    expect(studyTools).toHaveLength(83);
+  it("provides valid KaTeX equationTex for all 87 study tools and renders KaTeX equations cleanly", async () => {
+    expect(studyTools).toHaveLength(87);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {

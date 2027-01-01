@@ -1,15 +1,9 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api";
 import type { Attempt, PracticeAssessment } from "../types";
 import { PracticeAssessmentView } from "./PracticeAssessmentView";
-
-vi.mock("../api", () => ({
-  api: { practiceAssessment: vi.fn() },
-  errorMessage: (error: unknown) =>
-    error instanceof Error ? error.message : "Request failed",
-}));
 
 const practiceSet: PracticeAssessment = {
   course_id: "cell-biology",
@@ -61,7 +55,11 @@ const attempt: Attempt = {
 
 describe("public cumulative practice set", () => {
   beforeEach(() => {
-    vi.mocked(api.practiceAssessment).mockResolvedValue(practiceSet);
+    vi.spyOn(api, "practiceAssessment").mockResolvedValue(practiceSet);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it("loads answer-free questions and saves a formative attempt with feedback", async () => {
@@ -101,5 +99,187 @@ describe("public cumulative practice set", () => {
         "Correct result. Reasoning has not been assessed.",
       ),
     ).toBeTruthy();
+  });
+
+  it("matches previousAttempt only when both content_version and variant_id match", async () => {
+    const variantPracticeSet: PracticeAssessment = {
+      ...practiceSet,
+      questions: [
+        {
+          ...practiceSet.questions[0],
+          variant_id: "variant-b",
+        },
+      ],
+    };
+    vi.mocked(api.practiceAssessment).mockResolvedValue(variantPracticeSet);
+
+    const wrongVersionAttempt: Attempt = {
+      ...attempt,
+      id: "att-old-ver",
+      content_version: "0.8.0",
+      response: { response: 0, variant_id: "variant-b" },
+    };
+    const wrongVariantAttempt: Attempt = {
+      ...attempt,
+      id: "att-wrong-var",
+      content_version: "0.9.1",
+      response: { response: 0, variant_id: "variant-a" },
+    };
+    const matchingAttempt: Attempt = {
+      ...attempt,
+      id: "att-match",
+      content_version: "0.9.1",
+      response: { response: 0, variant_id: "variant-b" },
+    };
+
+    const { rerender } = render(
+      <PracticeAssessmentView
+        courseId="cell-biology"
+        assessmentId="week-8-review"
+        enabled
+        attempts={[wrongVersionAttempt, wrongVariantAttempt]}
+        onSubmit={vi.fn()}
+        onAppeal={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+    await screen.findByRole("heading", { name: variantPracticeSet.title });
+    expect(
+      screen.queryByText("Correct result. Reasoning has not been assessed."),
+    ).toBeNull();
+
+    rerender(
+      <PracticeAssessmentView
+        courseId="cell-biology"
+        assessmentId="week-8-review"
+        enabled
+        attempts={[wrongVersionAttempt, wrongVariantAttempt, matchingAttempt]}
+        onSubmit={vi.fn()}
+        onAppeal={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(
+      screen.getByText("Correct result. Reasoning has not been assessed."),
+    ).toBeInTheDocument();
+  });
+
+  it("aborts in-flight practiceAssessment requests on assessmentId switch and unmount without role=alert", async () => {
+    const signals: AbortSignal[] = [];
+    let resolveStale!: (value: PracticeAssessment) => void;
+    vi.spyOn(api, "practiceAssessment")
+      .mockImplementationOnce(
+        (_courseId, _assessmentId, options) =>
+          new Promise<PracticeAssessment>((_resolve, reject) => {
+            if (options?.signal) {
+              signals.push(options.signal);
+              options.signal.addEventListener("abort", () => {
+                reject(new DOMException("Aborted", "AbortError"));
+              });
+            }
+          }),
+      )
+      .mockImplementationOnce(
+        (_courseId, _assessmentId, options) =>
+          new Promise<PracticeAssessment>((resolve) => {
+            if (options?.signal) signals.push(options.signal);
+            resolveStale = resolve;
+          }),
+      )
+      .mockImplementationOnce(
+        (_courseId, _assessmentId, options) =>
+          new Promise<PracticeAssessment>((_resolve, reject) => {
+            if (options?.signal) {
+              signals.push(options.signal);
+              options.signal.addEventListener("abort", () => {
+                reject(new DOMException("Aborted", "AbortError"));
+              });
+            }
+          }),
+      );
+
+    const { rerender, unmount } = render(
+      <PracticeAssessmentView
+        courseId="cell-biology"
+        assessmentId="week-8-review"
+        enabled
+        attempts={[]}
+        onSubmit={vi.fn()}
+        onAppeal={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+
+    expect(signals).toHaveLength(1);
+    expect(signals[0].aborted).toBe(false);
+
+    // Switch assessmentId while first fetch is pending -> aborts signal[0] without showing role="alert"
+    rerender(
+      <PracticeAssessmentView
+        courseId="cell-biology"
+        assessmentId="week-9-review"
+        enabled
+        attempts={[]}
+        onSubmit={vi.fn()}
+        onAppeal={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+
+    expect(signals[0].aborted).toBe(true);
+    expect(signals).toHaveLength(2);
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    // Switch again to week-10-review -> aborts signal[1], then resolve stale week-9 payload late
+    rerender(
+      <PracticeAssessmentView
+        courseId="cell-biology"
+        assessmentId="week-10-review"
+        enabled
+        attempts={[]}
+        onSubmit={vi.fn()}
+        onAppeal={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(signals[1].aborted).toBe(true);
+    expect(signals).toHaveLength(3);
+
+    await act(async () => {
+      resolveStale({
+        ...practiceSet,
+        assessment_id: "week-9-review",
+        title: "Stale Week 9 practice",
+      });
+    });
+    expect(screen.queryByText("Stale Week 9 practice")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    // Unmounting while week-10-review is still pending aborts signal[2] cleanly
+    unmount();
+    expect(signals[2].aborted).toBe(true);
+  });
+
+  it("renders a role=alert error message on non-abort practiceAssessment rejection", async () => {
+    vi.spyOn(api, "practiceAssessment").mockRejectedValueOnce(
+      new Error("Practice set temporarily unavailable"),
+    );
+    render(
+      <PracticeAssessmentView
+        courseId="cell-biology"
+        assessmentId="week-8-review"
+        enabled
+        attempts={[]}
+        onSubmit={vi.fn()}
+        onAppeal={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Practice set temporarily unavailable");
+    expect(
+      screen.getByRole("heading", { name: "Practice set", level: 2 }),
+    ).toBeInTheDocument();
   });
 });

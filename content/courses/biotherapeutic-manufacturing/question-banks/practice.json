@@ -5738,6 +5738,230 @@
           "2026-12-24 (0.3.0): Original synthetic biotherapeutic manufacturing interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-13:downstream-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion purification-train reconciliation audit across labs/downstream-train-traces.csv (records BM01–BM06, resin-load-sweep and flux-diafiltration-sweep).",
+      "response_fields": [
+        {
+          "id": "bm04_capture_balance_mismatch",
+          "type": "single_choice",
+          "prompt": "In BM04 (M_load = 5040.0 g, M_eluted = 4334.4 g, V_col = 30.0 L, DBC_10% = 40.0 g/L), how do calculated capture yield and cycle count compare with reported_cap_yield = 0.9450?",
+          "options": [
+            "Y_cap_calc = 4334.4/5040.0 = 0.8600 across N_cyc = 4.20 cycles, flagging a +0.0850 overstatement in logged 0.9450 while centrifuge recovery (0.94176) and residual salt (0.81479 mM) reconcile",
+            "Y_cap_calc = 0.9450 across 3.00 cycles, confirming BM04 is mass-balance consistent",
+            "Y_cap_calc = 0.8600 across 5.04 cycles, while residual salt fails TFF washout reconciliation",
+            "Y_cap_calc = 0.9100 across 4.20 cycles, exposing a +0.0350 discrepancy"
+          ],
+          "points": 1
+        },
+        {
+          "id": "bm05_hcp_blank_and_valid_channels",
+          "type": "single_choice",
+          "prompt": "Record BM05 logs a blank post_tff_hcp_ppm cell (evidence_status = hcp-channel-unrecorded). Which reconciliation treatment preserves data integrity?",
+          "options": [
+            "Impute post_tff_hcp_ppm = 0.0 ppm so overall impurity clearance appears complete",
+            "Average BM04 (14.5 ppm) and BM06 (8.9 ppm) to fill 11.7 ppm and mark BM05 complete",
+            "Keep BM05's post_tff_hcp_ppm explicitly unrecorded (never substituting 0 ppm) while retaining reconciled Y_cent = 0.93239, Y_cap = 0.8800, and C_salt = 0.19305 mM",
+            "Drop BM05 from the table because missing HCP invalidates centrifugation and diafiltration balances"
+          ],
+          "points": 1
+        },
+        {
+          "id": "correlated_train_sweep_boundary",
+          "type": "single_choice",
+          "prompt": "How must an auditor interpret run_family provenance across BM01–BM06 and bound conclusions from this virtual lab?",
+          "options": [
+            "Pool BM01–BM06 as six independent manufacturing batches to compute process capability C_pk",
+            "Use BM01–BM03 residual salt below 1.0 mM as GMP release evidence for a clinical lot",
+            "Assume centrifuge recovery stays constant as feed flow rises across BM01–BM03",
+            "Treat resin-load-sweep (BM01–BM03) and flux-diafiltration-sweep (BM04–BM06) as correlated operating sweeps sharing fixed equipment/load baselines—not independent batches—within an unreviewed, formative-only synthetic exercise with no GMP batch release"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-13-objective-1",
+        "biotherapeutic-manufacturing-13-objective-2",
+        "biotherapeutic-manufacturing-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "bm04_capture_balance_mismatch",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "bm05_hcp_blank_and_valid_channels",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "correlated_train_sweep_boundary",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "bm04_capture_balance_mismatch",
+            "criterion": "Computes BM04 Y_cap_calc = 0.8600 and N_cyc = 4.20 cycles, isolating the +0.0850 capture-yield discrepancy.",
+            "points": 1,
+            "evidence": [
+              "BM04 Y_cap_calc = 4334.4/5040.0 = 0.8600 vs logged 0.9450 (+0.0850)",
+              "N_cyc = 5040.0/(40.0*30.0) = 4.20 cycles; Y_cent and C_salt reconcile"
+            ]
+          },
+          {
+            "id": "bm05_hcp_blank_and_valid_channels",
+            "criterion": "Preserves blank BM05 HCP without zero-imputation while retaining verified clarification, capture, and TFF washout channels.",
+            "points": 1,
+            "evidence": [
+              "BM05 post_tff_hcp_ppm kept explicitly unrecorded (never 0 ppm)",
+              "Y_cent = 0.93239, Y_cap = 0.8800, C_salt = 0.19305 mM retained"
+            ]
+          },
+          {
+            "id": "correlated_train_sweep_boundary",
+            "criterion": "Distinguishes correlated operating sweeps from independent batches and enforces non-GMP formative-only limits.",
+            "points": 1,
+            "evidence": [
+              "resin-load-sweep and flux-diafiltration-sweep share fixed equipment/load settings",
+              "Synthetic teaching traces only; no GMP batch release or regulatory claim"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Divide eluted_mass_g by load_mass_g in BM04, never replace blank BM05 HCP with 0 ppm, and treat each run_family as a correlated parametric sweep rather than independent batches.",
+        "solution": "In BM04, Y_cap_calc = 4334.4/5040.0 = 0.8600 over N_cyc = 5040.0/(40.0*30.0) = 4.20 cycles, flagging a +0.0850 discrepancy against logged 0.9450 while Y_cent = 0.94176 and C_salt = 0.81479 mM match. In BM05, blank HCP stays unrecorded rather than 0 ppm while retaining Y_cent = 0.93239, Y_cap = 0.8800, and C_salt = 0.19305 mM. Both sweeps are correlated synthetic runs with no GMP batch provenance or release authority.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-16:identifiability-boundary-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion bioprocess model-identifiability and orthogonal-perturbation audit across synthetic upstream and downstream unit models.",
+      "response_fields": [
+        {
+          "id": "langmuir_high_c_discrimination",
+          "type": "single_choice",
+          "prompt": "Langmuir candidates Model 1 (q_max = 75.0 g/L, K_L = 0.500 L/g) and Model 2 (q_max = 125.0 g/L, K_L = 0.250 L/g) both yield q = 25.00 g/L at C = 1.00 g/L. What happens at C = 8.00 g/L?",
+          "options": [
+            "Both models stay tied at 60.00 g/L because their Henry slopes are identical",
+            "Model 1 reaches q_1 = 60.00 g/L while Model 2 reaches q_2 = 83.33 g/L, creating a 23.33 g/L high-concentration separation",
+            "Model 1 reaches 75.00 g/L and Model 2 reaches 125.00 g/L identically at C = 8.00 g/L",
+            "Model 1 exceeds Model 2 (83.33 vs 60.00 g/L) because its K_L is twice as large"
+          ],
+          "points": 1
+        },
+        {
+          "id": "tff_and_van_deemter_orthogonal_probes",
+          "type": "single_choice",
+          "prompt": "Polarized TFF readings give J_1 = 28.0 L/(m^2*h) at C_b,1 = 50 g/L and J_2 = 14.0 L/(m^2*h) at C_b,2 = 100 g/L. What (k_m, C_w) pair is uniquely resolved, and how are Van Deemter (A, B, C) and oxygen (k_La, q_O2) degeneracies broken?",
+          "options": [
+            "k_m = 14.0 L/(m^2*h) and C_w = 100.0 g/L; single-velocity HETP and steady-state DO suffice",
+            "k_m = 20.20 L/(m^2*h) and C_w = 100.0 g/L; doubling feed volume resolves Van Deemter B and C",
+            "k_m = 28.0 L/(m^2*h) and C_w = 400.0 g/L; steady-state OTR = OUR alone separates k_La and q_O2",
+            "k_m = 20.20 L/(m^2*h) and C_w = 200.0 g/L; break Van Deemter via a multi-velocity u sweep and separate k_La from q_O2 via dynamic gassing-out or power-step transients"
+          ],
+          "points": 1
+        },
+        {
+          "id": "synthetic_bioprocess_scope_limit",
+          "type": "single_choice",
+          "prompt": "Even when orthogonal sweeps cleanly identify lumped parameters in synthetic bioprocess models, what modeling and operational boundary remains?",
+          "options": [
+            "Lumped identifiability still omits conformational fouling, multi-site adsorption, and shear degradation, and never authorizes clinical translation, regulatory BLA/CMC filings, or commercial lot release",
+            "Unique (k_m, C_w) recovery constitutes validated GMP process characterization for licensure",
+            "Resolving Langmuir (q_max, K_L) guarantees constant resin capacity across 100 cleaning cycles",
+            "Breaking steady-state OTR/OUR degeneracy replaces physical bioreactor qualification"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-16-objective-1",
+        "biotherapeutic-manufacturing-16-objective-2",
+        "biotherapeutic-manufacturing-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "langmuir_high_c_discrimination",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "tff_and_van_deemter_orthogonal_probes",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "synthetic_bioprocess_scope_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "langmuir_high_c_discrimination",
+            "criterion": "Evaluates Langmuir separation at C = 8.00 g/L: q_1 = 60.00 g/L vs q_2 = 83.33 g/L (23.33 g/L gap).",
+            "points": 1,
+            "evidence": [
+              "q_1(8.00) = 75*(4/5) = 60.00 g/L; q_2(8.00) = 125*(2/3) = 83.33 g/L",
+              "High-C probe breaks the C = 1.00 g/L tie (25.00 g/L) by 23.33 g/L"
+            ]
+          },
+          {
+            "id": "tff_and_van_deemter_orthogonal_probes",
+            "criterion": "Resolves TFF k_m = 20.20 L/(m^2*h) and C_w = 200.0 g/L and pairs multi-velocity and dynamic transient probes to Van Deemter and OTR/OUR.",
+            "points": 1,
+            "evidence": [
+              "k_m = (28.0 - 14.0)/ln(2) = 20.20 L/(m^2*h); C_w = 50*exp(28.0/20.20) = 200.0 g/L",
+              "Multi-velocity sweep isolates A, B, C; dynamic gassing-out separates k_La from q_O2"
+            ]
+          },
+          {
+            "id": "synthetic_bioprocess_scope_limit",
+            "criterion": "Distinguishes algebraic identifiability from unmodeled fouling/shear physics and non-regulatory boundaries.",
+            "points": 1,
+            "evidence": [
+              "Lumped fits omit fouling, multi-site binding, and shear degradation",
+              "Excludes clinical translation, BLA/CMC filings, and commercial lot release"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute q = q_max*K_L*C/(1 + K_L*C) at C = 8.00 g/L, invert J = k_m*ln(C_w/C_b) across two C_b points, and separate algebraic identifiability from physical fouling and GMP release.",
+        "solution": "At C = 8.00 g/L, Langmuir Model 1 gives 60.00 g/L while Model 2 gives 83.33 g/L (23.33 g/L separation). From J_1 = 28.0 at 50 g/L and J_2 = 14.0 at 100 g/L, k_m = 14.0/ln(2) = 20.20 L/(m^2*h) and C_w = 200.0 g/L. Multi-velocity sweeps separate Van Deemter (A, B, C) and dynamic gassing-out decouples k_La from q_O2. Lumped identifiability omits fouling and shear effects and excludes clinical, regulatory, or lot-release claims.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

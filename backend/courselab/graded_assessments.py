@@ -1,6 +1,7 @@
 """Protected graded assessment loading and persisted authored-form assignments."""
 
 import secrets
+from typing import Literal
 
 from fastapi import HTTPException
 from sqlalchemy import func, select
@@ -8,6 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .assessment import (
+    PROTECTION_VALUES,
     assessment_spec_digest,
     effective_protection,
     load_verified_question_bank,
@@ -136,8 +138,14 @@ class GradedAssessmentService:
         questions: list[dict],
         attempts_used: int,
         schedule_status: str,
+        *,
+        protection: Literal["protected", "open"],
     ) -> tuple[list[dict], str | None]:
         """Load or persist the exact authored form for this learner's next attempt."""
+        if protection not in PROTECTION_VALUES:
+            raise ValueError(f"Unsupported effective protection mode: {protection!r}")
+        if protection == "protected" and schedule_status == "closed" and attempts_used == 0:
+            return [], None
         try:
             forms = assignment_form_ids(questions)
         except VariantTokenError as exc:
@@ -153,7 +161,7 @@ class GradedAssessmentService:
         elif attempts_used:
             attempt_number = attempts_used
         else:
-            # A closed, not-yet-started assessment need not create a usable attempt assignment.
+            # A closed, not-yet-started open assessment need not create a usable attempt assignment.
             return [
                 resolve_variant(question, "base" if variant_ids(question) else None)
                 for question in questions

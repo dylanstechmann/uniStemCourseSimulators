@@ -295,6 +295,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "analytical-chemistry",
       "biochemistry",
       "protein-engineering-structural-bioinformatics",
+      "systems-pharmacology-pkpd-drug-metabolism",
     ],
   },
   {
@@ -336,6 +337,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "cell-biology",
       "physiology",
       "protein-engineering-structural-bioinformatics",
+      "systems-pharmacology-pkpd-drug-metabolism",
     ],
   },
   {
@@ -591,6 +593,41 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "analog-electronics",
       "physics-em",
       "circuits-2",
+    ],
+  },
+  {
+    id: "flow-cytometry-facs-compensation-and-gating-triage",
+    title:
+      "Flow cytometry & FACS compensation, doublet gating & fluidics triage",
+    category: "wet-lab-biosafety",
+    courseIds: [
+      "flow-cytometry-single-cell-spatial-omics",
+      "cell-biology",
+      "immunology",
+      "optics-photonics-microscopy",
+    ],
+  },
+  {
+    id: "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage",
+    title:
+      "Hydrogel DLP bioprinter cure-depth, working curve & nozzle shear triage",
+    category: "automation-electronics-biofab",
+    courseIds: [
+      "polymer-science-hydrogels-biofabrication-3d-printing",
+      "biomaterials",
+      "materials-engineering-fabrication",
+      "bioreactors",
+    ],
+  },
+  {
+    id: "rtos-can-bus-watchdog-and-jitter-triage",
+    title: "RTOS scheduling jitter, CAN bus termination & watchdog triage",
+    category: "automation-electronics-biofab",
+    courseIds: [
+      "operating-systems-realtime-distributed-lab-computing",
+      "embedded-systems",
+      "computer-architecture-embedded-systems",
+      "autonomous-labs-automation",
     ],
   },
 ];

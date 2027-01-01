@@ -6,7 +6,7 @@
   "type": "object", "additionalProperties": false,
   "required": ["id", "type", "prompt", "points", "objective_ids", "solution_spec", "feedback", "visibility"],
   "properties": {
-    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]*$"},
+    "id": {"$ref": "#/$defs/id"},
     "type": {"enum": ["single_choice", "multiple_select", "numeric", "symbolic", "structured", "graph", "table", "data_interpretation", "python", "file_upload", "design"]},
     "prompt": {"type": "string", "minLength": 15},
     "options": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
@@ -66,7 +66,7 @@
             "additionalProperties": false,
             "required": ["id", "prompt", "solution_spec", "feedback"],
             "properties": {
-              "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]*$"},
+              "id": {"$ref": "#/$defs/id"},
               "prompt": {"type": "string", "minLength": 15},
               "options": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
               "solution_spec": {"type": "object", "minProperties": 1},
@@ -79,6 +79,7 @@
     "provenance": {"type": "object", "properties": {"kind": {"enum": ["legacy-prototype", "original", "licensed-adaptation"]}, "legacy_id": {"type": "string"}, "modifications": {"type": "array", "items": {"type": "string"}}}}
   },
   "$defs": {
+    "id": {"type": "string", "maxLength": 100, "pattern": "^[a-z0-9][a-z0-9._:-]*$"},
     "graphAxis": {"type": "object", "additionalProperties": false, "required": ["label", "minimum", "maximum"], "properties": {"label": {"type": "string", "minLength": 3}, "minimum": {"type": "number"}, "maximum": {"type": "number"}}}
   },
   "allOf": [

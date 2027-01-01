@@ -17,8 +17,8 @@ function defaultsFor(id: StudyToolId) {
 const ALL_TOOL_IDS: StudyToolId[] = studyTools.map((tool) => tool.id);
 
 describe("interactive Study Tool SVG curves", () => {
-  it("covers all 83 Study Tools with finite curve series and accessible tables", () => {
-    expect(ALL_TOOL_IDS).toHaveLength(83);
+  it("covers all 87 Study Tools with finite curve series and accessible tables", () => {
+    expect(ALL_TOOL_IDS).toHaveLength(87);
   });
 
   it.each(ALL_TOOL_IDS)(
@@ -1264,6 +1264,201 @@ describe("Wave 20C-1 new course study tool curves", () => {
     "algo-complexity-amdahl-roofline-queue",
     "rf-smith-vswr-friis-link-budget",
     "fea-cfd-mesh-gci-cfl-peclet",
+  ] as StudyToolId[])(
+    "emits zero raw E-notation across captions, labels, markers, and tables for %s",
+    (id) => {
+      const { tool, input } = defaultsFor(id);
+      const curve = buildStudyToolCurve(tool, input)!;
+      const texts = [
+        curve.title,
+        curve.caption,
+        curve.xLabel,
+        curve.yLabel,
+        ...curve.series.map((s) => s.label),
+        ...curve.markers.map((m) => m.label),
+        ...curve.tableHeaders,
+        ...curve.tableRows.flat(),
+      ];
+      for (const text of texts) {
+        expect(text).not.toMatch(rawENotation);
+      }
+    },
+  );
+});
+
+describe("Wave 21 new course study tool curves", () => {
+  const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+
+  it("builds two-compartment PK & Hill Emax curve with in-range markers and clinical disclaimer", () => {
+    const { tool, input } = defaultsFor("pkpd-two-compartment-emax");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.yMin).toBe(0);
+    expect(curve!.yMax).toBe(108);
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.series[0].points[0].y).toBeCloseTo(100, 6);
+    expect(curve!.caption.toLowerCase()).toContain("not clinical");
+    for (const marker of curve!.markers) {
+      expect(marker.x).toBeGreaterThanOrEqual(curve!.xMin);
+      expect(marker.x).toBeLessThanOrEqual(curve!.xMax);
+      expect(marker.y!).toBeGreaterThanOrEqual(curve!.yMin);
+      expect(marker.y!).toBeLessThanOrEqual(curve!.yMax);
+    }
+
+    // Large evaluation time expands xMax so active markers never clip
+    const lateTime = buildStudyToolCurve(tool, { ...input, timeH: "200" });
+    expect(lateTime).not.toBeNull();
+    expect(lateTime!.xMax).toBeGreaterThanOrEqual(200);
+    expect(lateTime!.markers[0].x).toBe(200);
+
+    expect(
+      buildStudyToolCurve(tool, { ...input, clLh: "1e300", v1L: "1e-50" }),
+    ).toBeNull();
+  });
+
+  it("builds droplet Poisson singlet & multiplet curve marking active λ and peak λ = 1", () => {
+    const { tool, input } = defaultsFor("flow-cytometry-compensation-poisson");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.yMin).toBe(0);
+    expect(curve!.yMax).toBe(105);
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBeCloseTo(0.1, 6);
+    expect(curve!.markers[1].x).toBe(1);
+    expect(curve!.markers[1].y).toBeCloseTo(100 * Math.exp(-1), 5);
+
+    // High loading and zero loading keep all markers inside [xMin, xMax]
+    for (const lambda of ["0", "15"]) {
+      const alt = buildStudyToolCurve(tool, { ...input, lambda });
+      expect(alt).not.toBeNull();
+      for (const marker of alt!.markers) {
+        expect(marker.x).toBeGreaterThanOrEqual(alt!.xMin);
+        expect(marker.x).toBeLessThanOrEqual(alt!.xMax);
+      }
+    }
+
+    expect(
+      buildStudyToolCurve(tool, { ...input, spilloverFrac: "1.5" }),
+    ).toBeNull();
+  });
+
+  it("builds RTOS utilization vs. Liu–Layland bound & Task-2 exact RTA staircase curve and guards invalid scheduling domains", () => {
+    const { tool, input } = defaultsFor("rtos-rms-edf-schedulability-jitter");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBe(2);
+    expect(curve!.markers[0].y).toBeCloseTo(59, 6);
+    expect(curve!.markers[1].y).toBeCloseTo(32, 6);
+    expect(curve!.caption).toContain("overrun headroom");
+
+    // Task-2 RTA ratio is monotonically non-decreasing with C₁
+    const r2Pts = curve!.series[1].points;
+    for (let i = 1; i < r2Pts.length; i += 1) {
+      expect(r2Pts[i].y).toBeGreaterThanOrEqual(r2Pts[i - 1].y - 1e-9);
+    }
+
+    // Accessible table reports unclamped U(%) and R₂/T₂(%) while plotted SVG points remain yCap-clamped
+    const lastRow = curve!.tableRows[curve!.tableRows.length - 1];
+    expect(Number(lastRow[0])).toBeCloseTo(8.5, 6);
+    expect(Number(lastRow[2])).toBeCloseTo(40, 6);
+    expect(Number(lastRow[3])).toBeCloseTo(160, 6);
+    expect(r2Pts[r2Pts.length - 1].y).toBeCloseTo(150, 6);
+    for (const row of curve!.tableRows) {
+      expect(Number(row[3])).toBeCloseTo((Number(row[2]) / 25) * 100, 1);
+    }
+
+    const highUtil = buildStudyToolCurve(tool, {
+      ...input,
+      c1Ms: "0.5",
+      t1Ms: "10",
+      c2Ms: "10",
+      t2Ms: "15",
+      c3Ms: "10",
+      t3Ms: "20",
+    });
+    expect(highUtil).not.toBeNull();
+    const highUtilPts = highUtil!.series[0].points;
+    const highUtilLastRow = highUtil!.tableRows[highUtil!.tableRows.length - 1];
+    expect(highUtilPts[highUtilPts.length - 1].y).toBeCloseTo(150, 6);
+    expect(Number(highUtilLastRow[1])).toBeCloseTo(
+      (0.85 + 10 / 15 + 10 / 20) * 100,
+      1,
+    );
+
+    // Sustainable drain note and deadline-miss note appear cleanly in captions
+    const sustainable = buildStudyToolCurve(tool, {
+      ...input,
+      burstRateFps: "50",
+      drainRateFps: "80",
+    });
+    expect(sustainable).not.toBeNull();
+    expect(sustainable!.caption).toContain("sustainable");
+
+    const deadlineMiss = buildStudyToolCurve(tool, {
+      ...input,
+      c1Ms: "6",
+      c2Ms: "12",
+    });
+    expect(deadlineMiss).not.toBeNull();
+    expect(deadlineMiss!.caption).toContain("deadline miss");
+
+    // Out-of-order periods, C1 >= T1, or non-integer taskCount return null
+    expect(
+      buildStudyToolCurve(tool, { ...input, t1Ms: "30", t2Ms: "20" }),
+    ).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, { ...input, c1Ms: "10", t1Ms: "10" }),
+    ).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, { ...input, taskCount: "2.5" }),
+    ).toBeNull();
+  });
+
+  it("builds Beer–Lambert DLP photopolymer cure depth curve with uncured threshold zone and 0.5·D_p absorber comparison", () => {
+    const { tool, input } = defaultsFor("hydrogel-flory-rehner-bioink-shear");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.yMin).toBe(0);
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBe(30);
+    expect(curve!.markers[0].y).toBeCloseTo(120 * Math.log(2.5), 5);
+    expect(curve!.markers[1].x).toBe(12);
+    expect(curve!.markers[1].y).toBe(0);
+
+    // Points at or below E_c = 12 have exactly 0 cure depth; above E_c, 0.5·D_p is strictly half of active C_d
+    for (let i = 0; i < curve!.series[0].points.length; i += 1) {
+      const pt = curve!.series[0].points[i];
+      const halfPt = curve!.series[1].points[i];
+      if (pt.x <= 12) {
+        expect(pt.y).toBe(0);
+      } else {
+        expect(halfPt.y).toBeCloseTo(0.5 * pt.y, 6);
+      }
+    }
+
+    // Sub-threshold applied dose reports below-gelation state cleanly
+    const uncured = buildStudyToolCurve(tool, { ...input, doseMjCm2: "6" });
+    expect(uncured).not.toBeNull();
+    expect(uncured!.markers[0].y).toBe(0);
+    expect(uncured!.caption).toContain("below gelation threshold");
+
+    expect(buildStudyToolCurve(tool, { ...input, v2s: "1.5" })).toBeNull();
+  });
+
+  it.each([
+    "pkpd-two-compartment-emax",
+    "flow-cytometry-compensation-poisson",
+    "rtos-rms-edf-schedulability-jitter",
+    "hydrogel-flory-rehner-bioink-shear",
   ] as StudyToolId[])(
     "emits zero raw E-notation across captions, labels, markers, and tables for %s",
     (id) => {

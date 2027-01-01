@@ -4,10 +4,17 @@ import math
 import re
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 
 MAX_CSV_UPLOAD_BYTES = 32 * 1024
 MAX_CSV_UPLOAD_BASE64_CHARS = ((MAX_CSV_UPLOAD_BYTES + 2) // 3) * 4
+
+
+def _is_finite_number(value: int | float) -> bool:
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
 
 
 class StrictModel(BaseModel):
@@ -131,7 +138,7 @@ class AppealReviewRequest(StrictModel):
 
 
 class AttemptRequest(StrictModel):
-    response: str | float | list[int] | dict[str, str] = Field(union_mode="left_to_right")
+    response: str | StrictInt | float | list[int] | dict[str, str] = Field(union_mode="left_to_right")
     unit: str | None = Field(default=None, max_length=100)
     variant_token: str | None = Field(default=None, max_length=2048)
 
@@ -179,7 +186,7 @@ class AttemptRequest(StrictModel):
         if isinstance(value, str):
             if not value.strip() or len(value) > 10000:
                 raise ValueError("Response must contain 1–10000 characters")
-        elif not math.isfinite(value):
+        elif not _is_finite_number(value):
             raise ValueError("Response must be finite")
         return value
 
@@ -190,6 +197,7 @@ class PublicResponseField(BaseModel):
     prompt: str
     options: list[str] = Field(default_factory=list)
     unit: str | None = None
+    unit_required: bool | None = None
     points: float = Field(gt=0)
     significant_figures: int | None = Field(default=None, ge=1, le=12)
 
@@ -541,7 +549,7 @@ class AssessmentSubmissionResponse(BaseModel):
 class ReviewedAttemptResponse(StrictModel):
     """Outbound response DTO for instructor review of verified graded appeals."""
 
-    response: str | int | float | list[int] | dict[str, str] = Field(union_mode="left_to_right")
+    response: str | StrictInt | float | list[int] | dict[str, str] = Field(union_mode="left_to_right")
     unit: str | None = Field(default=None, max_length=100)
     variant_token: str | None = Field(default=None, max_length=2048)
 
@@ -596,7 +604,7 @@ class ReviewedAttemptResponse(StrictModel):
         if isinstance(value, str):
             if not value.strip() or len(value) > 10000:
                 raise ValueError("Response must contain 1–10000 characters")
-        elif not math.isfinite(value):
+        elif not _is_finite_number(value):
             raise ValueError("Response must be finite")
         return value
 

@@ -30,6 +30,7 @@ export function AccountPanel({
   async function startGuest() {
     setBusy(true);
     setError("");
+    setMessage("");
     try {
       onSession(await api.guest());
       setMessage(
@@ -45,6 +46,7 @@ export function AccountPanel({
     event.preventDefault();
     setBusy(true);
     setError("");
+    setMessage("");
     try {
       onSession(await api[mode](email, password));
       setPassword("");
@@ -62,6 +64,7 @@ export function AccountPanel({
   async function logout() {
     setBusy(true);
     setError("");
+    setMessage("");
     try {
       await api.logout();
       if (onClearPinnedTracks) {
@@ -80,6 +83,7 @@ export function AccountPanel({
   async function exportData() {
     setBusy(true);
     setError("");
+    setMessage("");
     try {
       const data = await api.exportData();
       const ok = downloadTextFile(
@@ -104,6 +108,7 @@ export function AccountPanel({
     if (deleteConfirmation !== "DELETE") return;
     setBusy(true);
     setError("");
+    setMessage("");
     try {
       await api.deleteLearner();
       if (onClearPinnedTracks) {

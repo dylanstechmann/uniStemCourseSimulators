@@ -1,6 +1,6 @@
 # Cell-Culture and Stem-Cell Laboratory Concepts
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 Quantitative cell-culture and stem-cell laboratory concepts linking biosafety cabinet laminar airflow and HEPA penetration, Poisson hemocytometry counting uncertainty, lag-corrected exponential growth and population doubling level (PDL) balances, CO2–bicarbonate Henderson–Hasselbalch buffering and osmolality, hPSC substrate attachment shear and spherical aggregate oxygen reaction–diffusion limits, pluripotency RT-qPCR (Delta-Delta Cq) and flow-cytometry compensation, STR Tanabe authentication, metaphase karyotype mosaic sensitivity, Bayesian mycoplasma predictive values, Boyle–van 't Hoff cryopreservation and two-factor cooling survival, MCB/WCB passage traceability ledgers, quantitative colony morphology, trituration hydrodynamics, statistical QC charts, and coupled multi-constraint QC trade-offs across synthetic models.
 
@@ -34,13 +34,13 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 9 | [Passage Traceability Ledgers, Multi-Table Lot Joins & Contaminant Attribution Odds](modules/09-passage-traceability-ledgers-lot-attribution.md) | 8 | 5 |
 | 10 | [Quantitative Colony Morphology Metrics, Differentiated-Area Fractions & Edge-to-Core Scaling](modules/10-colony-morphology-image-quantification.md) | 7 | 5 |
 | 11 | [Feeder-Free Clump Sizing, Trituration Shear & Post-Passage Attachment Kinetics](modules/11-feeder-free-clump-passaging-shear-kinetics.md) | 7 | 5 |
-| 12 | [Statistical QC Control Charts, Lot-to-Lot Drift & Assay Reproducibility Metrics](modules/12-statistical-qc-control-charts-reagent-drift.md); [Virtual Lab: Synthetic Culture-QC Trace Reconciliation (Growth, Buffering, O2 & Mycoplasma Bayes)](labs/stem-cell-culture-qc-lab.md) | 13 | 9 |
+| 12 | [Statistical QC Control Charts, Lot-to-Lot Drift & Assay Reproducibility Metrics](modules/12-statistical-qc-control-charts-reagent-drift.md); [Virtual Lab: Synthetic Culture-QC Trace Reconciliation (Growth, Buffering, O2 & Mycoplasma Bayes)](labs/stem-cell-culture-qc-lab.md) | 14 | 9 |
 | 13 | [Coupled Multi-Constraint Culture-QC Trade-Offs (Growth, pH, O2, Identity & Cryo)](modules/13-coupled-culture-qc-tradeoffs.md); [Coupled hPSC Lab-QC Multi-Constraint Audit Project Guide (Optional, Ungraded)](assignments/hpsc-qc-audit-project-guide.md) | 12 | 8 |
-| 14 | [Cumulative Quantitative Synthesis: End-to-End Culture-QC & Lineage Conservation Audit](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Cell-Culture Assays](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
+| 14 | [Cumulative Quantitative Synthesis: End-to-End Culture-QC & Lineage Conservation Audit](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Cell-Culture Assays](modules/15-model-identifiability-case-analysis.md) | 13 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory (version `0.3.0`): 17 modules/lessons (including Wave 6M first-principles derivations, scaling tables, and experimental-confounder sections across core Modules 1–12), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 2 symbolic and 2 interactive graph items added in 0.3.0, plus 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV culture-QC trace virtual lab (`labs/stem-cell-culture-qc-lab.md`), 1 optional coupled hPSC lab-QC audit project guide (`assignments/hpsc-qc-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (including expanded hPSC QC identifiability probes). All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version `0.4.0`): 17 modules/lessons (including Wave 6M first-principles derivations, scaling tables, and experimental-confounder sections across core Modules 1–12), 120 public practice items (including 2 three-criterion structured analytic-rubric items added in 0.4.0; numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 2 symbolic and 2 interactive graph items added in 0.3.0, plus 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV culture-QC trace virtual lab (`labs/stem-cell-culture-qc-lab.md`), 1 optional coupled hPSC lab-QC audit project guide (`assignments/hpsc-qc-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (including expanded hPSC QC identifiability probes). All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 
