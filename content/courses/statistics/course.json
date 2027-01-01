@@ -7,7 +7,7 @@
   "domain": "Quantitative methods",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "license": "MIT OR CC-BY-4.0",
   "content_origin": {
     "kind": "legacy-prototype",
@@ -904,11 +904,61 @@
         "statistics-outcome-2",
         "statistics-outcome-4"
       ]
+    },
+    {
+      "id": "statistics-30-objective-1",
+      "description": "Derive the precision-weighted normal posterior with explicit prior and likelihood precision units.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistics-outcome-11"
+      ]
+    },
+    {
+      "id": "statistics-30-objective-2",
+      "description": "Compute a posterior predictive distribution for a new observation and distinguish it from the posterior for the mean.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistics-outcome-11"
+      ]
+    },
+    {
+      "id": "statistics-30-objective-3",
+      "description": "Compare normal–normal and Beta–Binomial conjugacy and state prior-sensitivity and known-variance limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistics-outcome-11",
+        "statistics-outcome-8"
+      ]
+    },
+    {
+      "id": "statistics-31-objective-1",
+      "description": "Construct Bernoulli and normal-mean likelihoods, derive their MLEs and check curvature and boundaries.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistics-outcome-10"
+      ]
+    },
+    {
+      "id": "statistics-31-objective-2",
+      "description": "Distinguish observed from expected Fisher information and compute an asymptotic standard error and Wald interval.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistics-outcome-10"
+      ]
+    },
+    {
+      "id": "statistics-31-objective-3",
+      "description": "State small-sample, boundary and Bayesian-contrast limits of maximum-likelihood summaries.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "statistics-outcome-10",
+        "statistics-outcome-8"
+      ]
     }
   ],
   "duration": {
     "instructional_weeks": 14,
-    "equivalent_structure": "Proposed 14-week undergraduate scope only. The four former compact prototype readings in weeks 1, 4, 6 and 8 now have expanded instruction beside original lessons on variability and pseudoreplication, comparing two groups, power, regression and calibration, resampling, base rates and replication, and planning a confirmatory study; week 12 is a synthetic-data lab on nested designs and week 14 pairs the planning lesson with the course case. All activities are open, ungraded practice. There are no graded homework sets, exams or project, and workload has not been measured, so this schedule is not evidence of semester equivalence.",
+    "equivalent_structure": "Proposed 14-week undergraduate scope only. The four former compact prototype readings in weeks 1, 4, 6 and 8 now have expanded instruction beside original lessons on variability and pseudoreplication, comparing two groups, power, regression and calibration, resampling, base rates and replication, and planning a confirmatory study; week 12 is a synthetic-data lab on nested designs and week 14 pairs the planning lesson with the course case. The 0.11.0 additions place a maximum-likelihood/Fisher-information lesson in week 4 and a normal–normal conjugate-updating lesson in week 13. All activities are open, ungraded practice. There are no graded homework sets, exams or project, and workload has not been measured, so this schedule is not evidence of semester equivalence.",
     "weeks": [
       {
         "week": 1,
@@ -946,16 +996,18 @@
       },
       {
         "week": 4,
-        "title": "Estimation, confidence intervals, effect sizes and regression to the mean",
+        "title": "Estimation, confidence intervals, effect sizes, regression to the mean and maximum likelihood",
         "lesson_ids": [
           "statistics-2",
           "statistics-8",
-          "statistics-19"
+          "statistics-19",
+          "statistics-31"
         ],
         "assessment_ids": [
           "statistics-2-practice",
           "statistics-8-practice",
-          "statistics-19-practice"
+          "statistics-19-practice",
+          "statistics-31-practice"
         ]
       },
       {
@@ -1054,20 +1106,22 @@
       },
       {
         "week": 13,
-        "title": "From p-values to evidence: Bayesian updating and held-out ROC evaluation",
+        "title": "From p-values to evidence: Bayesian updating, normal conjugacy and held-out ROC evaluation",
         "lesson_ids": [
           "statistics-14",
           "statistics-16",
           "statistics-17",
           "statistics-20",
-          "statistics-29"
+          "statistics-29",
+          "statistics-30"
         ],
         "assessment_ids": [
           "statistics-14-practice",
           "statistics-16-practice",
           "statistics-17-practice",
           "statistics-20-practice",
-          "statistics-29-practice"
+          "statistics-29-practice",
+          "statistics-30-practice"
         ]
       },
       {
@@ -2164,6 +2218,82 @@
           ]
         }
       ]
+    },
+    {
+      "id": "statistics-module-30",
+      "title": "Normal–normal conjugate updating and posterior prediction",
+      "source_ids": [
+        "mit-ocw-statistics-continuous-priors"
+      ],
+      "lessons": [
+        {
+          "id": "statistics-30",
+          "title": "Normal–normal conjugate updating and posterior prediction",
+          "reading": "modules/30-normal-normal-conjugate-updating-and-posterior-prediction.md",
+          "objectives": [
+            "statistics-30-objective-1",
+            "statistics-30-objective-2",
+            "statistics-30-objective-3"
+          ],
+          "worked_example": "With prior mean 10, prior variance 4, known observation variance 16, n = 4 and sample mean 13, prior and data precisions are each 1/4, so posterior variance is 2 and posterior mean is 11.5; one new observation has predictive variance 16 + 2 = 18 and SD about 4.24. Changing prior variance to 16 moves the posterior mean to 12.4 and variance to 3.2.",
+          "question_ids": [
+            "statistics-30:posterior-ledger",
+            "statistics-30:posterior-predictive",
+            "statistics-30:prior-sensitivity-loose",
+            "statistics-30:prior-sensitivity-tight",
+            "statistics-30:symbolic-posterior-precision",
+            "statistics-30:conjugacy-ledger",
+            "statistics-30:model-limits",
+            "statistics-30:updating-audit",
+            "statistics-30:rehearsal-ledger",
+            "statistics-30:predictive-vs-posterior"
+          ],
+          "card_ids": [
+            "statistics-30-card-1",
+            "statistics-30-card-2",
+            "statistics-30-card-3",
+            "statistics-30-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistics-module-31",
+      "title": "Maximum likelihood and Fisher information",
+      "source_ids": [
+        "mit-ocw-statistics-mle"
+      ],
+      "lessons": [
+        {
+          "id": "statistics-31",
+          "title": "Maximum likelihood and Fisher information",
+          "reading": "modules/31-maximum-likelihood-and-fisher-information.md",
+          "objectives": [
+            "statistics-31-objective-1",
+            "statistics-31-objective-2",
+            "statistics-31-objective-3"
+          ],
+          "worked_example": "For 17 successes in 25 Bernoulli trials, p_hat = 17/25 = 0.68 and the log-likelihood kernel at the MLE is about -15.672. Observed and expected Fisher information are both 25/(0.68 x 0.32) = 114.89, giving SE about 0.0933 and a 95% Wald interval near [0.497, 0.863]; at p = 0.60 observed 97.22 differs from expected 104.17.",
+          "question_ids": [
+            "statistics-31:mle-and-loglikelihood",
+            "statistics-31:fisher-information",
+            "statistics-31:observed-vs-expected",
+            "statistics-31:wald-interval",
+            "statistics-31:small-sample-wald",
+            "statistics-31:normal-mean-information",
+            "statistics-31:normal-wald",
+            "statistics-31:symbolic-expected-information",
+            "statistics-31:bayes-contrast",
+            "statistics-31:asymptotic-limits"
+          ],
+          "card_ids": [
+            "statistics-31-card-1",
+            "statistics-31-card-2",
+            "statistics-31-card-3",
+            "statistics-31-card-4"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -2922,6 +3052,62 @@
         "statistics-29:scenario-transfer"
       ],
       "points": 12
+    },
+    {
+      "id": "statistics-30-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Practice: normal–normal conjugate updating and posterior prediction (open, ungraded)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "statistics-30-objective-1",
+        "statistics-30-objective-2",
+        "statistics-30-objective-3",
+        "statistics-outcome-11",
+        "statistics-outcome-8"
+      ],
+      "question_ids": [
+        "statistics-30:posterior-ledger",
+        "statistics-30:posterior-predictive",
+        "statistics-30:prior-sensitivity-loose",
+        "statistics-30:prior-sensitivity-tight",
+        "statistics-30:symbolic-posterior-precision",
+        "statistics-30:conjugacy-ledger",
+        "statistics-30:model-limits",
+        "statistics-30:updating-audit",
+        "statistics-30:rehearsal-ledger",
+        "statistics-30:predictive-vs-posterior"
+      ],
+      "points": 21
+    },
+    {
+      "id": "statistics-31-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Practice: maximum likelihood and Fisher information (open, ungraded)",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "statistics-31-objective-1",
+        "statistics-31-objective-2",
+        "statistics-31-objective-3",
+        "statistics-outcome-10",
+        "statistics-outcome-8"
+      ],
+      "question_ids": [
+        "statistics-31:mle-and-loglikelihood",
+        "statistics-31:fisher-information",
+        "statistics-31:observed-vs-expected",
+        "statistics-31:wald-interval",
+        "statistics-31:small-sample-wald",
+        "statistics-31:normal-mean-information",
+        "statistics-31:normal-wald",
+        "statistics-31:symbolic-expected-information",
+        "statistics-31:bayes-contrast",
+        "statistics-31:asymptotic-limits"
+      ],
+      "points": 23
     }
   ],
   "grading_policy": {
@@ -3071,6 +3257,11 @@
       "version": "0.10.0",
       "date": "2026-12-22",
       "summary": "Upgraded all 25 core reading modules to university-grade multi-line display (185 blocks) and inline (1,840 expressions) KaTeX derivations covering probability axioms and Bayes' rule, Bernoulli/Binomial/normal/t/chi-square/F distributions, sampling distributions and the central limit theorem, confidence intervals and regression to the mean, hypothesis testing, power, sample size, family-wise error and Benjamini–Hochberg FDR, nested/clustered variance components and pseudoreplication, Welch and paired t-tests, simple and multiple linear regression with Frisch–Waugh–Lovell residualization and calibration, permutation/bootstrap/rank tests, Kaplan–Meier survival and hazard ratios, 2 × 2 contingency tables, Fisher's exact test and Mantel–Haenszel stratification, one-way ANOVA, logistic regression likelihood/score/Hessian/Newton-Raphson, empirical ROC/AUC pair concordance, and finite/Beta–Binomial/normal conjugate Bayesian updating and shared prediction. Updated accessibility.math_format to latex-with-text-alternative while preserving all question banks, seeded alternates, answer keys, retrieval cards, CSVs, Case Studio rubrics, lesson IDs and worked-example numerical facts. The package remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.11.0",
+      "date": "2027-01-01",
+      "summary": "Added two original bounded statistics lessons closing the documented MIT 18.05 normal-conjugacy and broader likelihood/MLE gap: lesson 30 develops precision-weighted normal–normal updating, prior sensitivity, the posterior predictive for a new observation, Beta–Binomial/finite-prior comparison and known-variance limits; lesson 31 develops Bernoulli and normal-mean likelihoods, MLE checks, observed versus expected Fisher information, asymptotic standard errors, Wald intervals, small-sample/boundary caveats and Bayesian contrasts. Added six objectives, 20 public formative items (two symbolic and one structured analytic-rubric item), eight retrieval cards, worked tables and independent synthetic arithmetic. All examples are synthetic; link-only MIT OCW Class 14 and Class 10b readings are mapped only to statistics. The package remains partial, unreviewed and formative-only."
     }
   ],
   "limitations": [
@@ -3082,7 +3273,7 @@
     "Total workload and weekly duration are unknown; former nominal credit values and hardcoded reading times do not establish workload.",
     "The graph exercise checks coordinate placement on author-specified axes; it does not assess axis selection, uncertainty bars, model fitting, or interpretation.",
     "All data, animals and numbers are synthetic teaching examples; this package gives no laboratory protocols or medical advice and says nothing about any real compound, organism or person. Sample-size calculations use normal approximations with rounded critical values unless an exact calculation is stated.",
-    "Bayesian coverage includes finite-prior, Beta–Binomial and one known-variance normal conjugate model. General unknown-variance conjugacy, broad likelihood theory and richer hierarchical/covariate inference remain outside this selected treatment.",
+    "Bayesian coverage includes finite-prior, Beta–Binomial and a known-variance normal–normal conjugate model with prior-sensitivity and posterior-predictive tables. Likelihood coverage adds Bernoulli and normal-mean MLEs, observed/expected Fisher information and Wald intervals. Unknown-variance conjugacy, hierarchical or covariate inference, exact finite-sample interval calibration beyond selected examples and broad asymptotic theory remain outside this selected treatment.",
     "The optional confirmatory-protocol dossier project is ungraded. Its milestone drafts are private self-checks; no software check evaluates the learner’s written derivation, diagram or interpretation. The proposed schedule and time estimate have not been measured.",
     "Four foundations and four connected open reports deepen supported joint laws/total variance, selected censored exponential likelihood and binomial MLE, known-variance normal conjugacy, multiple-regression algebra/prediction and exact finite coverage/randomization. These selected models do not reproduce the comparator’s full probability/distribution/theory/problem-set/studio/exam sequence; measured workload and qualified review remain open.",
     "All records and normalized tables are invented. Censoring is stipulated noninformative and parameter-independent; normal observation variance is known by assumption. Constructed least-squares residuals do not establish empirical independent normal errors. Checkpoints evaluate selected responses, not code, proofs, plots, reports, causal identification or real biological model validity.",

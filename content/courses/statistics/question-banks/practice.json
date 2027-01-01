@@ -8641,6 +8641,1276 @@
           "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or figure imported."
         ]
       }
+    },
+    {
+      "id": "statistics-30:posterior-ledger",
+      "type": "data_interpretation",
+      "prompt": "A synthetic normal–normal model has prior mean 10, prior variance 4, known observation variance 16, n = 4 and sample mean 13. Report continuous numeric responses as bare numbers to three significant figures and keep full precision in intermediate calculations.",
+      "points": 3,
+      "objective_ids": [
+        "statistics-30-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "precision",
+          "type": "numeric",
+          "prompt": "Posterior precision 1/v_n for the mean mu.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "variance",
+          "type": "numeric",
+          "prompt": "Posterior variance v_n for the mean mu.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mean",
+          "type": "numeric",
+          "prompt": "Posterior mean m_n for the mean mu.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "precision",
+            "type": "numeric",
+            "answer": 0.5,
+            "unit": "",
+            "tolerance": 0.00051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "variance",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.0051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "mean",
+            "type": "numeric",
+            "answer": 11.5,
+            "unit": "",
+            "tolerance": 0.051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Add prior precision 1/4 and data precision 4/16 before inverting.",
+        "solution": "Prior and data precisions are both 1/4, so total precision is 1/2 and posterior variance is 2. The precision-weighted mean is ((1/4)(10) + (1/4)(13))/(1/2) = 11.5.",
+        "lesson_ids": [
+          "statistics-30"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-30:posterior-predictive",
+      "type": "data_interpretation",
+      "prompt": "Use the same synthetic posterior N(11.5, 2) and known observation variance 16. Predict one new observation under the model; report bare numbers to three significant figures and use the supplied rounded quantile 1.96 for the central approximate 95% predictive interval.",
+      "points": 3,
+      "objective_ids": [
+        "statistics-30-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "predictive_variance",
+          "type": "numeric",
+          "prompt": "Posterior predictive variance of one future observation.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "predictive_sd",
+          "type": "numeric",
+          "prompt": "Posterior predictive standard deviation of one future observation.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "predictive_upper",
+          "type": "numeric",
+          "prompt": "Upper endpoint of the approximate 95% predictive interval.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "predictive_variance",
+            "type": "numeric",
+            "answer": 18.0,
+            "unit": "",
+            "tolerance": 0.051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "predictive_sd",
+            "type": "numeric",
+            "answer": 4.242640687119285,
+            "unit": "",
+            "tolerance": 0.0051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "predictive_upper",
+            "type": "numeric",
+            "answer": 19.815575746753797,
+            "unit": "",
+            "tolerance": 0.051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "A new observation adds the known observation variance 16 to the posterior variance 2.",
+        "solution": "Var(Y_new | D) = 16 + 2 = 18 and SD = sqrt(18) = 4.24264. The upper endpoint is 11.5 + 1.96 sqrt(18) = 19.8156, reported as 19.8.",
+        "lesson_ids": [
+          "statistics-30"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-30:prior-sensitivity-loose",
+      "type": "data_interpretation",
+      "prompt": "Keep the synthetic data n = 4, sample mean 13 and known observation variance 16, but change the prior from N(10, 4) to N(10, 16). Report posterior mean and posterior variance as bare numbers to three significant figures.",
+      "points": 2,
+      "objective_ids": [
+        "statistics-30-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "mean",
+          "type": "numeric",
+          "prompt": "Posterior mean under the looser prior.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "variance",
+          "type": "numeric",
+          "prompt": "Posterior variance under the looser prior.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mean",
+            "type": "numeric",
+            "answer": 12.4,
+            "unit": "",
+            "tolerance": 0.051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "variance",
+            "type": "numeric",
+            "answer": 3.2,
+            "unit": "",
+            "tolerance": 0.0051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Prior precision becomes 1/16; add data precision 1/4.",
+        "solution": "Total precision is 1/16 + 1/4 = 5/16, so variance is 16/5 = 3.2. The mean is ((1/16)(10) + (1/4)(13))/(5/16) = 12.4.",
+        "lesson_ids": [
+          "statistics-30"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-30:prior-sensitivity-tight",
+      "type": "data_interpretation",
+      "prompt": "Keep the same synthetic data n = 4, sample mean 13 and known observation variance 16, but use the tighter prior N(10, 1). Report the posterior mean and the prior share of posterior precision as bare numbers to three significant figures.",
+      "points": 2,
+      "objective_ids": [
+        "statistics-30-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "mean",
+          "type": "numeric",
+          "prompt": "Posterior mean under the tighter prior.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "prior_share",
+          "type": "numeric",
+          "prompt": "Prior precision divided by total posterior precision.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mean",
+            "type": "numeric",
+            "answer": 10.6,
+            "unit": "",
+            "tolerance": 0.051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "prior_share",
+            "type": "numeric",
+            "answer": 0.8,
+            "unit": "",
+            "tolerance": 0.00051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Prior precision is 1 and data precision is 1/4; total precision 5/4.",
+        "solution": "Total precision is 1 + 1/4 = 5/4, so the prior share is 1/(5/4) = 0.8 and variance is 4/5 = 0.8. The mean is (10 + 13/4)/(5/4) = 10.6.",
+        "lesson_ids": [
+          "statistics-30"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-30:symbolic-posterior-precision",
+      "type": "symbolic",
+      "prompt": "For a normal prior with precision tau0 and n conditionally independent normal observations with known variance sigma2, enter a symbolic expression for the posterior precision of the mean in terms of tau0, n and sigma2.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-30-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "tau0 + n / sigma2",
+        "variables": [
+          "tau0",
+          "n",
+          "sigma2"
+        ],
+        "assumptions": {
+          "tau0": {
+            "positive": true
+          },
+          "n": {
+            "positive": true
+          },
+          "sigma2": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Precisions add: prior precision plus data precision n/sigma2.",
+        "solution": "The posterior precision is tau0 + n/sigma2, the sum of prior and likelihood precisions.",
+        "lesson_ids": [
+          "statistics-30"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-30:conjugacy-ledger",
+      "type": "single_choice",
+      "prompt": "Which statement correctly contrasts the conjugate normal–normal and Beta–Binomial updates?",
+      "options": [
+        "Normal–normal precision terms add while Beta–Binomial posterior counts add; neither update makes a variance or standard deviation add directly.",
+        "Normal–normal variances add and Beta–Binomial means multiply.",
+        "Both updates require a finite list of candidate parameter values.",
+        "Both posteriors are normalized only after dividing by a p-value."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistics-30-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Identify which ledger adds for each conjugate family.",
+        "solution": "Normal priors and normal likelihoods add precisions; Beta priors and binomial data add counts. Variances or standard deviations do not add in the normal posterior formula.",
+        "lesson_ids": [
+          "statistics-30"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-30:model-limits",
+      "type": "multiple_select",
+      "prompt": "Which statements are correct limits of the known-variance normal–normal updating model? Select all that apply.",
+      "options": [
+        "The observation variance is stipulated known rather than estimated from the sample.",
+        "Changing the prior variance moves the posterior mean toward or away from the sample mean.",
+        "The posterior predictive variance for one new observation is sigma² + v_n, not v_n alone.",
+        "The normal posterior formula automatically justifies using a sample variance as if it were known.",
+        "A narrow posterior credible interval proves the prior and normal likelihood fit the empirical process."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistics-30-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate model assumptions from diagnostics and interval probability statements.",
+        "solution": "The variance is stipulated known, prior variance controls the shrinkage weight, and a new observation includes observation noise. Replacing sigma² by a sample variance changes the procedure, and a narrow interval does not validate the prior or likelihood.",
+        "lesson_ids": [
+          "statistics-30"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-30:updating-audit",
+      "type": "structured",
+      "prompt": "A synthetic analyst reports a normal–normal posterior mean 11.5 and variance 2 from prior N(10, 4), known variance 16, n = 4 and sample mean 13, then predicts one new observation. Evaluate each part with the most defensible interpretation.",
+      "points": 3,
+      "objective_ids": [
+        "statistics-30-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "predictive",
+          "type": "single_choice",
+          "prompt": "Which predictive variance for one new observation follows from this fit?",
+          "options": [
+            "2, the same as the posterior variance of the mean.",
+            "18, adding the known observation variance 16 to the posterior variance 2.",
+            "16, because the posterior variance drops out.",
+            "4, the prior variance."
+          ],
+          "points": 1
+        },
+        {
+          "id": "prior",
+          "type": "single_choice",
+          "prompt": "If only the prior variance changes from 4 to 16 while the data stay fixed, what happens under this model?",
+          "options": [
+            "The posterior mean moves from 11.5 toward the sample mean 13 and the posterior variance rises.",
+            "The posterior mean is unchanged because priors never affect posteriors.",
+            "The posterior variance falls to zero.",
+            "The sample mean changes to 10."
+          ],
+          "points": 1
+        },
+        {
+          "id": "comparison",
+          "type": "single_choice",
+          "prompt": "Which comparison with the Beta–Binomial update is correct?",
+          "options": [
+            "Both updates add precision terms to a variance.",
+            "The Beta–Binomial posterior adds prior successes and failures, whereas the normal posterior adds prior and data precisions.",
+            "The normal model restricts the mean to the interval [0,1].",
+            "A finite-prior posterior cannot be normalized."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "predictive",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "prior",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "comparison",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "predictive",
+            "criterion": "Predictive variance includes observation noise",
+            "points": 1,
+            "evidence": [
+              "Adds the known observation variance 16 to the posterior variance 2 to obtain 18."
+            ]
+          },
+          {
+            "id": "prior",
+            "criterion": "Prior variance shifts and shrinks the posterior",
+            "points": 1,
+            "evidence": [
+              "States that a looser prior moves the posterior mean toward the sample mean and raises posterior variance."
+            ]
+          },
+          {
+            "id": "comparison",
+            "criterion": "Conjugate update ledger",
+            "points": 1,
+            "evidence": [
+              "Contrasts added Beta counts with added normal precisions."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Trace each quantity through the precision ledger and the predictive variance formula.",
+        "solution": "The predictive variance is 18; loosening the prior moves the mean toward 13 and raises variance; Beta adds counts while normal adds precisions.",
+        "lesson_ids": [
+          "statistics-30"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-30:rehearsal-ledger",
+      "type": "data_interpretation",
+      "prompt": "Synthetic rehearsal: prior N(2, 9), known observation variance 9, n = 9 independent observations and sample mean 5. Report posterior variance of the mean, posterior mean, and posterior predictive variance for one new observation as bare numbers to three significant figures.",
+      "points": 3,
+      "objective_ids": [
+        "statistics-30-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "variance",
+          "type": "numeric",
+          "prompt": "Posterior variance v_n of the mean.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mean",
+          "type": "numeric",
+          "prompt": "Posterior mean m_n of the mean.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "predictive_variance",
+          "type": "numeric",
+          "prompt": "Posterior predictive variance of one future observation.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "variance",
+            "type": "numeric",
+            "answer": 0.9,
+            "unit": "",
+            "tolerance": 0.00051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "mean",
+            "type": "numeric",
+            "answer": 4.7,
+            "unit": "",
+            "tolerance": 0.0051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "predictive_variance",
+            "type": "numeric",
+            "answer": 9.9,
+            "unit": "",
+            "tolerance": 0.0051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Prior precision is 1/9, data precision is 9/9 = 1, and the posterior predictive adds sigma².",
+        "solution": "Total precision is 10/9, so v_n = 0.9 and m_n = ((1/9)(2) + 5)/(10/9) = 4.7. The predictive variance is 9 + 0.9 = 9.9.",
+        "lesson_ids": [
+          "statistics-30"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-30:predictive-vs-posterior",
+      "type": "single_choice",
+      "prompt": "Why is an approximate 95% posterior predictive interval for one new observation wider than a 95% credible interval for the mean under the same normal–normal model?",
+      "options": [
+        "The predictive interval also includes the independent observation variance sigma² in addition to posterior uncertainty in the mean.",
+        "The predictive interval replaces the posterior variance with the prior variance and ignores the data.",
+        "The credible interval uses a 99% quantile while the predictive interval uses 95%.",
+        "Posterior predictive intervals are always wider because they are frequentist confidence intervals."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistics-30-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare Var(mu | D) with Var(Y_new | D).",
+        "solution": "The new observation equals the shared mean plus independent noise, so its predictive variance is v_n + sigma² while the posterior variance for the mean is only v_n.",
+        "lesson_ids": [
+          "statistics-30"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-31:mle-and-loglikelihood",
+      "type": "data_interpretation",
+      "prompt": "In a synthetic Bernoulli sample of n = 25 independent trials there are s = 17 successes. Using the likelihood kernel L(p) proportional to p^s(1-p)^(n-s) and log-likelihood kernel ell(p) = 17 ln p + 8 ln(1-p), report the MLE and ell at the MLE and at p = 0.5 as bare numbers to three significant figures.",
+      "points": 3,
+      "objective_ids": [
+        "statistics-31-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "mle",
+          "type": "numeric",
+          "prompt": "Maximum-likelihood success probability for the sample.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "loglike_mle",
+          "type": "numeric",
+          "prompt": "Log-likelihood kernel at the MLE.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "loglike_half",
+          "type": "numeric",
+          "prompt": "Log-likelihood kernel at p = 0.5.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mle",
+            "type": "numeric",
+            "answer": 0.68,
+            "unit": "",
+            "tolerance": 0.00051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "loglike_mle",
+            "type": "numeric",
+            "answer": -15.671736439310656,
+            "unit": "",
+            "tolerance": 0.051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "loglike_half",
+            "type": "numeric",
+            "answer": -17.328679513998633,
+            "unit": "",
+            "tolerance": 0.051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Solve 17/p = 8/(1-p) and evaluate the log-likelihood kernel.",
+        "solution": "The score equation gives p_hat = 17/25 = 0.68. The kernel is 17 ln(0.68) + 8 ln(0.32) = -15.6717 at the MLE and 17 ln(0.5) + 8 ln(0.5) = -17.3287 at 0.5.",
+        "lesson_ids": [
+          "statistics-31"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-31:fisher-information",
+      "type": "data_interpretation",
+      "prompt": "Using the same synthetic Bernoulli sample n = 25 and s = 17 with MLE p_hat = 0.68, report observed Fisher information J, expected Fisher information I_n, and the inverse-curvature approximate standard error as bare numbers to three significant figures.",
+      "points": 3,
+      "objective_ids": [
+        "statistics-31-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "observed_information",
+          "type": "numeric",
+          "prompt": "Observed Fisher information at the MLE.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "expected_information",
+          "type": "numeric",
+          "prompt": "Expected Fisher information at the MLE.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "standard_error",
+          "type": "numeric",
+          "prompt": "Inverse-curvature approximate standard error of p_hat.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "observed_information",
+            "type": "numeric",
+            "answer": 114.88970588235293,
+            "unit": "",
+            "tolerance": 0.51,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "expected_information",
+            "type": "numeric",
+            "answer": 114.88970588235293,
+            "unit": "",
+            "tolerance": 0.51,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "standard_error",
+            "type": "numeric",
+            "answer": 0.0932952303175248,
+            "unit": "",
+            "tolerance": 5.1e-05,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "At the Bernoulli MLE, s/p_hat^2 + (n-s)/(1-p_hat)^2 equals n/[p_hat(1-p_hat)].",
+        "solution": "Both information values equal 25/(0.68 × 0.32) = 114.8897, and SE = 1/sqrt(114.8897) = 0.0932952.",
+        "lesson_ids": [
+          "statistics-31"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-31:observed-vs-expected",
+      "type": "data_interpretation",
+      "prompt": "For the same synthetic Bernoulli counts n = 25 and s = 17, evaluate observed information J(p) = s/p^2 + (n-s)/(1-p)^2 and expected information I_n(p) = n/[p(1-p)] at the candidate p = 0.60. Report bare numbers to three significant figures.",
+      "points": 2,
+      "objective_ids": [
+        "statistics-31-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "observed_information",
+          "type": "numeric",
+          "prompt": "Observed information at p = 0.60.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "expected_information",
+          "type": "numeric",
+          "prompt": "Expected information at p = 0.60.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "observed_information",
+            "type": "numeric",
+            "answer": 97.22222222222221,
+            "unit": "",
+            "tolerance": 0.051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "expected_information",
+            "type": "numeric",
+            "answer": 104.16666666666667,
+            "unit": "",
+            "tolerance": 0.51,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Substitute the realized success and failure counts into J, but use n, p and 1-p in I_n.",
+        "solution": "J(0.6) = 17/0.36 + 8/0.16 = 97.2222, whereas I_n(0.6) = 25/(0.6 × 0.4) = 104.1667; they agree only at the MLE here.",
+        "lesson_ids": [
+          "statistics-31"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-31:wald-interval",
+      "type": "data_interpretation",
+      "prompt": "Using the Bernoulli MLE 0.68 and approximate standard error 0.0932952 from the synthetic n = 25, s = 17 sample, report the lower and upper endpoints of a 95% Wald interval with rounded quantile 1.96. Enter bare numbers to three significant figures.",
+      "points": 2,
+      "objective_ids": [
+        "statistics-31-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "lower",
+          "type": "numeric",
+          "prompt": "Lower endpoint of the approximate 95% Wald interval.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "upper",
+          "type": "numeric",
+          "prompt": "Upper endpoint of the approximate 95% Wald interval.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lower",
+            "type": "numeric",
+            "answer": 0.49714134857765147,
+            "unit": "",
+            "tolerance": 0.00051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "upper",
+            "type": "numeric",
+            "answer": 0.8628586514223486,
+            "unit": "",
+            "tolerance": 0.00051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 0.68 minus and plus 1.96 times the standard error.",
+        "solution": "The endpoints are 0.68 ± 1.96(0.0932952) = [0.49714, 0.86286], reported as [0.497, 0.863].",
+        "lesson_ids": [
+          "statistics-31"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-31:small-sample-wald",
+      "type": "data_interpretation",
+      "prompt": "A synthetic Bernoulli sample has n = 5 trials and s = 4 successes. Compute p_hat, the Wald standard error sqrt(p_hat(1-p_hat)/n), and the lower endpoint of a 95% Wald interval using 1.96; then choose the correct boundary statement.",
+      "points": 4,
+      "objective_ids": [
+        "statistics-31-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "mle",
+          "type": "numeric",
+          "prompt": "Bernoulli MLE for four successes in five trials.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "standard_error",
+          "type": "numeric",
+          "prompt": "Wald standard error sqrt(p_hat(1-p_hat)/n).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lower",
+          "type": "numeric",
+          "prompt": "Lower endpoint of the approximate 95% Wald interval.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "boundary",
+          "type": "single_choice",
+          "prompt": "Which boundary statement is correct for this small-sample interval?",
+          "options": [
+            "The upper endpoint exceeds 1, so the symmetric Wald interval is inappropriate without a boundary-respecting method.",
+            "The interval is exact because the sample is small.",
+            "The MLE cannot be computed when all outcomes are not identical.",
+            "A Wald interval can never include impossible probabilities."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mle",
+            "type": "numeric",
+            "answer": 0.8,
+            "unit": "",
+            "tolerance": 0.00051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "standard_error",
+            "type": "numeric",
+            "answer": 0.1788854381999832,
+            "unit": "",
+            "tolerance": 0.00051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "lower",
+            "type": "numeric",
+            "answer": 0.44938454112803294,
+            "unit": "",
+            "tolerance": 0.00051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "boundary",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 0.8 ± 1.96 sqrt(0.8×0.2/5) and check the upper endpoint against 1.",
+        "solution": "p_hat = 0.8, SE = 0.178885 and the lower endpoint is 0.449385; the upper endpoint 1.150615 exceeds 1, showing the small-sample Wald boundary problem.",
+        "lesson_ids": [
+          "statistics-31"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-31:normal-mean-information",
+      "type": "data_interpretation",
+      "prompt": "For a synthetic normal-mean model with n = 16 independent observations, known variance sigma^2 = 9 and sample mean 7.2, report the MLE of mu, the observed Fisher information, and the inverse-curvature standard error as bare numbers to three significant figures.",
+      "points": 3,
+      "objective_ids": [
+        "statistics-31-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "mle",
+          "type": "numeric",
+          "prompt": "Maximum-likelihood estimate of mu.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "information",
+          "type": "numeric",
+          "prompt": "Observed Fisher information for mu.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "standard_error",
+          "type": "numeric",
+          "prompt": "Inverse-curvature standard error of mu_hat.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mle",
+            "type": "numeric",
+            "answer": 7.2,
+            "unit": "",
+            "tolerance": 0.0051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "information",
+            "type": "numeric",
+            "answer": 1.7777777777777777,
+            "unit": "",
+            "tolerance": 0.0051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "standard_error",
+            "type": "numeric",
+            "answer": 0.75,
+            "unit": "",
+            "tolerance": 0.00051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Differentiate -n(mu - ybar)^2/(2 sigma^2) twice and invert the curvature.",
+        "solution": "The MLE is the sample mean 7.2, the curvature magnitude is n/sigma^2 = 16/9 = 1.7778, and SE = sqrt(9/16) = 0.75.",
+        "lesson_ids": [
+          "statistics-31"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-31:normal-wald",
+      "type": "data_interpretation",
+      "prompt": "Using the synthetic normal-mean fit n = 16, sigma^2 = 9, sample mean 7.2 and standard error 0.75, report the lower and upper endpoints of a 95% Wald interval using rounded quantile 1.96. Enter bare numbers to three significant figures.",
+      "points": 2,
+      "objective_ids": [
+        "statistics-31-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "lower",
+          "type": "numeric",
+          "prompt": "Lower 95% Wald endpoint for mu.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "upper",
+          "type": "numeric",
+          "prompt": "Upper 95% Wald endpoint for mu.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lower",
+            "type": "numeric",
+            "answer": 5.73,
+            "unit": "",
+            "tolerance": 0.0051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "upper",
+            "type": "numeric",
+            "answer": 8.67,
+            "unit": "",
+            "tolerance": 0.0051,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 7.2 minus and plus 1.96 times 0.75.",
+        "solution": "The interval is 7.2 ± 1.96(0.75) = [5.73, 8.67].",
+        "lesson_ids": [
+          "statistics-31"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-31:symbolic-expected-information",
+      "type": "symbolic",
+      "prompt": "For n conditionally independent Bernoulli trials with common success probability p, enter a symbolic expression for the expected Fisher information about p in terms of n and p.",
+      "points": 1,
+      "objective_ids": [
+        "statistics-31-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "n / (p * (1 - p))",
+        "variables": [
+          "n",
+          "p"
+        ],
+        "assumptions": {
+          "n": {
+            "positive": true
+          },
+          "p": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "For one Bernoulli trial the expected information is 1/[p(1-p)]; multiply by n.",
+        "solution": "Expected Fisher information is n/[p(1-p)], the reciprocal of the Bernoulli variance scaled by n.",
+        "lesson_ids": [
+          "statistics-31"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-31:bayes-contrast",
+      "type": "single_choice",
+      "prompt": "For the same synthetic Bernoulli data (17 successes in 25 trials), a Beta(2, 2) prior yields a Beta(19, 10) posterior. Which comparison with the MLE p_hat = 0.68 is correct?",
+      "options": [
+        "The posterior mean is 19/29 ≈ 0.655, shrunk toward the prior mean 0.5; the MLE remains a likelihood summary, not a posterior probability.",
+        "The posterior mean equals the MLE 0.68 because conjugacy forces equality.",
+        "The likelihood ratio at 0.68 is automatically a posterior probability.",
+        "A Beta prior makes the Wald standard error exact for all sample sizes."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "statistics-31-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare the posterior mean (19/29) with the MLE (17/25) and inspect the prior contribution.",
+        "solution": "The posterior mean is 19/29 = 0.6552 and the posterior mode is 18/27 = 0.6667, both shrunk from the MLE 0.68 toward the prior mean 0.5; a posterior still requires the prior and normalization.",
+        "lesson_ids": [
+          "statistics-31"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
+    },
+    {
+      "id": "statistics-31:asymptotic-limits",
+      "type": "multiple_select",
+      "prompt": "Which statements about MLE, Fisher information and Wald intervals are correct? Select all that apply.",
+      "options": [
+        "Observed Fisher information uses the realized data through the negative log-likelihood curvature at the estimate.",
+        "Expected Fisher information averages curvature over hypothetical samples at a parameter value and can differ from observed information away from the MLE.",
+        "A Wald interval is a local asymptotic approximation and can extend outside a bounded parameter space.",
+        "If s = 0 or s = n in a Bernoulli sample, the usual interior MLE and finite observed-information formula are guaranteed regular.",
+        "Combining a likelihood with a prior automatically yields the same numerical summary as the MLE."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "statistics-31-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate realized-data curvature, model-average information and boundary regularity.",
+        "solution": "Observed information is data-based curvature; expected information is a model average; Wald intervals are local asymptotics that can leave the parameter space. Boundary counts of zero or all successes fail the interior regularity, and Bayesian summaries depend on the prior.",
+        "lesson_ids": [
+          "statistics-31"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistics practice developed with substantial AI assistance; no external problem, dataset or published figure imported."
+        ]
+      }
     }
   ]
 }
