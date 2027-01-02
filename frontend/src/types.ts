@@ -179,6 +179,7 @@ export interface Question {
     prompt: string;
     options: string[];
     unit?: string | null;
+    unit_required?: boolean | null;
     points: number;
     significant_figures?: number | null;
   }[];

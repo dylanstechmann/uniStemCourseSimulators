@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "nuclear-systems-integration-capstone",
   "title": "Nuclear Systems Integration Capstone",
-  "description": "Eight-week synthetic integration capstone linking system-boundary and mission sizing, neutronics and burnup, thermal-hydraulic and decay-heat margins, fuel-pin conduction and material damage, shielding and detection, fuel-cycle mass balance, uncertainty and identifiability, and a design-review memo. Original, unreviewed, and formative-only.",
+  "description": "Eight-week synthetic integration capstone linking system-boundary and mission sizing, neutronics and burnup, thermal-hydraulic and decay-heat margins, fuel-pin conduction and material damage, shielding and detection, fuel-cycle mass balance, point-kinetics and inhour load-following ledgers, control-rod worth and stuck-rod shutdown-margin evidence, uncertainty and identifiability, and a design-review memo. Original, unreviewed, and formative-only.",
   "domain": "Nuclear engineering",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -16,7 +16,8 @@
     "modifications": [
       "2026-12-23 (0.1.0): Initial AI-assisted original Nuclear Systems Integration Capstone package across eight proposed weeks (8 lessons, 48 practice items, 40 retrieval cards, 4 synthetic CSV tables, a scheduled capstone guide with rehearsal and candidate data, 5 zero-point project milestones and 2 substantive case records). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
       "2026-12-24 (0.2.0): Added 4 original formative items (2 symbolic rational-expression checks on mission coolant mass flow rate and reactivity in dollars; 2 interactive SVG coordinate-graph checks on fuel-pin centerline temperature scaling and specific burnup vs. irradiation duration; 48 -> 52 items) while preserving partial, unreviewed, formative-only status and non-operational/non-licensing scope exclusions.",
-      "2026-12-26 (0.3.0): Added 34 deterministic authored-variants-v1 seeded alternates (2 variants each across 17 of the 21 numeric practice items spanning Lessons 1-8) to achieve full repository seeded-variant coverage while preserving partial, unreviewed, formative-only status and non-operational/non-licensing scope exclusions."
+      "2026-12-26 (0.3.0): Added 34 deterministic authored-variants-v1 seeded alternates (2 variants each across 17 of the 21 numeric practice items spanning Lessons 1-8) to achieve full repository seeded-variant coverage while preserving partial, unreviewed, formative-only status and non-operational/non-licensing scope exclusions.",
+      "2027-01-01 (0.4.0): Added two bounded lessons (nuclear-systems-integration-capstone-9 point kinetics and inhour load-following ledger; nuclear-systems-integration-capstone-10 control-rod worth, stuck-rod N-1 shutdown margin and defense-in-depth evidence mapping) in modules 9-10, with 6 new lesson objectives mapped to new outcome nuclear-systems-integration-capstone-outcome-7, 24 new practice items (52 -> 76: 8 seeded numeric items with 16 authored-variants-v1 alternates, 2 data-interpretation, 3 single-choice, 2 multiple-select, 2 structured, 2 symbolic and 2 graph items; 34 -> 50 variants across 17 -> 25 randomized items), 8 retrieval cards (40 -> 48), and week 8 regrouping lessons 8-10. Remains partial, unreviewed, formative-only with synthetic teaching calculations only and no operational reactor procedure, release or licensing claims."
     ]
   },
   "prerequisites": {
@@ -68,6 +69,11 @@
       "id": "nuclear-systems-integration-capstone-outcome-6",
       "description": "Integrate evidence, uncertainty, identifiability and limitations into a design-review memo without making licensing, safety, waste-classification or traceability claims.",
       "bloom": "create"
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-outcome-7",
+      "description": "Apply one-group point-kinetics and inhour screening arithmetic to synthetic load-following ledgers and map control-rod worth, stuck-rod shutdown margins and defense-in-depth evidence classes without operational reactor procedure or licensing claims.",
+      "bloom": "apply"
     }
   ],
   "lesson_objectives": [
@@ -262,6 +268,54 @@
       "course_outcome_ids": [
         "nuclear-systems-integration-capstone-outcome-6"
       ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-9-objective-1",
+      "description": "Compute prompt-jump ratios, prompt-jump percentages and stable reactor periods from the one-group inhour relation for declared synthetic reactivity steps.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-7"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-9-objective-2",
+      "description": "Account for negative temperature feedback and bounded gross maneuver budgets in synthetic load-following ledgers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-7"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-9-objective-3",
+      "description": "Evaluate point-kinetics assumptions, express bounded ratios symbolically and state non-operational limits for synthetic load-following work.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-7"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-10-objective-1",
+      "description": "Compute differential, integral, full-bank and average control-rod worth from a declared sinusoidal differential-worth profile.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-7"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-10-objective-2",
+      "description": "Calculate equal-worth stuck-rod N-1 shutdown margins and interpret them against a declared synthetic teaching screen.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-7"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-10-objective-3",
+      "description": "Classify shutdown-margin inputs and claims into calculated, declared, assumed and unidentified evidence classes for defense-in-depth mapping.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-7"
+      ]
     }
   ],
   "duration": {
@@ -340,11 +394,15 @@
       },
       {
         "week": 8,
-        "title": "Capstone Design-Review Memo",
+        "title": "Capstone Design-Review Memo, Load-Following Kinetics & Shutdown-Margin Evidence",
         "lesson_ids": [
-          "nuclear-systems-integration-capstone-8"
+          "nuclear-systems-integration-capstone-8",
+          "nuclear-systems-integration-capstone-9",
+          "nuclear-systems-integration-capstone-10"
         ],
         "assessment_ids": [
+          "nuclear-systems-integration-capstone-9-practice",
+          "nuclear-systems-integration-capstone-10-practice",
           "nuclear-systems-integration-capstone-integrative-project"
         ]
       }
@@ -655,6 +713,90 @@
           ]
         }
       ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-module-9",
+      "title": "Point Kinetics & Inhour Load-Following Ledger",
+      "source_ids": [
+        "nsic-doe-reactor-theory-v2",
+        "nsic-mit-ocw-22-02",
+        "nsic-doe-nuclear-physics-v1"
+      ],
+      "lessons": [
+        {
+          "id": "nuclear-systems-integration-capstone-9",
+          "title": "Point Kinetics & Inhour Load-Following Ledger",
+          "reading": "modules/09-point-kinetics-inhour-load-following.md",
+          "objectives": [
+            "nuclear-systems-integration-capstone-9-objective-1",
+            "nuclear-systems-integration-capstone-9-objective-2",
+            "nuclear-systems-integration-capstone-9-objective-3"
+          ],
+          "worked_example": "For synthetic beta_eff = 0.0065, lambda = 0.08 s^-1 and Lambda = 0.0001 s, a +250.5 pcm step has prompt-jump ratio 1.6270 and a 20 s stable period; -100 pcm temperature feedback lowers net reactivity to 150.5 pcm, lengthening the period to about 41.57 s while gross maneuver charge 350.5 pcm leaves 49.5 pcm of a 400 pcm budget. These are synthetic teaching values, not an operational procedure or licensing calculation.",
+          "question_ids": [
+            "nuclear-systems-integration-capstone-9:prompt-jump-ratio",
+            "nuclear-systems-integration-capstone-9:prompt-jump-percent",
+            "nuclear-systems-integration-capstone-9:inhour-period",
+            "nuclear-systems-integration-capstone-9:inhour-reactivity",
+            "nuclear-systems-integration-capstone-9:load-following-ledger",
+            "nuclear-systems-integration-capstone-9:inhour-relation-select",
+            "nuclear-systems-integration-capstone-9:feedback-sign-select",
+            "nuclear-systems-integration-capstone-9:point-kinetics-boundary-select",
+            "nuclear-systems-integration-capstone-9:point-kinetics-limits",
+            "nuclear-systems-integration-capstone-9:structured-load-following-audit",
+            "nuclear-systems-integration-capstone-9:symbolic-prompt-jump-ratio",
+            "nuclear-systems-integration-capstone-9:graph-prompt-jump-vs-reactivity"
+          ],
+          "card_ids": [
+            "nuclear-systems-integration-capstone-9-card-1",
+            "nuclear-systems-integration-capstone-9-card-2",
+            "nuclear-systems-integration-capstone-9-card-3",
+            "nuclear-systems-integration-capstone-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-module-10",
+      "title": "Control-Rod Worth, Shutdown Margin & Defense-in-Depth Evidence Mapping",
+      "source_ids": [
+        "nsic-nrc-reactor-concepts",
+        "nsic-doe-reactor-theory-v2",
+        "nsic-iaea-nuclear-energy"
+      ],
+      "lessons": [
+        {
+          "id": "nuclear-systems-integration-capstone-10",
+          "title": "Control-Rod Worth, Shutdown Margin & Defense-in-Depth Evidence Mapping",
+          "reading": "modules/10-control-rod-worth-shutdown-margin-evidence.md",
+          "objectives": [
+            "nuclear-systems-integration-capstone-10-objective-1",
+            "nuclear-systems-integration-capstone-10-objective-2",
+            "nuclear-systems-integration-capstone-10-objective-3"
+          ],
+          "worked_example": "For a synthetic sinusoidal profile with Dmax = 6.0 pcm/cm and H = 200 cm, D(50) = 4.24264 pcm/cm, W(50) = 111.87697 pcm, W(H) = 763.94373 pcm and average worth 3.81972 pcm/cm; with N = 12 equal rods worth 4800 pcm and 2500 pcm excess reactivity, the stuck-rod N-1 margin is 1900 pcm and the evidence table labels the profile assumed, excess declared, margin calculated and rod shadowing unidentified. These are synthetic teaching calculations with no operational procedure or release claim.",
+          "question_ids": [
+            "nuclear-systems-integration-capstone-10:differential-worth",
+            "nuclear-systems-integration-capstone-10:integral-worth",
+            "nuclear-systems-integration-capstone-10:average-vs-peak-worth",
+            "nuclear-systems-integration-capstone-10:stuck-rod-shutdown-margin",
+            "nuclear-systems-integration-capstone-10:rod-worth-ledger",
+            "nuclear-systems-integration-capstone-10:evidence-class-select",
+            "nuclear-systems-integration-capstone-10:defense-in-depth-select",
+            "nuclear-systems-integration-capstone-10:shutdown-margin-screen-select",
+            "nuclear-systems-integration-capstone-10:rod-model-limits",
+            "nuclear-systems-integration-capstone-10:structured-shutdown-evidence-audit",
+            "nuclear-systems-integration-capstone-10:symbolic-stuck-rod-margin",
+            "nuclear-systems-integration-capstone-10:graph-integral-worth-vs-insertion"
+          ],
+          "card_ids": [
+            "nuclear-systems-integration-capstone-10-card-1",
+            "nuclear-systems-integration-capstone-10-card-2",
+            "nuclear-systems-integration-capstone-10-card-3",
+            "nuclear-systems-integration-capstone-10-card-4"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -843,6 +985,64 @@
       "objective_ids": [],
       "question_ids": [],
       "points": 0
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Point Kinetics & Inhour Load-Following Ledger practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-9-objective-1",
+        "nuclear-systems-integration-capstone-9-objective-2",
+        "nuclear-systems-integration-capstone-9-objective-3",
+        "nuclear-systems-integration-capstone-outcome-7"
+      ],
+      "question_ids": [
+        "nuclear-systems-integration-capstone-9:prompt-jump-ratio",
+        "nuclear-systems-integration-capstone-9:prompt-jump-percent",
+        "nuclear-systems-integration-capstone-9:inhour-period",
+        "nuclear-systems-integration-capstone-9:inhour-reactivity",
+        "nuclear-systems-integration-capstone-9:load-following-ledger",
+        "nuclear-systems-integration-capstone-9:inhour-relation-select",
+        "nuclear-systems-integration-capstone-9:feedback-sign-select",
+        "nuclear-systems-integration-capstone-9:point-kinetics-boundary-select",
+        "nuclear-systems-integration-capstone-9:point-kinetics-limits",
+        "nuclear-systems-integration-capstone-9:structured-load-following-audit",
+        "nuclear-systems-integration-capstone-9:symbolic-prompt-jump-ratio",
+        "nuclear-systems-integration-capstone-9:graph-prompt-jump-vs-reactivity"
+      ],
+      "points": 19
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Control-Rod Worth, Shutdown Margin & Defense-in-Depth Evidence Mapping practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-10-objective-1",
+        "nuclear-systems-integration-capstone-10-objective-2",
+        "nuclear-systems-integration-capstone-10-objective-3",
+        "nuclear-systems-integration-capstone-outcome-7"
+      ],
+      "question_ids": [
+        "nuclear-systems-integration-capstone-10:differential-worth",
+        "nuclear-systems-integration-capstone-10:integral-worth",
+        "nuclear-systems-integration-capstone-10:average-vs-peak-worth",
+        "nuclear-systems-integration-capstone-10:stuck-rod-shutdown-margin",
+        "nuclear-systems-integration-capstone-10:rod-worth-ledger",
+        "nuclear-systems-integration-capstone-10:evidence-class-select",
+        "nuclear-systems-integration-capstone-10:defense-in-depth-select",
+        "nuclear-systems-integration-capstone-10:shutdown-margin-screen-select",
+        "nuclear-systems-integration-capstone-10:rod-model-limits",
+        "nuclear-systems-integration-capstone-10:structured-shutdown-evidence-audit",
+        "nuclear-systems-integration-capstone-10:symbolic-stuck-rod-margin",
+        "nuclear-systems-integration-capstone-10:graph-integral-worth-vs-insertion"
+      ],
+      "points": 19
     }
   ],
   "grading_policy": {
@@ -899,13 +1099,19 @@
       "version": "0.3.1",
       "date": "2026-12-28",
       "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2027-01-01",
+      "summary": "Added two bounded lessons in new modules 9-10 (nuclear-systems-integration-capstone-9 point kinetics and inhour load-following ledger; nuclear-systems-integration-capstone-10 control-rod worth, stuck-rod N-1 shutdown margin and defense-in-depth evidence mapping), 6 new objectives mapped to new outcome nuclear-systems-integration-capstone-outcome-7, 24 new practice items (52 -> 76 including 8 seeded numeric items with 16 seeded alternates, 2 data-interpretation, 3 single-choice, 2 multiple-select, 2 structured, 2 symbolic and 2 graph items; 34 -> 50 seeded variants across 17 -> 25 randomized items), and 8 retrieval cards (40 -> 48), regrouping week 8 around lessons 8-10. Remains partial, unreviewed, formative-only, synthetic teaching calculations only, with no operational procedure or licensing claims."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, licensing basis or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.4.0); it provides no university credit, credential, licensing basis or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All sources, powers, assays, temperatures, transmissions, activities and fuel-cycle values are synthetic teaching models rather than measurements or facility data.",
-    "The audit does not establish radiation safety, licensing, waste classification, calibration traceability, human-dose compliance or real facility design."
+    "The audit does not establish radiation safety, licensing, waste classification, calibration traceability, human-dose compliance or real facility design.",
+    "Point-kinetics, inhour, control-rod worth and N-1 shutdown-margin arithmetic are synthetic teaching screens, not operational reactor procedures, setpoint selections, safety determinations or licensing analyses."
   ],
   "intentionally_omitted": [
     "Real source acquisition, fuel fabrication, shielding construction and reactor operating procedures.",

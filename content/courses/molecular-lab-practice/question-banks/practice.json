@@ -1,0 +1,3487 @@
+{
+  "schema_version": "1.0",
+  "course_id": "molecular-lab-practice",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "molecular-lab-practice-1:dsdna-concentration",
+      "type": "numeric",
+      "prompt": "A double-stranded DNA eluate is diluted 1:25 and gives A260 = 0.18. Using 50 ng/µL per A260 unit, what is the concentration in ng/µL?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-1-objective-1",
+        "molecular-lab-practice-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 225.0,
+        "unit": "µg/mL",
+        "tolerance": 0.5,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply A260 by the dilution factor and by 50 ng/µL.",
+        "solution": "C = 0.18 × 25 × 50 = 225 ng/µL.",
+        "lesson_ids": [
+          "molecular-lab-practice-1"
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A double-stranded DNA eluate is diluted 1:20 and gives A260 = 0.24. Using 50 ng/µL per A260 unit, what is the concentration in ng/µL?",
+            "solution_spec": {
+              "answer": 240.0,
+              "unit": "µg/mL",
+              "tolerance": 0.5,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Multiply A260 by the dilution factor and by 50 ng/µL.",
+              "solution": "C = 0.24 × 20 × 50 = 240 ng/µL.",
+              "lesson_ids": [
+                "molecular-lab-practice-1"
+              ]
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-1:total-yield",
+      "type": "numeric",
+      "prompt": "A 40 µL DNA eluate has a concentration of 225 ng/µL. What is the total yield in micrograms?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 9.0,
+        "unit": "µg",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply concentration by volume, then divide by 1000.",
+        "solution": "225 ng/µL × 40 µL = 9000 ng = 9.0 µg.",
+        "lesson_ids": [
+          "molecular-lab-practice-1"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-1:lysis-chemistry",
+      "type": "single_choice",
+      "prompt": "Which statement best describes the role of a chaotropic salt in silica-based nucleic-acid purification?",
+      "options": [
+        "It increases hydrophobic binding of proteins to the column.",
+        "It weakens hydrogen bonding and helps nucleic acid bind to silica in the presence of alcohol.",
+        "It digests RNA so that only DNA remains.",
+        "It replaces the need for a wash step."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "molecular-lab-practice-1-objective-1",
+        "molecular-lab-practice-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Consider what chaotropes do to water structure and protein interactions.",
+        "solution": "Chaotropic salts disrupt hydrogen bonding and protein structure, favouring nucleic-acid binding to silica under the stated alcohol and pH conditions.",
+        "lesson_ids": [
+          "molecular-lab-practice-1"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-1:binding-and-elution",
+      "type": "multiple_select",
+      "prompt": "Which statements about binding, washing and elution are consistent with the lesson? Select all that apply.",
+      "options": [
+        "A skipped wash can carry inhibitors into the eluate.",
+        "Eluting in a smaller volume increases concentration but may reduce total recovered mass.",
+        "Over-drying a silica column always improves elution.",
+        "Ethanol carry-over can inhibit downstream enzymes.",
+        "Elution is normally performed in a high-salt chaotropic buffer."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-1-objective-2",
+        "molecular-lab-practice-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Think about what each step removes and what it leaves behind.",
+        "solution": "A skipped wash and ethanol carry-over can inhibit downstream steps, and a smaller elution volume trades total mass for concentration. Over-drying and high-salt elution are not correct.",
+        "lesson_ids": [
+          "molecular-lab-practice-1"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-1:sample-qc-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic DNA sample has A260 = 0.22, A280 = 0.12 and a dilution factor of 10; the elution volume is 30 µL. Calculate the concentration and ratio, then choose the best interpretation.",
+      "response_fields": [
+        {
+          "id": "conc",
+          "type": "numeric",
+          "prompt": "What is the DNA concentration in ng/µL?",
+          "unit": "µg/mL",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "ratio",
+          "type": "numeric",
+          "prompt": "What is the A260/A280 ratio to two decimal places?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": 3
+        },
+        {
+          "id": "verdict",
+          "type": "single_choice",
+          "prompt": "Which interpretation is most defensible?",
+          "options": [
+            "The ratio is acceptable for DNA, but integrity and inhibitor evidence are still needed.",
+            "The ratio proves the sample is free of protein and RNA.",
+            "The sample must be discarded because the ratio is below 2.0.",
+            "The concentration is too low for any molecular assay."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "molecular-lab-practice-1-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "conc",
+            "type": "numeric",
+            "answer": 110.0,
+            "unit": "µg/mL",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ratio",
+            "type": "numeric",
+            "answer": 1.83,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": 3,
+            "dimensions": null
+          },
+          {
+            "id": "verdict",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use C = A260 × dilution × 50 and divide A260 by A280.",
+        "solution": "C = 0.22 × 10 × 50 = 110 ng/µL and A260/A280 = 1.83. The ratio is acceptable for DNA, but it does not prove integrity or absence of inhibitors.",
+        "lesson_ids": [
+          "molecular-lab-practice-1"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-2:a260-concentration",
+      "type": "numeric",
+      "prompt": "A DNA sample is diluted 1:20 and gives A260 = 0.28. What is the concentration in ng/µL using 50 ng/µL per A260 unit?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 280.0,
+        "unit": "µg/mL",
+        "tolerance": 0.5,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply A260 by 20 and by 50.",
+        "solution": "C = 0.28 × 20 × 50 = 280 ng/µL.",
+        "lesson_ids": [
+          "molecular-lab-practice-2"
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A DNA sample is diluted 1:25 and gives A260 = 0.32. What is the concentration in ng/µL using 50 ng/µL per A260 unit?",
+            "solution_spec": {
+              "answer": 400.0,
+              "unit": "µg/mL",
+              "tolerance": 0.5,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Multiply A260 by the dilution factor and by 50.",
+              "solution": "C = 0.32 × 25 × 50 = 400 ng/µL.",
+              "lesson_ids": [
+                "molecular-lab-practice-2"
+              ]
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-2:a260-a230-ratio",
+      "type": "numeric",
+      "prompt": "A diluted DNA sample has A260 = 0.28 and A230 = 0.14. What is the A260/A230 ratio?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide the 260 nm absorbance by the 230 nm absorbance.",
+        "solution": "0.28/0.14 = 2.00.",
+        "lesson_ids": [
+          "molecular-lab-practice-2"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-2:fluorometry-versus-uv",
+      "type": "single_choice",
+      "prompt": "Why can a fluorometric DNA measurement disagree with an A260-based concentration?",
+      "options": [
+        "Fluorometry always measures a larger volume than absorbance.",
+        "The dye reports accessible DNA, while A260 can be inflated by contaminants that absorb at 260 nm.",
+        "Fluorometry measures RNA but not DNA.",
+        "A260 is unaffected by dilution."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "molecular-lab-practice-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Consider what each method actually detects.",
+        "solution": "A dye-based assay is more specific to the target, while A260 includes contributions from contaminants; a disagreement is diagnostic information.",
+        "lesson_ids": [
+          "molecular-lab-practice-2"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-2:integrity-evidence",
+      "type": "multiple_select",
+      "prompt": "Which observations should be considered when judging nucleic-acid integrity? Select all that apply.",
+      "options": [
+        "A size distribution or integrity number from an appropriate platform.",
+        "The presence of a sharp single peak in a melt curve.",
+        "Visible degradation or a low-molecular-weight smear on a gel.",
+        "The blank's pH and ionic strength.",
+        "The extraction and storage history."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Integrity is about size and history, not amplification specificity.",
+        "solution": "Size distribution, gel appearance and extraction/storage history bear on integrity. A melt curve is an amplification result and the blank affects quantitation, not integrity directly.",
+        "lesson_ids": [
+          "molecular-lab-practice-2"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-2:qc-decision-audit",
+      "type": "structured",
+      "prompt": "A synthetic DNA sample gives A260 = 0.24 at a 1:10 dilution, A280 = 0.15, A230 = 0.20, a fluorometric value of 95 ng/µL and a DIN of 7.2. Audit the result and choose the next action.",
+      "response_fields": [
+        {
+          "id": "conc_class",
+          "type": "single_choice",
+          "prompt": "How should the UV concentration be classified against a 50–200 ng/µL working window?",
+          "options": [
+            "Below window",
+            "Inside window",
+            "Above window"
+          ],
+          "points": 1.5
+        },
+        {
+          "id": "ratio280_class",
+          "type": "single_choice",
+          "prompt": "How should the A260/A280 ratio be classified for DNA?",
+          "options": [
+            "Acceptable (about 1.8)",
+            "Low, suggesting protein or reagent carry-over",
+            "High, proving pure DNA"
+          ],
+          "points": 1.5
+        },
+        {
+          "id": "ratio230_class",
+          "type": "single_choice",
+          "prompt": "How should the A260/A230 ratio be classified?",
+          "options": [
+            "Acceptable (about 2.0 or higher)",
+            "Low, suggesting guanidine, phenol or other carry-over",
+            "Not interpretable"
+          ],
+          "points": 1.5
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "What is the most defensible next action?",
+          "options": [
+            "Release the sample for library preparation",
+            "Hold and investigate purity and quantitation before proceeding",
+            "Discard the sample without further testing",
+            "Average the UV and fluorometric values and proceed"
+          ],
+          "points": 1.5
+        }
+      ],
+      "points": 6,
+      "objective_ids": [
+        "molecular-lab-practice-2-objective-1",
+        "molecular-lab-practice-2-objective-2",
+        "molecular-lab-practice-2-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "conc_class",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "ratio280_class",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "ratio230_class",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "conc_class",
+            "criterion": "Concentration classification follows the stated 50–200 ng/µL window.",
+            "points": 1.5,
+            "evidence": [
+              "120 ng/µL is inside the window"
+            ]
+          },
+          {
+            "id": "ratio280_class",
+            "criterion": "A260/A280 classification recognises a low ratio consistent with carry-over.",
+            "points": 1.5,
+            "evidence": [
+              "1.60 is below the usual DNA expectation"
+            ]
+          },
+          {
+            "id": "ratio230_class",
+            "criterion": "A260/A230 classification recognises a low ratio.",
+            "points": 1.5,
+            "evidence": [
+              "1.20 is below the usual clean range"
+            ]
+          },
+          {
+            "id": "decision",
+            "criterion": "Decision holds the sample for investigation rather than releasing it.",
+            "points": 1.5,
+            "evidence": [
+              "purity and quantitation warnings remain"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Calculate the concentration and both ratios before choosing the action.",
+        "solution": "C = 120 ng/µL, A260/A280 = 1.60 and A260/A230 = 1.20; the fluorometric value is 79% of the UV value. Hold and investigate before proceeding.",
+        "lesson_ids": [
+          "molecular-lab-practice-2"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-3:fragment-size",
+      "type": "numeric",
+      "prompt": "On a calibrated gel, the 100 bp ladder band runs 40 mm and the 1000 bp band runs 10 mm. A sample band runs 22 mm. Using log10(bp) = 2 − (d − 40)/30, what is the approximate size in bp?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 398.0,
+        "unit": "",
+        "tolerance": 2.0,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Substitute d = 22 into the calibration and convert from log10.",
+        "solution": "log10(bp) = 2 − (22 − 40)/30 = 2.60, so the size is about 398 bp.",
+        "lesson_ids": [
+          "molecular-lab-practice-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-3:lane-mass",
+      "type": "numeric",
+      "prompt": "A sample at 80 ng/µL is loaded at 5 µL per lane. What mass is loaded in ng?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 400.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply concentration by loaded volume.",
+        "solution": "80 ng/µL × 5 µL = 400 ng.",
+        "lesson_ids": [
+          "molecular-lab-practice-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-3:agarose-choice",
+      "type": "single_choice",
+      "prompt": "Which agarose percentage is the best starting point for resolving fragments in the 0.5–10 kb range?",
+      "options": [
+        "0.2%",
+        "0.7–1.0%",
+        "2.5%",
+        "4.0%"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "molecular-lab-practice-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Lower percentages resolve larger fragments; very high percentages are for small fragments.",
+        "solution": "A 0.7–1.0% gel is a typical starting range for 0.5–10 kb fragments, subject to the actual gel and buffer.",
+        "lesson_ids": [
+          "molecular-lab-practice-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-3:gel-artefacts",
+      "type": "multiple_select",
+      "prompt": "Which observations could indicate a gel or loading problem rather than a true biological result? Select all that apply.",
+      "options": [
+        "A ladder that is also distorted in the same region.",
+        "A band that broadens when the lane is overloaded.",
+        "A band at the expected size in the sample lane only.",
+        "A smear that appears after repeated freeze–thaw cycles.",
+        "A no-template control lane with a band at the expected product size."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish a lane-specific biological result from a system-wide artefact.",
+        "solution": "A distorted ladder, overloading, freeze–thaw degradation and a band in the no-template control are all warning signs. A single expected band is not itself an artefact.",
+        "lesson_ids": [
+          "molecular-lab-practice-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-3:ladder-sizing",
+      "type": "data_interpretation",
+      "prompt": "A clean ladder has 100 bp at 40 mm and 1000 bp at 10 mm. Two sample bands run at 28 mm and 16 mm, and a third lane shows a low-molecular-weight smear. Estimate the two sizes and choose the best interpretation.",
+      "response_fields": [
+        {
+          "id": "size_28",
+          "type": "numeric",
+          "prompt": "What is the approximate size in bp for a band at 28 mm?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "size_16",
+          "type": "numeric",
+          "prompt": "What is the approximate size in bp for a band at 16 mm?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "interpretation",
+          "type": "single_choice",
+          "prompt": "Which interpretation is most consistent with a low-molecular-weight smear in the sample lane while the ladder is clean?",
+          "options": [
+            "The sample is degraded or overloaded; investigate before sizing.",
+            "The ladder is mislabelled.",
+            "The sample is definitely the intended product.",
+            "The stain failed only in the sample lane."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "molecular-lab-practice-3-objective-2",
+        "molecular-lab-practice-3-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "size_28",
+            "type": "numeric",
+            "answer": 251.0,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "size_16",
+            "type": "numeric",
+            "answer": 631.0,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "interpretation",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use log10(bp) = 2 − (d − 40)/30 for each distance.",
+        "solution": "At 28 mm, log10(bp) = 2.40, or about 251 bp. At 16 mm, log10(bp) = 2.80, or about 631 bp. A low-molecular-weight smear with a clean ladder suggests sample degradation or overloading.",
+        "lesson_ids": [
+          "molecular-lab-practice-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-4:wallace-tm",
+      "type": "numeric",
+      "prompt": "A 20-nucleotide primer has 11 G/C bases and 9 A/T bases. Using the Wallace rule Tm ≈ 4(G+C) + 2(A+T), what is the estimated Tm in °C?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-4-objective-1",
+        "molecular-lab-practice-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 62.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Count G/C and A/T separately, then apply 4 and 2.",
+        "solution": "Tm ≈ 4(11) + 2(9) = 44 + 18 = 62 °C.",
+        "lesson_ids": [
+          "molecular-lab-practice-4"
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A 20-nucleotide primer has 13 G/C bases and 7 A/T bases. Using the Wallace rule Tm ≈ 4(G+C) + 2(A+T), what is the estimated Tm in °C?",
+            "solution_spec": {
+              "answer": 66.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Count G/C and A/T separately, then apply 4 and 2.",
+              "solution": "Tm ≈ 4(13) + 2(7) = 52 + 14 = 66 °C.",
+              "lesson_ids": [
+                "molecular-lab-practice-4"
+              ]
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-4:primer-dilution",
+      "type": "numeric",
+      "prompt": "How many microlitres of a 100 µM primer stock are needed to prepare 200 µL of a 5 µM working solution?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 10.0,
+        "unit": "µL",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Use C1V1 = C2V2 and solve for the stock volume.",
+        "solution": "V1 = (5 µM × 200 µL)/100 µM = 10 µL.",
+        "lesson_ids": [
+          "molecular-lab-practice-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-4:annealing-temperature",
+      "type": "single_choice",
+      "prompt": "A primer pair has estimated Tm values of 58 °C and 60 °C. Which annealing temperature is the most reasonable first trial?",
+      "options": [
+        "45 °C",
+        "55 °C",
+        "70 °C",
+        "95 °C"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "molecular-lab-practice-4-objective-2",
+        "molecular-lab-practice-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Start a few degrees below the lower Tm and then optimize.",
+        "solution": "About 5 °C below the lower Tm gives a first trial near 55 °C; a gradient can then refine it.",
+        "lesson_ids": [
+          "molecular-lab-practice-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-4:pcr-controls",
+      "type": "multiple_select",
+      "prompt": "Which controls are appropriate for a reverse-transcription qPCR assay? Select all that apply.",
+      "options": [
+        "No-template control",
+        "No-reverse-transcriptase control",
+        "Positive control",
+        "A ladder lane only",
+        "Reference gene"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Think about contamination, DNA carry-over, reagent performance and input normalization.",
+        "solution": "NTC, no-RT, positive and reference-gene controls address different failure modes; a ladder lane is not a substitute for these controls.",
+        "lesson_ids": [
+          "molecular-lab-practice-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-4:gradient-pcr",
+      "type": "data_interpretation",
+      "prompt": "A gradient PCR tests 52, 55, 58, 61 and 64 °C. The 52 °C lane has the expected band plus a smear; 58 °C has a strong single band; 64 °C has a weak band. Calculate the primer Tm and choose the best temperature and the most likely cause of the smear.",
+      "response_fields": [
+        {
+          "id": "tm",
+          "type": "numeric",
+          "prompt": "What is the Wallace Tm in °C for 12 G/C and 8 A/T bases?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "best_temp",
+          "type": "single_choice",
+          "prompt": "Which gradient temperature is best supported by the strongest specific band?",
+          "options": [
+            "52 °C",
+            "58 °C",
+            "66 °C",
+            "72 °C"
+          ],
+          "points": 1.5
+        },
+        {
+          "id": "smear_cause",
+          "type": "single_choice",
+          "prompt": "A lane at 52 °C shows a bright product plus a high-molecular-weight smear. What is the most likely cause?",
+          "options": [
+            "Annealing temperature too low",
+            "Annealing temperature too high",
+            "Primer concentration too low",
+            "Extension time too short"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "molecular-lab-practice-4-objective-2",
+        "molecular-lab-practice-4-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tm",
+            "type": "numeric",
+            "answer": 64.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "best_temp",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "smear_cause",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply the Wallace rule, then compare specificity and yield across the gradient.",
+        "solution": "Tm = 4(12) + 2(8) = 64 °C. The 58 °C lane is the best balance; the smear at 52 °C is consistent with annealing that is too permissive.",
+        "lesson_ids": [
+          "molecular-lab-practice-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-4:master-mix-expression",
+      "type": "symbolic",
+      "prompt": "Write the total master-mix volume for n reactions, one overage reaction, and per-reaction volumes v_mm, v_primer, v_template and v_water.",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-4-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "(n + 1) * (v_mm + v_primer + v_template + v_water)",
+        "variables": [
+          "n",
+          "v_mm",
+          "v_primer",
+          "v_template",
+          "v_water"
+        ],
+        "assumptions": {
+          "n": {
+            "real": true,
+            "positive": true
+          },
+          "v_mm": {
+            "real": true,
+            "positive": true
+          },
+          "v_primer": {
+            "real": true,
+            "nonnegative": true
+          },
+          "v_template": {
+            "real": true,
+            "nonnegative": true
+          },
+          "v_water": {
+            "real": true,
+            "nonnegative": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Include one extra reaction and sum every per-reaction volume.",
+        "solution": "The total is (n + 1) times the sum of all per-reaction volumes, including the template and water.",
+        "lesson_ids": [
+          "molecular-lab-practice-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-5:efficiency",
+      "type": "numeric",
+      "prompt": "A qPCR standard curve has slope −3.45. Using E = 10^(−1/slope) − 1, what is the percent efficiency?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 94.9,
+        "unit": "%",
+        "tolerance": 0.2,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Substitute the slope, evaluate the power of ten and subtract one.",
+        "solution": "E = 10^(−1/−3.45) − 1 = 10^0.2899 − 1 ≈ 0.949, or 94.9%.",
+        "lesson_ids": [
+          "molecular-lab-practice-5"
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A qPCR standard curve has slope −3.60. Using E = 10^(−1/slope) − 1, what is the percent efficiency?",
+            "solution_spec": {
+              "answer": 89.6,
+              "unit": "%",
+              "tolerance": 0.2,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Substitute the slope and subtract one after evaluating the power.",
+              "solution": "E = 10^(−1/−3.60) − 1 ≈ 0.896, or 89.6%.",
+              "lesson_ids": [
+                "molecular-lab-practice-5"
+              ]
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-5:dilution-expression",
+      "type": "symbolic",
+      "prompt": "Write the stock volume V1 needed to prepare a working solution of concentration C2 and volume V2 from a stock of concentration C1.",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-5-objective-1",
+        "molecular-lab-practice-5-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "C2 * V2 / C1",
+        "variables": [
+          "C1",
+          "C2",
+          "V2"
+        ],
+        "assumptions": {
+          "C1": {
+            "real": true,
+            "positive": true
+          },
+          "C2": {
+            "real": true,
+            "nonnegative": true
+          },
+          "V2": {
+            "real": true,
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Rearrange C1 V1 = C2 V2 for V1.",
+        "solution": "V1 = C2 V2 / C1. The wrong expression inverts the concentration ratio.",
+        "lesson_ids": [
+          "molecular-lab-practice-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-5:standard-curve",
+      "type": "graph",
+      "prompt": "The table gives Cq replicate values at four log10 copy numbers. Plot the mean Cq at each x and read the standard curve.",
+      "points": 4,
+      "objective_ids": [
+        "molecular-lab-practice-5-objective-1",
+        "molecular-lab-practice-5-objective-2"
+      ],
+      "graph_spec": {
+        "x_axis": {
+          "label": "log10(copies)",
+          "minimum": 2.0,
+          "maximum": 7.0
+        },
+        "y_axis": {
+          "label": "mean Cq",
+          "minimum": 20.0,
+          "maximum": 36.0
+        },
+        "points": [
+          {
+            "id": "p3",
+            "label": "10^3 copies"
+          },
+          {
+            "id": "p4",
+            "label": "10^4 copies"
+          },
+          {
+            "id": "p5",
+            "label": "10^5 copies"
+          },
+          {
+            "id": "p6",
+            "label": "10^6 copies"
+          }
+        ],
+        "observations": [
+          {
+            "id": "p3",
+            "x": 3,
+            "values": [
+              33.1,
+              33.3,
+              33.2
+            ]
+          },
+          {
+            "id": "p4",
+            "x": 4,
+            "values": [
+              29.9,
+              30.1,
+              30.0
+            ]
+          },
+          {
+            "id": "p5",
+            "x": 5,
+            "values": [
+              26.6,
+              26.8,
+              26.7
+            ]
+          },
+          {
+            "id": "p6",
+            "x": 6,
+            "values": [
+              23.3,
+              23.5,
+              23.4
+            ]
+          }
+        ]
+      },
+      "solution_spec": {
+        "points": [
+          {
+            "id": "p3",
+            "x": 3,
+            "y": 33.199999999999996,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "p4",
+            "x": 4,
+            "y": 30.0,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "p5",
+            "x": 5,
+            "y": 26.7,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "p6",
+            "x": 6,
+            "y": 23.400000000000002,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "p3_x",
+            "criterion": "Uses the correct log10 copy number for the 10^3 point.",
+            "points": 0.5,
+            "evidence": [
+              "x = 3"
+            ]
+          },
+          {
+            "id": "p3_y",
+            "criterion": "Plots the mean Cq for the 10^3 replicates.",
+            "points": 0.5,
+            "evidence": [
+              "mean Cq = 33.2"
+            ]
+          },
+          {
+            "id": "p4_x",
+            "criterion": "Uses the correct log10 copy number for the 10^4 point.",
+            "points": 0.5,
+            "evidence": [
+              "x = 4"
+            ]
+          },
+          {
+            "id": "p4_y",
+            "criterion": "Plots the mean Cq for the 10^4 replicates.",
+            "points": 0.5,
+            "evidence": [
+              "mean Cq = 30.0"
+            ]
+          },
+          {
+            "id": "p5_x",
+            "criterion": "Uses the correct log10 copy number for the 10^5 point.",
+            "points": 0.5,
+            "evidence": [
+              "x = 5"
+            ]
+          },
+          {
+            "id": "p5_y",
+            "criterion": "Plots the mean Cq for the 10^5 replicates.",
+            "points": 0.5,
+            "evidence": [
+              "mean Cq = 26.7"
+            ]
+          },
+          {
+            "id": "p6_x",
+            "criterion": "Uses the correct log10 copy number for the 10^6 point.",
+            "points": 0.5,
+            "evidence": [
+              "x = 6"
+            ]
+          },
+          {
+            "id": "p6_y",
+            "criterion": "Plots the mean Cq for the 10^6 replicates.",
+            "points": 0.5,
+            "evidence": [
+              "mean Cq = 23.4"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the replicates at each x, then plot the means.",
+        "solution": "The mean Cq values are 33.2, 30.0, 26.7 and 23.4 at log10 copies 3, 4, 5 and 6.",
+        "lesson_ids": [
+          "molecular-lab-practice-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-5:melt-curve",
+      "type": "single_choice",
+      "prompt": "A melt curve shows a single sharp peak at the expected temperature. What does this support?",
+      "options": [
+        "The product is sequence-verified.",
+        "The reaction produced a single dominant melting species, consistent with one product.",
+        "The sample contains no inhibitors.",
+        "The reverse transcription step definitely worked."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "molecular-lab-practice-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "A melt curve is about product melting behaviour, not sequence identity or inhibitor status.",
+        "solution": "A single sharp peak supports one dominant product; it does not prove sequence identity, inhibitor absence or RT success.",
+        "lesson_ids": [
+          "molecular-lab-practice-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-5:miqe-reporting",
+      "type": "multiple_select",
+      "prompt": "Which details belong in a MIQE-style qPCR report? Select all that apply.",
+      "options": [
+        "Standard-curve slope and efficiency",
+        "No-template and no-reverse-transcriptase control results",
+        "Primer sequences or catalogue identifiers",
+        "The instrument's purchase price",
+        "RNA integrity and reverse-transcription details"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Report the details another laboratory would need to reproduce and judge the result.",
+        "solution": "Efficiency, controls, primer identity and RNA/RT details are core reporting items; instrument price is not.",
+        "lesson_ids": [
+          "molecular-lab-practice-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-5:copy-number",
+      "type": "numeric",
+      "prompt": "A 10 ng/µL double-stranded DNA sample has a 500 bp amplicon. Using N = (C × 6.022 × 10^23)/(L × 660 × 10^9), what is the copy number per µL?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 18250000000.0,
+        "unit": "",
+        "tolerance": 100000000.0,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false,
+        "relative_tolerance": 0.01
+      },
+      "feedback": {
+        "hint": "Substitute C = 10, L = 500 and evaluate the powers of ten.",
+        "solution": "N = (10 × 6.022 × 10^23)/(500 × 660 × 10^9) ≈ 1.82 × 10^10 copies/µL.",
+        "lesson_ids": [
+          "molecular-lab-practice-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-5:fold-change",
+      "type": "numeric",
+      "prompt": "A treated sample has ΔCq = 2.0 and the control has ΔCq = 0.5, with equal efficiencies. What is the fold change using 2^(−ΔΔCq)?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.354,
+        "unit": "fold",
+        "tolerance": 0.002,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "ΔΔCq = 2.0 − 0.5, then evaluate 2^(−ΔΔCq).",
+        "solution": "ΔΔCq = 1.5, so the fold change is 2^−1.5 ≈ 0.354, about 35% of the control.",
+        "lesson_ids": [
+          "molecular-lab-practice-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-6:coverage",
+      "type": "numeric",
+      "prompt": "A run produces 20 million reads of 150 bp against a 3.0 billion bp reference. What is the planned coverage in ×?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply reads by read length and divide by reference size.",
+        "solution": "20,000,000 × 150 / 3,000,000,000 = 1.0×.",
+        "lesson_ids": [
+          "molecular-lab-practice-6"
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A run produces 30 million reads of 150 bp against a 3.0 billion bp reference. What is the planned coverage in ×?",
+            "solution_spec": {
+              "answer": 1.5,
+              "unit": "",
+              "tolerance": 0.01,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Multiply reads by read length and divide by reference size.",
+              "solution": "30,000,000 × 150 / 3,000,000,000 = 1.5×.",
+              "lesson_ids": [
+                "molecular-lab-practice-6"
+              ]
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-6:library-molarity",
+      "type": "numeric",
+      "prompt": "A library is 15 ng/µL with an average fragment length of 350 bp. Using molarity = (C × 10^6)/(L × 660), what is the molarity in nM?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 64.9,
+        "unit": "nM",
+        "tolerance": 0.1,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Substitute C = 15 and L = 350, then evaluate the units.",
+        "solution": "15 × 10^6/(350 × 660) ≈ 64.9 nM.",
+        "lesson_ids": [
+          "molecular-lab-practice-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-6:sanger-trace",
+      "type": "single_choice",
+      "prompt": "A Sanger trace shows a small secondary peak in one direction at a position that is clean in the reverse read. What is the most defensible next step?",
+      "options": [
+        "Call the variant immediately.",
+        "Re-examine both directions, quality scores and the reference before deciding.",
+        "Discard the sample.",
+        "Assume the secondary peak is a sequencing artefact without further review."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "molecular-lab-practice-6-objective-1",
+        "molecular-lab-practice-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "A variant call needs more than one low peak.",
+        "solution": "A single-direction low peak is weak evidence; review both directions, quality scores and context before calling a variant.",
+        "lesson_ids": [
+          "molecular-lab-practice-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-6:library-and-index-risks",
+      "type": "multiple_select",
+      "prompt": "Which conditions can reduce library quality or cause misassignment? Select all that apply.",
+      "options": [
+        "Incomplete end repair before adapter ligation",
+        "Over-amplification increasing duplicate reads",
+        "Indexes with insufficient pairwise distance",
+        "A Q30 fraction above 90%",
+        "Poor size selection leaving adapter dimers"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-6-objective-2",
+        "molecular-lab-practice-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Think about each library step and the demultiplexing step.",
+        "solution": "Incomplete repair, over-amplification, index collisions and poor size selection are risks; a high Q30 fraction is generally desirable.",
+        "lesson_ids": [
+          "molecular-lab-practice-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-6:run-qc",
+      "type": "data_interpretation",
+      "prompt": "A synthetic run reports 35 million 150 bp reads against a 3.2 billion bp reference and a Q30 fraction of 88%. Calculate coverage and choose the best interpretation.",
+      "response_fields": [
+        {
+          "id": "coverage",
+          "type": "numeric",
+          "prompt": "What is the planned coverage in × for 35 million 150 bp reads against a 3.2 billion bp reference?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "q30",
+          "type": "numeric",
+          "prompt": "What is the reported Q30 percentage?",
+          "unit": "%",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "release",
+          "type": "single_choice",
+          "prompt": "Which interpretation is most defensible?",
+          "options": [
+            "Coverage meets 1.0× but Q30 is below a 90% synthetic target; investigate before release.",
+            "The run is perfect because coverage exceeds 1.0×.",
+            "The run must be discarded because Q30 is 88%.",
+            "Q30 and coverage are interchangeable."
+          ],
+          "points": 1.5
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "molecular-lab-practice-6-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "coverage",
+            "type": "numeric",
+            "answer": 1.64,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "q30",
+            "type": "numeric",
+            "answer": 88.0,
+            "unit": "%",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "release",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Coverage = reads × read length / reference size.",
+        "solution": "Coverage = 35,000,000 × 150 / 3,200,000,000 ≈ 1.64×. The synthetic Q30 target is 90%, so the run is marginal and needs review.",
+        "lesson_ids": [
+          "molecular-lab-practice-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-6:coverage-scaling",
+      "type": "graph",
+      "prompt": "Plot mean coverage against reads (millions) for a 150 bp run against a 3.0 billion bp reference.",
+      "points": 4,
+      "objective_ids": [
+        "molecular-lab-practice-6-objective-3"
+      ],
+      "graph_spec": {
+        "x_axis": {
+          "label": "reads (millions)",
+          "minimum": 5.0,
+          "maximum": 45.0
+        },
+        "y_axis": {
+          "label": "mean coverage (×)",
+          "minimum": 0.0,
+          "maximum": 2.5
+        },
+        "points": [
+          {
+            "id": "r10",
+            "label": "10 million reads"
+          },
+          {
+            "id": "r20",
+            "label": "20 million reads"
+          },
+          {
+            "id": "r30",
+            "label": "30 million reads"
+          },
+          {
+            "id": "r40",
+            "label": "40 million reads"
+          }
+        ],
+        "observations": [
+          {
+            "id": "r10",
+            "x": 10,
+            "values": [
+              0.48,
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "id": "r20",
+            "x": 20,
+            "values": [
+              0.97,
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "id": "r30",
+            "x": 30,
+            "values": [
+              1.45,
+              1.5,
+              1.55
+            ]
+          },
+          {
+            "id": "r40",
+            "x": 40,
+            "values": [
+              1.94,
+              2.0,
+              2.06
+            ]
+          }
+        ]
+      },
+      "solution_spec": {
+        "points": [
+          {
+            "id": "r10",
+            "x": 10,
+            "y": 0.5,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "r20",
+            "x": 20,
+            "y": 1.0,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "r30",
+            "x": 30,
+            "y": 1.5,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "r40",
+            "x": 40,
+            "y": 2.0,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "r10_x",
+            "criterion": "Uses the correct read count for the 10 million point.",
+            "points": 0.5,
+            "evidence": [
+              "x = 10"
+            ]
+          },
+          {
+            "id": "r10_y",
+            "criterion": "Plots the mean coverage for the 10 million replicates.",
+            "points": 0.5,
+            "evidence": [
+              "mean = 0.50×"
+            ]
+          },
+          {
+            "id": "r20_x",
+            "criterion": "Uses the correct read count for the 20 million point.",
+            "points": 0.5,
+            "evidence": [
+              "x = 20"
+            ]
+          },
+          {
+            "id": "r20_y",
+            "criterion": "Plots the mean coverage for the 20 million replicates.",
+            "points": 0.5,
+            "evidence": [
+              "mean = 1.00×"
+            ]
+          },
+          {
+            "id": "r30_x",
+            "criterion": "Uses the correct read count for the 30 million point.",
+            "points": 0.5,
+            "evidence": [
+              "x = 30"
+            ]
+          },
+          {
+            "id": "r30_y",
+            "criterion": "Plots the mean coverage for the 30 million replicates.",
+            "points": 0.5,
+            "evidence": [
+              "mean = 1.50×"
+            ]
+          },
+          {
+            "id": "r40_x",
+            "criterion": "Uses the correct read count for the 40 million point.",
+            "points": 0.5,
+            "evidence": [
+              "x = 40"
+            ]
+          },
+          {
+            "id": "r40_y",
+            "criterion": "Plots the mean coverage for the 40 million replicates.",
+            "points": 0.5,
+            "evidence": [
+              "mean = 2.00×"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the replicates at each read count.",
+        "solution": "The mean coverage values are 0.50×, 1.00×, 1.50× and 2.00× at 10, 20, 30 and 40 million reads.",
+        "lesson_ids": [
+          "molecular-lab-practice-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-7:carryover-copies",
+      "type": "numeric",
+      "prompt": "A tube contains 10^9 amplicon copies/mL. A 1 µL droplet is added to 1 mL of buffer, and 10 µL of that buffer is added to a reaction. How many copies are in the reaction?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 10000.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Track the dilution in two steps: 1 µL into 1 mL, then 10 µL of that mixture.",
+        "solution": "1 µL into 1 mL gives 10^6 copies/mL; 10 µL of that contains 10^4 copies.",
+        "lesson_ids": [
+          "molecular-lab-practice-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-7:bleach-concentration",
+      "type": "numeric",
+      "prompt": "A 5.25% hypochlorite stock is diluted 1:10. What is the working concentration in percent?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.525,
+        "unit": "%",
+        "tolerance": 0.001,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide the stock percentage by the dilution factor.",
+        "solution": "5.25%/10 = 0.525%.",
+        "lesson_ids": [
+          "molecular-lab-practice-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-7:ung-mechanism",
+      "type": "single_choice",
+      "prompt": "What is the role of uracil-DNA glycosylase in a dUTP/UNG contamination-control system?",
+      "options": [
+        "It removes uracil from carry-over products, helping prevent their re-amplification.",
+        "It adds uracil to new products so they can be detected.",
+        "It inactivates the polymerase before cycling.",
+        "It replaces the no-template control."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "molecular-lab-practice-7-objective-2",
+        "molecular-lab-practice-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think about what uracil substitution and glycosylase treatment do to carry-over amplicon.",
+        "solution": "UNG removes uracil from dUTP-containing carry-over product, reducing its ability to serve as a template; it is not a substitute for controls.",
+        "lesson_ids": [
+          "molecular-lab-practice-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-7:one-way-workflow",
+      "type": "multiple_select",
+      "prompt": "Which practices support a unidirectional PCR workflow? Select all that apply.",
+      "options": [
+        "Dedicated pipettes and tips for pre-amplification work",
+        "Moving racks from the post-amplification area back to the clean bench",
+        "Opening amplified tubes away from the master-mix area",
+        "Physically separating reagent preparation from product analysis",
+        "Processing the no-template control through extraction and amplification"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-7-objective-1",
+        "molecular-lab-practice-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Movement should go from clean to dirty, never back.",
+        "solution": "Dedicated equipment, separation, careful opening and a full-process NTC support one-way workflow; moving dirty racks back to the clean area defeats it.",
+        "lesson_ids": [
+          "molecular-lab-practice-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-7:contamination-trace",
+      "type": "data_interpretation",
+      "prompt": "A run shows 120 copies in the no-template control, negative sample lanes and a normal standard curve. Choose the most likely source and the immediate action.",
+      "response_fields": [
+        {
+          "id": "ntc_copies",
+          "type": "numeric",
+          "prompt": "How many copies are reported in the no-template control?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "source",
+          "type": "single_choice",
+          "prompt": "Which source is most consistent with a positive NTC in the reagent area while sample lanes are negative?",
+          "options": [
+            "Sample carry-over from the extraction bench",
+            "Amplicon carry-over into reagents or the clean area",
+            "A low-efficiency standard curve",
+            "A sequencing index collision"
+          ],
+          "points": 1.5
+        },
+        {
+          "id": "action",
+          "type": "single_choice",
+          "prompt": "What is the most defensible immediate action?",
+          "options": [
+            "Stop, decontaminate, use fresh reagents and repeat the run with controls.",
+            "Report the sample results because the samples were negative.",
+            "Increase the annealing temperature and re-run.",
+            "Ignore the NTC because its signal is late."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "molecular-lab-practice-7-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ntc_copies",
+            "type": "numeric",
+            "answer": 120.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "source",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "action",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "A positive NTC with negative samples points to the reagents or clean area, not the samples.",
+        "solution": "The NTC signal indicates contamination in the reagent/clean area. Stop, decontaminate, use fresh reagents and repeat with controls before reporting.",
+        "lesson_ids": [
+          "molecular-lab-practice-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-8:lod",
+      "type": "numeric",
+      "prompt": "Blank replicates have mean 0.08 and standard deviation 0.02 response units. Using LOD ≈ mean + 3 SD, what is the LOD in response units?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.14,
+        "unit": "units",
+        "tolerance": 0.005,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply the standard deviation by three and add the blank mean.",
+        "solution": "LOD ≈ 0.08 + 3(0.02) = 0.14 units.",
+        "lesson_ids": [
+          "molecular-lab-practice-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-8:cv",
+      "type": "numeric",
+      "prompt": "A control has mean 50 units and standard deviation 2.5 units. What is the coefficient of variation in percent?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "%",
+        "tolerance": 0.1,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide the standard deviation by the mean and multiply by 100.",
+        "solution": "CV = (2.5/50) × 100 = 5.0%.",
+        "lesson_ids": [
+          "molecular-lab-practice-8"
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A control has mean 40 units and standard deviation 3.0 units. What is the coefficient of variation in percent?",
+            "solution_spec": {
+              "answer": 7.5,
+              "unit": "%",
+              "tolerance": 0.1,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Divide the standard deviation by the mean and multiply by 100.",
+              "solution": "CV = (3.0/40) × 100 = 7.5%.",
+              "lesson_ids": [
+                "molecular-lab-practice-8"
+              ]
+            }
+          }
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-8:recovery",
+      "type": "numeric",
+      "prompt": "A sample with a nominal value of 50 units measures 48 units. What is the percent recovery?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 96.0,
+        "unit": "%",
+        "tolerance": 0.5,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide the measured value by the nominal value and multiply by 100.",
+        "solution": "Recovery = (48/50) × 100 = 96%.",
+        "lesson_ids": [
+          "molecular-lab-practice-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-8:specificity",
+      "type": "single_choice",
+      "prompt": "Which experiment best supports analytical specificity?",
+      "options": [
+        "Repeating the same positive sample five times",
+        "Testing structurally related compounds, negative samples and a cross-reactivity panel",
+        "Measuring the blank absorbance once",
+        "Increasing the sample volume until a signal appears"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "molecular-lab-practice-8-objective-1",
+        "molecular-lab-practice-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Specificity is about interference and cross-reactivity, not repeatability alone.",
+        "solution": "A specificity study challenges the method with related compounds, negatives and cross-reactants; replication alone addresses precision.",
+        "lesson_ids": [
+          "molecular-lab-practice-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-8:validation-elements",
+      "type": "multiple_select",
+      "prompt": "Which elements belong in an assay validation package? Select all that apply.",
+      "options": [
+        "Accuracy and precision",
+        "Limit of detection and limit of quantification",
+        "Reportable range and linearity",
+        "A single negative sample only",
+        "Specificity and interference"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-8-objective-1",
+        "molecular-lab-practice-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Validation covers multiple performance characteristics.",
+        "solution": "Accuracy, precision, LOD/LOQ, range, linearity, specificity and interference are core elements; one negative sample is not a validation.",
+        "lesson_ids": [
+          "molecular-lab-practice-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-8:validation-audit",
+      "type": "structured",
+      "prompt": "A synthetic validation package reports LOD 0.14 units (requirement 0.10), CV 5.0% (limit 10%), recovery 96% (window 90–110%) and a validated range of 0.28–100 units. Audit the package.",
+      "response_fields": [
+        {
+          "id": "lod_class",
+          "type": "single_choice",
+          "prompt": "How should the LOD of 0.14 units be classified against the stated 0.10-unit requirement?",
+          "options": [
+            "Meets the requirement",
+            "Does not meet the requirement",
+            "Cannot be assessed"
+          ],
+          "points": 1.5
+        },
+        {
+          "id": "precision_class",
+          "type": "single_choice",
+          "prompt": "How should a 5.0% CV be classified against a 10% synthetic precision limit?",
+          "options": [
+            "Meets the limit",
+            "Exceeds the limit",
+            "Cannot be assessed"
+          ],
+          "points": 1.5
+        },
+        {
+          "id": "recovery_class",
+          "type": "single_choice",
+          "prompt": "How should 96% recovery be classified against a 90–110% window?",
+          "options": [
+            "Inside the window",
+            "Below the window",
+            "Above the window"
+          ],
+          "points": 1.5
+        },
+        {
+          "id": "release",
+          "type": "single_choice",
+          "prompt": "What is the most defensible release decision?",
+          "options": [
+            "Release within the validated reportable range with the stated controls",
+            "Release without restrictions because every metric passed",
+            "Reject because a single control was not repeated",
+            "Extrapolate beyond the validated range"
+          ],
+          "points": 1.5
+        }
+      ],
+      "points": 6,
+      "objective_ids": [
+        "molecular-lab-practice-8-objective-1",
+        "molecular-lab-practice-8-objective-2",
+        "molecular-lab-practice-8-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lod_class",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "precision_class",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "recovery_class",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "release",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "lod_class",
+            "criterion": "LOD is compared correctly with the stated requirement.",
+            "points": 1.5,
+            "evidence": [
+              "0.14 exceeds 0.10"
+            ]
+          },
+          {
+            "id": "precision_class",
+            "criterion": "Precision is compared correctly with the 10% limit.",
+            "points": 1.5,
+            "evidence": [
+              "5.0% is inside 10%"
+            ]
+          },
+          {
+            "id": "recovery_class",
+            "criterion": "Recovery is compared correctly with the 90–110% window.",
+            "points": 1.5,
+            "evidence": [
+              "96% is inside"
+            ]
+          },
+          {
+            "id": "release",
+            "criterion": "Release is bounded by the validated reportable range.",
+            "points": 1.5,
+            "evidence": [
+              "0.28–100 units"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check each metric against its stated criterion before deciding release.",
+        "solution": "The LOD, precision and recovery pass their stated criteria, but release must stay within the validated 0.28–100 unit range.",
+        "lesson_ids": [
+          "molecular-lab-practice-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-9:pool-concentration",
+      "type": "numeric",
+      "prompt": "Five 200 µL samples are pooled. One sample contains 100 copies/µL and the others contain none. What is the target concentration in the 1000 µL pool?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 20.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "The positive sample contributes 100 copies/µL × 200 µL into a 1000 µL pool.",
+        "solution": "100 × (200/1000) = 20 copies/µL.",
+        "lesson_ids": [
+          "molecular-lab-practice-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-9:bleach-volume",
+      "type": "numeric",
+      "prompt": "How many millilitres of a 5% hypochlorite stock are needed to prepare 500 mL of a 0.5% working solution?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 50.0,
+        "unit": "mL",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Use C1V1 = C2V2 and solve for the stock volume.",
+        "solution": "V1 = (0.5 × 500)/5 = 50 mL of stock.",
+        "lesson_ids": [
+          "molecular-lab-practice-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-9:containment",
+      "type": "single_choice",
+      "prompt": "A procedure with a known aerosol-generating step is planned for a BSL-2 agent. What is the most appropriate control?",
+      "options": [
+        "Perform it on the open bench with gloves only.",
+        "Use an appropriate engineering control such as a certified biological safety cabinet, with the required practices and PPE.",
+        "Rely on a face shield as the primary control.",
+        "Skip the risk assessment because the agent is BSL-2."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "molecular-lab-practice-9-objective-1",
+        "molecular-lab-practice-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "The procedure can change the containment requirement.",
+        "solution": "Aerosol-generating work needs an engineering control appropriate to the risk assessment, plus practices and PPE; PPE is the last line of defence.",
+        "lesson_ids": [
+          "molecular-lab-practice-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-9:ethics-and-handling",
+      "type": "multiple_select",
+      "prompt": "Which issues belong in the ethical and sample-handling review? Select all that apply.",
+      "options": [
+        "Consent scope and duration of storage",
+        "De-identification and re-identification risk",
+        "Chain of custody and sample transfer records",
+        "The instrument's fluorescence filter",
+        "Return of incidental or secondary findings"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Think about donor protection, traceability and disclosure.",
+        "solution": "Consent, de-identification, chain of custody and return-of-findings are core ethical and handling issues; a filter choice is technical.",
+        "lesson_ids": [
+          "molecular-lab-practice-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-9:spill-response",
+      "type": "data_interpretation",
+      "prompt": "A synthetic BSL-2 procedure leaks about 5 mL inside a biosafety cabinet. Choose the first action, the notification route and the waste handling.",
+      "response_fields": [
+        {
+          "id": "incident",
+          "type": "single_choice",
+          "prompt": "A tube leaks inside a biosafety cabinet during a BSL-2 procedure. What is the most defensible first action?",
+          "options": [
+            "Continue working and clean up at the end of the day.",
+            "Stop, contain the spill, notify according to the procedure and decontaminate with the approved agent.",
+            "Open the sash and wipe the bench with water.",
+            "Discard the tube in general waste and continue."
+          ],
+          "points": 2
+        },
+        {
+          "id": "notification",
+          "type": "single_choice",
+          "prompt": "Which notification is most appropriate after a spill with potential exposure?",
+          "options": [
+            "No notification if the cabinet was on.",
+            "Follow the institutional exposure and incident procedure, including the required supervisor and safety contacts.",
+            "Notify only the next shift.",
+            "Post the details on a public website."
+          ],
+          "points": 1
+        },
+        {
+          "id": "waste",
+          "type": "single_choice",
+          "prompt": "How should the spilled material and cleanup items be handled?",
+          "options": [
+            "As ordinary lab trash",
+            "According to the agent-specific waste and decontamination procedure",
+            "By rinsing them into the sink",
+            "By storing them uncovered on the bench"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "molecular-lab-practice-9-objective-1",
+        "molecular-lab-practice-9-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "incident",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "notification",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "waste",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Contain first, then notify and decontaminate according to the procedure.",
+        "solution": "Stop and contain the spill, follow the exposure/incident notification procedure and handle cleanup materials through the agent-specific waste route.",
+        "lesson_ids": [
+          "molecular-lab-practice-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-10:elapsed-minutes",
+      "type": "numeric",
+      "prompt": "A record is created at 09:15 and signed at 10:05. How many minutes elapsed?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 50.0,
+        "unit": "min",
+        "tolerance": 0.5,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Convert both times to minutes after midnight or subtract hours and minutes.",
+        "solution": "10:05 − 09:15 = 50 minutes.",
+        "lesson_ids": [
+          "molecular-lab-practice-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-10:completeness",
+      "type": "numeric",
+      "prompt": "A record has 17 of 20 required fields completed. What is the completeness percentage?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-10-objective-1",
+        "molecular-lab-practice-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 85.0,
+        "unit": "%",
+        "tolerance": 0.5,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide completed fields by required fields and multiply by 100.",
+        "solution": "17/20 × 100 = 85%.",
+        "lesson_ids": [
+          "molecular-lab-practice-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-10:alcoa",
+      "type": "single_choice",
+      "prompt": "Which change most directly violates the contemporaneous principle?",
+      "options": [
+        "Writing an entry at the bench as the step is performed.",
+        "Backfilling an entry days later and presenting it as the original contemporaneous record.",
+        "Correcting a typo with a dated, signed correction.",
+        "Attaching the instrument's raw output file."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "molecular-lab-practice-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Contemporaneous means recorded when the work happened.",
+        "solution": "Backfilling and presenting the entry as contemporaneous destroys the record's timing evidence; a dated correction is acceptable.",
+        "lesson_ids": [
+          "molecular-lab-practice-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-10:record-metadata",
+      "type": "multiple_select",
+      "prompt": "Which metadata are needed to reconstruct a molecular assay? Select all that apply.",
+      "options": [
+        "Sample identity and chain of custody",
+        "Reagent and kit lots",
+        "Instrument identifier and calibration status",
+        "The color of the lab coat",
+        "Raw data files, including failed runs"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-10-objective-2",
+        "molecular-lab-practice-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Think about what another analyst would need to repeat and audit the work.",
+        "solution": "Sample identity, lots, instrument status and raw data are core; clothing colour is not a record requirement.",
+        "lesson_ids": [
+          "molecular-lab-practice-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-10:audit-trail-review",
+      "type": "data_interpretation",
+      "prompt": "An audit trail shows version 1 approved at 10:05, version 2 edited at 10:20 with a changed control result, and version 3 signed at 10:30. The checksum matches version 3. Choose the trust decision and corrective action.",
+      "response_fields": [
+        {
+          "id": "version",
+          "type": "numeric",
+          "prompt": "What is the latest version number shown in the audit trail?",
+          "unit": "",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "trust",
+          "type": "single_choice",
+          "prompt": "Is the record trustworthy as presented?",
+          "options": [
+            "Yes, because every field is complete.",
+            "No, because a value was changed after approval without a documented correction.",
+            "Yes, because the checksum still matches.",
+            "No, because the record has more than two versions."
+          ],
+          "points": 1.5
+        },
+        {
+          "id": "correction",
+          "type": "single_choice",
+          "prompt": "What is the most defensible corrective action?",
+          "options": [
+            "Delete the later edit and restore the approved value.",
+            "Preserve both versions, document the reason for the change and assess whether the result must be repeated.",
+            "Create a new record with only the final values.",
+            "Ignore the edit because the final value looks better."
+          ],
+          "points": 1.5
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "molecular-lab-practice-10-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "version",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "trust",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "correction",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Look for a post-approval change and whether it was documented.",
+        "solution": "Version 3 is the latest, but the post-approval change to a control result without a documented correction makes the record untrustworthy. Preserve both versions, document the reason and assess whether the result must be repeated.",
+        "lesson_ids": [
+          "molecular-lab-practice-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-11:expected-cq-shift",
+      "type": "numeric",
+      "prompt": "For a tenfold dilution at 90% efficiency, what is the expected Cq shift in cycles? Use 1/log10(1 + E).",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.59,
+        "unit": "",
+        "tolerance": 0.02,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Substitute E = 0.90 into 1/log10(1.90).",
+        "solution": "1/log10(1.90) ≈ 3.59 cycles.",
+        "lesson_ids": [
+          "molecular-lab-practice-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-11:recovery",
+      "type": "numeric",
+      "prompt": "A sample expected to contain 90 ng yields 72 ng. What is the percent recovery?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-11-objective-2",
+        "molecular-lab-practice-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 80.0,
+        "unit": "%",
+        "tolerance": 0.5,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide the measured amount by the expected amount and multiply by 100.",
+        "solution": "72/90 × 100 = 80%.",
+        "lesson_ids": [
+          "molecular-lab-practice-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-11:first-step",
+      "type": "single_choice",
+      "prompt": "A qPCR run has a failed positive control. What is the most defensible first troubleshooting step?",
+      "options": [
+        "Re-run the samples without changing anything.",
+        "Check the control, reagents, instrument and thermal programme before interpreting the samples.",
+        "Discard all sample data immediately.",
+        "Increase the number of cycles until the control works."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "molecular-lab-practice-11-objective-1",
+        "molecular-lab-practice-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Start with the controls and the shared reagents.",
+        "solution": "A failed positive control points to a shared reagent, instrument or programme problem; investigate those before interpreting samples.",
+        "lesson_ids": [
+          "molecular-lab-practice-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-11:failure-modes",
+      "type": "multiple_select",
+      "prompt": "Which findings are consistent with sample inhibition rather than a reagent failure? Select all that apply.",
+      "options": [
+        "Controls pass but the sample Cq is later than expected.",
+        "A dilution of the sample improves amplification.",
+        "The positive control also fails.",
+        "The sample was extracted with a carry-over of guanidine.",
+        "The standard curve remains normal."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-11-objective-2",
+        "molecular-lab-practice-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Inhibition is sample-specific and can be relieved by dilution.",
+        "solution": "A passing control and standard curve with a sample-specific delay that improves on dilution is consistent with inhibition; a failed positive control points to a shared reagent problem.",
+        "lesson_ids": [
+          "molecular-lab-practice-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-11:failure-tree",
+      "type": "data_interpretation",
+      "prompt": "Controls and the standard curve pass, but one sample amplifies later than expected and improves when diluted. Choose the most likely fault location, the follow-up and the record.",
+      "response_fields": [
+        {
+          "id": "localise",
+          "type": "single_choice",
+          "prompt": "Where is the fault most likely localised?",
+          "options": [
+            "Reagent or instrument shared by all reactions",
+            "The sample matrix or extraction",
+            "The analysis software only",
+            "The sequencing index"
+          ],
+          "points": 2
+        },
+        {
+          "id": "verify",
+          "type": "single_choice",
+          "prompt": "Which follow-up best tests the hypothesis?",
+          "options": [
+            "Repeat the same sample undiluted.",
+            "Dilute the sample and re-amplify with the same controls.",
+            "Change the primer pair and the polymerase together.",
+            "Increase the threshold."
+          ],
+          "points": 1
+        },
+        {
+          "id": "record",
+          "type": "single_choice",
+          "prompt": "What should be recorded?",
+          "options": [
+            "Only the final passing result",
+            "The failure, the hypothesis, the follow-up, the evidence and the disposition",
+            "A verbal note to a colleague",
+            "A deleted run file"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "molecular-lab-practice-11-objective-2",
+        "molecular-lab-practice-11-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "localise",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "verify",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "record",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "A sample-specific delay that improves on dilution suggests inhibition.",
+        "solution": "The fault is most likely in the sample matrix or extraction; dilute and re-amplify with controls, then record the failure, hypothesis, evidence and disposition.",
+        "lesson_ids": [
+          "molecular-lab-practice-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-12:master-mix",
+      "type": "numeric",
+      "prompt": "A 96-well plate uses 20 µL of master mix per well, a 10% overage and a 150 µL dead volume. What is the total master-mix volume in µL?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2262.0,
+        "unit": "µL",
+        "tolerance": 1.0,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply wells by volume, apply the overage, then add the dead volume.",
+        "solution": "96 × 20 × 1.10 + 150 = 2262 µL.",
+        "lesson_ids": [
+          "molecular-lab-practice-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-12:normalization",
+      "type": "numeric",
+      "prompt": "A library stock is 20 nM and the target is 4 nM in a final volume of 50 µL. What stock volume is needed in µL?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 10.0,
+        "unit": "µL",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Use V_s = C_t V_t / C_s.",
+        "solution": "V_s = (4 × 50)/20 = 10 µL.",
+        "lesson_ids": [
+          "molecular-lab-practice-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-12:automation-verification",
+      "type": "single_choice",
+      "prompt": "What is the best way to verify an automated dispense volume?",
+      "options": [
+        "Trust the robot's volume setting.",
+        "Use a validated gravimetric or photometric verification and compare with the method's tolerance.",
+        "Run one well and assume the rest are identical.",
+        "Check the plate map only."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "molecular-lab-practice-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "A setting is not a measurement.",
+        "solution": "Dispense verification compares a measured volume with the method's tolerance; the instrument setting alone is not evidence.",
+        "lesson_ids": [
+          "molecular-lab-practice-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-12:plate-practice",
+      "type": "multiple_select",
+      "prompt": "Which practices reduce plate-based cross-contamination and traceability risk? Select all that apply.",
+      "options": [
+        "Validated tip reuse only where permitted",
+        "A pre-run plate map checked against the physical plate",
+        "Controls placed only in edge wells",
+        "Sealing and controlling evaporation",
+        "Recording the lot for each reagent"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Think about carry-over, position effects and records.",
+        "solution": "Validated tip use, a checked plate map, evaporation control and lot records reduce risk; edge-only controls can confound position effects.",
+        "lesson_ids": [
+          "molecular-lab-practice-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-12:plate-map",
+      "type": "data_interpretation",
+      "prompt": "A 96-well plate will be normalised to 4 nM in 50 µL. Most wells have a 20 nM stock, one well has 2 nM and the outer wells show a signal gradient. Choose the stock volume, the well that cannot be normalised and the most likely explanation for the gradient.",
+      "response_fields": [
+        {
+          "id": "stock_volume",
+          "type": "numeric",
+          "prompt": "What stock volume in µL is needed for a 4 nM target in 50 µL from a 20 nM stock?",
+          "unit": "µL",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "cannot_normalize",
+          "type": "single_choice",
+          "prompt": "Which well cannot be normalised to 4 nM by dilution alone?",
+          "options": [
+            "A well with 20 nM stock",
+            "A well with 2 nM stock",
+            "A well with 40 nM stock",
+            "A well with 10 nM stock"
+          ],
+          "points": 1.5
+        },
+        {
+          "id": "edge_effect",
+          "type": "single_choice",
+          "prompt": "A gradient in signal from the outer to the inner wells most likely indicates what?",
+          "options": [
+            "A biological effect proven by position",
+            "An evaporation or thermal edge effect that should be investigated",
+            "A primer-dimer problem only",
+            "A correctly normalised plate"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "molecular-lab-practice-12-objective-2",
+        "molecular-lab-practice-12-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "stock_volume",
+            "type": "numeric",
+            "answer": 10.0,
+            "unit": "µL",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cannot_normalize",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "edge_effect",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use V_s = C_t V_t / C_s and compare each stock with the target.",
+        "solution": "A 20 nM stock needs 10 µL. A 2 nM stock cannot reach 4 nM by dilution. The outer-to-inner gradient suggests an evaporation or thermal edge effect.",
+        "lesson_ids": [
+          "molecular-lab-practice-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-12:master-mix-general",
+      "type": "symbolic",
+      "prompt": "Write the total volume for n reactions, fractional overage o, per-reaction volume v and dead volume v_dead.",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-12-objective-1",
+        "molecular-lab-practice-12-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "n * v * (1 + o) + v_dead",
+        "variables": [
+          "n",
+          "v",
+          "o",
+          "v_dead"
+        ],
+        "assumptions": {
+          "n": {
+            "real": true,
+            "positive": true
+          },
+          "v": {
+            "real": true,
+            "positive": true
+          },
+          "o": {
+            "real": true,
+            "nonnegative": true
+          },
+          "v_dead": {
+            "real": true,
+            "nonnegative": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Apply the overage to the reaction volume, then add the dead volume.",
+        "solution": "Total = n v (1 + o) + v_dead. The wrong expression applies the overage only to n v o and omits the base volume.",
+        "lesson_ids": [
+          "molecular-lab-practice-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-13:integrated-yield",
+      "type": "numeric",
+      "prompt": "A DNA sample gives A260 = 0.30 at a 1:10 dilution and has a 50 µL elution volume. Using 50 ng/µL per A260 unit, what is the total yield in µg?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-13-objective-1",
+        "molecular-lab-practice-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 7.5,
+        "unit": "µg",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "First compute concentration, then multiply by volume and divide by 1000.",
+        "solution": "C = 0.30 × 10 × 50 = 150 ng/µL; 150 × 50 = 7500 ng = 7.5 µg.",
+        "lesson_ids": [
+          "molecular-lab-practice-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-13:efficiency-fold",
+      "type": "numeric",
+      "prompt": "A qPCR assay has efficiency E = 0.92. For ΔΔCq = 2.0, what is the efficiency-corrected fold change (1 + E)^(−ΔΔCq)?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-13-objective-2",
+        "molecular-lab-practice-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.271,
+        "unit": "fold",
+        "tolerance": 0.002,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Add one to the efficiency, raise to the negative ΔΔCq and evaluate.",
+        "solution": "(1.92)^−2 ≈ 0.271, about 27% of the control.",
+        "lesson_ids": [
+          "molecular-lab-practice-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-13:priority-action",
+      "type": "single_choice",
+      "prompt": "A synthetic audit shows good yield and purity but a positive no-template control. What is the priority action?",
+      "options": [
+        "Release the sample because the yield and purity pass.",
+        "Stop and investigate the contamination before using any result from the run.",
+        "Increase the library concentration and sequence anyway.",
+        "Average the control and sample results."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "molecular-lab-practice-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "A critical control failure gates the whole run.",
+        "solution": "A positive NTC invalidates the run until the source is found; yield and purity cannot compensate for a control failure.",
+        "lesson_ids": [
+          "molecular-lab-practice-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-13:integrated-audit",
+      "type": "multiple_select",
+      "prompt": "Which layers belong in an integrated molecular workflow audit? Select all that apply.",
+      "options": [
+        "Sample identity and chain of custody",
+        "Measurement and analytical controls",
+        "The record and audit trail",
+        "Only the final concentration",
+        "The decision rule and its uncertainty"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Think beyond a single measurement.",
+        "solution": "Identity, measurement, records and the decision rule all belong; a single final concentration is not an audit.",
+        "lesson_ids": [
+          "molecular-lab-practice-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-13:audit-table",
+      "type": "data_interpretation",
+      "prompt": "Four synthetic candidates have the following summaries: P1 passes yield and controls but has a marginal 260/280 ratio; P2 has strong yield but a positive NTC; P3 has low yield; P4 has low efficiency and library molarity. Compute P1 yield and P2 efficiency, then choose the best release candidate.",
+      "response_fields": [
+        {
+          "id": "p1_yield",
+          "type": "numeric",
+          "prompt": "What is the total yield in µg for P1 (A260 0.30, dilution 10, 50 µL)?",
+          "unit": "µg",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "p2_efficiency",
+          "type": "numeric",
+          "prompt": "What is the qPCR efficiency in percent for P2?",
+          "unit": "%",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "release_candidate",
+          "type": "single_choice",
+          "prompt": "Which candidate is the best release candidate on the synthetic evidence?",
+          "options": [
+            "P1: yield and controls pass, purity marginal",
+            "P2: strong yield but positive NTC",
+            "P3: low yield",
+            "P4: low efficiency and library"
+          ],
+          "points": 1.5
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "molecular-lab-practice-13-objective-1",
+        "molecular-lab-practice-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "p1_yield",
+            "type": "numeric",
+            "answer": 7.5,
+            "unit": "µg",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p2_efficiency",
+            "type": "numeric",
+            "answer": 95.0,
+            "unit": "%",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "release_candidate",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare each candidate against the gates, not against an average score.",
+        "solution": "P1 yield is 7.5 µg; P2 efficiency is 95%. P1 is the best candidate because its control passes and its purity issue is bounded; P2 is gated by the positive NTC.",
+        "lesson_ids": [
+          "molecular-lab-practice-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-14:rehearsal-r1-yield",
+      "type": "numeric",
+      "prompt": "Rehearsal candidate R1 has A260 = 0.25 at a dilution factor of 20 and a 50 µL eluate. What is the total yield in µg?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 12.5,
+        "unit": "µg",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Compute concentration first, then multiply by the elution volume.",
+        "solution": "C = 0.25 × 20 × 50 = 250 ng/µL; 250 × 50 = 12,500 ng = 12.5 µg.",
+        "lesson_ids": [
+          "molecular-lab-practice-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-14:candidate-p3-yield",
+      "type": "numeric",
+      "prompt": "Project candidate P3 has A260 = 0.12 at a dilution factor of 10 and a 50 µL eluate. What is the total yield in µg?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.0,
+        "unit": "µg",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Compute concentration first, then multiply by the elution volume.",
+        "solution": "C = 0.12 × 10 × 50 = 60 ng/µL; 60 × 50 = 3000 ng = 3.0 µg.",
+        "lesson_ids": [
+          "molecular-lab-practice-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-14:candidate-p2-ratio",
+      "type": "numeric",
+      "prompt": "Project candidate P2 has A260 = 0.20 and A280 = 0.11. What is the A260/A280 ratio to two decimals?",
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-14-objective-1",
+        "molecular-lab-practice-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.82,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide A260 by A280.",
+        "solution": "0.20/0.11 = 1.82.",
+        "lesson_ids": [
+          "molecular-lab-practice-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-14:project-scope",
+      "type": "single_choice",
+      "prompt": "What can this optional project establish?",
+      "options": [
+        "That a physical molecular assay was performed and validated.",
+        "That a synthetic workflow can be audited with explicit calculations, gates and records.",
+        "That the learner is certified for clinical molecular testing.",
+        "That the synthetic acceptance windows are regulatory limits."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "molecular-lab-practice-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "The project is a dry-lab audit of synthetic data.",
+        "solution": "The project demonstrates a synthetic audit, not physical execution, certification or regulatory compliance.",
+        "lesson_ids": [
+          "molecular-lab-practice-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-14:project-milestones",
+      "type": "multiple_select",
+      "prompt": "Which activities belong to the five project milestones? Select all that apply.",
+      "options": [
+        "Building a calculation pipeline with units and missing-value rules",
+        "Reconciling the rehearsal candidates",
+        "Screening the project candidates",
+        "Performing a physical extraction",
+        "Writing a bounded audit memo with uncertainty"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-lab-practice-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "The project is dry-lab and evidence-focused.",
+        "solution": "Pipeline, rehearsal, screening and the memo are milestones; physical extraction is outside this package.",
+        "lesson_ids": [
+          "molecular-lab-practice-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-14:candidate-screen",
+      "type": "data_interpretation",
+      "prompt": "Candidate P1 has A260 0.30, A280 0.18 and dilution 10. Candidate P4 has a 12 nM library, 85% qPCR efficiency and a negative NTC. Compute P1's ratio and P4's library molarity, then choose P4's decision.",
+      "response_fields": [
+        {
+          "id": "p1_ratio",
+          "type": "numeric",
+          "prompt": "What is P1's A260/A280 ratio to two decimals (A260 0.30, A280 0.18)?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "p4_library",
+          "type": "numeric",
+          "prompt": "What is P4's library molarity in nM?",
+          "unit": "nM",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which decision is most defensible for P4?",
+          "options": [
+            "Release for sequencing",
+            "Rework because efficiency and library molarity fail",
+            "Release with a note because yield is high",
+            "Reject because the NTC is positive"
+          ],
+          "points": 1.5
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "molecular-lab-practice-14-objective-1",
+        "molecular-lab-practice-14-objective-2",
+        "molecular-lab-practice-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "p1_ratio",
+            "type": "numeric",
+            "answer": 1.67,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p4_library",
+            "type": "numeric",
+            "answer": 12.0,
+            "unit": "nM",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use the project's synthetic gates and compute each metric before deciding.",
+        "solution": "P1 ratio = 1.67, below the 1.75 window. P4 library = 12 nM, below 20 nM, and its 85% efficiency is below 90%; rework before sequencing.",
+        "lesson_ids": [
+          "molecular-lab-practice-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "molecular-lab-practice-14:final-audit-memo",
+      "type": "structured",
+      "prompt": "Complete the final audit summary for the synthetic project: R1 passes every synthetic gate; P2 fails the no-template control; P3 fails yield; and the memo must state the project's limits.",
+      "response_fields": [
+        {
+          "id": "r1_gate",
+          "type": "single_choice",
+          "prompt": "Which gate does R1 pass on the synthetic evidence?",
+          "options": [
+            "Yield, purity, efficiency, control, library and coverage",
+            "Yield only",
+            "No gate",
+            "Control only"
+          ],
+          "points": 1.5
+        },
+        {
+          "id": "p2_gate",
+          "type": "single_choice",
+          "prompt": "Which gate fails first for P2?",
+          "options": [
+            "No-template control",
+            "Yield",
+            "Library molarity",
+            "A260/A230"
+          ],
+          "points": 1.5
+        },
+        {
+          "id": "p3_gate",
+          "type": "single_choice",
+          "prompt": "Which gate fails for P3?",
+          "options": [
+            "Yield",
+            "No-template control",
+            "Efficiency",
+            "Coverage"
+          ],
+          "points": 1.5
+        },
+        {
+          "id": "memo",
+          "type": "single_choice",
+          "prompt": "What should the audit memo state about the project's limits?",
+          "options": [
+            "That the audit proves a physical assay was performed.",
+            "That the audit is a synthetic, formative exercise with no physical execution or accreditation.",
+            "That the acceptance windows are universal regulatory limits.",
+            "That the candidates are real patient samples."
+          ],
+          "points": 1.5
+        }
+      ],
+      "points": 6,
+      "objective_ids": [
+        "molecular-lab-practice-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_gate",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "p2_gate",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "p3_gate",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "memo",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "r1_gate",
+            "criterion": "R1 is correctly described as passing every synthetic gate.",
+            "points": 1.5,
+            "evidence": [
+              "R1 passes yield, purity, efficiency, control, library and coverage"
+            ]
+          },
+          {
+            "id": "p2_gate",
+            "criterion": "P2 is correctly gated by the no-template control.",
+            "points": 1.5,
+            "evidence": [
+              "NTC is a critical failure"
+            ]
+          },
+          {
+            "id": "p3_gate",
+            "criterion": "P3 is correctly gated by yield.",
+            "points": 1.5,
+            "evidence": [
+              "3.0 µg is below 5 µg"
+            ]
+          },
+          {
+            "id": "memo",
+            "criterion": "The memo states that the project is synthetic and formative with no physical execution or accreditation.",
+            "points": 1.5,
+            "evidence": [
+              "no physical execution; no accreditation"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use the gate order and the project guide's limits paragraph.",
+        "solution": "R1 passes every synthetic gate; P2 fails the NTC; P3 fails yield. The memo must state that the project is synthetic, formative and non-operational.",
+        "lesson_ids": [
+          "molecular-lab-practice-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    }
+  ]
+}

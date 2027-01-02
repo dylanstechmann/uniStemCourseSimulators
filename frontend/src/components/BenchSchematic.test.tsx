@@ -45,11 +45,14 @@ describe("BenchSchematic", () => {
       import("./benchSchematics/wave18PowerImagingViews"),
       import("./benchSchematics/wave19AnalyticalControlViews"),
       import("./benchSchematics/wave20FrontierHardwareViews"),
+      import("./benchSchematics/wave21FrontierLabsViews"),
+      import("./benchSchematics/wave22ProteinEditingViews"),
+      import("./benchSchematics/wave22CellTherapyViews"),
     ]);
   }, 30_000);
 
-  it("renders nothing for unknown protocols and registers all 47 schematic protocols", () => {
-    expect(SCHEMATIC_PROTOCOLS.size).toBe(47);
+  it("renders nothing for unknown protocols and registers all 53 schematic protocols", () => {
+    expect(SCHEMATIC_PROTOCOLS.size).toBe(53);
     const { container } = render(
       <BenchSchematic run={makeRun("nonexistent-bench-protocol", [])} />,
     );
@@ -6986,10 +6989,1299 @@ describe("BenchSchematic", () => {
     oow.unmount();
   });
 
-  it("covers all catalog courses in benchCatalog.ts (including Wave 15–20 courses) and registers schematics for all 47 protocols", () => {
+  it("renders Wave 21 flow cytometry FACS schematic across neutral, nominal, fault, and out-of-window states without hidden-state leaks", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("flow-cytometry-facs-compensation-and-gating-triage", [])}
+      />,
+    );
+    const neutralSvg = await screen.findByRole("img", {
+      name: "Synthetic flow cytometry FACS compensation, gating & fluidics schematic",
+    });
+    expect(screen.getByText("FACS Safety: Unverified")).toBeInTheDocument();
+    expect(screen.getByText("Sheath & Time: pending")).toBeInTheDocument();
+    expect(screen.getByText("PMT & Comp: pending")).toBeInTheDocument();
+    expect(screen.getByText("Singlet Gate: pending")).toBeInTheDocument();
+    expect(
+      screen.queryByText(
+        /SPILLOVER|DETECTOR SATURATION|DOUBLET SWARM|MICROBUBBLE DRIFT|uncompensated-fitc-pe-spillover/,
+      ),
+    ).toBeNull();
+    expect(
+      neutralSvg.querySelectorAll(
+        'line[stroke="var(--paper)"][stroke-width="3.2"]',
+      ),
+    ).toHaveLength(3);
+    neutral.unmount();
+
+    const nominal = render(
+      <BenchSchematic
+        run={makeRun(
+          "flow-cytometry-facs-compensation-and-gating-triage",
+          [
+            {
+              title: "Synthetic flow cytometry & FACS compensation bench",
+              rows: [
+                [
+                  "FACS containment, laser & scope",
+                  "PARKED SAFE (fluidics flushed, lasers shuttered, PMT HV OFF)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "check_sheath_fluidics_and_time_trace",
+              label: "Sheath",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Sheath",
+                  data: {
+                    sheath_cv_pct: 0.72,
+                    bubble_bursts: 0,
+                    sheath_alert: false,
+                    sheath_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_cst_bead_qc_check",
+              label: "Beads",
+              params: { pmt_voltage_v: 500 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Beads",
+                  data: {
+                    bead_cv_pct: 1.9,
+                    pmt_saturation_pct: 0.25,
+                    pmt_sat_alert: false,
+                    bead_cv_alert: false,
+                    voltage_valid: true,
+                    bead_qc_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "run_single_stain_compensation_sweep",
+              label: "Comp",
+              params: { fitc_to_pe_comp_pct: 22 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Comp",
+                  data: {
+                    compensated_pe_median_mfi: 72.0,
+                    spillover_residual_pct: 1.1,
+                    spillover_alert: false,
+                    comp_valid: true,
+                    comp_pass: true,
+                    histogram_bins: [
+                      { bin_idx: 0, pe_decade: 1.2, count: 120 },
+                      { bin_idx: 1, pe_decade: 1.8, count: 780 },
+                      { bin_idx: 2, pe_decade: 2.4, count: 40 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "acquire_gated_sample_events",
+              label: "Acquire",
+              params: { sample_flow_ul_min: 20 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Acquire",
+                  data: {
+                    singlet_purity_pct: 95.8,
+                    doublet_fraction_pct: 3.1,
+                    target_gate_count: 4650,
+                    doublet_alert: false,
+                    flow_valid: true,
+                    acquire_pass: true,
+                    scatter_points: [
+                      { fsc_a: 110, fsc_h: 108, fitc_log: 3.8, pe_log: 1.8 },
+                      { fsc_a: 165, fsc_h: 162, fitc_log: 1.7, pe_log: 1.9 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 4,
+              name: "audit_time_channel_and_gate_yield",
+              label: "Audit",
+              params: {},
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Audit",
+                  data: {
+                    time_gate_cv_pct: 1.6,
+                    yield_recovery_pct: 92.4,
+                    time_audit_alert: false,
+                    clipped_audit_alert: false,
+                    audit_pass: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const nominalSvg = await screen.findByRole("img", {
+      name: "Synthetic flow cytometry FACS compensation, gating & fluidics schematic",
+    });
+    expect(screen.getByText("FACS Bench: PARKED SAFE")).toBeInTheDocument();
+    expect(screen.getByText("Sheath & Time: PASS (0.72%)")).toBeInTheDocument();
+    expect(screen.getByText("PMT & Comp: PASS (72 MFI)")).toBeInTheDocument();
+    expect(screen.getByText("Singlet Gate: PASS (95.8%)")).toBeInTheDocument();
+    expect(
+      nominalSvg.querySelectorAll(
+        'line[stroke="var(--paper)"][stroke-width="3.2"]',
+      ),
+    ).toHaveLength(5);
+    nominal.unmount();
+
+    const spilloverOnly = render(
+      <BenchSchematic
+        run={makeRun(
+          "flow-cytometry-facs-compensation-and-gating-triage",
+          [
+            {
+              title: "Synthetic flow cytometry & FACS compensation bench",
+              rows: [
+                [
+                  "FACS containment, laser & scope",
+                  "PARKED SAFE (fluidics flushed, lasers shuttered, PMT HV OFF)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "check_sheath_fluidics_and_time_trace",
+              label: "Sheath",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Sheath",
+                  data: {
+                    sheath_cv_pct: 0.72,
+                    bubble_bursts: 0,
+                    sheath_alert: false,
+                    sheath_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_cst_bead_qc_check",
+              label: "Beads",
+              params: { pmt_voltage_v: 500 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Beads",
+                  data: {
+                    bead_cv_pct: 1.9,
+                    pmt_saturation_pct: 0.25,
+                    pmt_sat_alert: false,
+                    bead_cv_alert: false,
+                    voltage_valid: true,
+                    bead_qc_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "run_single_stain_compensation_sweep",
+              label: "Comp",
+              params: { fitc_to_pe_comp_pct: 22 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Comp",
+                  data: {
+                    compensated_pe_median_mfi: 2140.0,
+                    spillover_residual_pct: 24.2,
+                    spillover_alert: true,
+                    comp_valid: true,
+                    comp_pass: false,
+                    histogram_bins: [
+                      { bin_idx: 0, pe_decade: 1.2, count: 60 },
+                      { bin_idx: 1, pe_decade: 3.3, count: 810 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "acquire_gated_sample_events",
+              label: "Acquire",
+              params: { sample_flow_ul_min: 20 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Acquire",
+                  data: {
+                    singlet_purity_pct: 95.4,
+                    doublet_fraction_pct: 3.2,
+                    target_gate_count: 2890,
+                    false_double_pos_pct: 24.5,
+                    doublet_alert: false,
+                    false_dp_alert: true,
+                    flow_valid: true,
+                    scatter_points: [
+                      { fsc_a: 110, fsc_h: 108, fitc_log: 3.9, pe_log: 3.8 },
+                      { fsc_a: 165, fsc_h: 161, fitc_log: 1.7, pe_log: 1.9 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 4,
+              name: "audit_time_channel_and_gate_yield",
+              label: "Audit",
+              params: {},
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Audit",
+                  data: {
+                    time_gate_cv_pct: 1.6,
+                    yield_recovery_pct: 92.4,
+                    time_audit_alert: false,
+                    clipped_audit_alert: false,
+                    audit_pass: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const spilloverSvg = await screen.findByRole("img", {
+      name: "Synthetic flow cytometry FACS compensation, gating & fluidics schematic",
+    });
+    expect(screen.getByText("Sheath & Time: PASS (0.72%)")).toBeInTheDocument();
+    expect(
+      screen.getByText("Comp: FITC→PE SPILLOVER (2140 MFI · 24.2%)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Gate: SPILLOVER FALSE DP (24.5% false DP)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("SPILLOVER FALSE DP")).toBeInTheDocument();
+    expect(screen.queryByText("Singlet Gate: pending")).toBeNull();
+    expect(screen.queryByText(/Singlet Gate: PASS/)).toBeNull();
+    expect(spilloverSvg.textContent).not.toContain("pending");
+    expect(spilloverSvg.textContent).not.toContain("GATING OK");
+    spilloverOnly.unmount();
+
+    const faulted = render(
+      <BenchSchematic
+        run={makeRun(
+          "flow-cytometry-facs-compensation-and-gating-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "check_sheath_fluidics_and_time_trace",
+              label: "Sheath",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Sheath",
+                  data: {
+                    sheath_cv_pct: 9.8,
+                    bubble_bursts: 12,
+                    sheath_alert: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_single_stain_compensation_sweep",
+              label: "Comp",
+              params: { fitc_to_pe_comp_pct: 22 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Comp",
+                  data: {
+                    compensated_pe_median_mfi: 2140.0,
+                    spillover_residual_pct: 24.2,
+                    spillover_alert: true,
+                    comp_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "acquire_gated_sample_events",
+              label: "Acquire",
+              params: { sample_flow_ul_min: 20 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Acquire",
+                  data: {
+                    singlet_purity_pct: 66.0,
+                    doublet_fraction_pct: 31.0,
+                    target_gate_count: 3120,
+                    doublet_alert: true,
+                    flow_valid: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const faultSvg = await screen.findByRole("img", {
+      name: "Synthetic flow cytometry FACS compensation, gating & fluidics schematic",
+    });
+    expect(
+      screen.getByText("Sheath: MICROBUBBLE DRIFT (CV 9.8% · 12 bursts)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Comp: FITC→PE SPILLOVER (2140 MFI · 24.2%)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Gate: DOUBLET SWARM (66% singlets · 31% dbl)"),
+    ).toBeInTheDocument();
+    expect(
+      faultSvg.querySelector(
+        '[fill="var(--legend-secondary)"], [stroke="var(--legend-secondary)"]',
+      ),
+    ).not.toBeNull();
+    faulted.unmount();
+
+    const oow = render(
+      <BenchSchematic
+        run={makeRun(
+          "flow-cytometry-facs-compensation-and-gating-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "run_cst_bead_qc_check",
+              label: "Beads",
+              params: { pmt_voltage_v: 780 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Beads",
+                  data: {
+                    pmt_saturation_pct: 28.0,
+                    pmt_sat_alert: true,
+                    over_voltage: true,
+                    voltage_valid: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "acquire_gated_sample_events",
+              label: "Acquire",
+              params: { sample_flow_ul_min: 95 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Acquire",
+                  data: {
+                    singlet_purity_pct: 68.0,
+                    doublet_fraction_pct: 29.0,
+                    doublet_alert: true,
+                    false_dp_alert: true,
+                    over_flow: true,
+                    flow_valid: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const oowSvg = await screen.findByRole("img", {
+      name: "Synthetic flow cytometry FACS compensation, gating & fluidics schematic",
+    });
+    expect(
+      screen.getByText("PMT Voltage: OVER-VOLTAGE (>620 V)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Sample Flow: OVER-FLOW (>35 µL/min)"),
+    ).toBeInTheDocument();
+    expect(oowSvg.textContent).not.toContain("DOUBLET SWARM!");
+    expect(oowSvg.textContent).not.toContain("CLIPPED!");
+    expect(oowSvg.textContent).not.toContain("SPILLOVER FALSE DP");
+    expect(screen.queryByText(/SPILLOVER FALSE DP/)).toBeNull();
+    oow.unmount();
+  });
+
+  it("renders Wave 21 hydrogel DLP bioprinter schematic across neutral, nominal, fault, and out-of-window states without hidden-state leaks", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("hydrogel-dlp-bioprinter-cure-depth-and-shear-triage", [])}
+      />,
+    );
+    const neutralSvg = await screen.findByRole("img", {
+      name: "Synthetic hydrogel DLP working curve, channel patency & shear schematic",
+    });
+    expect(screen.getByText("UV Interlock: Unverified")).toBeInTheDocument();
+    expect(screen.getByText("UV & Cure Depth: pending")).toBeInTheDocument();
+    expect(screen.getByText("Nozzle Shear: pending")).toBeInTheDocument();
+    expect(screen.getByText("Surface O₂ Tack: pending")).toBeInTheDocument();
+    expect(
+      screen.queryByText(
+        /OVERCURE|UNDEREXPOSED|SHEAR LYSIS|INHIBITION TACK|photoinitiator-overcure/,
+      ),
+    ).toBeNull();
+    expect(
+      neutralSvg.querySelectorAll(
+        'line[stroke="var(--paper)"][stroke-width="3.2"]',
+      ),
+    ).toHaveLength(5);
+    neutral.unmount();
+
+    const nominal = render(
+      <BenchSchematic
+        run={makeRun(
+          "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage",
+          [
+            {
+              title: "Synthetic hydrogel DLP bioprinter & shear bench",
+              rows: [
+                [
+                  "405 nm UV interlock & biofab scope",
+                  "PARKED SAFE (405 nm UV LED OFF, Z-stage raised, enclosure lid latched)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "measure_dlp_uv_irradiance",
+              label: "UV",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "UV",
+                  data: {
+                    uv_irradiance_mw_cm2: 12.1,
+                    irradiance_alert: false,
+                    irradiance_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_working_curve_cure_sweep",
+              label: "WC",
+              params: { layer_exposure_s: 6 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "WC",
+                  data: {
+                    delivered_dose_mj_cm2: 72.6,
+                    dp_um: 87.0,
+                    ec_mj_cm2: 14.2,
+                    cure_depth_um: 141.0,
+                    overcure_alert: false,
+                    undercure_alert: false,
+                    exposure_valid: true,
+                    working_curve_pass: true,
+                    working_curve_points: [
+                      { dose_mj_cm2: 10.0, cure_depth_um: 0.0 },
+                      { dose_mj_cm2: 70.0, cure_depth_um: 138.0 },
+                      { dose_mj_cm2: 130.0, cure_depth_um: 192.0 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "inspect_perfusable_channel_patency",
+              label: "Patency",
+              params: {},
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Patency",
+                  data: {
+                    channel_patency_pct: 94.5,
+                    interlayer_adhesion_pct: 93.8,
+                    occlusion_alert: false,
+                    delamination_alert: false,
+                    patency_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "measure_nozzle_shear_viability",
+              label: "Shear",
+              params: { dispense_flow_ul_s: 10 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Shear",
+                  data: {
+                    wall_shear_pa: 54.0,
+                    viability_pct: 94.0,
+                    shear_alert: false,
+                    flow_valid: true,
+                    shear_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 4,
+              name: "audit_surface_oxygen_inhibition",
+              label: "O2",
+              params: { headspace_purge_l_min: 2 },
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "O2",
+                  data: {
+                    surface_tack_index: 0.07,
+                    headspace_o2_pct: 0.8,
+                    tack_alert: false,
+                    purge_valid: true,
+                    oxygen_pass: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    await screen.findByRole("img", {
+      name: "Synthetic hydrogel DLP working curve, channel patency & shear schematic",
+    });
+    expect(screen.getByText("DLP Printer: PARKED SAFE")).toBeInTheDocument();
+    expect(
+      screen.getByText("UV & Cure Depth: PASS (141 µm)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Nozzle Shear: PASS (54 Pa)")).toBeInTheDocument();
+    expect(
+      screen.getByText("Surface O₂ Tack: PASS (0.07)"),
+    ).toBeInTheDocument();
+    nominal.unmount();
+
+    const faulted = render(
+      <BenchSchematic
+        run={makeRun(
+          "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "run_working_curve_cure_sweep",
+              label: "WC",
+              params: { layer_exposure_s: 6 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "WC",
+                  data: {
+                    delivered_dose_mj_cm2: 72.0,
+                    dp_um: 262.0,
+                    ec_mj_cm2: 14.0,
+                    cure_depth_um: 398.0,
+                    overcure_alert: true,
+                    exposure_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "inspect_perfusable_channel_patency",
+              label: "Patency",
+              params: {},
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Patency",
+                  data: {
+                    channel_patency_pct: 28.0,
+                    occlusion_alert: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "measure_nozzle_shear_viability",
+              label: "Shear",
+              params: { dispense_flow_ul_s: 10 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Shear",
+                  data: {
+                    wall_shear_pa: 342.0,
+                    viability_pct: 58.0,
+                    shear_alert: true,
+                    flow_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "audit_surface_oxygen_inhibition",
+              label: "O2",
+              params: { headspace_purge_l_min: 2 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "O2",
+                  data: {
+                    surface_tack_index: 0.72,
+                    headspace_o2_pct: 18.4,
+                    tack_alert: true,
+                    purge_valid: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const faultSvg = await screen.findByRole("img", {
+      name: "Synthetic hydrogel DLP working curve, channel patency & shear schematic",
+    });
+    expect(
+      screen.getByText("Cure: OVERCURE OCCLUSION (398 µm · 28% pat)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Nozzle: SHEAR LYSIS (342 Pa · 58%)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Surface: O₂ INHIBITION TACK (tack 0.72 · 18.4% O₂)"),
+    ).toBeInTheDocument();
+    expect(
+      faultSvg.querySelector(
+        '[fill="var(--legend-secondary)"], [stroke="var(--legend-secondary)"]',
+      ),
+    ).not.toBeNull();
+    faulted.unmount();
+
+    const oow = render(
+      <BenchSchematic
+        run={makeRun(
+          "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "run_working_curve_cure_sweep",
+              label: "WC",
+              params: { layer_exposure_s: 13 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "WC",
+                  data: {
+                    cure_depth_um: 230.0,
+                    overcure_alert: true,
+                    over_exposure: true,
+                    exposure_valid: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "measure_nozzle_shear_viability",
+              label: "Shear",
+              params: { dispense_flow_ul_s: 32 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Shear",
+                  data: {
+                    wall_shear_pa: 215.0,
+                    shear_alert: true,
+                    over_flow: true,
+                    flow_valid: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const oowSvg = await screen.findByRole("img", {
+      name: "Synthetic hydrogel DLP working curve, channel patency & shear schematic",
+    });
+    expect(
+      screen.getByText("Layer Exposure: OVER-EXPOSURE (>7 s)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Dispense Flow: OVER-FLOW (>14 µL/s)"),
+    ).toBeInTheDocument();
+    expect(oowSvg.textContent).not.toContain("OVERCURE!");
+    expect(oowSvg.textContent).not.toContain("SHEAR LYSIS!");
+    oow.unmount();
+  });
+
+  it("renders Wave 21 RTOS CAN bus & watchdog schematic across neutral, nominal, fault, and out-of-window states without hidden-state leaks", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("rtos-can-bus-watchdog-and-jitter-triage", [])}
+      />,
+    );
+    const neutralSvg = await screen.findByRole("img", {
+      name: "Synthetic RTOS jitter, CAN bus termination & watchdog schematic",
+    });
+    expect(screen.getByText("HIL Safety: Unverified")).toBeInTheDocument();
+    expect(screen.getByText("CAN Bus & R_bus: pending")).toBeInTheDocument();
+    expect(screen.getByText("RTOS & Watchdog: pending")).toBeInTheDocument();
+    expect(screen.getByText("DMA Ring: pending")).toBeInTheDocument();
+    expect(
+      screen.queryByText(
+        /PRIORITY INVERSION|MISSING 120|WATCHDOG STARVATION|RING OVERRUN|unbounded-priority-inversion/,
+      ),
+    ).toBeNull();
+    expect(
+      neutralSvg.querySelectorAll(
+        'line[stroke="var(--paper)"][stroke-width="3.2"]',
+      ),
+    ).toHaveLength(5);
+    expect(neutralSvg.textContent).toContain(
+      "WD pending · miss pending · drops pending",
+    );
+    expect(neutralSvg.textContent).not.toContain("0 miss");
+    const rtosLeftTicks = Array.from(
+      neutralSvg.querySelectorAll('text[x="42"]'),
+    ).map((el) => el.textContent);
+    expect(rtosLeftTicks).not.toContain("100");
+    neutral.unmount();
+
+    const nominal = render(
+      <BenchSchematic
+        run={makeRun(
+          "rtos-can-bus-watchdog-and-jitter-triage",
+          [
+            {
+              title: "Synthetic RTOS, CAN bus & watchdog HIL bench",
+              rows: [
+                [
+                  "HIL supply, CAN isolation & scope",
+                  "PARKED SAFE (CAN drivers disabled, HIL stimulus halted, actuators locked out)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "measure_can_bus_termination_ohms",
+              label: "CAN R",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "CAN R",
+                  data: {
+                    bus_resistance_ohm: 60.2,
+                    termination_alert: false,
+                    termination_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "capture_rtos_jitter_and_isr_trace",
+              label: "Trace",
+              params: { tick_period_us: 1000 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Trace",
+                  data: {
+                    response_time_r1_us: 238.0,
+                    jitter_us: 22.0,
+                    isr_duration_us: 31.0,
+                    priority_inversion_alert: false,
+                    isr_alert: false,
+                    tick_valid: true,
+                    trace_pass: true,
+                    trace_bins: [
+                      { slot_ms: 0, response_us: 225, isr_us: 26 },
+                      { slot_ms: 12, response_us: 238, isr_us: 31 },
+                      { slot_ms: 23, response_us: 224, isr_us: 25 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "sweep_can_bus_error_frames",
+              label: "CAN",
+              params: { can_bitrate_kbps: 500 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "CAN",
+                  data: {
+                    can_error_frame_rate_pct: 0.04,
+                    can_error_alert: false,
+                    bitrate_valid: true,
+                    can_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "probe_watchdog_kick_margin",
+              label: "WD",
+              params: { watchdog_window_ms: 20 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "WD",
+                  data: {
+                    watchdog_margin_pct: 52.0,
+                    missed_kicks: 0,
+                    watchdog_alert: false,
+                    watchdog_valid: true,
+                    watchdog_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 4,
+              name: "audit_dma_ring_buffer_watermark",
+              label: "DMA",
+              params: { burst_frames: 32 },
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "DMA",
+                  data: {
+                    ring_watermark_pct: 42.0,
+                    dropped_frames: 0,
+                    dma_alert: false,
+                    burst_valid: true,
+                    dma_pass: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const nominalSvg = await screen.findByRole("img", {
+      name: "Synthetic RTOS jitter, CAN bus termination & watchdog schematic",
+    });
+    expect(screen.getByText("HIL Bench: PARKED SAFE")).toBeInTheDocument();
+    expect(
+      screen.getByText("CAN Bus & R_bus: PASS (60.2 Ω)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("RTOS & Watchdog: PASS (238 µs)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("DMA Ring: PASS (42%)")).toBeInTheDocument();
+    expect(nominalSvg.textContent).toContain("WD 52% · 0 miss · 0 drops");
+    nominal.unmount();
+
+    const faulted = render(
+      <BenchSchematic
+        run={makeRun(
+          "rtos-can-bus-watchdog-and-jitter-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "measure_can_bus_termination_ohms",
+              label: "CAN R",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "CAN R",
+                  data: {
+                    bus_resistance_ohm: 120.4,
+                    termination_alert: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "capture_rtos_jitter_and_isr_trace",
+              label: "Trace",
+              params: { tick_period_us: 1000 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Trace",
+                  data: {
+                    response_time_r1_us: 1320.0,
+                    jitter_us: 840.0,
+                    isr_duration_us: 32.0,
+                    priority_inversion_alert: true,
+                    isr_alert: false,
+                    tick_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "sweep_can_bus_error_frames",
+              label: "CAN",
+              params: { can_bitrate_kbps: 500 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "CAN",
+                  data: {
+                    can_error_frame_rate_pct: 12.4,
+                    can_error_alert: true,
+                    bitrate_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "audit_dma_ring_buffer_watermark",
+              label: "DMA",
+              params: { burst_frames: 32 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "DMA",
+                  data: {
+                    ring_watermark_pct: 99.0,
+                    dropped_frames: 34,
+                    dma_alert: true,
+                    burst_valid: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const faultSvg = await screen.findByRole("img", {
+      name: "Synthetic RTOS jitter, CAN bus termination & watchdog schematic",
+    });
+    expect(
+      screen.getByText("CAN: MISSING 120 Ω TERM (120 Ω · 12.4% err)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("RTOS: PRIORITY INVERSION (R₁ 1320 µs · jit 840)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("DMA: RING OVERRUN (99% · 34 drops)"),
+    ).toBeInTheDocument();
+    expect(
+      faultSvg.querySelector(
+        '[fill="var(--legend-secondary)"], [stroke="var(--legend-secondary)"]',
+      ),
+    ).not.toBeNull();
+    faulted.unmount();
+
+    const oow = render(
+      <BenchSchematic
+        run={makeRun(
+          "rtos-can-bus-watchdog-and-jitter-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "capture_rtos_jitter_and_isr_trace",
+              label: "Trace",
+              params: { tick_period_us: 250 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Trace",
+                  data: {
+                    response_time_r1_us: 790.0,
+                    priority_inversion_alert: true,
+                    under_tick: true,
+                    tick_valid: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "audit_dma_ring_buffer_watermark",
+              label: "DMA",
+              params: { burst_frames: 96 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "DMA",
+                  data: {
+                    ring_watermark_pct: 98.0,
+                    dropped_frames: 22,
+                    dma_alert: true,
+                    over_burst: true,
+                    burst_valid: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const oowSvg = await screen.findByRole("img", {
+      name: "Synthetic RTOS jitter, CAN bus termination & watchdog schematic",
+    });
+    expect(
+      screen.getByText("RTOS Tick: UNDER-TICK (<800 µs)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("DMA Burst: OVER-BURST (>48 frames)"),
+    ).toBeInTheDocument();
+    expect(oowSvg.textContent).not.toContain("PRIORITY INVERSION!");
+    expect(oowSvg.textContent).not.toContain("DMA OVERRUN!");
+    oow.unmount();
+  });
+
+  it("renders the protein purification SEC trace and SDS-PAGE dimer alert from visible log events", async () => {
+    render(
+      <BenchSchematic
+        run={makeRun(
+          "recombinant-protein-purification-and-sds-page-purity-triage",
+          [
+            {
+              title: "Synthetic recombinant-protein purification bench",
+              rows: [
+                [
+                  "BSL-1 containment & scope",
+                  "VERIFIED (BSL-1 benign lysate, column pressure limits, non-operational sim)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "run_sds_page_and_densitometry",
+              label: "Run SDS-PAGE",
+              params: { acrylamide_pct: 12, dtt_mm: 100 },
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "SDS-PAGE monomer 74.2%, dimer 22.4%",
+                  data: {
+                    acrylamide_pct: 12,
+                    dtt_mm: 100,
+                    dtt_valid: true,
+                    monomer_purity_pct: 74.2,
+                    dimer_pct: 22.4,
+                    aggregate_pct: 1.2,
+                    sds_alert: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(
+      await screen.findByRole("img", {
+        name: "Recombinant protein purification & SDS-PAGE schematic",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("SDS-PAGE: dimer 22.4%")).toBeInTheDocument();
+  });
+
+  it("renders the CRISPR heteroduplex trace and low-editing badge from visible log events", async () => {
+    render(
+      <BenchSchematic
+        run={makeRun(
+          "crispr-rnp-electroporation-editing-efficiency-triage",
+          [
+            {
+              title: "Synthetic CRISPR RNP editing bench",
+              rows: [
+                [
+                  "BSL-1 containment & non-clinical scope",
+                  "VERIFIED (BSL-1 benign cells, cuvette electrical safety, non-clinical sim)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "quantify_editing_by_ngs",
+              label: "Quantify editing",
+              params: { ngs_depth: 50000 },
+              clock_minutes: 8,
+              events: [
+                {
+                  kind: "readout",
+                  text: "NGS editing 18.2% at 50000 reads",
+                  data: {
+                    editing_pct: 18.2,
+                    ngs_depth: 50000,
+                    depth_valid: true,
+                    ngs_alert: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(
+      await screen.findByRole("img", {
+        name: "CRISPR RNP electroporation & editing schematic",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Editing: 18.2%")).toBeInTheDocument();
+  });
+
+  it("renders the CAR-T expansion curve and release out-of-specification alert from visible log events", async () => {
+    render(
+      <BenchSchematic
+        run={makeRun(
+          "car-t-cell-therapy-manufacturing-release-triage",
+          [
+            {
+              title: "Synthetic CAR-T manufacturing awareness suite",
+              rows: [
+                [
+                  "Scope, gowning & waste segregation",
+                  "VERIFIED (non-operational scope, gowning, benign cells & model vector)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "run_release_awareness_panel",
+              label: "Run release panel",
+              params: {},
+              clock_minutes: 12,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Release panel sterility positive",
+                  data: {
+                    sterility_positive: true,
+                    endotoxin_eu_ml: 1.8,
+                    vector_copy_number: 2.4,
+                    viability_pct: 88.0,
+                    oos_fields: ["sterility"],
+                    release_pass: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(
+      await screen.findByRole("img", {
+        name: "CAR-T manufacturing & release-awareness schematic",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Release: OOS (sterility)")).toBeInTheDocument();
+    expect(
+      screen.getByText("Sterility POSITIVE — hold batch."),
+    ).toBeInTheDocument();
+  });
+
+  it("covers all catalog courses in benchCatalog.ts (including Wave 15–22 courses) and registers schematics for all 53 protocols", () => {
     expect(benchCategories.map((c) => c.id)).toContain("core-science");
     expect(benchCategories).toHaveLength(5);
-    expect(benchCatalog).toHaveLength(47);
+    expect(benchCatalog).toHaveLength(53);
 
     for (const proto of benchCatalog) {
       expect(SCHEMATIC_PROTOCOLS.has(proto.id)).toBe(true);
@@ -7041,6 +8333,10 @@ describe("BenchSchematic", () => {
       "algorithms-data-structures-scientific-software",
       "rf-microwave-electromagnetics-antennas",
       "computational-mechanics-fem-cfd-multiphysics",
+      "systems-pharmacology-pkpd-drug-metabolism",
+      "flow-cytometry-single-cell-spatial-omics",
+      "operating-systems-realtime-distributed-lab-computing",
+      "polymer-science-hydrogels-biofabrication-3d-printing",
     ]) {
       expect(benchProtocolsForCourse(waveCourse).length).toBeGreaterThanOrEqual(
         1,
@@ -7056,7 +8352,7 @@ describe("BenchSchematic", () => {
     const schematicFiles = readdirSync(schematicsDir)
       .filter((file) => /\.(?:ts|tsx)$/.test(file) && file !== "registry.ts")
       .sort();
-    expect(schematicFiles.length).toBeGreaterThanOrEqual(13);
+    expect(schematicFiles.length).toBeGreaterThanOrEqual(17);
     const hexColorPattern = /#[0-9a-fA-F]{3,8}\b/g;
     const legacyHelperPattern = /\b(?:fillFor|strokeFor)\b/g;
 

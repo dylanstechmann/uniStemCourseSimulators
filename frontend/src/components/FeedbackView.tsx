@@ -53,7 +53,6 @@ export function FeedbackView({ attempt }: { attempt: Attempt }) {
     <section
       className={`feedback ${attempt.result.correct ? "feedback-correct" : ""}`}
       aria-label="Submission feedback"
-      aria-live="polite"
     >
       <h3>
         {effectiveScore} / {attempt.max_score} practice points

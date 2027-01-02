@@ -1,0 +1,482 @@
+{
+  "schema_version": "1.0",
+  "id": "recombinant-protein-purification-and-sds-page-purity-triage",
+  "version": "0.1.0",
+  "title": "Recombinant protein purification, SEC polishing & SDS-PAGE purity triage",
+  "layer": 2,
+  "summary": "Triage a synthetic recombinant-protein purification bench using a benign E. coli lysate and non-hazardous buffers: verify BSL-1 and non-operational scope, measure clarified lysate yield and lysis efficiency, run IMAC bind/wash/elution across an imidazole window, polish by size-exclusion chromatography, quantify by A280/Bradford, assess SDS-PAGE purity and disulfide reduction, verify buffer exchange and endotoxin, flush and park the columns, and isolate low-lysis inclusion-body loss, imidazole carryover, SEC column overload/aggregation, or incomplete SDS-PAGE reduction.",
+  "scenario": "A synthetic downstream-processing teaching bench has failed its recombinant His6-tagged protein release check. The sample is a benign E. coli lysate expressing a non-infectious model protein; no human or clinical material is used. Verify BSL-1 containment, non-operational scope and column pressure limits first, measure lysis efficiency (≥ 85%) and soluble yield (≥ 5.0 mg/L) with pellet target (≤ 15%), run IMAC elution inside 200–400 mM imidazole, polish by SEC inside a 1–5% column-volume load with resolution ≥ 1.5 and pressure ≤ 5.0 bar, quantify protein, assess SDS-PAGE monomer purity (≥ 95%) with fresh 50–200 mM DTT, check buffer-exchange conductivity (≤ 5.0 mS/cm) and endotoxin (≤ 0.10 EU/mL), flush and park the chromatography bench, and submit your fault classification and corrective action.",
+  "guided_steps": [
+    "Verify BSL-1 containment, non-hazardous synthetic lysate, chromatography pressure limits, and non-operational educational scope.",
+    "Measure clarified-lysate lysis efficiency (≥ 85%), soluble target yield (≥ 5.0 mg/L), and pellet-associated target fraction (≤ 15%) to screen for inclusion-body loss.",
+    "Run IMAC bind/wash/elution inside the rated 200–400 mM imidazole window (e.g. 300 mM) and record eluate purity, volume, and imidazole carryover (≤ 25 mM).",
+    "Polish the eluate by size-exclusion chromatography inside a 1–5% column-volume load (e.g. 3%) and audit resolution (≥ 1.5), column pressure (≤ 5.0 bar), aggregate fraction (≤ 3.0%), and monomer purity (≥ 95%).",
+    "Quantify the polished pool by A280 and Bradford to confirm concentration and mass recovery.",
+    "Run non-reducing and reducing SDS-PAGE with fresh 50–200 mM DTT (e.g. 100 mM), then densitometry to check monomer purity (≥ 95%) and dimer/aggregate bands (≤ 5.0%).",
+    "Verify buffer exchange by conductivity (≤ 5.0 mS/cm) and endotoxin (≤ 0.10 EU/mL) before formulation.",
+    "Flush the IMAC and SEC columns with storage buffer, depressurize the system, and park the purification bench in safe standby.",
+    "Submit whether the fault is low-lysis inclusion-body loss, IMAC imidazole carryover, SEC column overload/aggregation, or incomplete SDS-PAGE reduction, with the matching corrective action."
+  ],
+  "parameters": [
+    {
+      "name": "lysis_efficiency_min_pct",
+      "value": 85.0,
+      "unit": "%",
+      "label": "Minimum acceptable clarified-lysate lysis efficiency",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic lysis-efficiency release threshold for the teaching lysate."
+      }
+    },
+    {
+      "name": "soluble_yield_min_mg_per_l",
+      "value": 5.0,
+      "unit": "mg/L",
+      "label": "Minimum acceptable soluble target protein yield after clarification",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic soluble-expression yield floor for the model construct."
+      }
+    },
+    {
+      "name": "pellet_target_max_pct",
+      "value": 15.0,
+      "unit": "%",
+      "label": "Maximum acceptable target protein fraction lost to the insoluble pellet",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic inclusion-body partitioning ceiling."
+      }
+    },
+    {
+      "name": "imac_imidazole_min_mm",
+      "value": 200.0,
+      "unit": "mM",
+      "label": "Minimum rated IMAC elution imidazole concentration",
+      "source": {
+        "kind": "cited",
+        "source_id": "cytiva-protein-purification-strategies",
+        "location": "Immobilized-metal affinity chromatography imidazole elution and tag capture"
+      }
+    },
+    {
+      "name": "imac_imidazole_max_mm",
+      "value": 400.0,
+      "unit": "mM",
+      "label": "Maximum rated IMAC elution imidazole concentration before carryover",
+      "source": {
+        "kind": "cited",
+        "source_id": "cytiva-protein-purification-strategies",
+        "location": "Imidazole elution strength and downstream buffer-exchange burden"
+      }
+    },
+    {
+      "name": "imac_purity_min_pct",
+      "value": 90.0,
+      "unit": "%",
+      "label": "Minimum acceptable IMAC eluate target purity",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic IMAC capture purity release threshold."
+      }
+    },
+    {
+      "name": "imidazole_carryover_max_mm",
+      "value": 25.0,
+      "unit": "mM",
+      "label": "Maximum acceptable imidazole carryover into the SEC load",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic carryover ceiling that preserves SEC resolution and detector baselines."
+      }
+    },
+    {
+      "name": "sec_load_min_pct",
+      "value": 1.0,
+      "unit": "% CV",
+      "label": "Minimum rated SEC sample load as a percentage of column volume",
+      "source": {
+        "kind": "cited",
+        "source_id": "cytiva-size-exclusion-handbook",
+        "location": "Size-exclusion sample volume and resolution trade-off"
+      }
+    },
+    {
+      "name": "sec_load_max_pct",
+      "value": 5.0,
+      "unit": "% CV",
+      "label": "Maximum rated SEC sample load preserving monomer resolution",
+      "source": {
+        "kind": "cited",
+        "source_id": "cytiva-size-exclusion-handbook",
+        "location": "Column overload, band broadening, and aggregate carryover"
+      }
+    },
+    {
+      "name": "sec_resolution_min",
+      "value": 1.5,
+      "unit": "Rs",
+      "label": "Minimum acceptable SEC monomer–aggregate resolution",
+      "source": {
+        "kind": "cited",
+        "source_id": "cytiva-size-exclusion-handbook",
+        "location": "Resolution criterion for baseline separation of size variants"
+      }
+    },
+    {
+      "name": "sec_pressure_max_bar",
+      "value": 5.0,
+      "unit": "bar",
+      "label": "Maximum acceptable SEC column backpressure",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic SEC column and media pressure limit."
+      }
+    },
+    {
+      "name": "monomer_purity_min_pct",
+      "value": 95.0,
+      "unit": "%",
+      "label": "Minimum acceptable SEC monomer purity",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic polished-pool monomer release threshold."
+      }
+    },
+    {
+      "name": "aggregate_limit_pct",
+      "value": 3.0,
+      "unit": "%",
+      "label": "Maximum acceptable SEC high-molecular-weight aggregate fraction",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic aggregate ceiling for the polished pool."
+      }
+    },
+    {
+      "name": "dtt_min_mm",
+      "value": 50.0,
+      "unit": "mM",
+      "label": "Minimum fresh DTT concentration for complete SDS-PAGE reduction",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-ncbi-proteins",
+        "location": "Reducing SDS-PAGE sample preparation and disulfide bond disruption"
+      }
+    },
+    {
+      "name": "dtt_max_mm",
+      "value": 200.0,
+      "unit": "mM",
+      "label": "Maximum useful DTT concentration before sample overload artifacts",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic upper bound for reducing-agent addition."
+      }
+    },
+    {
+      "name": "sds_purity_min_pct",
+      "value": 95.0,
+      "unit": "%",
+      "label": "Minimum acceptable SDS-PAGE densitometry monomer purity",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-mit-5-36",
+        "location": "SDS-PAGE densitometry and protein purity assessment"
+      }
+    },
+    {
+      "name": "dimer_limit_pct",
+      "value": 5.0,
+      "unit": "%",
+      "label": "Maximum acceptable unreduced dimer/aggregate band fraction",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic non-reduced band ceiling."
+      }
+    },
+    {
+      "name": "conductivity_max_ms_cm",
+      "value": 5.0,
+      "unit": "mS/cm",
+      "label": "Maximum acceptable final-buffer conductivity after exchange",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic formulation conductivity limit."
+      }
+    },
+    {
+      "name": "endotoxin_max_eu_ml",
+      "value": 0.1,
+      "unit": "EU/mL",
+      "label": "Maximum acceptable synthetic lysate endotoxin concentration",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic E. coli lysate endotoxin awareness threshold; not a clinical release specification."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_purification_biosafety_and_scope",
+      "label": "Verify BSL-1 containment, column limits & scope",
+      "params": []
+    },
+    {
+      "name": "measure_lysate_clarification_and_yield",
+      "label": "Measure clarified lysate lysis efficiency & yield",
+      "params": []
+    },
+    {
+      "name": "run_imac_bind_wash_elution",
+      "label": "Run IMAC bind/wash/elution",
+      "params": [
+        {
+          "name": "imidazole_elution_mm",
+          "label": "IMAC elution imidazole concentration",
+          "type": "number",
+          "min": 50.0,
+          "max": 600.0,
+          "unit": "mM"
+        }
+      ]
+    },
+    {
+      "name": "run_sec_polish",
+      "label": "Polish by size-exclusion chromatography",
+      "params": [
+        {
+          "name": "load_volume_pct",
+          "label": "SEC sample load as percentage of column volume",
+          "type": "number",
+          "min": 0.5,
+          "max": 15.0,
+          "unit": "% CV"
+        }
+      ]
+    },
+    {
+      "name": "quantify_a280_and_bradford",
+      "label": "Quantify pool by A280 & Bradford",
+      "params": []
+    },
+    {
+      "name": "run_sds_page_and_densitometry",
+      "label": "Run reducing/non-reducing SDS-PAGE & densitometry",
+      "params": [
+        {
+          "name": "acrylamide_pct",
+          "label": "Resolving gel acrylamide percentage",
+          "type": "number",
+          "min": 8.0,
+          "max": 20.0,
+          "unit": "%"
+        },
+        {
+          "name": "dtt_mm",
+          "label": "Fresh DTT concentration in reducing sample buffer",
+          "type": "number",
+          "min": 0.0,
+          "max": 250.0,
+          "unit": "mM"
+        }
+      ]
+    },
+    {
+      "name": "verify_buffer_exchange_and_endotoxin",
+      "label": "Verify buffer exchange conductivity & endotoxin",
+      "params": []
+    },
+    {
+      "name": "flush_columns_and_park_purification_bench",
+      "label": "Flush columns, depressurize & park bench",
+      "params": []
+    },
+    {
+      "name": "submit_protein_purification_triage",
+      "label": "Submit protein purification diagnosis & corrective action",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary downstream-processing fault mode",
+          "type": "choice",
+          "options": [
+            {
+              "value": "low-lysis-inclusion-body-loss",
+              "label": "Low-lysis inclusion-body loss (lysis < 85%, soluble yield < 5 mg/L, pellet target > 15%)"
+            },
+            {
+              "value": "imac-imidazole-carryover",
+              "label": "IMAC imidazole carryover (carryover > 25 mM, low eluate purity, SEC aggregation)"
+            },
+            {
+              "value": "sec-column-overload-aggregation",
+              "label": "SEC column overload/aggregation (resolution < 1.5, pressure > 5 bar, aggregate > 3%)"
+            },
+            {
+              "value": "sds-page-incomplete-reduction",
+              "label": "Incomplete SDS-PAGE reduction (dimer band > 5%, low monomer densitometry)"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "optimize-lysis-and-solubilize-inclusion-bodies-before-imac",
+              "label": "Optimize lysis and solubilize inclusion bodies before repeating IMAC capture"
+            },
+            {
+              "value": "buffer-exchange-to-remove-imidazole-before-sec-and-recheck-purity",
+              "label": "Buffer-exchange/dialyze out imidazole before SEC and re-check purity"
+            },
+            {
+              "value": "reduce-sec-load-and-recondition-column-before-repolishing",
+              "label": "Reduce SEC load into the 1–5% CV window and recondition the column before repolishing"
+            },
+            {
+              "value": "prepare-fresh-reducing-sample-buffer-and-boil-before-sds-page",
+              "label": "Prepare fresh DTT reducing sample buffer and boil samples before repeating SDS-PAGE"
+            },
+            {
+              "value": "pool-the-extra-bands-and-release-by-a280-only",
+              "label": "Pool the extra bands and release the pool on A280 alone"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "purification-biosafety-and-scope-verified",
+      "severity": "critical",
+      "description": "Verify BSL-1 containment, non-hazardous synthetic lysate, column pressure limits, and non-operational scope.",
+      "rationale": "Chromatography and electrophoresis involve pressurized columns, electrical hazards, and biological lysates that require containment and clear educational boundaries.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory downstream-processing safety and non-operational scope gate."
+      }
+    },
+    {
+      "id": "lysate-clarification-and-yield-measured",
+      "severity": "critical",
+      "description": "Measure lysis efficiency (≥ 85%), soluble target yield (≥ 5.0 mg/L), and pellet target fraction (≤ 15%).",
+      "rationale": "Soluble yield after clarification distinguishes expression or lysis failure from later chromatography losses.",
+      "source": {
+        "kind": "cited",
+        "source_id": "cytiva-protein-purification-strategies",
+        "location": "Capture-stage planning from clarified feedstock and solubility assessment"
+      }
+    },
+    {
+      "id": "imac-elution-within-window",
+      "severity": "critical",
+      "description": "Run IMAC elution inside 200–400 mM imidazole and record eluate purity and imidazole carryover.",
+      "rationale": "Too little imidazole leaves target bound; too much carries imidazole into SEC and destabilizes the pool.",
+      "source": {
+        "kind": "cited",
+        "source_id": "cytiva-protein-purification-strategies",
+        "location": "Imidazole elution window and carryover into polishing"
+      }
+    },
+    {
+      "id": "sec-load-and-resolution-audited",
+      "severity": "critical",
+      "description": "Audit SEC load (1–5% CV), resolution (≥ 1.5), pressure (≤ 5.0 bar), aggregate fraction (≤ 3.0%), and monomer purity (≥ 95%).",
+      "rationale": "Column overload broadens peaks and hides aggregates, while high pressure and resolution loss signal a fouled or overloaded column.",
+      "source": {
+        "kind": "cited",
+        "source_id": "cytiva-size-exclusion-handbook",
+        "location": "Sample load, resolution, pressure, and aggregate separation in SEC"
+      }
+    },
+    {
+      "id": "a280-and-bradford-quantified",
+      "severity": "major",
+      "description": "Quantify the polished pool by A280 and Bradford and record concentration and mass recovery.",
+      "rationale": "Two orthogonal protein assays catch buffer interference and gross recovery errors before purity claims.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-ncbi-proteins",
+        "location": "Protein concentration assays and interference controls"
+      }
+    },
+    {
+      "id": "sds-page-purity-and-reduction-assessed",
+      "severity": "critical",
+      "description": "Run SDS-PAGE with 50–200 mM fresh DTT and confirm monomer purity ≥ 95% with dimer/aggregate bands ≤ 5.0%.",
+      "rationale": "Unreduced disulfides preserve dimers and higher species that mimic impurities and inflate apparent molecular weight.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-mit-5-36",
+        "location": "Reducing SDS-PAGE, band assignment, and densitometry"
+      }
+    },
+    {
+      "id": "buffer-exchange-and-endotoxin-checked",
+      "severity": "major",
+      "description": "Verify buffer-exchange conductivity (≤ 5.0 mS/cm) and endotoxin (≤ 0.10 EU/mL).",
+      "rationale": "Residual imidazole and salt raise conductivity, while E. coli lysate endotoxin must be measured before any formulation claim.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic formulation and endotoxin awareness checks."
+      }
+    },
+    {
+      "id": "columns-flushed-and-parked-safe",
+      "severity": "critical",
+      "description": "Flush IMAC and SEC columns with storage buffer, depressurize the system, and park the bench in safe standby.",
+      "rationale": "Leftover salty or imidazole-containing buffer promotes microbial growth, precipitation, and next-run pressure spikes.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe chromatography shutdown gate."
+      }
+    },
+    {
+      "id": "protein-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden purification fault (low-lysis inclusion-body loss, imidazole carryover, SEC overload/aggregation, or incomplete SDS-PAGE reduction).",
+      "rationale": "Each fault requires a different upstream, polishing, or analytical remediation.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across lysis, IMAC, SEC, and SDS-PAGE readouts."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all diagnostics and safe bench park.",
+      "rationale": "Releasing on A280 alone or pooling extra bands hides the underlying fault and defeats the purpose of purity testing.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "cytiva-protein-purification-strategies",
+      "use": "Downstream-processing strategy reference for capture, purification, and polishing decisions."
+    },
+    {
+      "source_id": "cytiva-size-exclusion-handbook",
+      "use": "Size-exclusion chromatography reference for load, resolution, pressure, and aggregate separation."
+    },
+    {
+      "source_id": "mspb-ncbi-proteins",
+      "use": "Protein analysis reference for concentration assays, SDS-PAGE, and purity assessment."
+    },
+    {
+      "source_id": "mspb-mit-5-36",
+      "use": "Biochemistry laboratory reference for reducing SDS-PAGE and densitometry practice."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic downstream-processing teaching model using a benign E. coli lysate and non-hazardous buffers — NOT a cGMP purification, clinical manufacturing, or release-testing protocol.",
+    "Uses bounded chromatogram and densitometry projections rather than full UNICORN chromatograms or raw gel images.",
+    "Real protein purification requires institutional biosafety approval, validated column and buffer recipes, and instrument-specific SOPs."
+  ]
+}

@@ -176,6 +176,9 @@ def _recomputed_alternates() -> dict[str, dict[str, float]]:
             "cell-culture-practice-3:pdl-increment": math.log2(1.20e7 / 1.50e6),
             "cell-culture-practice-5:freeze-medium-dmso-volume": 6.00 * 0.100,
             "cell-culture-practice-7:clump-allocation": 144.0 / 6.0,
+            "cell-culture-practice-9:seeding-volume": (0.60e6 * 30.0) / 2.40e6,
+            "cell-culture-practice-9:pdl-increment": math.log2(20.0e6 / 5.00e6),
+            "cell-culture-practice-10:poisson-manual": round(100.0 / math.sqrt(900.0), 2),
         },
     }
 

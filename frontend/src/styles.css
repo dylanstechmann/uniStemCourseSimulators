@@ -803,9 +803,13 @@ ol {
   background: var(--error-bg);
   border-radius: 8px;
 }
+div.error {
+  margin-bottom: 1rem;
+}
 .error.review-queue-error {
   margin-bottom: 23px;
 }
+.card > .error:last-child,
 .card > .error.review-queue-error:last-child {
   margin-bottom: 0;
 }
@@ -1273,6 +1277,19 @@ ol {
   gap: 10px 12px;
   margin-bottom: 16px;
 }
+.track-actions button[aria-pressed="true"] {
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-ink);
+  box-shadow: inset 0 -2px 0 var(--lime);
+}
+.track-actions
+  button[aria-pressed="true"]:hover:where(
+    :not(:disabled, [aria-disabled="true"])
+  ) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
 .track-stage {
   margin-top: 18px;
 }
@@ -1558,6 +1575,8 @@ ol {
 }
 .actions {
   flex-shrink: 0;
+}
+.section-heading > .actions {
   max-width: 230px;
 }
 .tabs {
@@ -1575,6 +1594,22 @@ ol {
 }
 .tabs a[aria-current] {
   border-color: var(--pine);
+}
+.tabs button {
+  margin-bottom: 8px;
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-ink);
+  box-shadow: inset 0 -2px 0 var(--lime);
+}
+.tabs
+  button[aria-pressed="true"]:hover:where(
+    :not(:disabled, [aria-disabled="true"])
+  ) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 .tool-category-filters {
   display: flex;
@@ -2506,8 +2541,27 @@ html.large-text {
 }
 .review-form fieldset label {
   display: inline-flex;
+  flex-direction: row;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.review-form fieldset input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  flex: 0 0 18px;
+  accent-color: var(--pine);
+  cursor: pointer;
+}
+.review-note-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
 }
 @media (max-width: 1260px) {
   .course-grid {
@@ -2519,7 +2573,7 @@ html.large-text {
   .section-heading {
     flex-direction: column;
   }
-  .actions {
+  .section-heading > .actions {
     max-width: none;
   }
   .workspace-grid {
@@ -2764,12 +2818,6 @@ html.large-text {
 }
 .track-actions-status {
   min-height: 1.2em;
-}
-.track-download-control {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
 }
 .course-reading-progress {
   max-width: 720px;
@@ -3084,13 +3132,22 @@ html.large-text {
   outline: none;
 }
 
-.chamber-cell circle {
+.chamber-cell-focus-ring,
+.chamber-cell-selection-halo,
+.chamber-cell-selection-ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 0;
+  pointer-events: none;
+}
+
+.chamber-cell .chamber-cell-body {
   fill: #f7fbf5;
   stroke: #426c60;
   stroke-width: 0.005;
 }
 
-.chamber-cell.cell-stained circle {
+.chamber-cell.cell-stained .chamber-cell-body {
   fill: #425d79;
   stroke: #263c54;
 }
@@ -3107,18 +3164,46 @@ html.large-text {
   fill: #fff;
 }
 
-.chamber-cell.cell-exclude {
-  opacity: 0.4;
-}
-
-.chamber-cell.cell-exclude circle {
+.chamber-cell.cell-exclude .chamber-cell-body {
+  fill: #e3e7e4;
+  stroke: #4a554f;
   stroke-dasharray: 0.008 0.005;
 }
 
-.chamber-cell:focus circle,
-.chamber-cell[aria-pressed="true"] circle {
-  stroke: #d8513f;
-  stroke-width: 0.009;
+.chamber-cell.cell-exclude text {
+  fill: #1b241f;
+  text-decoration: line-through;
+}
+
+.chamber-cell.cell-stained.cell-exclude .chamber-cell-body {
+  fill: #d8e1ea;
+  stroke: #2c4359;
+  stroke-dasharray: 0.008 0.005;
+}
+
+.chamber-cell.cell-stained.cell-exclude text {
+  fill: #152331;
+  text-decoration: line-through;
+}
+
+.chamber-cell[aria-pressed="true"] .chamber-cell-selection-halo {
+  stroke: #ffffff;
+  stroke-width: 0.014;
+}
+
+.chamber-cell[aria-pressed="true"] .chamber-cell-selection-ring {
+  stroke: #b52b1b;
+  stroke-width: 0.007;
+}
+
+.chamber-cell:focus-visible {
+  outline: 2px solid #0b4f8a;
+  outline-offset: 2px;
+}
+
+.chamber-cell:focus-visible .chamber-cell-focus-ring {
+  stroke: #0b4f8a;
+  stroke-width: 0.007;
 }
 
 .cell-decisions {
@@ -3133,6 +3218,21 @@ html.large-text {
 .cell-text-list ul {
   max-height: 18rem;
   overflow: auto;
+}
+
+.cell-text-list button[aria-pressed="true"] {
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-ink);
+  box-shadow: inset 0 -2px 0 var(--lime);
+}
+
+.cell-text-list
+  button[aria-pressed="true"]:hover:where(
+    :not(:disabled, [aria-disabled="true"])
+  ) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 @media (max-width: 700px) {
@@ -3633,8 +3733,10 @@ svg.legend-swatch.legend-baseline {
 .high-contrast .course-prereq-status-chip,
 .high-contrast .tag-pinned,
 .high-contrast .track-pin-button,
+.high-contrast .track-actions button,
+.high-contrast .tabs button,
+.high-contrast .cell-text-list button,
 .high-contrast .track-actions .copy-button,
-.high-contrast .track-download-control .copy-button,
 .high-contrast .learning-card-actions .copy-button,
 .high-contrast .learning-due-badge,
 .high-contrast .lesson-paired-link,
@@ -4202,6 +4304,11 @@ dialog::backdrop {
   gap: 6px;
 }
 
+.quick-jump-hint {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
 .quick-jump-count {
   margin: 0;
   font-size: 0.84rem;
@@ -4313,7 +4420,6 @@ dialog::backdrop {
   .copy-control,
   .track-actions-status,
   .learning-track-status,
-  .track-download-control,
   .bench-debrief-actions,
   .gradebook-filters,
   .track-toolbar,
@@ -4354,5 +4460,94 @@ dialog::backdrop {
   .bench-schematic,
   .card {
     break-inside: avoid;
+  }
+}
+
+/* Open-study UX: practice/plan filters, portfolio and checklist exports, review cancel */
+
+.practice-filters,
+.assessment-plan-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 16px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line, #d7d9d2);
+  border-radius: 10px;
+}
+
+.practice-filter-field,
+.assessment-plan-filters > div:first-child {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.practice-filter-field input,
+.practice-filter-field select,
+.assessment-plan-filters select {
+  width: 100%;
+  max-width: 420px;
+}
+
+.practice-filter-actions,
+.assessment-plan-filter-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.practice-filter-count,
+.assessment-plan-count {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.practice-filter-empty,
+.assessment-plan-empty {
+  margin: 0 0 14px;
+}
+
+.portfolio-toolbar,
+.bench-protocol-actions,
+.review-hub-loading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0 0 12px;
+}
+
+.portfolio-toolbar .copy-status,
+.bench-protocol-actions .copy-status {
+  display: inline-block;
+  min-height: 1.2em;
+}
+
+.review-hub-loading p,
+.review-hub-cancelled p {
+  margin: 0;
+}
+
+.review-hub-cancelled {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.review-cancel-button {
+  align-self: center;
+}
+
+@media (max-width: 760px) {
+  .practice-filter-field input,
+  .practice-filter-field select,
+  .assessment-plan-filters select {
+    max-width: none;
   }
 }

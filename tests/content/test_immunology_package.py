@@ -1,4 +1,4 @@
-"""Immunology 0.3.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Immunology 0.4.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -17,7 +17,10 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
-from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
+from tests.content._symbolic_graph_helpers import (
+    assert_structured_rubric_items,
+    assert_symbolic_and_graph_items,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/immunology"
@@ -95,6 +98,25 @@ def elisa_4pl_x(y: float, a_asym: float, d_asym: float, c_ec50: float, b_slope: 
 def flow_comp_2x2(y1: float, y2: float, s12: float, s21: float) -> tuple[float, float]:
     det = 1.0 - s12 * s21
     return (y1 - s21 * y2) / det, (y2 - s12 * y1) / det
+
+
+def poisson_extinction_fixed_point(r0: float) -> float:
+    q = 0.0
+    for _ in range(300):
+        q = math.exp(r0 * (q - 1.0))
+    return q
+
+
+def geometric_extinction(r0: float) -> float:
+    return 1.0 / r0
+
+
+def mutant_generation_probability(u: float, burst: float, infected: float) -> float:
+    return 1.0 - math.exp(-u * burst * infected)
+
+
+def logistic_escape_time(delta_r: float, x0: float, x_target: float) -> float:
+    return math.log((x_target * (1.0 - x0)) / (x0 * (1.0 - x_target))) / delta_r
 
 
 def format_numeric(value: float, unit: str) -> str:
@@ -199,6 +221,25 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
         "immunology-project-guide:rehearsal-phi-disc": (ra_phi, ""),
         "immunology-15:sparse-perturbation-kd": (kd_eff_bivalent(10.0, 25.0), "nM"),
         "immunology-15:identifiability-ratio": (kd_eff_bivalent(25.0, 25.0) / kd_eff_bivalent(10.0, 25.0), ""),
+        "immunology-16:poisson-extinction-fixedpoint": (poisson_extinction_fixed_point(1.80), ""),
+        "immunology-16:poisson-establishment": (1.0 - poisson_extinction_fixed_point(2.50), ""),
+        "immunology-16:geometric-establishment": (1.0 - geometric_extinction(2.40), ""),
+        "immunology-16:pgf-second-iterate": (math.exp(2.0 * (math.exp(-2.0) - 1.0)), ""),
+        "immunology-16:offspring-variance-extinction-gap": (
+            geometric_extinction(2.0) - poisson_extinction_fixed_point(2.0),
+            "",
+        ),
+        "immunology-17:mutant-generation-probability": (
+            mutant_generation_probability(1.5e-5, 80.0, 4000.0),
+            "",
+        ),
+        "immunology-17:mutant-emergence-probability": ((1.0 - math.exp(-2.0)) * (2.0 * 0.12), ""),
+        "immunology-17:logistic-escape-time": (logistic_escape_time(0.20, 0.001, 0.25), ""),
+        "immunology-17:growth-advantage-escape-time": (
+            logistic_escape_time(0.40 - 0.10, 0.01, 0.50),
+            "",
+        ),
+        "immunology-17:selective-advantage-ratio": ((0.50 - 0.20) / 0.20, ""),
     }
 
 
@@ -240,6 +281,44 @@ def expected_variant_map() -> dict[tuple[str, str], tuple[float, str]]:
         ("immunology-13:flow-comp-x1", "v2"): (flow_comp_2x2(1300.0, 500.0, 0.30, 0.10)[0], ""),
         ("immunology-15:sparse-perturbation-kd", "v1"): (kd_eff_bivalent(25.0, 25.0), "nM"),
         ("immunology-15:sparse-perturbation-kd", "v2"): (kd_eff_bivalent(10.0, 40.0), "nM"),
+        ("immunology-16:poisson-extinction-fixedpoint", "v1"): (
+            poisson_extinction_fixed_point(2.40),
+            "",
+        ),
+        ("immunology-16:poisson-extinction-fixedpoint", "v2"): (
+            poisson_extinction_fixed_point(3.00),
+            "",
+        ),
+        ("immunology-16:poisson-establishment", "v1"): (1.0 - poisson_extinction_fixed_point(2.00), ""),
+        ("immunology-16:poisson-establishment", "v2"): (1.0 - poisson_extinction_fixed_point(4.00), ""),
+        ("immunology-16:geometric-establishment", "v1"): (1.0 - geometric_extinction(1.50), ""),
+        ("immunology-16:geometric-establishment", "v2"): (1.0 - geometric_extinction(4.00), ""),
+        ("immunology-16:pgf-second-iterate", "v1"): (
+            math.exp(1.5 * (math.exp(-1.5) - 1.0)),
+            "",
+        ),
+        ("immunology-16:pgf-second-iterate", "v2"): (
+            math.exp(2.5 * (math.exp(-2.5) - 1.0)),
+            "",
+        ),
+        ("immunology-17:mutant-generation-probability", "v1"): (
+            mutant_generation_probability(1.0e-5, 100.0, 5000.0),
+            "",
+        ),
+        ("immunology-17:mutant-generation-probability", "v2"): (
+            mutant_generation_probability(2.0e-5, 120.0, 2500.0),
+            "",
+        ),
+        ("immunology-17:mutant-emergence-probability", "v1"): (
+            (1.0 - math.exp(-5.0)) * (2.0 * 0.15),
+            "",
+        ),
+        ("immunology-17:mutant-emergence-probability", "v2"): (
+            (1.0 - math.exp(-1.5)) * (2.0 * 0.08),
+            "",
+        ),
+        ("immunology-17:logistic-escape-time", "v1"): (logistic_escape_time(0.20, 0.001, 0.50), ""),
+        ("immunology-17:logistic-escape-time", "v2"): (logistic_escape_time(0.40, 0.005, 0.50), ""),
     }
 
 
@@ -356,11 +435,23 @@ def expected_di_map() -> dict[str, dict[str, object]]:
             "ecrit_shift": e_crit_ode(1.80, 0.40, 0.050),
             "correlate": "0",
         },
+        "immunology-16:geometric-offspring-table": {
+            "q_ext": geometric_extinction(3.00),
+            "p_est": 1.0 - geometric_extinction(3.00),
+            "offspring_var": 3.00 * (1.0 + 3.00),
+            "dist_choice": "0",
+        },
+        "immunology-17:mutation-supply-table": {
+            "n_rep": 200.0 * 3000.0,
+            "mean_mutants": 5.0e-6 * 200.0 * 3000.0,
+            "p_mut": 1.0 - math.exp(-(5.0e-6 * 200.0 * 3000.0)),
+            "supply_choice": "0",
+        },
     }
 
 
 def test_immunology_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("immunology", "0.3.1", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("immunology", "0.4.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["grading_policy"]["categories"] == []
@@ -369,12 +460,15 @@ def test_immunology_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["course_ids"] == ["cell-biology", "molecular-biology"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["physiology"]
 
-    assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
-    assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 112 and len(CARDS) == 76 and len(CASES) == 6
+    assert len(MANIFEST["modules"]) == 18 and len(MANIFEST["duration"]["weeks"]) == 14
+    assert len(MANIFEST["outcomes"]) == 7 and len(MANIFEST["lesson_objectives"]) == 54
+    assert len(BANK) == 136 and len(CARDS) == 84 and len(CASES) == 6
     assert len({q["type"] for q in BANK.values()}) == 8
-    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
-    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 4
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 4
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 3
+    assert sum(1 for q in BANK.values() if q.get("randomization", {}).get("seeded")) == 25
+    assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 50
     for assessment in MANIFEST["assessments"]:
         if assessment["question_ids"]:
             assert assessment["points"] == sum(
@@ -385,7 +479,7 @@ def test_immunology_package_structure_provenance_and_exclusions():
     all_lesson_objs = {o["id"] for o in MANIFEST["lesson_objectives"]}
     assert all_card_objs == all_lesson_objs
 
-    assert len(SOURCE_MAP["modules"]) == 16
+    assert len(SOURCE_MAP["modules"]) == 18
     assert EXPECTED_SOURCES <= set(REGISTRY)
     for sid in EXPECTED_SOURCES:
         src = REGISTRY[sid]
@@ -587,9 +681,66 @@ def test_immunology_symbolic_and_graph_items_grade():
                 "(beta * T_0 * p - c * delta) / (c * k_E)",
                 "(beta * T_0 * p / c + delta) / k_E",
             ),
+            (
+                f"{CID}-16:symbolic-geometric-establishment",
+                "(R_0 - 1) / R_0",
+                "1 / R_0",
+            ),
+            (
+                f"{CID}-17:symbolic-selective-advantage",
+                "r_M / r_W - 1",
+                "r_M / r_W",
+            ),
         ],
         (
             f"{CID}-7:graph-tcr-proofreading-completion-vs-off-rate",
             f"{CID}-12:graph-within-host-reff-vs-effector-density",
+            f"{CID}-16:graph-establishment-vs-r0",
+            f"{CID}-17:graph-escape-time-vs-advantage",
         ),
+    )
+
+
+def test_immunology_structured_rubric_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        [
+            f"{CID}-16:structured-extinction-audit",
+            f"{CID}-17:structured-escape-audit",
+        ],
+    )
+
+
+def test_immunology_stochastic_extinction_and_escape_arithmetic():
+    for r0 in (1.80, 2.40, 3.00):
+        q = poisson_extinction_fixed_point(r0)
+        assert 0.0 < q < 1.0
+        assert q == pytest.approx(math.exp(r0 * (q - 1.0)), abs=1e-12)
+    assert geometric_extinction(2.40) == pytest.approx(1.0 / 2.40)
+    assert 1.0 - geometric_extinction(2.40) == pytest.approx(0.5833333333333334)
+    assert poisson_extinction_fixed_point(2.0) < geometric_extinction(2.0)
+    q2 = poisson_extinction_fixed_point(2.0)
+    assert q2 == pytest.approx(0.2031878699799799, abs=1e-9)
+    assert 1.0 - q2**3 == pytest.approx(0.9916, abs=1e-4)
+    for vid, r0 in (("v1", 2.40), ("v2", 3.00)):
+        variant = next(
+            item
+            for item in BANK["immunology-16:poisson-extinction-fixedpoint"]["randomization"]["variants"]
+            if item["id"] == vid
+        )
+        assert variant["solution_spec"]["answer"] == pytest.approx(
+            poisson_extinction_fixed_point(r0), abs=1e-9
+        )
+    t_low = logistic_escape_time(0.10, 0.001, 0.50)
+    t_mid = logistic_escape_time(0.20, 0.001, 0.50)
+    t_high = logistic_escape_time(0.40, 0.001, 0.50)
+    assert t_low > t_mid > t_high > 0.0
+    assert t_mid == pytest.approx(math.log(999.0) / 0.20, abs=1e-12)
+    assert t_mid == pytest.approx(34.53377389324277, abs=1e-9)
+    assert t_high == pytest.approx(t_mid / 2.0, abs=1e-9)
+    assert mutant_generation_probability(1.5e-5, 80.0, 4000.0) == pytest.approx(
+        0.99177025295098, abs=1e-10
+    )
+    assert (1.0 - math.exp(-2.0)) * (2.0 * 0.12) == pytest.approx(
+        0.20751953202321294, abs=1e-12
     )

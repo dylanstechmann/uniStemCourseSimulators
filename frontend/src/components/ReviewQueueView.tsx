@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { errorMessage } from "../api";
+import { errorMessage, isAbortError } from "../api";
 import {
   buildFlashcardExportLimitations,
   downloadFlashcardsJson,
@@ -27,12 +27,10 @@ import {
 } from "./CardRatingControls";
 import { MarkdownReader } from "./MarkdownReader";
 
-const EXPORT_BUCKETS = ["due", "new", "upcoming"] as const;
-
 function toExportableCard(
   courseId: string,
   card: ReviewQueueCard,
-  bucket: (typeof EXPORT_BUCKETS)[number],
+  bucket: "due" | "new" | "upcoming",
 ): ExportableFlashcard {
   return {
     card_id: card.card_id,
@@ -110,16 +108,20 @@ export function ReviewQueueView({
   courseId: string;
   queue: ReviewQueue;
   enabled: boolean;
-  onRate: (cardId: string, rating: CardRating) => Promise<CardReviewResult>;
+  onRate: (
+    cardId: string,
+    rating: CardRating,
+    options?: { signal?: AbortSignal },
+  ) => Promise<CardReviewResult>;
   focusHeadingToken?: number;
 }) {
   const [focusMode, setFocusMode] = useState(false);
   const [revealedCardId, setRevealedCardId] = useState<string | null>(null);
   const [ratingBusy, setRatingBusy] = useState(false);
   const [focusStatus, setFocusStatus] = useState("");
-  const [statusState, setStatusState] = useState<"idle" | "saved" | "failed">(
-    "idle",
-  );
+  const [statusState, setStatusState] = useState<
+    "idle" | "saved" | "failed" | "cancelled"
+  >("idle");
   const [focusError, setFocusError] = useState("");
   const [listError, setListError] = useState<{
     cardId: string;
@@ -127,6 +129,8 @@ export function ReviewQueueView({
   } | null>(null);
   const [focusRestoreTick, setFocusRestoreTick] = useState(0);
   const ratingBusyRef = useRef(false);
+  const ratingTokenRef = useRef(0);
+  const ratingAbortRef = useRef<AbortController | null>(null);
   const lastFocusStatusRef = useRef("");
   const focusHeadingRef = useRef<HTMLHeadingElement>(null);
   const sectionHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -136,6 +140,14 @@ export function ReviewQueueView({
   const lastFocusHeadingTokenRef = useRef(0);
   const progressLabelId = useId();
   const focusHeadingId = useId();
+
+  useEffect(() => {
+    return () => {
+      ratingTokenRef.current += 1;
+      ratingAbortRef.current?.abort();
+      ratingAbortRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     if (
@@ -163,10 +175,13 @@ export function ReviewQueueView({
     [queue.due, queue.new],
   );
   const exportableCards = useMemo<ExportableFlashcard[]>(
-    () =>
-      EXPORT_BUCKETS.flatMap((bucket) =>
-        queue[bucket].map((card) => toExportableCard(courseId, card, bucket)),
+    () => [
+      ...queue.due.map((card) => toExportableCard(courseId, card, "due")),
+      ...queue.new.map((card) => toExportableCard(courseId, card, "new")),
+      ...queue.upcoming.map((card) =>
+        toExportableCard(courseId, card, "upcoming"),
       ),
+    ],
     [courseId, queue.due, queue.new, queue.upcoming],
   );
   const activeEntry = activeEntries[0] ?? null;
@@ -191,6 +206,19 @@ export function ReviewQueueView({
     setFocusStatus(next);
   }, []);
 
+  const cancelRating = useCallback(() => {
+    ratingTokenRef.current += 1;
+    const controller = ratingAbortRef.current;
+    ratingAbortRef.current = null;
+    controller?.abort();
+    ratingBusyRef.current = false;
+    setRatingBusy(false);
+    setFocusError("");
+    setListError(null);
+    setStatusState("cancelled");
+    announceFocusStatus("Rating cancelled. Nothing was saved.");
+  }, [announceFocusStatus]);
+
   const handleFocusRate = useCallback(
     async (
       cardId: string,
@@ -198,13 +226,19 @@ export function ReviewQueueView({
     ): Promise<CardReviewResult | void> => {
       if (!enabled || ratingBusyRef.current) return;
       ratingBusyRef.current = true;
+      const token = ++ratingTokenRef.current;
+      const controller = new AbortController();
+      ratingAbortRef.current = controller;
       setRatingBusy(true);
       setFocusError("");
       setListError(null);
       setFocusStatus("");
       setStatusState("idle");
       try {
-        const result = await onRate(cardId, rating);
+        const result = await onRate(cardId, rating, {
+          signal: controller.signal,
+        });
+        if (ratingTokenRef.current !== token) return;
         setRevealedCardId(null);
         pendingFocusIndexRef.current = 0;
         setFocusRestoreTick((tick) => tick + 1);
@@ -214,13 +248,27 @@ export function ReviewQueueView({
         );
         return result;
       } catch (reason) {
+        if (ratingTokenRef.current !== token) return;
+        if (controller.signal.aborted || isAbortError(reason)) {
+          setFocusStatus("");
+          setStatusState("cancelled");
+          setFocusError("");
+          setListError(null);
+          announceFocusStatus("Rating cancelled. Nothing was saved.");
+          return;
+        }
         setFocusStatus("");
         setStatusState("idle");
         setFocusError(errorMessage(reason));
         return;
       } finally {
-        ratingBusyRef.current = false;
-        setRatingBusy(false);
+        if (ratingAbortRef.current === controller) {
+          ratingAbortRef.current = null;
+        }
+        if (ratingTokenRef.current === token) {
+          ratingBusyRef.current = false;
+          setRatingBusy(false);
+        }
       }
     },
     [enabled, onRate, announceFocusStatus],
@@ -234,13 +282,19 @@ export function ReviewQueueView({
     ): Promise<CardReviewResult | void> => {
       if (!enabled || ratingBusyRef.current) return;
       ratingBusyRef.current = true;
+      const token = ++ratingTokenRef.current;
+      const controller = new AbortController();
+      ratingAbortRef.current = controller;
       setRatingBusy(true);
       setFocusError("");
       setListError(null);
       setFocusStatus("");
       setStatusState("idle");
       try {
-        const result = await onRate(cardId, rating);
+        const result = await onRate(cardId, rating, {
+          signal: controller.signal,
+        });
+        if (ratingTokenRef.current !== token) return;
         pendingFocusIndexRef.current = cardIndex;
         setFocusRestoreTick((tick) => tick + 1);
         setStatusState("saved");
@@ -249,13 +303,27 @@ export function ReviewQueueView({
         );
         return result;
       } catch (reason) {
+        if (ratingTokenRef.current !== token) return;
+        if (controller.signal.aborted || isAbortError(reason)) {
+          setFocusStatus("");
+          setStatusState("cancelled");
+          setFocusError("");
+          setListError(null);
+          announceFocusStatus("Rating cancelled. Nothing was saved.");
+          return;
+        }
         setFocusStatus("");
         setStatusState("idle");
         setListError({ cardId, message: errorMessage(reason) });
         return;
       } finally {
-        ratingBusyRef.current = false;
-        setRatingBusy(false);
+        if (ratingAbortRef.current === controller) {
+          ratingAbortRef.current = null;
+        }
+        if (ratingTokenRef.current === token) {
+          ratingBusyRef.current = false;
+          setRatingBusy(false);
+        }
       }
     },
     [enabled, onRate, announceFocusStatus],
@@ -315,6 +383,18 @@ export function ReviewQueueView({
       (nextHeading ?? sectionHeadingRef.current)?.focus();
     }
   }, [focusRestoreTick, showFocusView, focusMode, activeEntries]);
+
+  useEffect(() => {
+    if (!ratingBusy) return;
+    function handleCancelKey(event: KeyboardEvent) {
+      if (event.key !== "Escape" || event.isComposing) return;
+      event.preventDefault();
+      cancelRating();
+    }
+
+    window.addEventListener("keydown", handleCancelKey);
+    return () => window.removeEventListener("keydown", handleCancelKey);
+  }, [ratingBusy, cancelRating]);
 
   useEffect(() => {
     if (!showFocusView || !activeCard) return;
@@ -424,6 +504,15 @@ export function ReviewQueueView({
         >
           Export queue (.json)
         </button>
+        {ratingBusy && (
+          <button
+            type="button"
+            className="review-cancel-button"
+            onClick={cancelRating}
+          >
+            Cancel rating
+          </button>
+        )}
       </div>
       <p
         className="copy-status review-hub-status"

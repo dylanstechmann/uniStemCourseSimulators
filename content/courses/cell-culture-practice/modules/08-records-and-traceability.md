@@ -81,7 +81,7 @@ ALCOA names five record-integrity properties:
 
 For a paper correction, preserve the original and add the corrected value, date, attribution and reason under local procedure. For an electronic correction, preserve an audit trail rather than replacing the prior value without history. Backdating an entry, overwriting `PDL 11` with `PDL 10`, or copying a neighbour's lot because “they were probably the same” fails the reasoning even when the final value happens to be correct.
 
-This lesson only names and applies these basics to synthetic records. The planned layer-4 **`lab-quality-systems`** package owns deeper documentation control, audit trails, deviations/investigations, corrective and preventive action, training records, GLP and CLIA. No CFR registry expansion or regulatory-compliance instruction belongs in this lesson.
+This lesson only names and applies these basics to synthetic records. The built layer-4 **`lab-quality-systems`** package (version 0.1.0) owns deeper documentation control, audit trails, deviations/investigations, corrective and preventive action, training records, GLP and CLIA; those topics are not taught here. No CFR registry expansion or regulatory-compliance instruction belongs in this lesson.
 
 ## Worked synthetic trace: join three lot tables
 

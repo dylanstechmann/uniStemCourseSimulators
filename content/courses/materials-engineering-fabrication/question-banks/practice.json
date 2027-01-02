@@ -1966,6 +1966,118 @@
       }
     },
     {
+      "id": "materials-engineering-fabrication-7:fabrication-evidence-acceptance-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion fabrication-evidence audit across lots L01-L04 in labs/fabrication-evidence.csv: declared capability arithmetic, limit-based acceptance of an actual hole/shaft pair, and withheld capability on an unstable lot.",
+      "response_fields": [
+        {
+          "id": "l02_declared_capability",
+          "type": "single_choice",
+          "prompt": "Lot L02 is declared stable with mean 10.01 mm, within-sigma 0.020 mm, LSL 9.90 mm and USL 10.10 mm. What is Cpk under that declared arithmetic model, and what does it license?",
+          "options": [
+            "Cpk is min(0.09/0.06, 0.11/0.06) = 1.5, an arithmetic-only value for a declared stable model that is not a future performance guarantee",
+            "Cpk is min(0.11/0.06, 0.09/0.06) = 1.83, which licenses a permanent process change without further evidence",
+            "Cpk is 0.09/0.12 = 0.75, so lot L02 must be rejected outright",
+            "Cpk cannot be computed for a four-part lot, so no disposition is possible"
+          ],
+          "points": 1
+        },
+        {
+          "id": "p07_actual_clearance_vs_limits",
+          "type": "single_choice",
+          "prompt": "Part P07 logs hole_actual_mm = 10.10 and shaft_actual_mm = 10.01 against hole_lower_limit_mm = 10.00 and shaft_upper_limit_mm = 10.00. Which reading is correct?",
+          "options": [
+            "The 0.09 mm clearance proves both features conform, because clearance is positive at the actual pair",
+            "The shaft at 10.01 mm conforms because the 10.00 mm limit is written against the hole only",
+            "The actual pair shows 0.09 mm of clearance, yet the shaft at 10.01 mm exceeds its 10.00 mm upper limit by 0.01 mm, so the pair is not acceptable even though the fit looks loose",
+            "Actual-pair clearance of 0.09 mm equals the worst-case tolerance stack, so no further limit check is needed"
+          ],
+          "points": 1
+        },
+        {
+          "id": "l04_withheld_capability_and_repeats",
+          "type": "single_choice",
+          "prompt": "Lot L04 is flagged special-cause-signal with summary statistics withheld, and P16 measures 10.12 mm against a 10.10 mm USL. How must capability and the evidence count be handled?",
+          "options": [
+            "Compute Cp and Cpk for L04 anyway and pool all four lots into a single capability study",
+            "Withhold capability, discard P16 as an outlier, and count each repeated reading as an independent part, raising the sample to 32",
+            "Accept P16 because 10.12 mm rounds to 10.1 mm, and average the lot means to raise capability",
+            "Capability is withheld because an unstable process has no interpretable Cp or Cpk, P16 is counted as not accepted, and the 16 parts across four lots stay 16 because repeated readings are not additional parts"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "materials-engineering-fabrication-7-objective-1",
+        "materials-engineering-fabrication-7-objective-2",
+        "materials-engineering-fabrication-7-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "l02_declared_capability",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "p07_actual_clearance_vs_limits",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "l04_withheld_capability_and_repeats",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "l02_declared_capability",
+            "criterion": "Recomputes L02 Cpk as 1.5 and bounds the claim to a declared stable model.",
+            "points": 1,
+            "evidence": [
+              "Distance to USL 0.09 mm and to LSL 0.11 mm over 3 x 0.020 mm",
+              "Cpk = 1.5 is arithmetic evidence only, not a future guarantee"
+            ]
+          },
+          {
+            "id": "p07_actual_clearance_vs_limits",
+            "criterion": "Separates actual-pair clearance from limit-based acceptance of each feature.",
+            "points": 1,
+            "evidence": [
+              "Actual clearance 10.10 mm - 10.01 mm = 0.09 mm",
+              "Shaft 10.01 mm exceeds shaft_upper_limit_mm 10.00 mm by 0.01 mm"
+            ]
+          },
+          {
+            "id": "l04_withheld_capability_and_repeats",
+            "criterion": "Withholds capability for the unstable lot and refuses to inflate the part count from repeated readings.",
+            "points": 1,
+            "evidence": [
+              "L04 is special-cause-signal, so Cp/Cpk are not interpretable",
+              "P16 at 10.12 mm exceeds the 10.10 mm USL; the file holds 16 parts, not 32"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Take the smaller of the two three-sigma distances for Cpk, compare each feature against its own limit, and check whether L04 is stable before quoting capability.",
+        "solution": "L02 has Cpk min(0.09/0.06, 0.11/0.06) = 1.5 under its declared stable model, which is arithmetic evidence rather than a future guarantee. P07 shows 0.09 mm of actual clearance, but its shaft at 10.01 mm is 0.01 mm beyond the 10.00 mm upper limit, so the pair is not acceptable. L04 is unstable, so capability is withheld, P16 at 10.12 mm is not accepted, and the 16 parts stay 16 because repeated readings add no parts.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Wave 22D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, rigs, models, and entities are synthetic teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "materials-engineering-fabrication-8:r02-wc-clearance",
       "type": "numeric",
       "prompt": "The rehearsal CSV gives R02 hole lower limit 10.04 mm and shaft upper limit 10.00 mm. What is worst-case minimum clearance in mm? Enter the number only.",

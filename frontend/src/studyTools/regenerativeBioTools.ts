@@ -2,6 +2,7 @@ import { buildRegenerativeBioCurve } from "../studyToolCurves/regenerativeBioCur
 import { parseValues, type StudyToolCurve } from "../studyToolCurves/shared";
 import {
   assertFiniteStudyToolResult,
+  boundedField,
   hydrateCategoryTools,
   nonNegField,
   parseStudyToolInput,
@@ -211,6 +212,33 @@ const categorySpecs: StudyToolSpec[] = [
       nonNegField("distanceUm", "Axial distance x (μm)", "500"),
       posField("unmyelCoeff", "Unmyelinated scaling k_u (m/(s·μm¹ᐟ²))", "1.0"),
       posField("myelCoeff", "Myelinated scaling k_m (m/(s·μm))", "6.0"),
+    ],
+  },
+  {
+    id: "flow-cytometry-compensation-poisson",
+    equationTex:
+      "\\begin{gathered} \\mathrm{SI} = \\frac{\\mathrm{MFI}_+ - \\mathrm{MFI}_-}{2\\,r\\mathrm{SD}}, \\quad I_{2,\\mathrm{comp}} = I_2 - s_{12} I_1 \\\\ P(0) = e^{-\\lambda}, \\quad P(1) = \\lambda e^{-\\lambda}, \\quad P(\\ge 2) = 1 - (1 + \\lambda)e^{-\\lambda}, \\quad P(\\ge 2 \\mid \\ge 1) = \\frac{P(\\ge 2)}{1 - e^{-\\lambda}} \\end{gathered}",
+    assumptions:
+      "Single-fluorophore resolution stain index SI = (MFI₊ − MFI₋)/(2 rSD), unidirectional linear two-channel spillover subtraction I₂,comp = I₂ − s₁₂ I₁ (signed compensated values can become negative when photon-counting variance exceeds weak signal), and independent Poisson cell encapsulation into uniform microfluidic droplets at mean loading λ cells/droplet (occupied multiplet rate approaches 0% continuously as λ → 0). Limitations: omits full multi-channel matrix inversion and spillover spreading error (SSE), spectral unmixing autofluorescence vectors, cell clumping/doublet adhesion prior to encapsulation, inertial ordering super-Poisson loading, and sorting drop-delay drift. Synthetic flow-cytometry and single-cell omics teaching model only — non-operational, not clinical immunophenotyping, diagnostic gating, or FACS instrument calibration.",
+    fields: [
+      nonNegField("posMfi", "Positive population MFI₊ (a.u.)", "12000"),
+      nonNegField("negMfi", "Negative population MFI₋ (a.u.)", "400"),
+      posField("negRsd", "Negative robust SD rSD (a.u.)", "250"),
+      nonNegField(
+        "spilloverFrac",
+        "Spillover fraction s₁₂ (Ch1→Ch2, 0–1)",
+        "0.18",
+        1,
+      ),
+      nonNegField("rawCh1", "Observed raw Ch1 intensity I₁ (a.u.)", "10000"),
+      nonNegField("rawCh2", "Observed raw Ch2 intensity I₂ (a.u.)", "2600"),
+      nonNegField(
+        "lambda",
+        "Droplet cell loading λ (cells/droplet)",
+        "0.10",
+        20,
+      ),
+      boundedField("totalDroplets", "Total droplets N_drop", "100000", 1),
     ],
   },
 ];
@@ -528,6 +556,40 @@ function calculate(
         resultRow("Unmyelinated conduction velocity v_u", vUnmyel, "m/s"),
         resultRow("Myelinated conduction velocity v_m", vMyel, "m/s"),
         resultRow("Myelination velocity ratio v_m/v_u", vRatio, "×"),
+      ];
+      break;
+    }
+    case "flow-cytometry-compensation-poisson": {
+      const stainIndex = (values.posMfi - values.negMfi) / (2 * values.negRsd);
+      const compCh2 = values.rawCh2 - values.spilloverFrac * values.rawCh1;
+      const lam = values.lambda;
+      const p0 = Math.exp(-lam);
+      const p1 = lam * p0;
+      const pOcc = -Math.expm1(-lam);
+      const pMulti =
+        lam < 1e-4
+          ? 0.5 * lam * lam * (1 - (2 * lam) / 3 + (lam * lam) / 4)
+          : Math.max(0, pOcc - p1);
+      const pMultiGivenOcc =
+        lam === 0
+          ? 0
+          : lam < 1e-4
+            ? (0.5 * lam * (1 - (2 * lam) / 3 + (lam * lam) / 4)) /
+              (1 - 0.5 * lam + (lam * lam) / 6)
+            : pMulti / pOcc;
+      const expectedSinglets = values.totalDroplets * p1;
+      result = [
+        resultRow("Stain index SI", stainIndex),
+        resultRow("Compensated Ch2 intensity I₂,comp", compCh2, "a.u."),
+        resultRow("Poisson empty droplet fraction P(0)", p0 * 100, "%"),
+        resultRow("Poisson singlet fraction P(1)", p1 * 100, "%"),
+        resultRow("Poisson multiplet fraction P(≥2)", pMulti * 100, "%"),
+        resultRow(
+          "Multiplet rate among occupied droplets P(≥2 | ≥1)",
+          pMultiGivenOcc * 100,
+          "%",
+        ),
+        resultRow("Expected captured singlets", expectedSinglets, "cells"),
       ];
       break;
     }

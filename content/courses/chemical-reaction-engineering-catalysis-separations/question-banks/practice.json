@@ -5591,6 +5591,1442 @@
           "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2026-12-25; no external problem, prose, figure, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-18:psa-working-capacity",
+      "type": "numeric",
+      "prompt": "A synthetic pressure-swing adsorption (PSA) bed loads a benign surrogate adsorbate to q_F = 2.40 mol/kg at the end of the adsorption step and retains q_P = 0.400 mol/kg after low-pressure purge. Calculate the cyclic working capacity q_wc in mol/kg. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-18-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "mol/kg",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Subtract the residual purge loading from the feed-end loading: q_wc = q_F - q_P.",
+        "solution": "q_wc = 2.40 - 0.400 = 2.00 mol/kg.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A synthetic PSA bed loads a benign surrogate adsorbate to q_F = 2.80 mol/kg and retains q_P = 0.500 mol/kg after purge. Calculate the cyclic working capacity q_wc in mol/kg. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 2.3,
+              "unit": "mol/kg",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the residual purge loading from the feed-end loading.",
+              "solution": "q_wc = 2.80 - 0.500 = 2.30 mol/kg.",
+              "lesson_ids": [
+                "chemical-reaction-engineering-catalysis-separations-18"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "q-03",
+            "prompt": "A synthetic PSA bed loads a benign surrogate adsorbate to q_F = 3.00 mol/kg and retains q_P = 0.600 mol/kg after purge. Calculate the cyclic working capacity q_wc in mol/kg. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 2.4,
+              "unit": "mol/kg",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the residual purge loading from the feed-end loading.",
+              "solution": "q_wc = 3.00 - 0.600 = 2.40 mol/kg.",
+              "lesson_ids": [
+                "chemical-reaction-engineering-catalysis-separations-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-18:psa-cycle-capture",
+      "type": "numeric",
+      "prompt": "A synthetic PSA bed contains m_ads = 25.0 kg of adsorbent with cyclic working capacity q_wc = 2.00 mol/kg. Calculate the moles of adsorbate captured per cycle n_cap. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-18-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 50.0,
+        "unit": "mol",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply adsorbent mass by working capacity: n_cap = m_ads * q_wc.",
+        "solution": "n_cap = 25.0 x 2.00 = 50.0 mol per cycle.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-18:psa-cycle-time",
+      "type": "numeric",
+      "prompt": "A synthetic PSA bed captures n_cap = 50.0 mol of adsorbate per cycle from a feed flowing at F_F = 0.0500 mol/s with adsorbate mole fraction y_F = 0.110. Neglecting product adsorbate slip, calculate the adsorption-step duration t_ads in seconds. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-18-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 9090.90909090909,
+        "unit": "s",
+        "tolerance": 80.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use F_F * y_F * t_ads = n_cap and solve for t_ads.",
+        "solution": "Feed adsorbate rate is 0.0500 x 0.110 = 0.00550 mol/s, so t_ads = 50.0 / 0.00550 = 9090.9 s.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-18:psa-purge-to-feed-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic cyclic adsorber processes n_F = 500.0 mol of feed per cycle and uses n_purge = 20.0 mol of purified carrier as purge gas per cycle. Calculate the purge-to-feed ratio. Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-18-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.04,
+        "unit": "",
+        "tolerance": 0.0006,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide purge moles by feed moles: gamma_purge = n_purge / n_F.",
+        "solution": "gamma_purge = 20.0 / 500.0 = 0.0400.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A synthetic cyclic adsorber processes n_F = 480.0 mol of feed per cycle and uses n_purge = 24.0 mol of purified carrier as purge gas per cycle. Calculate the purge-to-feed ratio. Enter the dimensionless value only.",
+            "solution_spec": {
+              "answer": 0.05,
+              "unit": "",
+              "tolerance": 0.0006,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide purge moles by feed moles.",
+              "solution": "gamma_purge = 24.0 / 480.0 = 0.0500.",
+              "lesson_ids": [
+                "chemical-reaction-engineering-catalysis-separations-18"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "q-03",
+            "prompt": "A synthetic cyclic adsorber processes n_F = 500.0 mol of feed per cycle and uses n_purge = 15.0 mol of purified carrier as purge gas per cycle. Calculate the purge-to-feed ratio. Enter the dimensionless value only.",
+            "solution_spec": {
+              "answer": 0.03,
+              "unit": "",
+              "tolerance": 0.0006,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide purge moles by feed moles.",
+              "solution": "gamma_purge = 15.0 / 500.0 = 0.0300.",
+              "lesson_ids": [
+                "chemical-reaction-engineering-catalysis-separations-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-18:psa-repressurization-moles",
+      "type": "numeric",
+      "prompt": "A synthetic PSA bed has void volume V_void = 0.0500 m^3 at T = 300.0 K and swings from p_L = 15.0 kPa to p_H = 120.0 kPa. Using R_g = 8.3145 J/(mol*K), calculate the ideal-gas moles required for repressurization Delta n_rep = V_void*(p_H - p_L)/(R_g*T). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-18-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.1047567502555773,
+        "unit": "mol",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert the pressure swing to Pa and apply Delta n_rep = V_void*(p_H - p_L)/(R_g*T).",
+        "solution": "Delta n_rep = 0.0500 x 105000 / (8.3145 x 300.0) = 2.105 mol.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A synthetic PSA bed has void volume V_void = 0.0400 m^3 at T = 300.0 K and swings from p_L = 20.0 kPa to p_H = 110.0 kPa. Using R_g = 8.3145 J/(mol*K), calculate the ideal-gas moles required for repressurization Delta n_rep = V_void*(p_H - p_L)/(R_g*T). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 1.4432617716038245,
+              "unit": "mol",
+              "tolerance": 0.03,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert the pressure swing to Pa and apply the ideal-gas inventory difference.",
+              "solution": "Delta n_rep = 0.0400 x 90000 / (8.3145 x 300.0) = 1.444 mol.",
+              "lesson_ids": [
+                "chemical-reaction-engineering-catalysis-separations-18"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "q-03",
+            "prompt": "A synthetic PSA bed has void volume V_void = 0.0600 m^3 at T = 300.0 K and swings from p_L = 10.0 kPa to p_H = 130.0 kPa. Using R_g = 8.3145 J/(mol*K), calculate the ideal-gas moles required for repressurization Delta n_rep = V_void*(p_H - p_L)/(R_g*T). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 2.886523543207649,
+              "unit": "mol",
+              "tolerance": 0.03,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert the pressure swing to Pa and apply the ideal-gas inventory difference.",
+              "solution": "Delta n_rep = 0.0600 x 120000 / (8.3145 x 300.0) = 2.887 mol.",
+              "lesson_ids": [
+                "chemical-reaction-engineering-catalysis-separations-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-18:psa-b-recovery-pct",
+      "type": "numeric",
+      "prompt": "A synthetic cyclic adsorber processes n_F = 400.0 mol of feed with adsorbate fraction y_F = 0.120 and delivers n_P = 340.0 mol of purified product with residual adsorbate fraction y_P = 0.015. Calculate the carrier-B product recovery S_B in percent: 100*n_P*(1-y_P)/(n_F*(1-y_F)). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-18-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 95.14204545454545,
+        "unit": "%",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use the carrier component balance S_B = n_P*(1-y_P)/(n_F*(1-y_F)) and multiply by 100.",
+        "solution": "S_B = 100 x 340.0 x 0.985 / (400.0 x 0.880) = 95.14 %.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-18:tsa-langmuir-working-capacity",
+      "type": "numeric",
+      "prompt": "A synthetic temperature-swing adsorption (TSA) bed follows a Langmuir isotherm q = q_m*K*p/(1 + K*p) with q_m = 4.00 mol/kg and p = 0.500 MPa. At adsorption temperature K_F = 8.00 1/MPa and at regeneration temperature K_P = 0.800 1/MPa. Calculate the TSA working capacity q_wc in mol/kg. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-18-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.057142857142857,
+        "unit": "mol/kg",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate the Langmuir loading at K_F and K_P separately, then subtract.",
+        "solution": "q_F = 4.00 x 4.00 / 5.00 = 3.200 mol/kg; q_P = 4.00 x 0.400 / 1.400 = 1.143 mol/kg; q_wc = 2.057 mol/kg.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-18:psa-cycle-balance-audit",
+      "type": "data_interpretation",
+      "prompt": "A synthetic PSA cycle audits a benign surrogate feed where end-of-feed loading is q_F = 2.10 mol/kg and end-of-purge residual loading is q_P = 0.300 mol/kg.",
+      "response_fields": [
+        {
+          "id": "q_wc",
+          "type": "numeric",
+          "prompt": "Compute the cyclic working capacity q_wc in mol/kg.",
+          "unit": "mol/kg",
+          "points": 1
+        },
+        {
+          "id": "css_choice",
+          "type": "single_choice",
+          "prompt": "Which statement correctly describes cyclic steady state (CSS) for this bed?",
+          "options": [
+            "Solid loading and void-gas inventory repeat at the same point each cycle, so net cycle accumulation is zero",
+            "The bed reaches thermodynamic equilibrium with fresh feed and never needs regeneration",
+            "The void-gas inventory grows by Delta n_rep every cycle until the bed saturates",
+            "Working capacity equals the full equilibrium capacity q_F regardless of purge"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 2,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-18-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-18-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "q_wc",
+            "type": "numeric",
+            "answer": 1.8,
+            "unit": "mol/kg",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "css_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Subtract q_P from q_F and recall that CSS requires zero net change per cycle.",
+        "solution": "q_wc = 2.10 - 0.300 = 1.80 mol/kg; CSS means loading and void inventory repeat every cycle.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-18:psa-tsa-cycle-concept",
+      "type": "single_choice",
+      "prompt": "Why is the cyclic working capacity q_wc of a PSA or TSA bed smaller than the equilibrium capacity q_F measured at the end of the adsorption step?",
+      "options": [
+        "The regeneration step leaves a finite residual loading q_P on the solid, so only q_F - q_P is reused each cycle",
+        "Adsorption isotherms have no finite capacity at high pressure",
+        "The bed void volume permanently adsorbs all carrier gas so no adsorbate can enter",
+        "PSA and TSA cycles always destroy half of the active surface each cycle"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-18-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare end-of-feed loading with end-of-regeneration loading.",
+        "solution": "Working capacity is q_F - q_P because purge or heating leaves residual loading q_P.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-18:cyclic-adsorption-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about cyclic PSA/TSA adsorption balances and working capacity.",
+      "options": [
+        "At cyclic steady state the adsorbent loading and the void-gas inventory repeat from one cycle to the next.",
+        "Increasing the purge-to-feed ratio can raise working capacity by lowering residual loading while also diverting more carrier into the waste stream.",
+        "In a PSA cycle, repressurization gas requirements decrease linearly to zero as the bed void volume increases.",
+        "A TSA cycle can have a large equilibrium working capacity but still low cycle-average productivity if heating and cooling steps make the cycle long."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-18-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-18-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-18-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the direction of the void-volume repressurization penalty and the CSS definition.",
+        "solution": "Statements 0, 1, and 3 are correct; statement 2 is false because larger void volume increases Delta n_rep.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-18:cyclic-adsorption-structured",
+      "type": "structured",
+      "prompt": "Audit the synthetic PSA cycle balances and choose the defensible engineering statement for each criterion.",
+      "response_fields": [
+        {
+          "id": "purge_tradeoff",
+          "type": "single_choice",
+          "prompt": "A team raises purge-to-feed ratio from 0.020 to 0.060. What is the expected cyclic response?",
+          "options": [
+            "Lower residual loading q_P and higher working capacity, but lower net carrier recovery because more purge enters the waste stream",
+            "Higher net carrier recovery and higher working capacity with no bed-size trade-off",
+            "Zero effect on working capacity because purge gas does not contact the adsorbent",
+            "Guaranteed elimination of all product adsorbate slip without any area or cycle-time change"
+          ],
+          "points": 1
+        },
+        {
+          "id": "repress_balance",
+          "type": "single_choice",
+          "prompt": "Which balance correctly picks up the void-gas repressurization penalty in a PSA teaching model?",
+          "options": [
+            "Delta n_rep = V_void*(p_H - p_L)/(R_g*T), drawn from purified product to refill void gas at the end of the cycle",
+            "Delta n_rep = V_void*p_L/(R_g*T), vented only during adsorption",
+            "Repressurization has zero net cycle inventory because gas is compressible",
+            "Repressurization requires only the mass of solid adsorbent times q_F"
+          ],
+          "points": 1
+        },
+        {
+          "id": "css_limit",
+          "type": "single_choice",
+          "prompt": "Which statement correctly bounds the uniform-loading CSS teaching model?",
+          "options": [
+            "It assumes isothermal ideal-gas void behavior and lumped equilibrium loading, omitting axial gradients, heat effects, and incomplete purge sweep",
+            "It is a validated industrial plant rating model requiring no pilot data",
+            "It proves multicomponent competitive roll-up is impossible in cyclic adsorbers",
+            "It provides ASME pressure-vessel certification when the cycle closes"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-18-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-18-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-18-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "purge_tradeoff",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "repress_balance",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "css_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "purge_tradeoff",
+            "criterion": "Identifies the working-capacity versus product-recovery purge trade-off.",
+            "points": 1,
+            "evidence": [
+              "lower q_P raises q_wc",
+              "more purge lowers recovery"
+            ]
+          },
+          {
+            "id": "repress_balance",
+            "criterion": "Uses the void-gas inventory difference for repressurization gas.",
+            "points": 1,
+            "evidence": [
+              "Delta n_rep = V_void*(p_H - p_L)/(R_g*T)",
+              "drawn from purified product"
+            ]
+          },
+          {
+            "id": "css_limit",
+            "criterion": "Bounds the lumped CSS teaching model without claiming plant approval.",
+            "points": 1,
+            "evidence": [
+              "omits axial gradients and heat effects",
+              "no industrial approval"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check the trade-off between q_P and purge loss, the void inventory formula, and the model assumptions.",
+        "solution": "Lower q_P raises working capacity while purge loss reduces recovery; Delta n_rep scales with void volume and pressure swing; the model is a synthetic lumped teaching approximation only.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-18:symbolic-langmuir-working-capacity",
+      "type": "symbolic",
+      "prompt": "Enter a symbolic expression for the cyclic Langmuir working capacity q_wc of a PSA/TSA bed between high-pressure adsorption state p_H and low-pressure purge state p_L, in terms of saturation capacity q_m, Langmuir constant b, and the two pressures p_H and p_L.",
+      "points": 2,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-18-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "q_m * b * p_H / (1 + b * p_H) - q_m * b * p_L / (1 + b * p_L)",
+        "variables": [
+          "q_m",
+          "b",
+          "p_H",
+          "p_L"
+        ],
+        "assumptions": {
+          "q_m": {
+            "positive": true
+          },
+          "b": {
+            "positive": true
+          },
+          "p_H": {
+            "positive": true
+          },
+          "p_L": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Subtract the Langmuir loading at p_L from the loading at p_H.",
+        "solution": "q_wc = q_m*b*p_H/(1 + b*p_H) - q_m*b*p_L/(1 + b*p_L).",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-19:membrane-permeate-flow",
+      "type": "numeric",
+      "prompt": "A synthetic membrane gas-separation stage receives F_0 = 100.0 mol/s of binary feed and operates at stage cut theta = 0.400. Calculate the permeate molar flow P in mol/s. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-19-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 40.0,
+        "unit": "mol/s",
+        "tolerance": 0.4,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply feed flow by stage cut: P = theta * F_0.",
+        "solution": "P = 0.400 x 100.0 = 40.0 mol/s.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A synthetic membrane stage receives F_0 = 120.0 mol/s of binary feed and operates at stage cut theta = 0.350. Calculate the permeate molar flow P in mol/s. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 42.0,
+              "unit": "mol/s",
+              "tolerance": 0.4,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply feed flow by stage cut.",
+              "solution": "P = 0.350 x 120.0 = 42.0 mol/s.",
+              "lesson_ids": [
+                "chemical-reaction-engineering-catalysis-separations-19"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "q-03",
+            "prompt": "A synthetic membrane stage receives F_0 = 80.0 mol/s of binary feed and operates at stage cut theta = 0.450. Calculate the permeate molar flow P in mol/s. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 36.0,
+              "unit": "mol/s",
+              "tolerance": 0.4,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply feed flow by stage cut.",
+              "solution": "P = 0.450 x 80.0 = 36.0 mol/s.",
+              "lesson_ids": [
+                "chemical-reaction-engineering-catalysis-separations-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-19:membrane-retentate-composition",
+      "type": "numeric",
+      "prompt": "A synthetic membrane stage treats feed with fast-species mole fraction z = 0.300 at stage cut theta = 0.500 and delivers average permeate composition y_p = 0.550. Calculate the retentate fast-species mole fraction x_r. Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-19-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.04999999999999993,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply the stage-cut balance x_r = (z - theta*y_p)/(1 - theta).",
+        "solution": "x_r = (0.300 - 0.500 x 0.550) / (1 - 0.500) = 0.0500.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A synthetic membrane stage treats feed with fast-species mole fraction z = 0.360 at stage cut theta = 0.500 and delivers average permeate composition y_p = 0.600. Calculate the retentate fast-species mole fraction x_r. Enter the dimensionless value only.",
+            "solution_spec": {
+              "answer": 0.12,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply the stage-cut balance x_r = (z - theta*y_p)/(1 - theta).",
+              "solution": "x_r = (0.360 - 0.500 x 0.600) / (1 - 0.500) = 0.120.",
+              "lesson_ids": [
+                "chemical-reaction-engineering-catalysis-separations-19"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "q-03",
+            "prompt": "A synthetic membrane stage treats feed with fast-species mole fraction z = 0.240 at stage cut theta = 0.400 and delivers average permeate composition y_p = 0.450. Calculate the retentate fast-species mole fraction x_r. Enter the dimensionless value only.",
+            "solution_spec": {
+              "answer": 0.09999999999999995,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply the stage-cut balance x_r = (z - theta*y_p)/(1 - theta).",
+              "solution": "x_r = (0.240 - 0.400 x 0.450) / (1 - 0.400) = 0.100.",
+              "lesson_ids": [
+                "chemical-reaction-engineering-catalysis-separations-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-19:membrane-permeate-recovery-pct",
+      "type": "numeric",
+      "prompt": "A synthetic membrane stage treats feed with fast-species mole fraction z = 0.300 at stage cut theta = 0.500 and average permeate composition y_p = 0.550. Calculate the percentage of feed fast species recovered in the permeate, S_A = 100*theta*y_p/z. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-19-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 91.66666666666669,
+        "unit": "%",
+        "tolerance": 0.4,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use S_A = theta*y_p/z and multiply by 100.",
+        "solution": "S_A = 100 x 0.500 x 0.550 / 0.300 = 91.67 %.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-19:membrane-crossflow-retentate",
+      "type": "numeric",
+      "prompt": "A synthetic cross-flow membrane module has ideal selectivity alpha = 4.00, feed fast-species fraction z = 0.300, and stage cut theta = 0.500 with negligible permeate pressure. Using the cross-flow relation ln(1-theta) = [1/(alpha-1)]*ln[(x_r/z)/(((1-x_r)/(1-z))^alpha)], calculate the retentate fast-species fraction x_r. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-19-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.10170060499012484,
+        "unit": "",
+        "tolerance": 0.004,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve the monotonic cross-flow log relation for x_r between 0 and z by bisection or iteration.",
+        "solution": "Solving ln(0.500) = (1/3)*ln[(x_r/0.300)/(((1-x_r)/0.700)^4)] gives x_r = 0.1017.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A synthetic cross-flow membrane module has ideal selectivity alpha = 4.00, feed fast-species fraction z = 0.360, and stage cut theta = 0.500 with negligible permeate pressure. Using the cross-flow relation ln(1-theta) = [1/(alpha-1)]*ln[(x_r/z)/(((1-x_r)/(1-z))^alpha)], calculate the retentate fast-species fraction x_r. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.1440049916651326,
+              "unit": "",
+              "tolerance": 0.004,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Solve the monotonic cross-flow log relation for x_r between 0 and z by bisection.",
+              "solution": "Solving the cross-flow relation with z = 0.360 gives x_r = 0.1440.",
+              "lesson_ids": [
+                "chemical-reaction-engineering-catalysis-separations-19"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "q-03",
+            "prompt": "A synthetic cross-flow membrane module has ideal selectivity alpha = 4.00, feed fast-species fraction z = 0.240, and stage cut theta = 0.500 with negligible permeate pressure. Using the cross-flow relation ln(1-theta) = [1/(alpha-1)]*ln[(x_r/z)/(((1-x_r)/(1-z))^alpha)], calculate the retentate fast-species fraction x_r. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.06788149583148864,
+              "unit": "",
+              "tolerance": 0.004,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Solve the monotonic cross-flow log relation for x_r between 0 and z by bisection.",
+              "solution": "Solving the cross-flow relation with z = 0.240 gives x_r = 0.0679.",
+              "lesson_ids": [
+                "chemical-reaction-engineering-catalysis-separations-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-19:membrane-area-midpoint",
+      "type": "numeric",
+      "prompt": "A synthetic cross-flow membrane stage processes F_0 = 100.0 mol/s at stage cut theta = 0.500, feed z = 0.300, and retentate x_r = 0.1017. The membrane has feed pressure p_H = 500.0 kPa with permeances K_B = 0.000200 mol/(m^2*s*kPa) and K_A = 0.000800 mol/(m^2*s*kPa). Using the midpoint estimate A = theta*F_0/[p_H*(K_B + (K_A - K_B)*x_avg)] with x_avg = (z + x_r)/2, calculate the membrane area in m^2. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-19-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 312.0027456241615,
+        "unit": "m^2",
+        "tolerance": 3.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute x_avg, evaluate the mean total flux, then divide permeate molar flow by that flux.",
+        "solution": "x_avg = 0.2009, J_tot = 0.1603 mol/(m^2*s), and A = 50.0 / 0.1603 = 312.0 m^2.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-19:membrane-purity-drop-tradeoff",
+      "type": "numeric",
+      "prompt": "A synthetic cross-flow membrane with selectivity alpha = 4.00 treats feed with z = 0.300. Compare stage cuts theta = 0.400 and theta = 0.600 and calculate the permeate purity drop y_p(0.400) - y_p(0.600) in percentage points, expressed as a percent number (e.g., 5.0 for 5.0 percentage points). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-19-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 7.44747286474568,
+        "unit": "%",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve the cross-flow relation at both stage cuts, recover y_p from the overall balance, and subtract in percentage points.",
+        "solution": "At theta = 0.400, y_p = 0.5332; at theta = 0.600, y_p = 0.4587; the drop is 7.45 percentage points.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-19:membrane-stage-balance-audit",
+      "type": "data_interpretation",
+      "prompt": "A synthetic membrane module audit uses feed fast-species fraction z = 0.300, stage cut theta = 0.500, and retentate fraction x_r = 0.0500 from a counter-current teaching module.",
+      "response_fields": [
+        {
+          "id": "y_p",
+          "type": "numeric",
+          "prompt": "Compute the average permeate fast-species mole fraction y_p from the overall stage balance.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "arrangement_choice",
+          "type": "single_choice",
+          "prompt": "Why can a counter-current module deliver higher permeate purity than a cross-flow module at the same stage cut?",
+          "options": [
+            "Permeate flows opposite the feed so the enriched permeate formed near the fresh feed inlet leaves without mixing with lean permeate from the retentate end",
+            "Counter-current modules violate mass conservation and bypass the overall component balance",
+            "Cross-flow modules operate at zero stage cut by definition",
+            "Counter-current membranes eliminate the need for a selective layer"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 2,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-19-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-19-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "y_p",
+            "type": "numeric",
+            "answer": 0.5499999999999999,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "arrangement_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use y_p = (z - (1-theta)*x_r)/theta and compare how permeate mixes in the two flow arrangements.",
+        "solution": "y_p = (0.300 - 0.500 x 0.0500) / 0.500 = 0.550; counter-current keeps the rich feed-end permeate from mixing with lean retentate-end permeate.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-19:membrane-stagecut-tradeoff-choice",
+      "type": "single_choice",
+      "prompt": "At fixed feed composition and membrane selectivity, how does increasing the stage cut affect a single membrane gas-separation stage?",
+      "options": [
+        "Permeate recovery of the fast species generally increases while average permeate purity decreases and required area increases",
+        "Permeate purity and recovery both increase with zero area penalty",
+        "Stage cut has no effect on permeate purity or area because the membrane selectivity is fixed",
+        "Increasing stage cut forces the retentate composition above the feed composition for the fast species"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-19-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall that extra permeate withdrawn later in the module is leaner in fast species.",
+        "solution": "Higher stage cut raises recovery but adds leaner permeate, lowering average purity and requiring more area.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-19:membrane-separation-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about binary membrane gas-separation modules and reaction-separation coupling screening.",
+      "options": [
+        "Ideal selectivity alpha = K_A/K_B compares fast-species permeance to slow-species permeance through the selective layer.",
+        "A cross-flow module integrates local permeate composition along the feed channel because the feed-side composition changes from inlet to retentate outlet.",
+        "Counter-current operation guarantees zero membrane area and zero pressure drop.",
+        "Reaction-separation coupling is worth analyzing when a reversible or product-inhibited reaction benefits from in-situ product removal and the separator is compatible with reaction temperature, pressure, and catalyst."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-19-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-19-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-19-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check statements about permeance ratio, cross-flow integration, and realistic coupling conditions.",
+        "solution": "Statements 0, 1, and 3 are correct; statement 2 is false because counter-current operation still needs area and pressure driving force.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-19:membrane-reactive-distillation-structured",
+      "type": "structured",
+      "prompt": "Audit the synthetic membrane and reaction-separation coupling screen and select the defensible statement for each criterion.",
+      "response_fields": [
+        {
+          "id": "coupling_screen",
+          "type": "single_choice",
+          "prompt": "When is it most defensible to analyze reaction-separation coupling such as reactive distillation or a membrane reactor?",
+          "options": [
+            "When reversible or product-inhibited reaction benefits from in-situ removal and separator conditions are compatible with catalyst activity, temperature, and pressure",
+            "Whenever a membrane has nonzero selectivity, regardless of flux or operating temperature",
+            "Only when the reaction is irreversible and already reaches complete conversion in a simple reactor",
+            "Whenever a conventional reactor-plus-separator flowsheet is already cheaper and simpler"
+          ],
+          "points": 1
+        },
+        {
+          "id": "flow_arrangement",
+          "type": "single_choice",
+          "prompt": "Which statement best captures the cross-flow versus counter-current trade-off in a single membrane stage?",
+          "options": [
+            "Counter-current staging can improve purity or recovery by avoiding mixing of rich and lean permeate, but adds module sealing and pressure-drop complexity",
+            "Cross-flow always gives higher purity because permeate is perfectly mixed with feed",
+            "Counter-current operation removes the need to check the overall component balance",
+            "Both arrangements give identical purity at every stage cut without exception"
+          ],
+          "points": 1
+        },
+        {
+          "id": "synthetic_scope",
+          "type": "single_choice",
+          "prompt": "What does passing the synthetic membrane and coupling screen authorize?",
+          "options": [
+            "Nothing operational: synthetic teaching values confer no plant design, pressure-vessel ASME approval, relief sizing, PE stamp, academic credit, or hazardous-process authorization",
+            "Immediate fabrication of a commercial high-pressure membrane plant",
+            "Waiver of Process Safety Management and relief-valve review",
+            "Guaranteed commercial membrane life and selectivity warranty"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-19-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-19-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-19-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "coupling_screen",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "flow_arrangement",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "synthetic_scope",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coupling_screen",
+            "criterion": "Applies thermodynamic, kinetic, and compatibility screens before proposing reaction-separation coupling.",
+            "points": 1,
+            "evidence": [
+              "reversible or product-inhibited benefit",
+              "compatible catalyst/operating window"
+            ]
+          },
+          {
+            "id": "flow_arrangement",
+            "criterion": "Identifies counter-current purity benefit and complexity trade-off.",
+            "points": 1,
+            "evidence": [
+              "avoids rich/lean permeate mixing",
+              "adds sealing and pressure-drop complexity"
+            ]
+          },
+          {
+            "id": "synthetic_scope",
+            "criterion": "States the strict non-operational educational boundary.",
+            "points": 1,
+            "evidence": [
+              "synthetic teaching values only",
+              "no plant/ASME/PE/credit authority"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use the four coupling screens in the reading and check the non-operational scope boundary.",
+        "solution": "Coupling analysis is justified by equilibrium/product-inhibition benefit plus compatible separation conditions; counter-current improves purity with added complexity; synthetic screens authorize nothing operational.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-19:symbolic-stagecut-retentate",
+      "type": "symbolic",
+      "prompt": "Enter a symbolic expression for the retentate fast-species mole fraction x_r of a single membrane stage in terms of feed mole fraction z, stage cut theta, and average permeate mole fraction y_p.",
+      "points": 2,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-19-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "(z - theta * y_p) / (1 - theta)",
+        "variables": [
+          "z",
+          "theta",
+          "y_p"
+        ],
+        "assumptions": {
+          "z": {
+            "positive": true
+          },
+          "theta": {
+            "positive": true
+          },
+          "y_p": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Rearrange the overall balance z = theta*y_p + (1 - theta)*x_r for x_r.",
+        "solution": "x_r = (z - theta*y_p)/(1 - theta).",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-19:graph-membrane-purity-vs-stage-cut",
+      "type": "graph",
+      "prompt": "A synthetic cross-flow membrane module with selectivity alpha = 4.00 and feed z = 0.300 was measured at three stage cuts with triplicate permeate-purity readings below. Compute each stage cut group mean permeate purity y_p and plot the three (theta, y_p) coordinates at theta = 0.400, 0.500, and 0.600.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Stage cut theta",
+          "minimum": 0,
+          "maximum": 0.7
+        },
+        "y_axis": {
+          "label": "Mean permeate fast-species mole fraction y_p",
+          "minimum": 0.0,
+          "maximum": 0.7
+        },
+        "points": [
+          {
+            "id": "theta_04",
+            "label": "theta = 0.400"
+          },
+          {
+            "id": "theta_05",
+            "label": "theta = 0.500"
+          },
+          {
+            "id": "theta_06",
+            "label": "theta = 0.600"
+          }
+        ],
+        "observations": [
+          {
+            "id": "theta_04",
+            "x": 0.4,
+            "values": [
+              0.526,
+              0.533,
+              0.54
+            ]
+          },
+          {
+            "id": "theta_05",
+            "x": 0.5,
+            "values": [
+              0.491,
+              0.498,
+              0.505
+            ]
+          },
+          {
+            "id": "theta_06",
+            "x": 0.6,
+            "values": [
+              0.452,
+              0.459,
+              0.466
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-19-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "theta_04",
+            "x": 0.4,
+            "y": 0.533192,
+            "x_tolerance": 0.0,
+            "y_tolerance": 0.012
+          },
+          {
+            "id": "theta_05",
+            "x": 0.5,
+            "y": 0.498299,
+            "x_tolerance": 0.0,
+            "y_tolerance": 0.012
+          },
+          {
+            "id": "theta_06",
+            "x": 0.6,
+            "y": 0.458717,
+            "x_tolerance": 0.0,
+            "y_tolerance": 0.012
+          }
+        ],
+        "rubric": [
+          {
+            "id": "theta_04_x",
+            "criterion": "Low stage-cut horizontal coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Plotted at x = 0.400."
+            ]
+          },
+          {
+            "id": "theta_04_y",
+            "criterion": "Low stage-cut mean permeate purity",
+            "points": 0.5,
+            "evidence": [
+              "Replicates average to 0.533."
+            ]
+          },
+          {
+            "id": "theta_05_x",
+            "criterion": "Mid stage-cut horizontal coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Plotted at x = 0.500."
+            ]
+          },
+          {
+            "id": "theta_05_y",
+            "criterion": "Mid stage-cut mean permeate purity",
+            "points": 0.5,
+            "evidence": [
+              "Replicates average to 0.498."
+            ]
+          },
+          {
+            "id": "theta_06_x",
+            "criterion": "High stage-cut horizontal coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Plotted at x = 0.600."
+            ]
+          },
+          {
+            "id": "theta_06_y",
+            "criterion": "High stage-cut mean permeate purity",
+            "points": 0.5,
+            "evidence": [
+              "Replicates average to 0.459."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average each triplicate y_p group at theta = 0.400, 0.500, and 0.600.",
+        "solution": "The mean coordinates (0.400, 0.533), (0.500, 0.498), and (0.600, 0.459) show permeate purity falling as stage cut rises.",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heterogeneous catalysis, non-ideal reactor engineering, and advanced separation formative practice item developed with substantial AI assistance on 2027-01-01; no external problem, prose, figure, or dataset imported."
+        ]
+      }
     }
   ]
 }

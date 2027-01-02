@@ -1,6 +1,6 @@
 # Biomaterials & Tissue Engineering
 
-**Maturity: partial. Version: 0.7.2.**
+**Maturity: partial. Version: 0.7.3.**
 
 This partial, application-focused undergraduate course develops core biomaterials and cell-material reasoning through material properties, protein adsorption, scaffold fabrication, transport/degradation, tissue-regeneration limits, implant mechanical/corrosion budgets, host-response evidence, and failure analysis. Clinical translation, regulatory approval pathways (FDA/EMA), commercial distribution, and commercialization remain explicitly out of scope.
 
@@ -56,7 +56,7 @@ The [scaffold-property portfolio](assessment-specs/scaffold-property-project-dra
 
 ## Current limitations
 
-The schedule above is proposed, not measured, and has not been reviewed by a qualified instructor. There are no graded homework sets, midterm or final; the optional project guide and its rehearsal are ungraded practice, and the project draft remains inactive. Clinical translation, regulatory pathways (FDA/EMA), clinical treatment/dosing protocols, commercial distribution, and commercialization are explicitly out of scope. All numerical coupon data, bioink constants, implant candidates, cells, animals and other values are synthetic; no lesson gives a laboratory protocol, fabrication recipe, or medical advice, and nothing here says anything about any real material, device, cell line or person. Qualified human review is required before this course could meet the complete-course standard.
+The schedule above is proposed, not measured, and has not been reviewed by a qualified instructor. There are no graded homework sets, midterm or final; the optional project guide and its rehearsal are ungraded practice, and the project draft remains inactive. Clinical translation, regulatory pathways (FDA/EMA), clinical treatment/dosing protocols, commercial distribution, and commercialization are explicitly out of scope. All numerical coupon data, bioink constants, implant candidates, cells, animals and other values are synthetic; no lesson gives a laboratory protocol, fabrication recipe, or medical advice, and nothing here says anything about any real material, device, cell line or person. Qualified human review is required before this course could meet the complete-course standard. Version 0.7.3 adds limitation disclosures about comparator breadth, deferred mechanisms, and the current numerical-check inventory; no practice items, cards, cases, routes or schedule changed.
 
 ## Sources and licensing
 

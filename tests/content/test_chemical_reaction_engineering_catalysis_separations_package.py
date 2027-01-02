@@ -1,4 +1,4 @@
-"""Heterogeneous Catalysis, Non-Ideal Reactors & Advanced Separation Processes 0.2.0
+"""Heterogeneous Catalysis, Non-Ideal Reactors & Advanced Separation Processes 0.3.0
 package validation, provenance, CSV recalculations, symbolic/graph/variant grading,
 near-100% tight-tolerance checks, and non-operational safety scope tests.
 """
@@ -224,6 +224,59 @@ def calc(family: str, p: list) -> float:
         target_sq = (p[0][0] * p[0][1]) ** 2
         tot_sq = sum((s * u) ** 2 for s, u in p)
         return 100.0 * target_sq / tot_sq
+    if family == "psa_working_capacity":
+        qf, qp = p
+        return qf - qp
+    if family == "psa_capture":
+        m, qf, qp = p
+        return m * (qf - qp)
+    if family == "psa_cycle_time":
+        ncap, ff, yf = p
+        return ncap / (ff * yf)
+    if family == "quotient":
+        return p[0] / p[1]
+    if family == "psa_repress":
+        v, dp, temp = p
+        return v * dp / (R_GAS * temp)
+    if family == "b_recovery_pct":
+        nf, yf, np_, yp = p
+        return 100.0 * np_ * (1.0 - yp) / (nf * (1.0 - yf))
+    if family == "langmuir_wc":
+        qm, kf, kp, pres = p
+        return qm * (kf * pres / (1.0 + kf * pres) - kp * pres / (1.0 + kp * pres))
+    if family == "product":
+        return p[0] * p[1]
+    if family == "retentate_x":
+        z, theta, yp = p
+        return (z - theta * yp) / (1.0 - theta)
+    if family == "permeate_y":
+        z, theta, xr = p
+        return (z - (1.0 - theta) * xr) / theta
+    if family == "permeate_recovery_pct":
+        theta, yp, z = p
+        return 100.0 * theta * yp / z
+    if family == "crossflow_x":
+        alpha, z, theta = p
+        lo, hi = 0.0, z
+        target = math.log(1.0 - theta) * (alpha - 1.0)
+        for _ in range(200):
+            mid = (lo + hi) / 2.0
+            val = math.log((mid / z) / (((1.0 - mid) / (1.0 - z)) ** alpha))
+            if val < target:
+                lo = mid
+            else:
+                hi = mid
+        return (lo + hi) / 2.0
+    if family == "membrane_area_mid":
+        f0, theta, z, xr, pres, kb, ka = p
+        xavg = (z + xr) / 2.0
+        return f0 * theta / (pres * (kb + (ka - kb) * xavg))
+    if family == "purity_drop_pp":
+        alpha, z, t_hi, t_lo = p
+        def y_at(theta):
+            xr = calc("crossflow_x", [alpha, z, theta])
+            return (z - (1.0 - theta) * xr) / theta
+        return 100.0 * (y_at(t_hi) - y_at(t_lo))
     if family == "cap_metric":
         key, kwargs = p
         m, _ = eval_capstone_kwargs(**kwargs)
@@ -373,6 +426,19 @@ NUM_CASES = [
     (f"{CID}-16:synthesis-hot-upset-conversion-pct", "cap_metric", ["x_rxn", {"kv": 2.40, "kd": 0.0060}]),
     (f"{CID}-17:case-m2-crushed-rate", "exact", [12.0 / 1.0]),
     (f"{CID}-17:case-koros-nowak-snr", "exact", [abs(3.00 - 1.50) / 0.40]),
+    (f"{CID}-18:psa-working-capacity", "psa_working_capacity", [2.40, 0.400]),
+    (f"{CID}-18:psa-cycle-capture", "psa_capture", [25.0, 2.40, 0.400]),
+    (f"{CID}-18:psa-cycle-time", "psa_cycle_time", [50.0, 0.0500, 0.110]),
+    (f"{CID}-18:psa-purge-to-feed-ratio", "quotient", [20.0, 500.0]),
+    (f"{CID}-18:psa-repressurization-moles", "psa_repress", [0.0500, 105000.0, 300.0]),
+    (f"{CID}-18:psa-b-recovery-pct", "b_recovery_pct", [400.0, 0.120, 340.0, 0.015]),
+    (f"{CID}-18:tsa-langmuir-working-capacity", "langmuir_wc", [4.00, 8.00, 0.800, 0.500]),
+    (f"{CID}-19:membrane-permeate-flow", "product", [100.0, 0.400]),
+    (f"{CID}-19:membrane-retentate-composition", "retentate_x", [0.300, 0.500, 0.550]),
+    (f"{CID}-19:membrane-permeate-recovery-pct", "permeate_recovery_pct", [0.500, 0.550, 0.300]),
+    (f"{CID}-19:membrane-crossflow-retentate", "crossflow_x", [4.00, 0.300, 0.500]),
+    (f"{CID}-19:membrane-area-midpoint", "membrane_area_mid", [100.0, 0.500, 0.300, 0.1017, 500.0, 2.0e-4, 8.0e-4]),
+    (f"{CID}-19:membrane-purity-drop-tradeoff", "purity_drop_pp", [4.00, 0.300, 0.400, 0.600]),
 ]
 
 VARIANT_CASES = [
@@ -393,6 +459,18 @@ VARIANT_CASES = [
     (f"{CID}-15:capstone-rcat1-overall-eta", "q-02", "cap_metric", ["eta_ov", {"rp": 0.0018, "kv": 1.35, "kc": 0.030}]),
     (f"{CID}-16:synthesis-hot-upset-psi", "q-02", "cap_metric", ["psi_th", {"kv": 1.80, "kd": 0.0040}]),
     (f"{CID}-17:case-m2-crushed-rate", "q-02", "exact", [12.0 / 4.0]),
+    (f"{CID}-18:psa-working-capacity", "q-02", "psa_working_capacity", [2.80, 0.500]),
+    (f"{CID}-18:psa-working-capacity", "q-03", "psa_working_capacity", [3.00, 0.600]),
+    (f"{CID}-18:psa-purge-to-feed-ratio", "q-02", "quotient", [24.0, 480.0]),
+    (f"{CID}-18:psa-purge-to-feed-ratio", "q-03", "quotient", [15.0, 500.0]),
+    (f"{CID}-18:psa-repressurization-moles", "q-02", "psa_repress", [0.0400, 90000.0, 300.0]),
+    (f"{CID}-18:psa-repressurization-moles", "q-03", "psa_repress", [0.0600, 120000.0, 300.0]),
+    (f"{CID}-19:membrane-permeate-flow", "q-02", "product", [120.0, 0.350]),
+    (f"{CID}-19:membrane-permeate-flow", "q-03", "product", [80.0, 0.450]),
+    (f"{CID}-19:membrane-retentate-composition", "q-02", "retentate_x", [0.360, 0.500, 0.600]),
+    (f"{CID}-19:membrane-retentate-composition", "q-03", "retentate_x", [0.240, 0.400, 0.450]),
+    (f"{CID}-19:membrane-crossflow-retentate", "q-02", "crossflow_x", [4.00, 0.360, 0.500]),
+    (f"{CID}-19:membrane-crossflow-retentate", "q-03", "crossflow_x", [4.00, 0.240, 0.500]),
 ]
 
 HOT_CAP, _ = eval_capstone_kwargs(kv=2.40, kd=0.0060)
@@ -415,6 +493,8 @@ DI_CASES = [
     (f"{CID}-15:capstone-pcat4-lprc-audit", "pcat4_lprc", "cap_metric", ["lprc", {"lads": 0.70, "lub": 0.25, "rsolv": 82.0, "sec_sep": 1.60, "cfix": 30000.0}]),
     (f"{CID}-16:synthesis-cooling-restore-audit", "ua_min_w_k", "exact", [HOT_CAP["q_rxn0"] / (0.300 * HOT_CAP["dt_crit"])]),
     (f"{CID}-17:case-crush-probe-snr-audit", "snr_crush", "exact", [abs(12.00 - 6.00) / 0.40]),
+    (f"{CID}-18:psa-cycle-balance-audit", "q_wc", "psa_working_capacity", [2.10, 0.300]),
+    (f"{CID}-19:membrane-stage-balance-audit", "y_p", "permeate_y", [0.300, 0.500, 0.0500]),
 ]
 
 
@@ -424,7 +504,7 @@ def format_numeric(value: float, unit: str) -> str:
 
 def test_assessment_points_match_question_bank_item_sums():
     assessments = [a for a in MANIFEST["assessments"] if a.get("question_ids")]
-    assert len(assessments) == 17
+    assert len(assessments) == 19
     for assessment in assessments:
         assert set(assessment["question_ids"]) <= set(BANK), assessment["id"]
         assert assessment["points"] == sum(
@@ -440,7 +520,7 @@ def test_package_structure_provenance_sources_units_and_non_operational_safety()
     )
     assert MANIFEST["domain"] == "Chemical engineering"
     assert MANIFEST["level"] == "Year 4"
-    assert MANIFEST["version"] == "0.2.1"
+    assert MANIFEST["version"] == "0.3.0"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["review"]["status"] == "unreviewed"
@@ -458,14 +538,14 @@ def test_package_structure_provenance_sources_units_and_non_operational_safety()
     assert MANIFEST["prerequisites"]["concurrent_course_ids"] == []
     assert MANIFEST["duration"]["instructional_weeks"] == 14
     assert len(MANIFEST["duration"]["weeks"]) == 14
-    assert len(MANIFEST["modules"]) == 17
-    assert len(MANIFEST["outcomes"]) == 6
-    assert len(MANIFEST["lesson_objectives"]) == 51
-    assert sum(1 for p in COURSE.rglob("*") if p.is_file()) == 30
+    assert len(MANIFEST["modules"]) == 19
+    assert len(MANIFEST["outcomes"]) == 7
+    assert len(MANIFEST["lesson_objectives"]) == 57
+    assert sum(1 for p in COURSE.rglob("*") if p.is_file()) == 32
 
     # Backticked prerequisite course IDs in syllabus.md
     syllabus_text = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.2.1." in syllabus_text
+    assert "Version: 0.3.0." in syllabus_text
     for prereq_id in (
         MANIFEST["prerequisites"]["course_ids"] + MANIFEST["prerequisites"]["recommended_course_ids"]
     ):
@@ -510,7 +590,7 @@ def test_package_structure_provenance_sources_units_and_non_operational_safety()
     assert guides[0]["reading"] == "assignments/capstone-catalysis-separations-audit-guide.md"
 
     # Exact 118 questions and type breakdown
-    assert len(BANK) == 118
+    assert len(BANK) == 142
     assert {
         "numeric": sum(q["type"] == "numeric" for q in BANK.values()),
         "symbolic": sum(q["type"] == "symbolic" for q in BANK.values()),
@@ -520,17 +600,17 @@ def test_package_structure_provenance_sources_units_and_non_operational_safety()
         "data_interpretation": sum(q["type"] == "data_interpretation" for q in BANK.values()),
         "structured": sum(q["type"] == "structured" for q in BANK.values()),
     } == {
-        "numeric": 58,
-        "symbolic": 2,
-        "graph": 2,
-        "single_choice": 17,
-        "multiple_select": 17,
-        "data_interpretation": 17,
-        "structured": 5,
+        "numeric": 71,
+        "symbolic": 4,
+        "graph": 3,
+        "single_choice": 19,
+        "multiple_select": 19,
+        "data_interpretation": 19,
+        "structured": 7,
     }
-    assert len(NUM_CASES) == 58
-    assert len(VARIANT_CASES) == 17
-    assert len(DI_CASES) == 17
+    assert len(NUM_CASES) == 71
+    assert len(VARIANT_CASES) == 29
+    assert len(DI_CASES) == 19
 
     practiced_objectives = {oid for q in BANK.values() for oid in q["objective_ids"]}
     assert all_lo_ids <= practiced_objectives, sorted(all_lo_ids - practiced_objectives)
@@ -540,8 +620,8 @@ def test_package_structure_provenance_sources_units_and_non_operational_safety()
         for q in BANK.values()
         for v in q.get("randomization", {}).get("variants", [])
     ]
-    assert len(variants) == 17
-    assert len({qid for qid, _ in variants}) == 17
+    assert len(variants) == 29
+    assert len({qid for qid, _ in variants}) == 23
 
     # Units valid, multiple_select has false distractor, near-100% numeric AND DI guard
     for qid, q in BANK.items():
@@ -585,8 +665,8 @@ def test_package_structure_provenance_sources_units_and_non_operational_safety()
                             assert not grade(q, AttemptRequest(response=bad_resp)).correct, (qid, fs["id"])
 
     # 80 retrieval cards, 6 Case Studio prompts
-    assert len(CARDS) == 80
-    assert len({c["id"] for c in CARDS}) == 80
+    assert len(CARDS) == 88
+    assert len({c["id"] for c in CARDS}) == 88
     for card in CARDS:
         assert card["lesson_id"] in lesson_ids
         assert len(card["front"]) >= 20 and len(card["back"]) >= 40
@@ -603,7 +683,7 @@ def test_package_structure_provenance_sources_units_and_non_operational_safety()
     assert all(crit["points"] == 0 for c in CASES for crit in c["rubric"])
 
     # Source provenance: ONLY vetted link-only crec-* IDs and all 7 used
-    assert len(SOURCE_MAP["modules"]) == 17
+    assert len(SOURCE_MAP["modules"]) == 19
     used_sources = {sid for entry in SOURCE_MAP["modules"] for sid in entry["source_ids"]}
     assert used_sources == ALLOWED_CREC_SOURCES
     for sid in sorted(used_sources):
@@ -723,6 +803,7 @@ def test_near_100_percent_items_reject_100_and_out_of_tolerance():
     tight_cases = [
         (f"{CID}-15:capstone-rcat1-conversion-pct", ["100 %", "95.0 %", "90.0 %"]),
         (f"{CID}-16:synthesis-hot-upset-conversion-pct", ["100 %", "92.21 %", "96.5 %"]),
+        (f"{CID}-19:membrane-permeate-recovery-pct", ["100 %", "95.0 %", "85.0 %"]),
     ]
     for qid, rejected_inputs in tight_cases:
         item = BANK[qid]
@@ -812,10 +893,21 @@ def test_symbolic_and_graph_items_grade():
                 "1 - 1 / (1 + Da)",
                 "1 / (1 + Da)",
             ),
+            (
+                f"{CID}-18:symbolic-langmuir-working-capacity",
+                "q_m * b * (p_H / (1 + b * p_H) - p_L / (1 + b * p_L))",
+                "q_m * b * p_H / (1 + b * p_H)",
+            ),
+            (
+                f"{CID}-19:symbolic-stagecut-retentate",
+                "(z - y_p * theta) / (1 - theta)",
+                "(z + theta * y_p) / (1 - theta)",
+            ),
         ],
         (
             f"{CID}-4:graph-spherical-effectiveness-vs-thiele",
             f"{CID}-11:graph-breakthrough-vs-bed-volumes",
+            f"{CID}-19:graph-membrane-purity-vs-stage-cut",
         ),
         symbolic_points=2.0,
         graph_points=3.0,

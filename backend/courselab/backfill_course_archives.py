@@ -18,7 +18,7 @@ from sqlalchemy.orm import sessionmaker
 from .config import Settings
 from .content import ContentInvalid, ContentMissing, ContentRepository
 from .course_archives import CourseContentArchiveService
-from .db import CourseContentArchive, Enrollment, database
+from .db import CourseContentArchive, Enrollment, database_from_settings
 
 
 def backfill_course_archives(
@@ -141,7 +141,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     arguments = parser.parse_args(argv)
 
     settings = Settings.from_environment()
-    engine, session_factory = database(settings.database_url)
+    engine, session_factory = database_from_settings(settings)
     try:
         report = backfill_course_archives(
             session_factory,

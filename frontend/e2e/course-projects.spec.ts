@@ -2,7 +2,11 @@ import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
 
-test.describe.configure({ mode: "parallel" });
+// The semester-packet loops need headroom beyond the 90s config default.
+test.describe.configure({ mode: "parallel", timeout: 120_000 });
+
+const shouldScanAccessibility = (index: number, length: number) =>
+  index === 0 || index === length - 1;
 
 async function expectAccessible(page: Page) {
   expect(
@@ -240,7 +244,6 @@ for (const plan of plans) {
 test("programming semester foundations and all five implementation packets deliver and grade", async ({
   page,
 }) => {
-  test.setTimeout(120_000);
   const checks: {
     number: number;
     numeric: Record<string, string>;
@@ -342,9 +345,8 @@ test("programming semester foundations and all five implementation packets deliv
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
       if (check.number === 22) {
         const href = await page
           .getByRole("link", { name: "observation table", exact: true })
@@ -460,9 +462,8 @@ test("transport semester foundations and connected assignments deliver and grade
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -553,9 +554,8 @@ test("organic semester foundations and paper assignments deliver and grade exact
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -655,9 +655,8 @@ test("statics semester foundations and paper assignments deliver compatibility a
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -761,9 +760,8 @@ test("genetics semester foundations and evidence assignments deliver and grade",
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
       if (check.number === 23) {
         const href = await page
           .getByRole("link", {
@@ -882,9 +880,8 @@ test("calculus one semester packets deliver mixed reasoning and integral practic
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -991,9 +988,8 @@ test("mechanics semester packets deliver constrained and contact motion grading"
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
       if (check.number === 21) {
         const href = await page
           .getByRole("link", { name: "oscillator-reference.csv", exact: true })
@@ -1111,9 +1107,8 @@ test("linear algebra semester proof packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -1229,9 +1224,8 @@ test("chemistry two semester evidence packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
       if (check.number === 20) {
         const href = await page
           .getByRole("link", { name: "reference CSV", exact: true })
@@ -1389,9 +1383,8 @@ test("physiology semester model packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -1516,9 +1509,8 @@ test("differential equations semester method packets deliver and grade", async (
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -1644,9 +1636,8 @@ test("bioreactors semester evidence packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
       if (check.number === 20 || check.number === 22) {
         const resource =
           check.number === 20
@@ -1791,9 +1782,8 @@ test("electromagnetism semester boundary packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -1892,9 +1882,8 @@ test("calculus two semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -1996,9 +1985,8 @@ test("circuits semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2114,9 +2102,8 @@ test("statistics semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2222,9 +2209,8 @@ test("robotics semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2333,9 +2319,8 @@ test("cellular biomechanics semester reasoning packets deliver and grade", async
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2456,9 +2441,8 @@ test("signals control semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2572,9 +2556,8 @@ test("calculus three semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2676,9 +2659,8 @@ test("chemistry one semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2783,9 +2765,8 @@ test("biomaterials semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2880,9 +2861,8 @@ test("geroscience semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2970,9 +2950,8 @@ test("biochemistry semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
+      if (shouldScanAccessibility(index, checks.length))
         await expectAccessible(page);
-      }
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")

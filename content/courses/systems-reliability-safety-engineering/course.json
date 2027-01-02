@@ -1,0 +1,1475 @@
+{
+  "schema_version": "1.0",
+  "id": "systems-reliability-safety-engineering",
+  "title": "Systems Reliability and Safety Engineering",
+  "description": "A fourteen-lesson partial course in probabilistic reliability, availability, maintainability and safety analysis and evidence structuring across hazard-rate and life-data concepts, reliability block diagrams, fault trees, common-cause failure, repairable systems, maintenance, FMEA/FMECA, LOPA/SIL awareness, human reliability, spares logistics, software evidence, assurance cases and an integrated synthetic audit. All data are synthetic; the package is unreviewed, formative-only and non-operational, makes no certification, SIL, PE or regulatory compliance finding, and does not authorize operational release.",
+  "domain": "Systems and industrial engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "Original readings, worked examples, practice items, retrieval cards, four synthetic CSV tables, project guide, rehearsal and candidate tables, and zero-point self-assessment cases developed with substantial AI-assisted authoring on 2027-01-01.",
+      "No certification, SIL/PE finding, regulatory compliance determination, operational release authorization or real-system validation is supplied; all failure times, repairs, FMEA scores, LOPA assumptions, HEP values, spares demands, assurance evidence and candidate outcomes are synthetic teaching data."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "statistics",
+      "engineering-design-experimental-methods"
+    ],
+    "recommended_course_ids": [
+      "feedback-control",
+      "nuclear-engineering"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Basic probability, random variables, expectation and descriptive statistics",
+      "Foundations of engineering systems analysis and evidence-based technical communication",
+      "Awareness that reliability and safety calculations are bounded models rather than certifications"
+    ],
+    "statement": "Statistics and Engineering Design and Experimental Methods are required for the intended sequence. Feedback Control and Nuclear Engineering are recommended. This package establishes no university prerequisite equivalency."
+  },
+  "outcomes": [
+    {
+      "id": "systems-reliability-safety-engineering-outcome-1",
+      "description": "Explain hazard-rate, life-distribution and censoring concepts and their assumptions in probabilistic reliability analysis.",
+      "bloom": "understand"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-outcome-2",
+      "description": "Compute and interpret system reliability models including block diagrams, fault trees and common-cause dependence.",
+      "bloom": "apply"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-outcome-3",
+      "description": "Apply repairable-system availability, maintenance, FMEA, LOPA, human-reliability and spares arithmetic to synthetic evidence.",
+      "bloom": "apply"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-outcome-4",
+      "description": "Evaluate lifecycle assurance evidence and construct goal-strategy-evidence assurance cases with counter-evidence auditing.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-outcome-5",
+      "description": "Integrate coupled reliability, availability, safety and logistics evidence into bounded synthetic assurance audits.",
+      "bloom": "create"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-outcome-6",
+      "description": "Communicate uncertainty, limitations and non-certification boundaries while distinguishing analysis from compliance findings or release authorization.",
+      "bloom": "evaluate"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "systems-reliability-safety-engineering-1-objective-1",
+      "description": "Define hazard rate and survival probability and explain their relationship in continuous-time reliability models.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-1",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-1-objective-2",
+      "description": "Compare exponential and Weibull assumptions and describe where the bathtub framing is heuristic rather than a law.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-1",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-1-objective-3",
+      "description": "Compute exponential reliability, unreliability and mean time to failure for synthetic constant-rate examples.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-1",
+        "systems-reliability-safety-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-2-objective-1",
+      "description": "Explain Weibull maximum-likelihood and probability-plot reasoning conceptually without claiming software execution.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-1",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-2-objective-2",
+      "description": "Describe right-censoring and small-sample uncertainty in synthetic life-data estimation.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-1",
+        "systems-reliability-safety-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-2-objective-3",
+      "description": "Compute Weibull reliability and hazard values from stated parameters and interpret their uncertainty limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-1",
+        "systems-reliability-safety-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-3-objective-1",
+      "description": "Compute series and parallel subsystem reliability from independent block reliabilities.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-3-objective-2",
+      "description": "Compute k-of-n and standby redundancy reliability and state their structural assumptions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-3-objective-3",
+      "description": "Evaluate when active versus standby redundancy and switchover assumptions are defensible.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-4-objective-1",
+      "description": "Explain fault-tree gates, minimal cut sets and single-point failure paths.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-4-objective-2",
+      "description": "Compute simple fault-tree gate probabilities and structural or Birnbaum importance values.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-4-objective-3",
+      "description": "Audit a synthetic fault-tree evidence record for omitted cut sets and unsupported claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-5-objective-1",
+      "description": "Explain common-cause failure and the beta-factor and alpha-factor models in synthetic system analysis.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-5-objective-2",
+      "description": "Compute beta-factor pair unreliability, alpha-factor shares and compare them with independence.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-5-objective-3",
+      "description": "Evaluate when shared resources, maintenance or environment make independence assumptions unsafe.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-6-objective-1",
+      "description": "Explain the two-state Markov repairable-system model, MTBF, MTTR and steady-state availability.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-6-objective-2",
+      "description": "Compute steady-state availability, unavailability and MTTR from constant failure and repair rates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-6-objective-3",
+      "description": "Interpret availability results as steady-state model outputs rather than universal operational guarantees.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-7-objective-1",
+      "description": "Contrast preventive, corrective and condition-based maintenance strategies in synthetic asset management.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-7-objective-2",
+      "description": "Apply delay-time and condition-threshold arithmetic to expected failures and predicted indicators.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-7-objective-3",
+      "description": "Evaluate maintenance strategy claims against assumptions about inspection effectiveness and failure prevention.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-8-objective-1",
+      "description": "Explain FMEA and FMECA scoring for severity, occurrence, detection and criticality numbers.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-8-objective-2",
+      "description": "Compute risk priority numbers and criticality products from synthetic worksheet scores.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-8-objective-3",
+      "description": "Critique RPN ordering pathologies, subjective anchors and unsupported post-action re-scoring.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-9-objective-1",
+      "description": "Explain independent protection layers and LOPA-style PFD and risk-reduction-factor arithmetic at awareness level.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-9-objective-2",
+      "description": "Compute combined PFD, mitigated frequency and risk-reduction factors from stated layer assumptions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-9-objective-3",
+      "description": "State why LOPA and SIL arithmetic does not by itself establish SIL, certification or compliance findings.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-10-objective-1",
+      "description": "Explain nominal human error probability, recovery credit and dependency limits in synthetic procedures.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-10-objective-2",
+      "description": "Compute combined HEP and recovery-adjusted HEP values for synthetic procedural steps.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-10-objective-3",
+      "description": "Evaluate human-reliability evidence for over-claimed recovery credit and unstated dependence.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-11-objective-1",
+      "description": "Explain Poisson demand and the (s, S) spares policy fill-rate and availability trade-off.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-11-objective-2",
+      "description": "Compute Poisson point probabilities, fill-rate probabilities, mean demand and safety stock arithmetic.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-11-objective-3",
+      "description": "Evaluate Poisson and (s, S) assumptions and distinguish arithmetic buffers from stockout guarantees.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-12-objective-1",
+      "description": "Describe software and firmware lifecycle-evidence mapping across requirements, design, verification and operation.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-4",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-12-objective-2",
+      "description": "Assess synthetic lifecycle evidence completeness, traceability gaps and uncertainty without certification claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-4",
+        "systems-reliability-safety-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-12-objective-3",
+      "description": "Explain why lifecycle evidence mapping is not standards certification, regulatory compliance or release authorization.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-4",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-13-objective-1",
+      "description": "Explain the goal-strategy-evidence structure of a synthetic assurance case.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-4",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-13-objective-2",
+      "description": "Map claims, strategies and evidence items and compute linkage completeness for a synthetic case.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-4",
+        "systems-reliability-safety-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-13-objective-3",
+      "description": "Identify unresolved defeaters and counter-evidence in a synthetic assurance argument.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-4",
+        "systems-reliability-safety-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-14-objective-1",
+      "description": "Integrate coupled reliability, availability, safety and logistics evidence into one bounded synthetic audit.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-5",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-14-objective-2",
+      "description": "Compute audit evidence completeness, open gap counts and screening percentages from synthetic tables.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-5",
+        "systems-reliability-safety-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-14-objective-3",
+      "description": "Write a bounded evidence-only conclusion with non-certification and non-release disclaimers.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "systems-reliability-safety-engineering-outcome-5",
+        "systems-reliability-safety-engineering-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Hazard rate, exponential vs Weibull, bathtub framing and constant-rate assumptions",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-1"
+        ],
+        "assessment_ids": [
+          "systems-reliability-safety-engineering-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Life-data estimation: Weibull MLE, probability plots, right-censoring and small-sample uncertainty",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-2"
+        ],
+        "assessment_ids": [
+          "systems-reliability-safety-engineering-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Reliability block diagrams: series, parallel, k-of-n, active vs standby redundancy",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-3"
+        ],
+        "assessment_ids": [
+          "systems-reliability-safety-engineering-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Fault-tree analysis: minimal cut sets, structural and Birnbaum importance, single-point failures",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-4"
+        ],
+        "assessment_ids": [
+          "systems-reliability-safety-engineering-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Common-cause failure: beta-factor and alpha-factor arithmetic and dependence bounds",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-5"
+        ],
+        "assessment_ids": [
+          "systems-reliability-safety-engineering-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Repairable systems: two-state Markov availability, MTBF, MTTR and steady-state A = mu/(lambda + mu)",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-6"
+        ],
+        "assessment_ids": [
+          "systems-reliability-safety-engineering-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Maintenance strategy: preventive vs corrective, delay-time reasoning and condition-based thresholds",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-7"
+        ],
+        "assessment_ids": [
+          "systems-reliability-safety-engineering-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "FMEA and FMECA critique: severity, occurrence, detection, criticality numbers and RPN ordering pathologies",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-8"
+        ],
+        "assessment_ids": [
+          "systems-reliability-safety-engineering-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "LOPA and SIL arithmetic: independent protection layers, PFD_avg and risk-reduction factors at awareness level",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-9"
+        ],
+        "assessment_ids": [
+          "systems-reliability-safety-engineering-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Human reliability and procedures: nominal HEP, recovery credit and dependency limits",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-10"
+        ],
+        "assessment_ids": [
+          "systems-reliability-safety-engineering-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Spares and logistics: Poisson demand and the (s, S) fill-rate and availability trade-off",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-11"
+        ],
+        "assessment_ids": [
+          "systems-reliability-safety-engineering-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Software and firmware assurance evidence: lifecycle-evidence mapping and uncertainty",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-12"
+        ],
+        "assessment_ids": [
+          "systems-reliability-safety-engineering-12-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Assurance cases: goal-strategy-evidence structure and counter-evidence auditing",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-13"
+        ],
+        "assessment_ids": [
+          "systems-reliability-safety-engineering-13-lab"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative synthesis: coupled reliability-availability-safety evidence audit with a synthetic case",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-14"
+        ],
+        "assessment_ids": [
+          "systems-reliability-safety-engineering-project-rehearsal-practice",
+          "systems-reliability-safety-engineering-integrative-project",
+          "systems-reliability-safety-engineering-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; no empirical or reviewed workload calibration has been performed for the fourteen synthetic blocks."
+  },
+  "modules": [
+    {
+      "id": "systems-reliability-safety-engineering-module-1",
+      "title": "Reliability Fundamentals and Life-Data Estimation",
+      "source_ids": [
+        "systems-reliability-safety-engineering-ref-nist-apr",
+        "systems-reliability-safety-engineering-ref-nist-basic-reliability",
+        "systems-reliability-safety-engineering-ref-mit-18-05"
+      ],
+      "lessons": [
+        {
+          "id": "systems-reliability-safety-engineering-1",
+          "title": "Hazard rate, exponential vs Weibull, bathtub framing and constant-rate assumptions",
+          "reading": "modules/01-hazard-rate-exponential-weibull-and-bathtub-framing.md",
+          "objectives": [
+            "systems-reliability-safety-engineering-1-objective-1",
+            "systems-reliability-safety-engineering-1-objective-2",
+            "systems-reliability-safety-engineering-1-objective-3"
+          ],
+          "worked_example": "A synthetic pump with constant rate 0.002 per hour over 250 hours has reliability exp(-0.5), about 0.60653, and its mean time to failure is 500 hours. A rate of 0.0025 per hour gives 400 hours. The constant-hazard assumption is a model choice, not a validation of the real pump.",
+          "question_ids": [
+            "systems-reliability-safety-engineering-1:exponential-reliability",
+            "systems-reliability-safety-engineering-1:mttf-constant-rate",
+            "systems-reliability-safety-engineering-1:exponential-meaning",
+            "systems-reliability-safety-engineering-1:bathtub-phase",
+            "systems-reliability-safety-engineering-1:constant-hazard-claims",
+            "systems-reliability-safety-engineering-1:field-log"
+          ],
+          "card_ids": [
+            "systems-reliability-safety-engineering-1-card-1",
+            "systems-reliability-safety-engineering-1-card-2",
+            "systems-reliability-safety-engineering-1-card-3",
+            "systems-reliability-safety-engineering-1-card-4"
+          ]
+        },
+        {
+          "id": "systems-reliability-safety-engineering-2",
+          "title": "Life-data estimation: Weibull MLE, probability plots, right-censoring and small-sample uncertainty",
+          "reading": "modules/02-life-data-weibull-censoring-and-small-sample-uncertainty.md",
+          "objectives": [
+            "systems-reliability-safety-engineering-2-objective-1",
+            "systems-reliability-safety-engineering-2-objective-2",
+            "systems-reliability-safety-engineering-2-objective-3"
+          ],
+          "worked_example": "A synthetic bearing with Weibull scale 1200 hours and shape 2.0 has reliability exp(-0.25), about 0.77880, at 600 hours. A synthetic life test with 4 failures and 2 right-censored units among 6 units has a 66.67% observed failure fraction, and the censored units still carry survival information.",
+          "question_ids": [
+            "systems-reliability-safety-engineering-2:weibull-reliability",
+            "systems-reliability-safety-engineering-2:weibull-hazard",
+            "systems-reliability-safety-engineering-2:right-censoring",
+            "systems-reliability-safety-engineering-2:small-sample-issues",
+            "systems-reliability-safety-engineering-2:life-data-review",
+            "systems-reliability-safety-engineering-2:life-test"
+          ],
+          "card_ids": [
+            "systems-reliability-safety-engineering-2-card-1",
+            "systems-reliability-safety-engineering-2-card-2",
+            "systems-reliability-safety-engineering-2-card-3",
+            "systems-reliability-safety-engineering-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-module-2",
+      "title": "System Reliability Structure and Fault Trees",
+      "source_ids": [
+        "systems-reliability-safety-engineering-ref-nist-basic-reliability",
+        "systems-reliability-safety-engineering-ref-mit-16-842",
+        "systems-reliability-safety-engineering-ref-mit-18-05"
+      ],
+      "lessons": [
+        {
+          "id": "systems-reliability-safety-engineering-3",
+          "title": "Reliability block diagrams: series, parallel, k-of-n, active vs standby redundancy",
+          "reading": "modules/03-reliability-block-diagrams-series-parallel-and-redundancy.md",
+          "objectives": [
+            "systems-reliability-safety-engineering-3-objective-1",
+            "systems-reliability-safety-engineering-3-objective-2",
+            "systems-reliability-safety-engineering-3-objective-3"
+          ],
+          "worked_example": "A synthetic series subsystem with reliabilities 0.98, 0.95 and 0.99 has reliability 0.92169. A 2-of-3 subsystem with unit reliability 0.90 has reliability 0.972, while a parallel pair with reliability 0.80 each has reliability 0.96, giving a subsystem reliability of 0.912 with a 0.95 series element.",
+          "question_ids": [
+            "systems-reliability-safety-engineering-3:series-reliability",
+            "systems-reliability-safety-engineering-3:kofn-reliability",
+            "systems-reliability-safety-engineering-3:standby-switchover",
+            "systems-reliability-safety-engineering-3:rbd-claims",
+            "systems-reliability-safety-engineering-3:parallel-pair-expression",
+            "systems-reliability-safety-engineering-3:rbd-subsystem"
+          ],
+          "card_ids": [
+            "systems-reliability-safety-engineering-3-card-1",
+            "systems-reliability-safety-engineering-3-card-2",
+            "systems-reliability-safety-engineering-3-card-3",
+            "systems-reliability-safety-engineering-3-card-4"
+          ]
+        },
+        {
+          "id": "systems-reliability-safety-engineering-4",
+          "title": "Fault-tree analysis: minimal cut sets, structural and Birnbaum importance, single-point failures",
+          "reading": "modules/04-fault-tree-analysis-cut-sets-and-importance.md",
+          "objectives": [
+            "systems-reliability-safety-engineering-4-objective-1",
+            "systems-reliability-safety-engineering-4-objective-2",
+            "systems-reliability-safety-engineering-4-objective-3"
+          ],
+          "worked_example": "A synthetic AND gate over independent events 0.1, 0.2 and 0.4 has top-event probability 0.008, while an OR gate over events 0.05 and 0.08 gives 0.126. A single-event branch is a minimal cut set and a single-point failure path, so importance rankings alone do not prove real reliability.",
+          "question_ids": [
+            "systems-reliability-safety-engineering-4:and-gate-probability",
+            "systems-reliability-safety-engineering-4:or-gate-probability",
+            "systems-reliability-safety-engineering-4:single-point-failure",
+            "systems-reliability-safety-engineering-4:cut-set-claims",
+            "systems-reliability-safety-engineering-4:fault-tree-review",
+            "systems-reliability-safety-engineering-4:fault-tree-simple"
+          ],
+          "card_ids": [
+            "systems-reliability-safety-engineering-4-card-1",
+            "systems-reliability-safety-engineering-4-card-2",
+            "systems-reliability-safety-engineering-4-card-3",
+            "systems-reliability-safety-engineering-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-module-3",
+      "title": "Common-Cause Dependence and Repairable Systems",
+      "source_ids": [
+        "systems-reliability-safety-engineering-ref-nist-apr",
+        "systems-reliability-safety-engineering-ref-nist-basic-reliability",
+        "systems-reliability-safety-engineering-ref-mit-18-05"
+      ],
+      "lessons": [
+        {
+          "id": "systems-reliability-safety-engineering-5",
+          "title": "Common-cause failure: beta-factor and alpha-factor arithmetic and dependence bounds",
+          "reading": "modules/05-common-cause-failure-beta-and-alpha-factors.md",
+          "objectives": [
+            "systems-reliability-safety-engineering-5-objective-1",
+            "systems-reliability-safety-engineering-5-objective-2",
+            "systems-reliability-safety-engineering-5-objective-3"
+          ],
+          "worked_example": "A synthetic redundant pair with channel unreliability 0.05 and beta factor 0.1 has pair unreliability 0.00725, above the independent value 0.0025. An alpha factor of 10 joint two-component events out of 50 total failure events is 20%, showing how dependence raises predicted risk.",
+          "question_ids": [
+            "systems-reliability-safety-engineering-5:beta-factor-unreliability",
+            "systems-reliability-safety-engineering-5:alpha-factor-share",
+            "systems-reliability-safety-engineering-5:beta-meaning",
+            "systems-reliability-safety-engineering-5:dependence-warnings",
+            "systems-reliability-safety-engineering-5:beta-review-graph",
+            "systems-reliability-safety-engineering-5:ccf-pair"
+          ],
+          "card_ids": [
+            "systems-reliability-safety-engineering-5-card-1",
+            "systems-reliability-safety-engineering-5-card-2",
+            "systems-reliability-safety-engineering-5-card-3",
+            "systems-reliability-safety-engineering-5-card-4"
+          ]
+        },
+        {
+          "id": "systems-reliability-safety-engineering-6",
+          "title": "Repairable systems: two-state Markov availability, MTBF, MTTR and steady-state A = mu/(lambda + mu)",
+          "reading": "modules/06-repairable-systems-markov-availability.md",
+          "objectives": [
+            "systems-reliability-safety-engineering-6-objective-1",
+            "systems-reliability-safety-engineering-6-objective-2",
+            "systems-reliability-safety-engineering-6-objective-3"
+          ],
+          "worked_example": "A synthetic repairable unit with failure rate 0.002 per hour and repair rate 0.1 per hour has steady-state availability 0.98039 and MTTR 10 hours. A second unit with rates 0.01 and 0.04 per hour gives availability 0.8 and MTTR 25 hours; these are steady-state model outputs.",
+          "question_ids": [
+            "systems-reliability-safety-engineering-6:steady-state-availability",
+            "systems-reliability-safety-engineering-6:mttr-hours",
+            "systems-reliability-safety-engineering-6:two-state-assumption",
+            "systems-reliability-safety-engineering-6:mtbf-vs-mttf",
+            "systems-reliability-safety-engineering-6:availability-claims",
+            "systems-reliability-safety-engineering-6:availability-state"
+          ],
+          "card_ids": [
+            "systems-reliability-safety-engineering-6-card-1",
+            "systems-reliability-safety-engineering-6-card-2",
+            "systems-reliability-safety-engineering-6-card-3",
+            "systems-reliability-safety-engineering-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-module-4",
+      "title": "Maintenance Strategy and Failure-Mode Analysis",
+      "source_ids": [
+        "systems-reliability-safety-engineering-ref-nist-apr",
+        "systems-reliability-safety-engineering-ref-nist-pmc",
+        "systems-reliability-safety-engineering-ref-mit-16-842"
+      ],
+      "lessons": [
+        {
+          "id": "systems-reliability-safety-engineering-7",
+          "title": "Maintenance strategy: preventive vs corrective, delay-time reasoning and condition-based thresholds",
+          "reading": "modules/07-maintenance-strategy-delay-time-and-condition-thresholds.md",
+          "objectives": [
+            "systems-reliability-safety-engineering-7-objective-1",
+            "systems-reliability-safety-engineering-7-objective-2",
+            "systems-reliability-safety-engineering-7-objective-3"
+          ],
+          "worked_example": "A synthetic asset with rate 0.005 per hour over 400 hours has 2.0 expected failures, and a condition indicator rising from 1.5% at 0.02 percentage points per day reaches 2.7% after 60 days. Comparing 84 hours of run-to-failure downtime with 30 hours of preventive downtime favors prevention only under stated assumptions.",
+          "question_ids": [
+            "systems-reliability-safety-engineering-7:expected-failures-interval",
+            "systems-reliability-safety-engineering-7:condition-threshold",
+            "systems-reliability-safety-engineering-7:strategy-choice",
+            "systems-reliability-safety-engineering-7:maintenance-claims",
+            "systems-reliability-safety-engineering-7:expected-failures-expression",
+            "systems-reliability-safety-engineering-7:maintenance-compare"
+          ],
+          "card_ids": [
+            "systems-reliability-safety-engineering-7-card-1",
+            "systems-reliability-safety-engineering-7-card-2",
+            "systems-reliability-safety-engineering-7-card-3",
+            "systems-reliability-safety-engineering-7-card-4"
+          ]
+        },
+        {
+          "id": "systems-reliability-safety-engineering-8",
+          "title": "FMEA and FMECA critique: severity, occurrence, detection, criticality numbers and RPN ordering pathologies",
+          "reading": "modules/08-fmea-fmeca-critique-and-rpn-pathologies.md",
+          "objectives": [
+            "systems-reliability-safety-engineering-8-objective-1",
+            "systems-reliability-safety-engineering-8-objective-2",
+            "systems-reliability-safety-engineering-8-objective-3"
+          ],
+          "worked_example": "A synthetic FMEA row with severity 9, occurrence 4 and detection 5 has RPN 180, while a row with severity 7, occurrence 8 and detection 5 has RPN 280. The lower-RPN row still has higher severity, showing an RPN ordering pathology, and a criticality product of 0.0005 per hour, 1000 hours and severity 8 equals 4.",
+          "question_ids": [
+            "systems-reliability-safety-engineering-8:rpn-score",
+            "systems-reliability-safety-engineering-8:criticality-score",
+            "systems-reliability-safety-engineering-8:rpn-pathology",
+            "systems-reliability-safety-engineering-8:fmea-critiques",
+            "systems-reliability-safety-engineering-8:criticality-review-graph",
+            "systems-reliability-safety-engineering-8:fmea-table"
+          ],
+          "card_ids": [
+            "systems-reliability-safety-engineering-8-card-1",
+            "systems-reliability-safety-engineering-8-card-2",
+            "systems-reliability-safety-engineering-8-card-3",
+            "systems-reliability-safety-engineering-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-module-5",
+      "title": "Protection Layers and Human Reliability",
+      "source_ids": [
+        "systems-reliability-safety-engineering-ref-nist-apr",
+        "systems-reliability-safety-engineering-ref-nist-pmc",
+        "systems-reliability-safety-engineering-ref-mit-16-842"
+      ],
+      "lessons": [
+        {
+          "id": "systems-reliability-safety-engineering-9",
+          "title": "LOPA and SIL arithmetic: independent protection layers, PFD_avg and risk-reduction factors at awareness level",
+          "reading": "modules/09-lopa-sil-arithmetic-and-boundaries.md",
+          "objectives": [
+            "systems-reliability-safety-engineering-9-objective-1",
+            "systems-reliability-safety-engineering-9-objective-2",
+            "systems-reliability-safety-engineering-9-objective-3"
+          ],
+          "worked_example": "A synthetic LOPA-style calculation with layer PFD values 0.05 and 0.02 has combined PFD 0.001 and risk-reduction factor 1000. A pair with PFD values 0.1 and 0.02 has combined PFD 0.002 and RRF 500; the arithmetic is a teaching check and makes no SIL or compliance finding.",
+          "question_ids": [
+            "systems-reliability-safety-engineering-9:lopa-pfd-total",
+            "systems-reliability-safety-engineering-9:lopa-rrf",
+            "systems-reliability-safety-engineering-9:lopa-role",
+            "systems-reliability-safety-engineering-9:layer-independence",
+            "systems-reliability-safety-engineering-9:lopa-claims",
+            "systems-reliability-safety-engineering-9:lopa-case"
+          ],
+          "card_ids": [
+            "systems-reliability-safety-engineering-9-card-1",
+            "systems-reliability-safety-engineering-9-card-2",
+            "systems-reliability-safety-engineering-9-card-3",
+            "systems-reliability-safety-engineering-9-card-4"
+          ]
+        },
+        {
+          "id": "systems-reliability-safety-engineering-10",
+          "title": "Human reliability and procedures: nominal HEP, recovery credit and dependency limits",
+          "reading": "modules/10-human-reliability-hep-recovery-and-dependency.md",
+          "objectives": [
+            "systems-reliability-safety-engineering-10-objective-1",
+            "systems-reliability-safety-engineering-10-objective-2",
+            "systems-reliability-safety-engineering-10-objective-3"
+          ],
+          "worked_example": "A synthetic procedure with independent nominal HEP values 0.01 and 0.02 has combined HEP 0.0298, and a step with HEP 0.02 and recovery probability 0.4 gives recovery-adjusted HEP 0.012. A second procedure with HEP values 0.02 and 0.05 gives 0.069 combined, with recovery credit strictly bounded by evidence.",
+          "question_ids": [
+            "systems-reliability-safety-engineering-10:combined-hep",
+            "systems-reliability-safety-engineering-10:recovery-adjusted-hep",
+            "systems-reliability-safety-engineering-10:recovery-limit",
+            "systems-reliability-safety-engineering-10:hep-limits",
+            "systems-reliability-safety-engineering-10:human-review",
+            "systems-reliability-safety-engineering-10:human-steps"
+          ],
+          "card_ids": [
+            "systems-reliability-safety-engineering-10-card-1",
+            "systems-reliability-safety-engineering-10-card-2",
+            "systems-reliability-safety-engineering-10-card-3",
+            "systems-reliability-safety-engineering-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-module-6",
+      "title": "Spares Logistics and Software Assurance Evidence",
+      "source_ids": [
+        "systems-reliability-safety-engineering-ref-nist-pmc",
+        "systems-reliability-safety-engineering-ref-nist-basic-reliability",
+        "systems-reliability-safety-engineering-ref-mit-16-842",
+        "systems-reliability-safety-engineering-ref-mit-18-05"
+      ],
+      "lessons": [
+        {
+          "id": "systems-reliability-safety-engineering-11",
+          "title": "Spares and logistics: Poisson demand and the (s, S) fill-rate and availability trade-off",
+          "reading": "modules/11-spares-logistics-poisson-and-ss-policies.md",
+          "objectives": [
+            "systems-reliability-safety-engineering-11-objective-1",
+            "systems-reliability-safety-engineering-11-objective-2",
+            "systems-reliability-safety-engineering-11-objective-3"
+          ],
+          "worked_example": "A synthetic Poisson spares model with mean demand 2.0 and reorder point 3 has fill-rate probability 0.85712, while demand exactly 2 has probability 0.27067. A reorder point of 4 with demand rate 5 per month and lead time 0.6 month gives safety stock 1.0 unit, which is an arithmetic buffer rather than a stockout guarantee.",
+          "question_ids": [
+            "systems-reliability-safety-engineering-11:poisson-fill-rate",
+            "systems-reliability-safety-engineering-11:safety-stock",
+            "systems-reliability-safety-engineering-11:ss-policy",
+            "systems-reliability-safety-engineering-11:poisson-assumptions",
+            "systems-reliability-safety-engineering-11:spares-demand",
+            "systems-reliability-safety-engineering-11:ss-safety-stock"
+          ],
+          "card_ids": [
+            "systems-reliability-safety-engineering-11-card-1",
+            "systems-reliability-safety-engineering-11-card-2",
+            "systems-reliability-safety-engineering-11-card-3",
+            "systems-reliability-safety-engineering-11-card-4"
+          ]
+        },
+        {
+          "id": "systems-reliability-safety-engineering-12",
+          "title": "Software and firmware assurance evidence: lifecycle-evidence mapping and uncertainty",
+          "reading": "modules/12-software-firmware-assurance-evidence-mapping.md",
+          "objectives": [
+            "systems-reliability-safety-engineering-12-objective-1",
+            "systems-reliability-safety-engineering-12-objective-2",
+            "systems-reliability-safety-engineering-12-objective-3"
+          ],
+          "worked_example": "A synthetic software register with 18 of 24 evidence items present has 75% completeness, and one with 14 of 20 present has 6 missing items. The traceability percentage maps evidence and gaps but does not certify the software, firmware or any standards compliance.",
+          "question_ids": [
+            "systems-reliability-safety-engineering-12:evidence-completeness",
+            "systems-reliability-safety-engineering-12:missing-evidence-items",
+            "systems-reliability-safety-engineering-12:lifecycle-mapping",
+            "systems-reliability-safety-engineering-12:software-evidence-issues",
+            "systems-reliability-safety-engineering-12:software-review",
+            "systems-reliability-safety-engineering-12:software-register"
+          ],
+          "card_ids": [
+            "systems-reliability-safety-engineering-12-card-1",
+            "systems-reliability-safety-engineering-12-card-2",
+            "systems-reliability-safety-engineering-12-card-3",
+            "systems-reliability-safety-engineering-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems-reliability-safety-engineering-module-7",
+      "title": "Assurance Cases and Integrated Synthesis",
+      "source_ids": [
+        "systems-reliability-safety-engineering-ref-nist-apr",
+        "systems-reliability-safety-engineering-ref-nist-basic-reliability",
+        "systems-reliability-safety-engineering-ref-mit-16-842",
+        "systems-reliability-safety-engineering-ref-mit-18-05"
+      ],
+      "lessons": [
+        {
+          "id": "systems-reliability-safety-engineering-13",
+          "title": "Assurance cases: goal-strategy-evidence structure and counter-evidence auditing",
+          "reading": "modules/13-assurance-case-goal-strategy-evidence-audit.md",
+          "objectives": [
+            "systems-reliability-safety-engineering-13-objective-1",
+            "systems-reliability-safety-engineering-13-objective-2",
+            "systems-reliability-safety-engineering-13-objective-3"
+          ],
+          "worked_example": "A synthetic assurance case with 9 of 12 claims supported has 75% supported-claim share, and 18 evidence items with 4 defeated and 3 untested leave 7 unsupported items. A linked-evidence table with 18 of 24 linked has 75% linkage and 6 unresolved items, which does not prove the claims are true.",
+          "question_ids": [
+            "systems-reliability-safety-engineering-13:supported-claim-share",
+            "systems-reliability-safety-engineering-13:unsupported-evidence-items",
+            "systems-reliability-safety-engineering-13:assurance-structure",
+            "systems-reliability-safety-engineering-13:counter-evidence",
+            "systems-reliability-safety-engineering-13:assurance-weaknesses",
+            "systems-reliability-safety-engineering-13:assurance-map"
+          ],
+          "card_ids": [
+            "systems-reliability-safety-engineering-13-card-1",
+            "systems-reliability-safety-engineering-13-card-2",
+            "systems-reliability-safety-engineering-13-card-3",
+            "systems-reliability-safety-engineering-13-card-4"
+          ]
+        },
+        {
+          "id": "systems-reliability-safety-engineering-14",
+          "title": "Cumulative synthesis: coupled reliability-availability-safety evidence audit with a synthetic case",
+          "reading": "modules/14-integrated-reliability-availability-safety-audit.md",
+          "objectives": [
+            "systems-reliability-safety-engineering-14-objective-1",
+            "systems-reliability-safety-engineering-14-objective-2",
+            "systems-reliability-safety-engineering-14-objective-3"
+          ],
+          "worked_example": "A synthetic integrated audit with 26 of 32 evidence items present is 81.25% complete, and a 0.90 reliability factor multiplied by 0.95 availability gives a 0.855 joint readiness metric. Candidate P1 at 18 of 20 evidence items reaches 90% and P2 at 24 of 30 reaches 80%, so only P1 meets the synthetic 85% teaching threshold.",
+          "question_ids": [
+            "systems-reliability-safety-engineering-14:integrated-completeness",
+            "systems-reliability-safety-engineering-14:joint-readiness-product",
+            "systems-reliability-safety-engineering-14:bounded-conclusion",
+            "systems-reliability-safety-engineering-14:audit-conclusion-features",
+            "systems-reliability-safety-engineering-14:integrated-audit",
+            "systems-reliability-safety-engineering-14:candidate-screen"
+          ],
+          "card_ids": [
+            "systems-reliability-safety-engineering-14-card-1",
+            "systems-reliability-safety-engineering-14-card-2",
+            "systems-reliability-safety-engineering-14-card-3",
+            "systems-reliability-safety-engineering-14-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "systems-reliability-safety-engineering-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Hazard rate, exponential vs Weibull, bathtub framing and constant-rate assumptions practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-1-objective-1",
+        "systems-reliability-safety-engineering-1-objective-2",
+        "systems-reliability-safety-engineering-1-objective-3",
+        "systems-reliability-safety-engineering-outcome-1",
+        "systems-reliability-safety-engineering-outcome-6",
+        "systems-reliability-safety-engineering-outcome-2"
+      ],
+      "question_ids": [
+        "systems-reliability-safety-engineering-1:exponential-reliability",
+        "systems-reliability-safety-engineering-1:mttf-constant-rate",
+        "systems-reliability-safety-engineering-1:exponential-meaning",
+        "systems-reliability-safety-engineering-1:bathtub-phase",
+        "systems-reliability-safety-engineering-1:constant-hazard-claims",
+        "systems-reliability-safety-engineering-1:field-log"
+      ],
+      "points": 17
+    },
+    {
+      "id": "systems-reliability-safety-engineering-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Life-data estimation: Weibull MLE, probability plots, right-censoring and small-sample uncertainty practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-2-objective-1",
+        "systems-reliability-safety-engineering-2-objective-2",
+        "systems-reliability-safety-engineering-2-objective-3",
+        "systems-reliability-safety-engineering-outcome-1",
+        "systems-reliability-safety-engineering-outcome-6",
+        "systems-reliability-safety-engineering-outcome-4",
+        "systems-reliability-safety-engineering-outcome-2"
+      ],
+      "question_ids": [
+        "systems-reliability-safety-engineering-2:weibull-reliability",
+        "systems-reliability-safety-engineering-2:weibull-hazard",
+        "systems-reliability-safety-engineering-2:right-censoring",
+        "systems-reliability-safety-engineering-2:small-sample-issues",
+        "systems-reliability-safety-engineering-2:life-data-review",
+        "systems-reliability-safety-engineering-2:life-test"
+      ],
+      "points": 21
+    },
+    {
+      "id": "systems-reliability-safety-engineering-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Reliability block diagrams: series, parallel, k-of-n, active vs standby redundancy practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-3-objective-1",
+        "systems-reliability-safety-engineering-3-objective-2",
+        "systems-reliability-safety-engineering-3-objective-3",
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-6",
+        "systems-reliability-safety-engineering-outcome-4",
+        "systems-reliability-safety-engineering-outcome-3"
+      ],
+      "question_ids": [
+        "systems-reliability-safety-engineering-3:series-reliability",
+        "systems-reliability-safety-engineering-3:kofn-reliability",
+        "systems-reliability-safety-engineering-3:standby-switchover",
+        "systems-reliability-safety-engineering-3:rbd-claims",
+        "systems-reliability-safety-engineering-3:parallel-pair-expression",
+        "systems-reliability-safety-engineering-3:rbd-subsystem"
+      ],
+      "points": 18
+    },
+    {
+      "id": "systems-reliability-safety-engineering-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fault-tree analysis: minimal cut sets, structural and Birnbaum importance, single-point failures practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-4-objective-1",
+        "systems-reliability-safety-engineering-4-objective-2",
+        "systems-reliability-safety-engineering-4-objective-3",
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-6",
+        "systems-reliability-safety-engineering-outcome-4"
+      ],
+      "question_ids": [
+        "systems-reliability-safety-engineering-4:and-gate-probability",
+        "systems-reliability-safety-engineering-4:or-gate-probability",
+        "systems-reliability-safety-engineering-4:single-point-failure",
+        "systems-reliability-safety-engineering-4:cut-set-claims",
+        "systems-reliability-safety-engineering-4:fault-tree-review",
+        "systems-reliability-safety-engineering-4:fault-tree-simple"
+      ],
+      "points": 21
+    },
+    {
+      "id": "systems-reliability-safety-engineering-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Common-cause failure: beta-factor and alpha-factor arithmetic and dependence bounds practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-5-objective-1",
+        "systems-reliability-safety-engineering-5-objective-2",
+        "systems-reliability-safety-engineering-5-objective-3",
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6"
+      ],
+      "question_ids": [
+        "systems-reliability-safety-engineering-5:beta-factor-unreliability",
+        "systems-reliability-safety-engineering-5:alpha-factor-share",
+        "systems-reliability-safety-engineering-5:beta-meaning",
+        "systems-reliability-safety-engineering-5:dependence-warnings",
+        "systems-reliability-safety-engineering-5:beta-review-graph",
+        "systems-reliability-safety-engineering-5:ccf-pair"
+      ],
+      "points": 19
+    },
+    {
+      "id": "systems-reliability-safety-engineering-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Repairable systems: two-state Markov availability, MTBF, MTTR and steady-state A = mu/(lambda + mu) practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-6-objective-1",
+        "systems-reliability-safety-engineering-6-objective-2",
+        "systems-reliability-safety-engineering-6-objective-3",
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6",
+        "systems-reliability-safety-engineering-outcome-2"
+      ],
+      "question_ids": [
+        "systems-reliability-safety-engineering-6:steady-state-availability",
+        "systems-reliability-safety-engineering-6:mttr-hours",
+        "systems-reliability-safety-engineering-6:two-state-assumption",
+        "systems-reliability-safety-engineering-6:mtbf-vs-mttf",
+        "systems-reliability-safety-engineering-6:availability-claims",
+        "systems-reliability-safety-engineering-6:availability-state"
+      ],
+      "points": 17
+    },
+    {
+      "id": "systems-reliability-safety-engineering-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Maintenance strategy: preventive vs corrective, delay-time reasoning and condition-based thresholds practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-7-objective-1",
+        "systems-reliability-safety-engineering-7-objective-2",
+        "systems-reliability-safety-engineering-7-objective-3",
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6",
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-4"
+      ],
+      "question_ids": [
+        "systems-reliability-safety-engineering-7:expected-failures-interval",
+        "systems-reliability-safety-engineering-7:condition-threshold",
+        "systems-reliability-safety-engineering-7:strategy-choice",
+        "systems-reliability-safety-engineering-7:maintenance-claims",
+        "systems-reliability-safety-engineering-7:expected-failures-expression",
+        "systems-reliability-safety-engineering-7:maintenance-compare"
+      ],
+      "points": 18
+    },
+    {
+      "id": "systems-reliability-safety-engineering-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "FMEA and FMECA critique: severity, occurrence, detection, criticality numbers and RPN ordering pathologies practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-8-objective-1",
+        "systems-reliability-safety-engineering-8-objective-2",
+        "systems-reliability-safety-engineering-8-objective-3",
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6",
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-4"
+      ],
+      "question_ids": [
+        "systems-reliability-safety-engineering-8:rpn-score",
+        "systems-reliability-safety-engineering-8:criticality-score",
+        "systems-reliability-safety-engineering-8:rpn-pathology",
+        "systems-reliability-safety-engineering-8:fmea-critiques",
+        "systems-reliability-safety-engineering-8:criticality-review-graph",
+        "systems-reliability-safety-engineering-8:fmea-table"
+      ],
+      "points": 19
+    },
+    {
+      "id": "systems-reliability-safety-engineering-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "LOPA and SIL arithmetic: independent protection layers, PFD_avg and risk-reduction factors at awareness level practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-9-objective-1",
+        "systems-reliability-safety-engineering-9-objective-2",
+        "systems-reliability-safety-engineering-9-objective-3",
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6",
+        "systems-reliability-safety-engineering-outcome-2"
+      ],
+      "question_ids": [
+        "systems-reliability-safety-engineering-9:lopa-pfd-total",
+        "systems-reliability-safety-engineering-9:lopa-rrf",
+        "systems-reliability-safety-engineering-9:lopa-role",
+        "systems-reliability-safety-engineering-9:layer-independence",
+        "systems-reliability-safety-engineering-9:lopa-claims",
+        "systems-reliability-safety-engineering-9:lopa-case"
+      ],
+      "points": 17
+    },
+    {
+      "id": "systems-reliability-safety-engineering-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Human reliability and procedures: nominal HEP, recovery credit and dependency limits practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-10-objective-1",
+        "systems-reliability-safety-engineering-10-objective-2",
+        "systems-reliability-safety-engineering-10-objective-3",
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6",
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-4"
+      ],
+      "question_ids": [
+        "systems-reliability-safety-engineering-10:combined-hep",
+        "systems-reliability-safety-engineering-10:recovery-adjusted-hep",
+        "systems-reliability-safety-engineering-10:recovery-limit",
+        "systems-reliability-safety-engineering-10:hep-limits",
+        "systems-reliability-safety-engineering-10:human-review",
+        "systems-reliability-safety-engineering-10:human-steps"
+      ],
+      "points": 21
+    },
+    {
+      "id": "systems-reliability-safety-engineering-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Spares and logistics: Poisson demand and the (s, S) fill-rate and availability trade-off practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-11-objective-1",
+        "systems-reliability-safety-engineering-11-objective-2",
+        "systems-reliability-safety-engineering-11-objective-3",
+        "systems-reliability-safety-engineering-outcome-3",
+        "systems-reliability-safety-engineering-outcome-6",
+        "systems-reliability-safety-engineering-outcome-2",
+        "systems-reliability-safety-engineering-outcome-4"
+      ],
+      "question_ids": [
+        "systems-reliability-safety-engineering-11:poisson-fill-rate",
+        "systems-reliability-safety-engineering-11:safety-stock",
+        "systems-reliability-safety-engineering-11:ss-policy",
+        "systems-reliability-safety-engineering-11:poisson-assumptions",
+        "systems-reliability-safety-engineering-11:spares-demand",
+        "systems-reliability-safety-engineering-11:ss-safety-stock"
+      ],
+      "points": 19
+    },
+    {
+      "id": "systems-reliability-safety-engineering-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Software and firmware assurance evidence: lifecycle-evidence mapping and uncertainty practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-12-objective-1",
+        "systems-reliability-safety-engineering-12-objective-2",
+        "systems-reliability-safety-engineering-12-objective-3",
+        "systems-reliability-safety-engineering-outcome-4",
+        "systems-reliability-safety-engineering-outcome-6",
+        "systems-reliability-safety-engineering-outcome-5"
+      ],
+      "question_ids": [
+        "systems-reliability-safety-engineering-12:evidence-completeness",
+        "systems-reliability-safety-engineering-12:missing-evidence-items",
+        "systems-reliability-safety-engineering-12:lifecycle-mapping",
+        "systems-reliability-safety-engineering-12:software-evidence-issues",
+        "systems-reliability-safety-engineering-12:software-review",
+        "systems-reliability-safety-engineering-12:software-register"
+      ],
+      "points": 21
+    },
+    {
+      "id": "systems-reliability-safety-engineering-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Cumulative synthesis: assurance-case and evidence audit (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-13-objective-1",
+        "systems-reliability-safety-engineering-13-objective-2",
+        "systems-reliability-safety-engineering-13-objective-3",
+        "systems-reliability-safety-engineering-outcome-4",
+        "systems-reliability-safety-engineering-outcome-6",
+        "systems-reliability-safety-engineering-outcome-5"
+      ],
+      "question_ids": [
+        "systems-reliability-safety-engineering-13:supported-claim-share",
+        "systems-reliability-safety-engineering-13:unsupported-evidence-items",
+        "systems-reliability-safety-engineering-13:assurance-structure",
+        "systems-reliability-safety-engineering-13:counter-evidence",
+        "systems-reliability-safety-engineering-13:assurance-weaknesses",
+        "systems-reliability-safety-engineering-13:assurance-map"
+      ],
+      "points": 17
+    },
+    {
+      "id": "systems-reliability-safety-engineering-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: coupled reliability-availability-safety audit (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-14-objective-1",
+        "systems-reliability-safety-engineering-14-objective-2",
+        "systems-reliability-safety-engineering-14-objective-3",
+        "systems-reliability-safety-engineering-outcome-5",
+        "systems-reliability-safety-engineering-outcome-6",
+        "systems-reliability-safety-engineering-outcome-3"
+      ],
+      "question_ids": [
+        "systems-reliability-safety-engineering-14:integrated-completeness",
+        "systems-reliability-safety-engineering-14:joint-readiness-product",
+        "systems-reliability-safety-engineering-14:bounded-conclusion",
+        "systems-reliability-safety-engineering-14:audit-conclusion-features",
+        "systems-reliability-safety-engineering-14:integrated-audit",
+        "systems-reliability-safety-engineering-14:candidate-screen"
+      ],
+      "points": 19
+    },
+    {
+      "id": "systems-reliability-safety-engineering-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic reliability-availability-safety audit milestones M1-M5 (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "systems-reliability-safety-engineering-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Synthetic integrated reliability-availability-safety case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/failure-repair-log-synthetic.csv",
+    "labs/fmea-worksheet-synthetic.csv",
+    "labs/spares-demand-history-synthetic.csv",
+    "labs/assurance-evidence-register-synthetic.csv",
+    "assignments/reliability-audit-rehearsal.csv",
+    "assignments/reliability-audit-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations use LaTeX with plain-text interpretations and all tables are textual.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification.",
+      "The synthetic audit tables and reliability scenarios have not been reviewed with assistive-technology users."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2027-01-01",
+      "summary": "Initial AI-assisted original systems-reliability-safety-engineering package across fourteen lessons in seven modules (84 practice items including 4 structured analytic-rubric, 2 symbolic and 2 graph items plus 14 seeded items with two variants each (28 variants), 56 retrieval cards, four synthetic CSV labs, a dry-lab project guide, rehearsal and candidate tables and five zero-point project milestones). Remains partial, unreviewed, formative-only, non-operational and non-certification-claiming."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only, strictly non-operational educational simulation (version 0.1.0); it provides no university credit, credential, certification, PE seal, SIL determination, regulatory compliance finding, accreditation or semester equivalency.",
+    "No claim of SIL assignment, IEC 61508/61511 conformity, ISO 26262 compliance, NASA or other reliability-standard compliance, certification or operational release authorization is made, and nothing here is legal, regulatory or actionable engineering-safety advice.",
+    "No real system, physical asset, plant, facility, field test, maintenance action, software deployment or operational authorization is performed or claimed. Every failure time, censoring pattern, repair, FMEA score, LOPA assumption, HEP value, spares demand, evidence item and candidate outcome is synthetic teaching data.",
+    "Total and weekly learner workload are unmeasured author estimates.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items use bounded tolerances and omit significant-figure penalties unless a prompt states a precision requirement.",
+    "The package is not affiliated with or endorsed by NIST, SEMATECH, MIT or any standards body; references are link-only and no source text, table, dataset, standard or assessment is imported.",
+    "Synthetic examples do not validate a real system, establish failure rates for a real asset, or justify operational, maintenance or safety decisions."
+  ],
+  "intentionally_omitted": [
+    "Actionable reliability test plans, field-data collection protocols, safety-instrumented-system design, SIL verification and certification packages.",
+    "Real failure data, plant records, maintenance logs, FMEA workshops, LOPA studies, HEP databases, spares ledgers and assurance-case evidence.",
+    "Regulatory or standards compliance advice, PE sealing, operational release authorization and certified safety assessment.",
+    "Summative graded examinations, protected assessment keys and qualified human subject-matter review.",
+    "Software tools, commercial reliability packages, validated assurance-case databases and live system telemetry."
+  ]
+}

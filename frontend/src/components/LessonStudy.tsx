@@ -111,6 +111,7 @@ export function LessonToc({ lesson }: { lesson: Lesson }) {
 
 export function LessonStudy({
   courseId,
+  contentVersion,
   lesson,
   enabled,
   disabledMessage,
@@ -129,6 +130,7 @@ export function LessonStudy({
   showToc = true,
 }: {
   courseId?: string;
+  contentVersion?: string;
   lesson: Lesson;
   enabled: boolean;
   disabledMessage?: string;
@@ -309,11 +311,7 @@ export function LessonStudy({
             </div>
           </aside>
         )}
-        <button
-          onClick={markRead}
-          disabled={!enabled || busy}
-          aria-pressed={completed}
-        >
+        <button type="button" onClick={markRead} disabled={!enabled || busy}>
           {completed ? "Marked as read — undo" : "Mark as read"}
         </button>
         <p className="muted">
@@ -343,6 +341,8 @@ export function LessonStudy({
                 .find(
                   (attempt) =>
                     attempt.question_id === question.id &&
+                    (!contentVersion ||
+                      attempt.content_version === contentVersion) &&
                     (attempt.response.variant_id ?? null) ===
                       (question.variant_id ?? null),
                 )}

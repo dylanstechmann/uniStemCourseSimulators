@@ -3266,6 +3266,1343 @@
           "2026-12-25 (0.3.0): Original synthetic laboratory biosafety interactive graph formative item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "lab-biosafety-4:decontamination-log-reduction-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion decontamination and sterilization audit over a synthetic bench run sheet: biological-indicator lethality, cold-spot chamber scheduling, and hypochlorite working-solution preparation.",
+      "response_fields": [
+        {
+          "id": "sal_time_and_survivors",
+          "type": "single_choice",
+          "prompt": "A biological indicator carries 1.0x10^6 spores with D at 121 C of 1.80 min. Which pair correctly reports the 121 C time for a twelve-log reduction to a sterility assurance level of 10^-6, and the survivors expected after 9.0 min at 121 C?",
+          "options": [
+            "18.0 min for twelve logs, and 1 spore is expected to survive 9.0 min",
+            "21.6 min for twelve logs, and 10 spores are expected to survive 9.0 min",
+            "21.6 min for twelve logs, and 1,000 spores are expected to survive 9.0 min",
+            "12.0 min for twelve logs, and all 1.0x10^6 spores are expected to survive 9.0 min"
+          ],
+          "points": 1
+        },
+        {
+          "id": "cold_spot_chamber_time",
+          "type": "single_choice",
+          "prompt": "A waste load's centre reaches 121 C 22 min after the chamber, and the load needs twelve logs at the centre with a D-value of 1.50 min. What minimum chamber time at 121 C follows, and what does an autoclave indicator-tape stripe change establish?",
+          "options": [
+            "The 22 min lag is subtracted from the twelve-log hold, giving 18 min, and the tape confirms sterility",
+            "40 min of chamber time is required, and the tape stripe change proves a twelve-log reduction at the centre",
+            "12 x 1.50 min gives 18 min of chamber time, because cold-spot lag does not affect chamber scheduling",
+            "22 min of lag plus 12 x 1.50 min gives 40 min of chamber time at 121 C, while the tape only shows steam exposure and does not establish that the load centre reached lethality"
+          ],
+          "points": 1
+        },
+        {
+          "id": "bleach_dilution_and_activity",
+          "type": "single_choice",
+          "prompt": "How much hypochlorite stock labelled 8.25 percent (about 82,500 ppm) is needed for 500 mL of 5,000 ppm working solution, and which activity-level claim is defensible?",
+          "options": [
+            "30.3 mL of stock, and 5,000 ppm hypochlorite is a low-to-intermediate-level disinfectant that reduces but does not sterilize a surface",
+            "16.5 mL of stock, and 5,000 ppm hypochlorite sterilizes because it oxidizes all proteins",
+            "30.3 mL of stock, and 5,000 ppm hypochlorite is a sterilant at any practical contact time",
+            "60.6 mL of stock, because the diluent volume is counted twice for a 1:16 dilution"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-biosafety-4-objective-1",
+        "lab-biosafety-4-objective-2",
+        "lab-biosafety-4-objective-3",
+        "lab-biosafety-4-objective-4"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sal_time_and_survivors",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "cold_spot_chamber_time",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "bleach_dilution_and_activity",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "sal_time_and_survivors",
+            "criterion": "Computes the twelve-log hold from the D-value and the survivors after a 9.0 min exposure.",
+            "points": 1,
+            "evidence": [
+              "Twelve logs at D = 1.80 min requires 21.6 min",
+              "9.0 min is 5.0 logs, leaving 10 spores from 1.0x10^6"
+            ]
+          },
+          {
+            "id": "cold_spot_chamber_time",
+            "criterion": "Adds cold-spot lag to the twelve-log hold and bounds what tape can establish.",
+            "points": 1,
+            "evidence": [
+              "Hold 12 x 1.50 min is 18 min; with 22 min lag the minimum is 40 min",
+              "Tape indicates exposure only, not lethality or a log reduction"
+            ]
+          },
+          {
+            "id": "bleach_dilution_and_activity",
+            "criterion": "Computes the working-solution volume and assigns the correct activity level.",
+            "points": 1,
+            "evidence": [
+              "500 mL x 5,000 ppm / 82,500 ppm = 30.3 mL of stock",
+              "Hypochlorite at 5,000 ppm is a disinfectant, not a sterilant"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply logs by the D-value for the hold time, add the cold-spot lag to that hold, and divide the target ppm by the stock ppm for the bleach volume.",
+        "solution": "Twelve logs at 1.80 min needs 21.6 min, and a 9.0 min exposure is 5.0 logs, leaving 10 spores. A 22 min cold-spot lag plus 18 min of twelve-log hold gives 40 min of chamber time at 121 C, and indicator tape establishes steam exposure only. Preparing 500 mL of 5,000 ppm from 82,500 ppm stock needs 30.3 mL, and that working strength is a disinfectant rather than a sterilant. All values are synthetic teaching examples.",
+        "lesson_ids": [
+          "lab-biosafety-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Wave 22D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, rigs, models, and entities are synthetic teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "lab-biosafety-7:twa-two-segments",
+      "type": "numeric",
+      "prompt": "In a synthetic occupational-exposure monitoring exercise, a personal breathing-zone sample measures 6.0 ppm for 2.0 h and 1.5 ppm for 4.0 h, with zero exposure for the remaining 2.0 h of an 8.0 h shift. Using TWA = (C1 t1 + C2 t2)/8, what is the 8.0 h time-weighted average in ppm? Give ppm. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-7-objective-3"
+      ],
+      "feedback": {
+        "hint": "Multiply each concentration by its sampled duration, add the products, and divide by the full 8.0 h shift length.",
+        "solution": "(6.0 × 2.0 + 1.5 × 4.0) / 8.0 = 18.0 / 8.0 = 2.25 ppm. Dividing by only the 6.0 h sampled would give 3.00 ppm and ignore the full-shift convention.",
+        "lesson_ids": [
+          "lab-biosafety-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2.25,
+        "unit": "",
+        "tolerance": 0.001125,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In a synthetic occupational-exposure monitoring exercise, a personal breathing-zone sample measures 8.0 ppm for 1.5 h and 2.0 ppm for 5.0 h, with zero exposure for the remaining 1.5 h of an 8.0 h shift. Using TWA = (C1 t1 + C2 t2)/8, what is the 8.0 h time-weighted average in ppm? Give ppm. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+            "solution_spec": {
+              "answer": 2.75,
+              "unit": "",
+              "tolerance": 0.001375,
+              "unit_required": false,
+              "significant_figures": 3,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply each concentration by its sampled duration, sum the products, and divide by the full 8.0 h shift length.",
+              "solution": "(8.0 × 1.5 + 2.0 × 5.0) / 8.0 = 22.0 / 8.0 = 2.75 ppm, using the full 8.0 h shift as the denominator.",
+              "lesson_ids": [
+                "lab-biosafety-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab-biosafety-7:sample-air-concentration",
+      "type": "numeric",
+      "prompt": "In a synthetic personal air-monitoring exercise, a pump draws air at 2.0 L/min for 45 min and the sample contains 0.90 µg of analyte. Treating the collected air volume as 90 L (0.090 m³), what is the airborne concentration in µg/m³? Give µg/m³. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-7-objective-3"
+      ],
+      "feedback": {
+        "hint": "Multiply pump flow by sampling time, convert litres to cubic metres, then divide collected mass by air volume.",
+        "solution": "2.0 L/min × 45 min = 90 L = 0.090 m³; 0.90 µg / 0.090 m³ = 10.0 µg/m³. Reporting 0.0100 would leave the volume in litres.",
+        "lesson_ids": [
+          "lab-biosafety-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 10.0,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In a synthetic personal air-monitoring exercise, a pump draws air at 2.5 L/min for 60 min and the sample contains 1.20 µg of analyte. Treating the collected air volume as 150 L (0.150 m³), what is the airborne concentration in µg/m³? Give µg/m³. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+            "solution_spec": {
+              "answer": 8.0,
+              "unit": "",
+              "tolerance": 0.004,
+              "unit_required": false,
+              "significant_figures": 3,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute pump flow times sampling time, convert litres to cubic metres, then divide collected mass by air volume.",
+              "solution": "2.5 L/min × 60 min = 150 L = 0.150 m³; 1.20 µg / 0.150 m³ = 8.00 µg/m³.",
+              "lesson_ids": [
+                "lab-biosafety-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab-biosafety-7:percent-of-limit",
+      "type": "numeric",
+      "prompt": "In a synthetic exposure-monitoring review, an 8.0 h time-weighted average is 2.40 ppm and a synthetic occupational exposure limit for the same substance is 8.00 ppm. What percentage of that limit does the TWA represent? Give percent. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-7-objective-3"
+      ],
+      "feedback": {
+        "hint": "Divide the time-weighted average by the exposure limit and multiply by 100.",
+        "solution": "(2.40 / 8.00) × 100 = 30.0% of the synthetic exposure limit. Inverting the ratio would report the limit as a multiple of the TWA instead.",
+        "lesson_ids": [
+          "lab-biosafety-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In a synthetic exposure-monitoring review, an 8.0 h time-weighted average is 3.00 ppm and a synthetic occupational exposure limit for the same substance is 12.0 ppm. What percentage of that limit does the TWA represent? Give percent. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+            "solution_spec": {
+              "answer": 25.0,
+              "unit": "",
+              "tolerance": 0.0125,
+              "unit_required": false,
+              "significant_figures": 3,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the time-weighted average by the exposure limit and multiply by 100.",
+              "solution": "(3.00 / 12.0) × 100 = 25.0% of the synthetic exposure limit.",
+              "lesson_ids": [
+                "lab-biosafety-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab-biosafety-7:respiratory-hierarchy-choice",
+      "type": "single_choice",
+      "prompt": "At awareness level, when may respiratory protection be considered for a biosafety task?",
+      "options": [
+        "As the first control for any BSL-2 bench task, before considering cabinets or procedures.",
+        "Whenever a worker prefers a respirator, without involving occupational health or a biosafety officer.",
+        "Only after the hierarchy of controls has been applied and engineering, administrative and practice controls still leave an inhalation hazard that an institutional program decides to address with program-managed respiratory protection.",
+        "Only during shipping of infectious substances, because laboratory aerosols are controlled by bench coats."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-7-objective-1"
+      ],
+      "feedback": {
+        "hint": "Respiratory protection sits with PPE at the bottom of the hierarchy and is a program decision after higher controls.",
+        "solution": "Respiratory protection may be considered after elimination, engineering and administrative controls, when an institutional risk assessment and program decide that a remaining inhalation hazard requires it. It is not a first-line or self-selected control.",
+        "lesson_ids": [
+          "lab-biosafety-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2
+      }
+    },
+    {
+      "id": "lab-biosafety-7:program-prerequisites-choice",
+      "type": "single_choice",
+      "prompt": "Which statement best describes what an employer's written respiratory protection program requires before an employee uses a required respirator?",
+      "options": [
+        "A one-time self-selected mask with no medical evaluation, fit testing or training.",
+        "Medical evaluation, fit testing and training under a written program managed by qualified professionals, with the employee cleared before required use.",
+        "Only a signed waiver saying the employee accepts the risk, because fit testing is optional.",
+        "A purchase receipt showing the respirator is NIOSH-approved, which replaces medical evaluation and fit testing."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-7-objective-2"
+      ],
+      "feedback": {
+        "hint": "Think of the program prerequisites: medical evaluation, fit testing and training before required use.",
+        "solution": "A written program requires medical evaluation, fit testing and training before required respirator use, managed by qualified occupational-health and program professionals. A purchase receipt or waiver does not replace those steps.",
+        "lesson_ids": [
+          "lab-biosafety-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "lab-biosafety-7:program-elements-multi",
+      "type": "multiple_select",
+      "prompt": "Which elements belong to a respiratory protection program at awareness level? Select all that apply.",
+      "options": [
+        "A written program with procedures for selecting and using respirators by qualified program staff.",
+        "Medical evaluation before fit testing and use, handled by occupational-health professionals.",
+        "Fit testing and training for each worker who uses a required respirator.",
+        "Routine cleaning, inspection, maintenance and storage of respirators.",
+        "Program evaluation and recordkeeping.",
+        "Allowing each worker to skip fit testing if the respirator feels comfortable."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-biosafety-7-objective-2"
+      ],
+      "feedback": {
+        "hint": "At awareness level, a written program covers medical evaluation, fit testing, training, care, evaluation and records; comfort alone is not a clearance.",
+        "solution": "Written procedures, medical evaluation, fit testing, training, cleaning and maintenance, and program evaluation and recordkeeping are all program elements. Feeling comfortable does not replace fit testing.",
+        "lesson_ids": [
+          "lab-biosafety-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "lab-biosafety-7:fit-test-meaning-choice",
+      "type": "single_choice",
+      "prompt": "Which statement about fit testing is accurate at awareness level?",
+      "options": [
+        "Fit testing is a medical examination that certifies a worker is healthy enough to wear any respirator.",
+        "Fit testing checks the seal of a specific respirator model and size on an individual and is performed under the institutional program by trained staff, with repeat testing as the program requires.",
+        "A single fit test on one model and size covers every respirator in the laboratory forever.",
+        "Fit testing is an optional self-check that a worker can skip whenever the respirator passes a user seal check."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-7-objective-2"
+      ],
+      "feedback": {
+        "hint": "Fit testing checks one model and size on one person under the program; it is not a medical exam.",
+        "solution": "Fit testing evaluates the seal of a specific make, model and size on an individual and is repeated as the program requires. It is performed by trained program staff, not self-administered, and does not replace medical evaluation.",
+        "lesson_ids": [
+          "lab-biosafety-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "lab-biosafety-7:aerosol-risk-examples-multi",
+      "type": "multiple_select",
+      "prompt": "Which are examples of aerosol-transmissible or inhalation risks that a biosafety-aware worker should recognise? Select all that apply.",
+      "options": [
+        "Tuberculosis transmitted by airborne droplet nuclei in healthcare or laboratory settings.",
+        "Measles or varicella exposure in a non-immune worker.",
+        "Aerosol-generating procedures on open suspensions when performed without appropriate containment.",
+        "A needlestick injury with blood, which is a parenteral rather than inhalation route.",
+        "A splash of bleach into the eye, which is a chemical splash rather than an aerosol-transmissible infection."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-biosafety-7-objective-3"
+      ],
+      "feedback": {
+        "hint": "Focus on inhalation and aerosol transmission; a needlestick and a chemical eye splash are different routes.",
+        "solution": "Tuberculosis droplet nuclei, measles or varicella in non-immune workers, and uncontained aerosol-generating procedures are inhalation or aerosol risks. A needlestick is parenteral and a bleach eye splash is a chemical splash.",
+        "lesson_ids": [
+          "lab-biosafety-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "lab-biosafety-7:exposure-monitoring-choice",
+      "type": "single_choice",
+      "prompt": "What does a personal breathing-zone air sample in an occupational exposure monitoring program attempt to estimate?",
+      "options": [
+        "The exact lifetime disease risk of one worker, so no further assessment is needed.",
+        "An estimate of a worker's inhalation exposure during the sampled tasks, which must be interpreted with sampling time, detection limits, task variability and exposure limits by occupational-health and biosafety professionals.",
+        "The sterility of a biosafety cabinet, replacing certification.",
+        "The concentration of viable organisms on every surface in the room."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-7-objective-3"
+      ],
+      "feedback": {
+        "hint": "A personal sample estimates task exposure; it is not a lifetime diagnosis or a surface sterility test.",
+        "solution": "A personal breathing-zone sample estimates inhalation exposure during the sampled tasks. Its interpretation depends on duration, detection limits, task variability and limits and belongs with occupational-health and biosafety professionals.",
+        "lesson_ids": [
+          "lab-biosafety-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "lab-biosafety-7:symbolic-twa-expression",
+      "type": "symbolic",
+      "prompt": "In a synthetic exposure-monitoring model, a contaminant is measured at constant concentration C_s (in ppm) during a sampled task lasting t_s hours, with zero exposure for the remainder of an 8.0 h shift of length T_shift (in hours). Enter a rational symbolic expression for the 8.0 h time-weighted average TWA (in ppm) in terms of C_s, t_s and T_shift.",
+      "points": 2,
+      "objective_ids": [
+        "lab-biosafety-7-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "C_s * t_s / T_shift",
+        "variables": [
+          "C_s",
+          "t_s",
+          "T_shift"
+        ],
+        "assumptions": {
+          "C_s": {
+            "positive": true
+          },
+          "t_s": {
+            "positive": true
+          },
+          "T_shift": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply concentration C_s by sampled time t_s to get the exposure dose, then divide by the full shift length T_shift.",
+        "solution": "The time-weighted average spreads the sampled dose over the full shift: TWA = C_s × t_s / T_shift. Inverting the duration ratio would treat the sampler as running for the whole shift.",
+        "lesson_ids": [
+          "lab-biosafety-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      }
+    },
+    {
+      "id": "lab-biosafety-7:graph-twa-vs-sampled-duration",
+      "type": "graph",
+      "prompt": "Using the synthetic personal-monitoring replicates below for a constant measured concentration of 4.0 ppm during sampled duration t_s in an 8.0 h shift (obeying TWA = 4.0 × t_s / 8.0 = 0.50 × t_s ppm), compute each sampled duration's mean 8.0 h TWA and plot the three (t_s, TWA) coordinates at t_s = 2.0, 4.0, and 6.0 h.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Sampled duration t_s (h)",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "y_axis": {
+          "label": "Mean 8.0 h TWA (ppm)",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "points": [
+          {
+            "id": "ts_2h",
+            "label": "t_s = 2.0 h (quarter shift)"
+          },
+          {
+            "id": "ts_4h",
+            "label": "t_s = 4.0 h (half shift)"
+          },
+          {
+            "id": "ts_6h",
+            "label": "t_s = 6.0 h (three-quarter shift)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "ts_2h",
+            "x": 2.0,
+            "values": [
+              0.98,
+              1.0,
+              1.02
+            ]
+          },
+          {
+            "id": "ts_4h",
+            "x": 4.0,
+            "values": [
+              1.97,
+              2.0,
+              2.03
+            ]
+          },
+          {
+            "id": "ts_6h",
+            "x": 6.0,
+            "values": [
+              2.95,
+              3.0,
+              3.05
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "lab-biosafety-7-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "ts_2h",
+            "x": 2.0,
+            "y": 1.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.06
+          },
+          {
+            "id": "ts_4h",
+            "x": 4.0,
+            "y": 2.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.06
+          },
+          {
+            "id": "ts_6h",
+            "x": 6.0,
+            "y": 3.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.06
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ts_2h_x",
+            "criterion": "Quarter-shift sampled-duration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The 2.0 h sampled duration is plotted at t_s = 2.0 h."
+            ]
+          },
+          {
+            "id": "ts_2h_y",
+            "criterion": "Quarter-shift mean TWA coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.98, 1.00, 1.02] average to TWA(2.0) = 1.00 ppm."
+            ]
+          },
+          {
+            "id": "ts_4h_x",
+            "criterion": "Half-shift sampled-duration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The 4.0 h sampled duration is plotted at t_s = 4.0 h."
+            ]
+          },
+          {
+            "id": "ts_4h_y",
+            "criterion": "Half-shift mean TWA coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.97, 2.00, 2.03] average to TWA(4.0) = 2.00 ppm."
+            ]
+          },
+          {
+            "id": "ts_6h_x",
+            "criterion": "Three-quarter-shift sampled-duration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The 6.0 h sampled duration is plotted at t_s = 6.0 h."
+            ]
+          },
+          {
+            "id": "ts_6h_y",
+            "criterion": "Three-quarter-shift mean TWA coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2.95, 3.00, 3.05] average to TWA(6.0) = 3.00 ppm."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three TWA replicates at each duration and check TWA = 0.50 × t_s.",
+        "solution": "The sample means are (2.0, 1.00), (4.0, 2.00), and (6.0, 3.00), confirming linear TWA scaling over a fixed 8.0 h shift in the synthetic model.",
+        "lesson_ids": [
+          "lab-biosafety-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      }
+    },
+    {
+      "id": "lab-biosafety-7:respiratory-exposure-awareness-triage-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion awareness-level triage over a synthetic occupational-exposure scenario: the role of respiratory protection, the institutional program boundary, and interpretation of air-monitoring data.",
+      "response_fields": [
+        {
+          "id": "hierarchy_role",
+          "type": "single_choice",
+          "prompt": "A synthetic BSL-2 laboratory reports recurrent solvent vapour odours and asks whether staff should buy respirators. What is the best awareness-level first response?",
+          "options": [
+            "Tell staff to buy tight-fitting respirators online and start using them immediately without a program.",
+            "Apply the hierarchy of controls first: stop or reduce the source, check engineering controls such as fume hoods and ventilation, and route any remaining inhalation hazard to the biosafety officer and occupational-health professionals for a program decision, without selecting respirators locally.",
+            "Ignore the odour because respirators are only for shipping.",
+            "Issue surgical masks to everyone, since any face covering is equivalent to respiratory protection."
+          ],
+          "points": 1
+        },
+        {
+          "id": "program_boundary",
+          "type": "single_choice",
+          "prompt": "A synthetic worker is assigned a task that an institutional program says may require respiratory protection. Which prerequisite set is correct at awareness level?",
+          "options": [
+            "Medical evaluation, fit testing and training under a written program managed by qualified professionals; the worker must not self-select or skip the program.",
+            "Only watching a short video, because fit testing and medical evaluation are optional.",
+            "A signed statement that the worker will not sue the institution.",
+            "Using a colleague's respirator after rinsing it with ethanol, because fit testing is unnecessary."
+          ],
+          "points": 1
+        },
+        {
+          "id": "monitoring_interpretation",
+          "type": "single_choice",
+          "prompt": "A synthetic 8.0 h personal breathing-zone sample gives a TWA of 2.40 ppm against a synthetic exposure limit of 8.00 ppm (30.0% of the limit). Which interpretation is best at awareness level?",
+          "options": [
+            "The result proves every task is safe forever and no further monitoring or controls are needed.",
+            "The result estimates exposure for the sampled tasks and is one input to an occupational-health and biosafety review; controls, task variability, sampling limitations and reporting to the program still matter, and the worker should not receive medical advice from this lesson.",
+            "The result is meaningless because air samples can never estimate exposure.",
+            "The result means the worker has a disease and should self-treat."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-biosafety-7-objective-1",
+        "lab-biosafety-7-objective-2",
+        "lab-biosafety-7-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "hierarchy_role",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "program_boundary",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "monitoring_interpretation",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "hierarchy_role",
+            "criterion": "Applies the hierarchy of controls before considering respiratory protection and routes the hazard to the program.",
+            "points": 1,
+            "evidence": [
+              "Respiratory protection follows source reduction, engineering controls and administrative controls.",
+              "The scenario routes the remaining hazard to the biosafety officer and occupational-health professionals."
+            ]
+          },
+          {
+            "id": "program_boundary",
+            "criterion": "States the institutional program prerequisites and rejects self-selection or skipped fit testing.",
+            "points": 1,
+            "evidence": [
+              "Medical evaluation, fit testing and training are program prerequisites.",
+              "A written program managed by qualified professionals owns the decision."
+            ]
+          },
+          {
+            "id": "monitoring_interpretation",
+            "criterion": "Interprets the synthetic TWA as a task-exposure estimate for professional review rather than a diagnosis or permanent clearance.",
+            "points": 1,
+            "evidence": [
+              "2.40 / 8.00 × 100 = 30.0% of the synthetic limit.",
+              "One sample is one input; it is not medical advice or proof that all tasks are safe forever."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use the hierarchy of controls first, keep respirator decisions with the institutional program, and treat the TWA as one monitoring input for occupational-health and biosafety review.",
+        "solution": "The best options apply the hierarchy before respiratory protection, require medical evaluation, fit testing and training under a written program, and interpret 2.40/8.00 = 30.0% of the limit as a task-exposure estimate for professional review rather than a diagnosis or permanent clearance. All values are synthetic.",
+        "lesson_ids": [
+          "lab-biosafety-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      }
+    },
+    {
+      "id": "lab-biosafety-8:total-large-scale-volume",
+      "type": "numeric",
+      "prompt": "In a synthetic large-scale biosafety planning exercise, a protocol will grow recombinant culture in 3 identical vessels, each holding 4.0 L. What total culture volume in litres is planned? Give litres. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-8-objective-2"
+      ],
+      "feedback": {
+        "hint": "Multiply the number of vessels by the volume held in each vessel.",
+        "solution": "3 × 4.0 L = 12.0 L total. The value exceeds the 10 L large-scale awareness threshold in the NIH Guidelines, so the synthetic plan stays on the IBC and biosafety-officer route.",
+        "lesson_ids": [
+          "lab-biosafety-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 12.0,
+        "unit": "",
+        "tolerance": 0.006,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In a synthetic large-scale biosafety planning exercise, a protocol will grow recombinant culture in 5 identical vessels, each holding 2.5 L. What total culture volume in litres is planned? Give litres. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+            "solution_spec": {
+              "answer": 12.5,
+              "unit": "",
+              "tolerance": 0.00625,
+              "unit_required": false,
+              "significant_figures": 3,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply the number of vessels by the volume in each vessel.",
+              "solution": "5 × 2.5 L = 12.5 L total, above the 10 L large-scale awareness threshold.",
+              "lesson_ids": [
+                "lab-biosafety-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab-biosafety-8:triage-matrix-ibc-fraction",
+      "type": "numeric",
+      "prompt": "In the synthetic oversight triage matrix in labs/oversight-triage-matrix.csv, what percentage of the eight cases are marked as requiring IBC review before work begins? Give percent. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-8-objective-2"
+      ],
+      "feedback": {
+        "hint": "Count the yes rows in the ibc_review_before_work column and divide by the total number of synthetic cases.",
+        "solution": "Seven of the eight synthetic cases are marked yes for IBC review before work; (7 / 8) × 100 = 87.5%. OT-01 is the single non-recombinant routine case marked no.",
+        "lesson_ids": [
+          "lab-biosafety-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 87.5,
+        "unit": "",
+        "tolerance": 0.04375,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "lab-biosafety-8:nih-ibc-role-choice",
+      "type": "single_choice",
+      "prompt": "Which statement best describes the NIH Guidelines and Institutional Biosafety Committee (IBC) role at awareness level?",
+      "options": [
+        "The NIH Guidelines apply to certain recombinant and synthetic nucleic-acid research at institutions that receive NIH funding for such work, and the IBC provides local review, containment assessment and approval before covered work begins.",
+        "The NIH Guidelines are a voluntary suggestion that only applies to clinical trials of approved drugs.",
+        "The IBC is a shipping office that classifies packages for couriers.",
+        "Any recombinant experiment can begin immediately and only needs IBC review after a publication is submitted."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-8-objective-1"
+      ],
+      "feedback": {
+        "hint": "The NIH Guidelines set containment expectations for recombinant and synthetic nucleic-acid research, and the IBC reviews covered work before it begins.",
+        "solution": "The NIH Guidelines describe biosafety practices for recombinant and synthetic nucleic-acid research at institutions receiving NIH funding for such work, and the IBC gives local review, containment assessment and approval before covered work begins.",
+        "lesson_ids": [
+          "lab-biosafety-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "lab-biosafety-8:ibc-trigger-example-choice",
+      "type": "single_choice",
+      "prompt": "Which synthetic activity most clearly falls within recombinant or synthetic nucleic-acid review and IBC approval before work begins?",
+      "options": [
+        "Reading a published paper about CRISPR editing without doing bench work.",
+        "Editing an immortalised human cell line with a CRISPR reagent and transducing it with a lentiviral vector.",
+        "Autoclaving non-recombinant waste generated in a BSL-1 teaching lab.",
+        "Washing glassware with detergent in a BSL-1 kitchen-style sink."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-8-objective-1"
+      ],
+      "feedback": {
+        "hint": "Look for recombinant or synthetic nucleic-acid work in cells or vectors that needs review before bench work.",
+        "solution": "A CRISPR-edited human cell line transduced with a lentiviral vector is recombinant or synthetic nucleic-acid work and should be routed to the IBC before work begins. Reading a paper or routine non-recombinant washing and autoclaving are not that activity.",
+        "lesson_ids": [
+          "lab-biosafety-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "lab-biosafety-8:ibc-scope-multi",
+      "type": "multiple_select",
+      "prompt": "Which activities are typically part of recombinant or synthetic nucleic-acid review and IBC oversight at awareness level? Select all that apply.",
+      "options": [
+        "Cloning a gene into a plasmid and propagating it in a laboratory host.",
+        "Creating or using synthetic nucleic-acid constructs or gene-edited cell lines.",
+        "Producing or using viral vectors for transduction.",
+        "Generating transgenic animals or recombinant plants under contained conditions.",
+        "Growing recombinant cultures at large scale, such as more than 10 L total.",
+        "Routine non-recombinant microbiology that uses no synthetic or recombinant nucleic acid and is covered only by the institutional biosafety manual."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-biosafety-8-objective-1"
+      ],
+      "feedback": {
+        "hint": "IBC review questions arise from recombinant or synthetic nucleic acid, vectors, modified organisms and large-scale work, not routine non-recombinant microbiology.",
+        "solution": "Plasmid cloning, synthetic constructs, gene-edited cells, viral vectors, transgenic animals or plants and large-scale recombinant cultures all raise IBC review questions. Routine non-recombinant microbiology without synthetic or recombinant nucleic acid stays under the institutional biosafety manual.",
+        "lesson_ids": [
+          "lab-biosafety-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "lab-biosafety-8:select-agent-choice",
+      "type": "single_choice",
+      "prompt": "Which statement about the Federal Select Agent Program is accurate at awareness level?",
+      "options": [
+        "It is a voluntary list of common laboratory strains maintained by each university.",
+        "It is a joint CDC and USDA APHIS program that oversees possession, use and transfer of select agents and toxins, with institutional registration, a designated responsible official, security measures, training, inventory and transfer authorization; the regulated list is maintained by the program.",
+        "It applies only to chemical waste disposal.",
+        "It replaces the IBC and institutional biosafety officer for all recombinant work."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-8-objective-2"
+      ],
+      "feedback": {
+        "hint": "The Federal Select Agent Program is a joint CDC and APHIS oversight program for listed agents and toxins, not a local optional list.",
+        "solution": "The Federal Select Agent Program, jointly run by CDC and USDA APHIS, oversees possession, use and transfer of select agents and toxins through registration, a responsible official, security, training, inventory and transfer controls; the program maintains the list.",
+        "lesson_ids": [
+          "lab-biosafety-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "lab-biosafety-8:select-agent-elements-multi",
+      "type": "multiple_select",
+      "prompt": "Which elements belong to select-agent oversight at awareness level? Select all that apply.",
+      "options": [
+        "Registration with the Federal Select Agent Program and a designated institutional responsible official.",
+        "Security risk assessments, physical security, access controls and personnel training.",
+        "Inventory, accountability and authorization before transfers.",
+        "Incident reporting and inspections by the program.",
+        "Allowing any laboratory worker to obtain a listed agent from a colleague without institutional approval."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-biosafety-8-objective-2"
+      ],
+      "feedback": {
+        "hint": "Select-agent oversight is institutional and program-level; transfers are not informal bench exchanges.",
+        "solution": "Registration, a responsible official, security risk assessments, security and access controls, training, inventory, transfer authorization, incident reporting and inspections are select-agent oversight elements. Informal colleague-to-colleague transfer without approval is not.",
+        "lesson_ids": [
+          "lab-biosafety-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "lab-biosafety-8:import-export-choice",
+      "type": "single_choice",
+      "prompt": "A collaborator offers to send an imported infectious biological agent and a recombinant plant line to your laboratory. What is the best awareness-level action?",
+      "options": [
+        "Accept the shipment and open it on the bench as soon as it arrives.",
+        "Route the question to the institutional biosafety officer and import/export compliance office before agreeing; human infectious agents or vectors may require a CDC import permit, certain animal or plant materials may require USDA APHIS permits, and exports may require export-control or permit review.",
+        "Ask the collaborator to mail it as ordinary lab supplies without documentation.",
+        "Assume that any permit obtained by the sender covers all laboratory work and transfers."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-8-objective-2"
+      ],
+      "feedback": {
+        "hint": "Import and export of biological materials can need CDC or APHIS permits and export review; route it before agreeing.",
+        "solution": "Route receipt and transfer questions to the biosafety officer and import/export compliance office before committing. CDC import permits may apply to human infectious agents, infectious substances and vectors; USDA APHIS permits may apply to certain animal or plant materials; exports may also need permit or export-control review.",
+        "lesson_ids": [
+          "lab-biosafety-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "lab-biosafety-8:bsl3-elements-choice",
+      "type": "single_choice",
+      "prompt": "Which statement best describes BSL-3/ABSL-3 containment elements at awareness level?",
+      "options": [
+        "BSL-3 is the same as BSL-2 except that workers wear gloves more often.",
+        "BSL-3 adds primary and secondary barriers such as controlled access, directional negative-pressure airflow, HEPA-filtered exhaust or equivalent, sealed penetrations and decontamination capability, and ABSL-3 adds animal-specific practices, equipment and facilities; construction and entry procedures belong to qualified biosafety professionals.",
+        "BSL-3 facilities may be operated in any unlocked BSL-2 room with a clean bench and an open window.",
+        "ABSL-3 refers only to shipping animals by courier."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-8-objective-2"
+      ],
+      "feedback": {
+        "hint": "BSL-3 adds controlled access, directional airflow, exhaust treatment, sealed penetrations and decontamination; ABSL-3 adds animal-specific elements.",
+        "solution": "At awareness level, BSL-3 adds controlled access, directional negative-pressure airflow, HEPA-filtered exhaust or equivalent, sealed penetrations and decontamination, and ABSL-3 adds animal-specific practices, equipment and facilities. Design and entry procedures belong to qualified professionals.",
+        "lesson_ids": [
+          "lab-biosafety-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "lab-biosafety-8:animal-plant-large-scale-multi",
+      "type": "multiple_select",
+      "prompt": "Which statements about animal, plant and large-scale biosafety oversight are accurate at awareness level? Select all that apply.",
+      "options": [
+        "Animal work uses Animal Biosafety Levels (ABSL-1 to ABSL-4) together with institutional animal-care and biosafety review.",
+        "Contained plant work uses plant biocontainment levels and may involve institutional plant biosafety review and USDA APHIS permits for certain plant pests or regulated organisms.",
+        "Large-scale recombinant culture, such as more than 10 L, may require IBC approval and large-scale containment under the NIH Guidelines.",
+        "Animal, plant and large-scale work never needs institutional review as long as the bench work is at BSL-2.",
+        "The institutional biosafety officer and IBC are appropriate starting points to identify which additional animal, plant or agricultural permits apply."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-biosafety-8-objective-2"
+      ],
+      "feedback": {
+        "hint": "Animal, plant and large-scale work each bring additional review; the IBO and IBC help identify the route.",
+        "solution": "Animal work uses ABSL levels and animal-care review, plant work uses plant biocontainment and may need APHIS permits, large-scale recombinant culture above 10 L may need IBC approval and large-scale containment, and the IBO and IBC are starting points. BSL-2 bench level alone does not remove institutional review.",
+        "lesson_ids": [
+          "lab-biosafety-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "lab-biosafety-8:symbolic-total-culture-volume",
+      "type": "symbolic",
+      "prompt": "In a synthetic planning exercise for a large-scale recombinant culture, a protocol uses n_vessels identical culture vessels, each holding V_each litres of culture. Enter a rational symbolic expression for the total culture volume V_total in litres in terms of n_vessels and V_each.",
+      "points": 2,
+      "objective_ids": [
+        "lab-biosafety-8-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "n_vessels * V_each",
+        "variables": [
+          "n_vessels",
+          "V_each"
+        ],
+        "assumptions": {
+          "n_vessels": {
+            "positive": true
+          },
+          "V_each": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply the number of identical vessels by the volume in each vessel.",
+        "solution": "Total culture volume is the product of vessel count and volume per vessel: V_total = n_vessels × V_each. Dividing would give a per-vessel share rather than the total.",
+        "lesson_ids": [
+          "lab-biosafety-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      }
+    },
+    {
+      "id": "lab-biosafety-8:oversight-triage-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion awareness-level oversight triage over the synthetic cases in labs/oversight-triage-matrix.csv: IBC review, select-agent/import-export routing, and higher-containment or animal/plant/large-scale routing.",
+      "response_fields": [
+        {
+          "id": "ibc_review_trigger",
+          "type": "single_choice",
+          "prompt": "Which statement correctly routes the synthetic CRISPR-edited human cell line and lentiviral vector case?",
+          "options": [
+            "IBC approval before work begins, with biosafety officer review and BSL-2 containment awareness.",
+            "No institutional review because human cell lines are always BSL-1.",
+            "Only post-publication review after the experiments are finished.",
+            "Shipping review only, because cell lines are not biological materials."
+          ],
+          "points": 1
+        },
+        {
+          "id": "select_agent_import_route",
+          "type": "single_choice",
+          "prompt": "A synthetic imported Risk Group 3 example isolate is proposed for culture. What routing is best at awareness level?",
+          "options": [
+            "Start culture and notify the IBC afterward if symptoms appear.",
+            "Route to the institutional biosafety officer and responsible official before any work to confirm select-agent status, import permit needs, containment and registration; do not decide select-agent or import status locally.",
+            "Order an import permit personally and unpack the agent on an open bench.",
+            "Treat it as BSL-1 because the name is not on a poster."
+          ],
+          "points": 1
+        },
+        {
+          "id": "higher_containment_route",
+          "type": "single_choice",
+          "prompt": "The synthetic matrix includes three 4.0 L recombinant vessels (12.0 L total), transgenic mice and a contained recombinant plant. Which summary is correct at awareness level?",
+          "options": [
+            "All three are exempt from institutional review because none exceed 100 L.",
+            "The 12.0 L total triggers large-scale review awareness, the mice involve animal biosafety and animal-care review, and the plant involves plant biocontainment and possible USDA APHIS permit review; route each to the biosafety officer and IBC before work.",
+            "Transgenic mice are handled as standard BSL-1 desk work with no animal review.",
+            "Only the plant needs review, because plants cannot be genetically modified under any oversight."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-biosafety-8-objective-1",
+        "lab-biosafety-8-objective-2",
+        "lab-biosafety-8-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ibc_review_trigger",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "select_agent_import_route",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "higher_containment_route",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ibc_review_trigger",
+            "criterion": "Routes a CRISPR-edited human cell line and lentiviral vector to IBC approval and biosafety-officer review before work.",
+            "points": 1,
+            "evidence": [
+              "The synthetic cell-line edit and vector are recombinant or synthetic nucleic-acid work requiring IBC approval before initiation.",
+              "BSL-2 containment awareness applies to the human cell and vector work."
+            ]
+          },
+          {
+            "id": "select_agent_import_route",
+            "criterion": "Routes a synthetic imported Risk Group 3 example isolate to the biosafety officer and responsible official for select-agent and import review.",
+            "points": 1,
+            "evidence": [
+              "Select-agent status and CDC import permit needs are confirmed institutionally before work.",
+              "The bench worker does not decide select-agent or import status locally."
+            ]
+          },
+          {
+            "id": "higher_containment_route",
+            "criterion": "Routes the 12.0 L large-scale culture, transgenic mice and contained recombinant plant through the appropriate institutional and agency reviews.",
+            "points": 1,
+            "evidence": [
+              "3 × 4.0 L = 12.0 L total, above the 10 L large-scale awareness threshold.",
+              "Transgenic animals need animal biosafety and animal-care review; recombinant plants need plant biocontainment and possible USDA APHIS review."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Route each synthetic case before work: IBC for the edited cells and vector, biosafety officer and responsible official for the imported isolate, and the IBC with animal, plant and large-scale reviews for the remaining cases.",
+        "solution": "The CRISPR-edited cell line and lentiviral vector require IBC approval before work; the imported Risk Group 3 example isolate goes to the biosafety officer and responsible official for select-agent and import review; and the 12.0 L culture, transgenic mice and contained recombinant plant need large-scale, animal and plant review routes. All cases and values are synthetic.",
+        "lesson_ids": [
+          "lab-biosafety-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Wave 23 original synthetic awareness-level laboratory biosafety content authored with AI assistance; all scenarios, values, tables and identifiers are synthetic teaching constructions; no external problem, dataset or operational protocol imported."
+        ]
+      }
     }
   ]
 }

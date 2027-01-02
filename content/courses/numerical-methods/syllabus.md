@@ -1,8 +1,8 @@
 # Numerical Methods for Scientific Computing
 
-**Maturity: partial. Version: 0.3.1.**
+**Maturity: partial. Version: 0.5.0.**
 
-First-principles quantitative numerical analysis linking IEEE-754 floating-point arithmetic, backward error and problem conditioning, bracketing/fixed-point/Newton/secant root finding, LU/Cholesky/QR/SVD direct solvers, Jacobi/Gauss-Seidel/CG/QR eigenvalue iterations, Lagrange/Newton/Chebyshev polynomial interpolation, cubic splines, Richardson differentiation and Gauss-Legendre quadrature, explicit/adaptive Runge-Kutta and stiff A/L-stable BDF ODE integrators, multivariate Newton/BFGS optimization, FFT aliasing and spectral differentiation, and finite-difference PDE stability across synthetic models.
+First-principles quantitative numerical analysis linking IEEE-754 floating-point arithmetic, backward error and problem conditioning, bracketing/fixed-point/Newton/secant root finding, LU/Cholesky/QR/SVD direct solvers with sparse CSC/CSR storage and fill-reducing elimination orderings, Jacobi/Gauss-Seidel/CG/Arnoldi/GMRES iterative solvers and QR eigenvalue iterations, Lagrange/Newton/Chebyshev polynomial interpolation, cubic splines, Richardson differentiation and Gauss-Legendre quadrature, explicit/adaptive Runge-Kutta and stiff A/L-stable BDF ODE integrators, multivariate Newton/BFGS optimization, FFT aliasing and spectral differentiation, and finite-difference PDE stability across synthetic models.
 
 ## Prerequisites
 
@@ -11,7 +11,7 @@ Programming & Numerical Methods for Bioengineering, Calculus II, and Linear Alge
 ## Authored outcomes
 
 - Quantify IEEE-754 floating-point rounding bounds, problem conditioning, backward error, and root-finding convergence rates across bracketing, fixed-point, secant, and Newton-Raphson algorithms.
-- Formulate direct and iterative linear solvers (LU with partial pivoting, Cholesky, QR, truncated SVD, Jacobi/Gauss-Seidel, Conjugate Gradient) and eigenvalue iterations with explicit FLOP cost and conditioning bounds.
+- Formulate direct and iterative linear solvers (sparse CSC/CSR storage, fill-reducing elimination orderings, LU with partial pivoting, Cholesky, QR, truncated SVD, Jacobi/Gauss-Seidel, Conjugate Gradient, Arnoldi/GMRES) and eigenvalue iterations with explicit FLOP/storage cost and conditioning bounds.
 - Construct polynomial, Chebyshev, and cubic spline interpolants alongside Richardson-extrapolated finite differences and Newton-Cotes / Gauss-Legendre quadrature formulas with truncation-error control.
 - Analyze explicit and stiff implicit ODE integrators, multivariate Newton/BFGS optimization updates, and FFT spectral differentiation/aliasing limits using stability regions and step-size criteria.
 - Reconcile synthetic solver convergence, CG residual contraction, and stiff amplification traces while preserving blank unrecorded channels and correlated parameter-sweep provenance.
@@ -26,9 +26,9 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 1 | [IEEE-754 Floating-Point Arithmetic, Rounding Error, Conditioning & Stability](modules/01-floating-point-error-conditioning.md) | 7 | 5 |
 | 2 | [Root Finding I: Bisection Bracketing, Fixed-Point Contraction & Acceleration](modules/02-root-finding-bracketing-fixed-point.md) | 7 | 5 |
 | 3 | [Root Finding II: Newton-Raphson, Secant Method & Asymptotic Convergence Orders](modules/03-root-finding-newton-secant-convergence.md) | 7 | 5 |
-| 4 | [Direct Linear Solvers: LU Factorization, Partial Pivoting, Growth Factor & Cholesky](modules/04-direct-linear-solvers-lu-cholesky.md) | 7 | 5 |
+| 4 | [Direct Linear Solvers: LU Factorization, Partial Pivoting, Growth Factor & Cholesky](modules/04-direct-linear-solvers-lu-cholesky.md); [Sparse Matrices: CSC/CSR Storage, Elimination Graphs, Fill-In & Fill-Reducing Orderings](modules/16-sparse-matrices-elimination-fill.md) | 18 | 9 |
 | 5 | [Orthogonalization, Linear Least Squares, QR Factorization & SVD Regularization](modules/05-least-squares-qr-svd.md) | 7 | 5 |
-| 6 | [Iterative Linear Solvers & Eigenvalue Algorithms: Jacobi, Gauss-Seidel, CG & QR Iteration](modules/06-iterative-solvers-eigenvalues.md) | 7 | 5 |
+| 6 | [Iterative Linear Solvers & Eigenvalue Algorithms: Jacobi, Gauss-Seidel, CG & QR Iteration](modules/06-iterative-solvers-eigenvalues.md); [Krylov Methods & GMRES: Arnoldi, Hessenberg Decomposition, Least-Squares Residuals, Restarts & CG Comparison](modules/17-krylov-arnoldi-gmres.md) | 18 | 9 |
 | 7 | [Polynomial Interpolation: Lagrange, Newton Divided Differences & Chebyshev Nodes](modules/07-polynomial-interpolation-chebyshev.md) | 7 | 5 |
 | 8 | [Piecewise Cubic Splines: Hermite, Natural, Clamped & Minimum-Curvature Approximation](modules/08-cubic-splines-piecewise-approximation.md) | 7 | 5 |
 | 9 | [Numerical Differentiation, Richardson Extrapolation & Gauss-Legendre Quadrature](modules/09-differentiation-quadrature-gauss.md) | 8 | 5 |
@@ -40,11 +40,11 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.1, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and floating-point/solver confounder diagnostics), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 34 seeded `authored-variants-v1` variants preserved across baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV solver-trace virtual lab (`labs/numerical-solver-traces-lab.md`), 1 optional coupled PDE/solver audit project guide (`assignments/pde-solver-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.5.0, formative-only): 19 modules/lessons comprising 17 topic readings (including the new `numerical-methods-17` sparse CSC/CSR storage, elimination-graph fill-in, symbolic elimination tree, and fill-reducing ordering lesson and `numerical-methods-18` Arnoldi/Hessenberg and GMRES least-squares/restart/CG-comparison lesson), 1 synthetic CSV solver-trace virtual lab (`labs/numerical-solver-traces-lab.md`), and 1 optional coupled PDE/solver audit project guide (`assignments/pde-solver-audit-project-guide.md`) with rehearsal and candidate CSVs; 141 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, single-choice, and structured analytic-rubric items, with 42 seeded `authored-variants-v1` variants, including 2 new structured items); 88 retrieval cards; and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 
-All matrices, error norms, stability traces, and PDE configurations are original synthetic teaching models. Software qualification for safety-critical flight (DO-178C), automotive, nuclear, or medical-device (IEC 62304) systems, FDA/EMA regulatory approval pathways, clinical trial execution, drug commercialization, and human or patient dosing calculations are explicitly excluded. Workload is unmeasured (`null`) and qualified subject-matter review has not yet been performed.
+All matrices, sparse graphs, fill counts, Krylov residuals, error norms, stability traces, and PDE configurations are original synthetic teaching models. Software qualification for safety-critical flight (DO-178C), automotive, nuclear, or medical-device (IEC 62304) systems, FDA/EMA regulatory approval pathways, clinical trial execution, drug commercialization, and human or patient dosing calculations are explicitly excluded. Workload is unmeasured (`null`) and qualified subject-matter review has not yet been performed.
 
 ## Sources and licensing
 

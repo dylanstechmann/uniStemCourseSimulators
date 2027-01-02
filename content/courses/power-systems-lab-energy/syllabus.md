@@ -1,8 +1,8 @@
 # Electrical Power, Microgrids & Facility Energy Systems
 
-**Maturity: partial. Version: 0.3.1.**
+**Maturity: partial. Version: 0.4.0.**
 
-Quantitative electrical power, power-electronics, microgrid dispatch, protection coordination, and facility thermal-energy recovery modeling across synthetic networks.
+Quantitative electrical power, power-electronics, microgrid dispatch, protection coordination, unbalanced sequence-network load flow with neutral shift, grid-forming and grid-following inverter control with LCL damping and fault-ride-through screening, and facility thermal-energy recovery modeling across synthetic networks.
 
 ## Prerequisites
 
@@ -16,6 +16,7 @@ Recommended sequence: Electrical Circuits II; Electricity and Magnetism; Enginee
 - Compute symmetrical fault currents, inverse-time overcurrent relay coordination margins, total harmonic distortion true power factor, and grounding fault-loop bounds.
 - Reconcile synthetic three-phase feeder, inverter efficiency, and outage-reserve ledger traces while preserving unrecorded channels and diagnosing calibration mismatches.
 - Evaluate coupled microgrid energy-budget, CHP thermal-recovery, and fault-margin architectures while separating algebraic model identifiability from licensing or energized operations.
+- Analyze unbalanced three-phase networks with symmetric components and neutral-shift bounds, and evaluate grid-forming versus grid-following inverter control, LCL resonance damping, and fault-ride-through screening evidence without compliance claims.
 
 ## Proposed 14-week schedule
 
@@ -36,11 +37,11 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 11 | [Power Quality, Harmonics, Grounding, and Fault-Loop Protection](modules/11-power-quality-harmonics-grounding.md) | 7 | 5 |
 | 12 | [Virtual Lab: Three-Phase Feeder, Inverter Efficiency, and Outage-Reserve Reconciliation](labs/power-microgrid-dispatch-lab.md) | 6 | 4 |
 | 13 | [Facility Thermal-Energy Recovery, CHP Cogeneration, and HVAC Coupling](modules/12-facility-chp-thermal-coupling.md); [Microgrid & Facility Energy-Budget Reconciliation Project Guide (Optional, Ungraded)](assignments/microgrid-energy-budget-project-guide.md) | 13 | 9 |
-| 14 | [Coupled Microgrid Sizing and Energy-Loss Trade-Off Synthesis](modules/13-coupled-microgrid-sizing-tradeoffs.md); [Case Analysis: Fault-Margin, Power-Quality, and Energy-Adequacy Identifiability](modules/14-fault-margin-energy-adequacy-case.md) | 12 | 8 |
+| 14 | [Coupled Microgrid Sizing and Energy-Loss Trade-Off Synthesis](modules/13-coupled-microgrid-sizing-tradeoffs.md); [Case Analysis: Fault-Margin, Power-Quality, and Energy-Adequacy Identifiability](modules/14-fault-margin-energy-adequacy-case.md); [Unbalanced Three-Phase Systems and Sequence-Network Load Flow with Neutral Shift](modules/15-unbalanced-three-phase-sequence-load-flow.md); [Grid-Forming vs Grid-Following Inverters, LCL Resonance Damping, and Fault-Ride-Through Screening](modules/16-grid-forming-inverters-lcl-fault-ride-through.md) | 36 | 16 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.1, formative-only): 16 modules/lessons (including 12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering confounders), 112 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, single-choice, and structured; 15 seeded authored-variants-v1 items), 76 retrieval cards, 1 synthetic microgrid dispatch CSV lab (`labs/power-microgrid-dispatch-lab.md`), 1 optional energy-budget project guide (`assignments/microgrid-energy-budget-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.0, formative-only): 18 modules/lessons (including 12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering confounders; modules 17–18 added for unbalanced sequence-network load flow with neutral shift and grid-forming/grid-following inverter control, LCL damping, and fault-ride-through screening), 136 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, single-choice, and structured; 24 seeded authored-variants-v1 items and 6 structured analytic-rubric items), 84 retrieval cards, 1 synthetic microgrid dispatch CSV lab (`labs/power-microgrid-dispatch-lab.md`), 1 optional energy-budget project guide (`assignments/microgrid-energy-budget-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit, grid-code compliance, or interconnection approval claim.
 
 ## Scope exclusions and limitations
 

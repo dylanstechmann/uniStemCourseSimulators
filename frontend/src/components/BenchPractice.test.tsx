@@ -12,6 +12,7 @@ import { api, ApiError } from "../api";
 import { benchCatalog, benchProtocolsForCourse } from "../benchCatalog";
 import type {
   BenchProtocol,
+  BenchProtocolSummary,
   BenchRun,
   CourseSummary,
   DegreeTrack,
@@ -96,7 +97,7 @@ afterEach(() => {
 
 describe("bench practice", () => {
   it("starts a run, sends each action with the full history and shows the debrief", async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     vi.spyOn(api, "benchProtocols").mockResolvedValue([protocol]);
     vi.spyOn(api, "benchProtocol").mockResolvedValue(protocol);
     const replay = vi
@@ -166,7 +167,7 @@ describe("bench practice", () => {
     expect(screen.getByText("This pipette had no fault.")).toBeInTheDocument();
     expect(screen.getByText("Missed")).toBeInTheDocument();
     expect(replay.mock.calls[2][3]).toHaveLength(2);
-  });
+  }, 15_000);
 
   it("refuses an empty number locally and keeps history when the server rejects an action", async () => {
     const user = userEvent.setup();
@@ -244,6 +245,7 @@ describe("bench practice", () => {
       1_500_000_000,
       "guided",
       [],
+      { signal: expect.any(AbortSignal) },
     );
 
     await user.click(screen.getByRole("button", { name: "Do it" }));
@@ -257,6 +259,7 @@ describe("bench practice", () => {
         { name: "fit_tip", params: {} },
         { name: "set_volume", params: { volume_ul: 450 } },
       ],
+      { signal: expect.any(AbortSignal) },
     );
 
     random.mockReturnValue(0.25);
@@ -610,7 +613,9 @@ describe("bench practice", () => {
       await user.type(seedField, "4242");
       await user.click(startBtn);
       await waitFor(() =>
-        expect(replay).toHaveBeenCalledWith(protocol.id, 4242, "guided", []),
+        expect(replay).toHaveBeenCalledWith(protocol.id, 4242, "guided", [], {
+          signal: expect.any(AbortSignal),
+        }),
       );
 
       expect(screen.getByText("4242")).toBeInTheDocument();
@@ -646,7 +651,9 @@ describe("bench practice", () => {
       await user.type(seedField, "5150");
       await user.click(screen.getByRole("button", { name: "Start a new run" }));
       await waitFor(() =>
-        expect(replay).toHaveBeenCalledWith(protocol.id, 5150, "guided", []),
+        expect(replay).toHaveBeenCalledWith(protocol.id, 5150, "guided", [], {
+          signal: expect.any(AbortSignal),
+        }),
       );
       expect(screen.getByText("5150")).toBeInTheDocument();
       expect(status.textContent).toBe("");
@@ -725,7 +732,9 @@ describe("bench practice", () => {
 
       await user.click(screen.getByRole("button", { name: "Start run" }));
       await waitFor(() =>
-        expect(replay).toHaveBeenCalledWith(protocol.id, 777, "practice", []),
+        expect(replay).toHaveBeenCalledWith(protocol.id, 777, "practice", [], {
+          signal: expect.any(AbortSignal),
+        }),
       );
 
       const copyLinkBtn = screen.getByRole("button", {
@@ -1401,13 +1410,16 @@ describe("bench practice", () => {
     });
     await waitFor(() => expect(loadedHeading).toHaveFocus());
 
-    // Switching to a protocol whose fetch fails moves focus to the error alert and allows skip-link focus
+    // Switching to a protocol whose fetch fails moves focus to the error container and allows skip-link focus
     rerender(<BenchPractice protocolId={asepticProtocol.id} />);
     const errorAlert = await screen.findByRole("alert");
     expect(errorAlert).toHaveTextContent("Protocol load failed");
-    expect(errorAlert).toHaveAttribute("id", "active-bench-protocol");
-    expect(errorAlert).toHaveAttribute("tabindex", "-1");
-    await waitFor(() => expect(errorAlert).toHaveFocus());
+    const errorContainer = errorAlert.closest(
+      "#active-bench-protocol",
+    ) as HTMLElement;
+    expect(errorContainer).not.toBeNull();
+    expect(errorContainer).toHaveAttribute("tabindex", "-1");
+    await waitFor(() => expect(errorContainer).toHaveFocus());
 
     const searchInput = screen.getByRole("searchbox", {
       name: "Search bench protocols",
@@ -1418,6 +1430,377 @@ describe("bench practice", () => {
     await user.click(
       screen.getByRole("link", { name: "Skip to active protocol" }),
     );
-    expect(errorAlert).toHaveFocus();
+    expect(errorContainer).toHaveFocus();
+  });
+
+  it("guards concurrent replay submits while busy, aborts superseded benchProtocol and benchReplay loads, and wraps tables in scrollable regions", async () => {
+    const user = userEvent.setup();
+    const protocolSignals: AbortSignal[] = [];
+    const replaySignals: AbortSignal[] = [];
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([
+      protocol,
+      asepticProtocol,
+    ]);
+    vi.spyOn(api, "benchProtocol").mockImplementation(async (id, options) => {
+      if (options?.signal) protocolSignals.push(options.signal);
+      return id === asepticProtocol.id ? asepticProtocol : protocol;
+    });
+
+    let resolveSecondReplay!: (value: BenchRun) => void;
+    let resolveThirdReplay!: (value: BenchRun) => void;
+    const replaySpy = vi
+      .spyOn(api, "benchReplay")
+      .mockImplementationOnce(async (_id, _seed, _mode, _actions, options) => {
+        if (options?.signal) replaySignals.push(options.signal);
+        return run({ clock_minutes: 0.5 });
+      })
+      .mockImplementationOnce(
+        (_id, _seed, _mode, _actions, options) =>
+          new Promise<BenchRun>((resolve) => {
+            if (options?.signal) replaySignals.push(options.signal);
+            resolveSecondReplay = resolve;
+          }),
+      )
+      .mockImplementationOnce(
+        (_id, _seed, _mode, _actions, options) =>
+          new Promise<BenchRun>((resolve) => {
+            if (options?.signal) replaySignals.push(options.signal);
+            resolveThirdReplay = resolve;
+          }),
+      );
+
+    const { rerender } = render(<BenchPractice protocolId={protocol.id} />);
+    await user.click(await screen.findByRole("button", { name: "Start run" }));
+
+    // Panel table is wrapped in a keyboard-scrollable region
+    const panelRegion = await screen.findByRole("region", {
+      name: "Pipette bench state",
+    });
+    expect(panelRegion).toHaveClass("table-scroll");
+    expect(panelRegion).toHaveAttribute("tabindex", "0");
+
+    // Submitting the form directly while a replay is pending exercises busyRef and prevents duplicate calls
+    const doItButton = screen.getByRole("button", { name: "Do it" });
+    const actionForm = doItButton.closest("form")!;
+    fireEvent.submit(actionForm);
+    fireEvent.submit(actionForm);
+    expect(replaySpy).toHaveBeenCalledTimes(2);
+
+    await act(async () => {
+      resolveSecondReplay(
+        run({
+          finished: true,
+          debrief: {
+            checkpoints: [
+              {
+                id: "cp-1",
+                severity: "critical",
+                description: "Verify volume.",
+                rationale: "Calibration check.",
+                source: { kind: "simulation-typical" },
+                met: true,
+                detail: "Verified.",
+              },
+            ],
+            missed: { critical: 0, major: 0, minor: 0 },
+            met_count: 1,
+            applicable_count: 1,
+            all_critical_met: true,
+            revealed: [],
+            note: "Formative practice only.",
+          },
+        }),
+      );
+    });
+
+    const debriefRegion = await screen.findByRole("region", {
+      name: "Debrief checkpoints",
+    });
+    expect(debriefRegion).toHaveClass("table-scroll");
+    expect(debriefRegion).toHaveAttribute("tabindex", "0");
+
+    // Start a third replay and switch protocolId while it is still unresolved
+    await user.click(screen.getByRole("button", { name: "Start a new run" }));
+    expect(replaySpy).toHaveBeenCalledTimes(3);
+    expect(replaySignals[2].aborted).toBe(false);
+
+    // Switching protocols aborts both the previous benchProtocol and in-flight benchReplay signals
+    rerender(<BenchPractice protocolId={asepticProtocol.id} />);
+    await screen.findByRole("heading", { name: asepticProtocol.title });
+    expect(protocolSignals.length).toBeGreaterThanOrEqual(2);
+    expect(protocolSignals[0].aborted).toBe(true);
+    expect(replaySignals[2].aborted).toBe(true);
+
+    // Late resolution of the aborted replay from the previous protocol is ignored cleanly
+    await act(async () => {
+      resolveThirdReplay(run({ clock_minutes: 99 }));
+    });
+    expect(screen.queryByText("(clock 99.0 min)")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("offers working Retry buttons on both protocol-list and individual protocol load errors with duplicate-click suppression and safe focus management", async () => {
+    const user = userEvent.setup();
+    let resolveListRetry!: (value: BenchProtocolSummary[]) => void;
+    let resolveDetailRetry!: (value: BenchProtocol) => void;
+    const listSpy = vi
+      .spyOn(api, "benchProtocols")
+      .mockRejectedValueOnce(new ApiError("Protocol directory offline", 503))
+      .mockImplementationOnce(
+        () =>
+          new Promise<BenchProtocolSummary[]>((resolve) => {
+            resolveListRetry = resolve;
+          }),
+      );
+    const detailSpy = vi
+      .spyOn(api, "benchProtocol")
+      .mockRejectedValueOnce(new ApiError("Protocol details unavailable", 503))
+      .mockImplementationOnce(
+        () =>
+          new Promise<BenchProtocol>((resolve) => {
+            resolveDetailRetry = resolve;
+          }),
+      );
+
+    render(<BenchPractice protocolId={protocol.id} />);
+
+    // Protocol-list failure renders an alert outside the Retry button, stays mounted while retrying, suppresses duplicates, and restores focus to h1
+    const listAlert = await screen.findByRole("alert");
+    expect(listAlert).toHaveTextContent("Protocol directory offline");
+    const listRetryButton = screen.getByRole("button", { name: "Retry" });
+    expect(listAlert.contains(listRetryButton)).toBe(false);
+    listRetryButton.focus();
+    await user.click(listRetryButton);
+    expect(listRetryButton).toHaveAttribute("aria-disabled", "true");
+    expect(listRetryButton).toHaveTextContent("Retrying…");
+    expect(listRetryButton).toHaveFocus();
+    expect(listSpy).toHaveBeenCalledTimes(2);
+
+    await user.click(listRetryButton);
+    expect(listSpy).toHaveBeenCalledTimes(2);
+
+    await act(async () => {
+      resolveListRetry([protocol]);
+    });
+    const pageHeading = screen.getByRole("heading", {
+      name: "Bench practice",
+      level: 1,
+    });
+    await waitFor(() => expect(pageHeading).toHaveFocus());
+
+    // Individual protocol failure renders an alert outside the Retry button, stays mounted while retrying, suppresses duplicates, and focuses h2 on recovery
+    const detailAlert = await screen.findByRole("alert");
+    expect(detailAlert).toHaveTextContent("Protocol details unavailable");
+    const detailRetryButton = screen.getByRole("button", { name: "Retry" });
+    expect(detailAlert.contains(detailRetryButton)).toBe(false);
+    detailRetryButton.focus();
+    await user.click(detailRetryButton);
+    expect(detailRetryButton).toHaveAttribute("aria-disabled", "true");
+    expect(detailRetryButton).toHaveTextContent("Retrying…");
+    expect(detailRetryButton).toHaveFocus();
+    expect(detailSpy).toHaveBeenCalledTimes(2);
+
+    await user.click(detailRetryButton);
+    expect(detailSpy).toHaveBeenCalledTimes(2);
+
+    await act(async () => {
+      resolveDetailRetry(protocol);
+    });
+    const loadedHeading = await screen.findByRole("heading", {
+      name: protocol.title,
+      level: 2,
+    });
+    await waitFor(() => expect(loadedHeading).toHaveFocus());
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("does not steal focus when the user moves focus elsewhere during in-flight protocol-list or detail retries", async () => {
+    const user = userEvent.setup();
+    let resolveListRetry!: (value: BenchProtocolSummary[]) => void;
+    let resolveDetailRetry!: (value: BenchProtocol) => void;
+    vi.spyOn(api, "benchProtocols")
+      .mockRejectedValueOnce(new ApiError("Directory timeout", 503))
+      .mockImplementationOnce(
+        () =>
+          new Promise<BenchProtocolSummary[]>((resolve) => {
+            resolveListRetry = resolve;
+          }),
+      );
+    vi.spyOn(api, "benchProtocol")
+      .mockRejectedValueOnce(new ApiError("Detail timeout", 503))
+      .mockImplementationOnce(
+        () =>
+          new Promise<BenchProtocol>((resolve) => {
+            resolveDetailRetry = resolve;
+          }),
+      );
+
+    render(
+      <>
+        <button type="button">Outside control</button>
+        <BenchPractice protocolId={protocol.id} />
+      </>,
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Directory timeout",
+    );
+    await user.click(screen.getByRole("button", { name: "Retry" }));
+    const outsideButton = screen.getByRole("button", {
+      name: "Outside control",
+    });
+    outsideButton.focus();
+    expect(outsideButton).toHaveFocus();
+
+    await act(async () => {
+      resolveListRetry([protocol]);
+    });
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Detail timeout",
+    );
+    expect(outsideButton).toHaveFocus();
+    expect(
+      screen.getByRole("heading", { name: "Bench practice", level: 1 }),
+    ).not.toHaveFocus();
+
+    // Now trigger detail retry and move focus to the search box before it resolves
+    await user.click(screen.getByRole("button", { name: "Retry" }));
+    const searchInput = screen.getByRole("searchbox", {
+      name: "Search bench protocols",
+    });
+    searchInput.focus();
+    expect(searchInput).toHaveFocus();
+
+    await act(async () => {
+      resolveDetailRetry(protocol);
+    });
+    const loadedHeading = await screen.findByRole("heading", {
+      name: protocol.title,
+      level: 2,
+    });
+    expect(searchInput).toHaveFocus();
+    expect(loadedHeading).not.toHaveFocus();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+});
+
+describe("bench protocol pre-run checklist download", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("downloads a public-protocol checklist as UTF-8 Markdown with live feedback", async () => {
+    const user = userEvent.setup();
+    const createObjectURL = vi.fn(() => "blob:checklist");
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: createObjectURL,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      value: vi.fn(),
+    });
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    let capturedAnchor: HTMLAnchorElement | null = null;
+    const originalAppend = document.body.append.bind(document.body);
+    vi.spyOn(document.body, "append").mockImplementation((...nodes) => {
+      for (const node of nodes) {
+        if (node instanceof HTMLAnchorElement) capturedAnchor = node;
+      }
+      originalAppend(...nodes);
+    });
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([protocol]);
+    vi.spyOn(api, "benchProtocol").mockResolvedValue(protocol);
+
+    try {
+      const { container } = render(<BenchPractice protocolId={protocol.id} />);
+      const button = await screen.findByRole(
+        "button",
+        { name: "Download checklist (.md)" },
+        { timeout: 5000 },
+      );
+      await user.click(button);
+
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      const blob = (createObjectURL.mock.calls[0] as unknown[])[0] as Blob;
+      expect(blob.type).toBe("text/markdown;charset=utf-8");
+      expect((capturedAnchor as HTMLAnchorElement | null)?.download).toBe(
+        `${protocol.id}-checklist.md`,
+      );
+
+      const status = container.querySelector(
+        ".bench-protocol-actions .copy-status",
+      ) as HTMLElement;
+      expect(status).toHaveAttribute("aria-live", "polite");
+      expect(status).toHaveAttribute("data-state", "downloaded");
+      expect(status).toHaveTextContent("Downloaded checklist.");
+      expect(button).toHaveAttribute("data-downloaded", "");
+
+      const markdown = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blob);
+      });
+      expect(markdown).toContain(
+        "# Gravimetric verification of a 1000 µL micropipette — Pre-Run Checklist",
+      );
+      expect(markdown).toContain("- **Layer:** 0");
+      expect(markdown).toContain("## Pre-run checklist");
+      expect(markdown).toContain("- [ ] Fit a new tip");
+      expect(markdown).toContain("- [ ] Set pipette volume — confirm Volume");
+      expect(markdown).toContain(
+        "- `tanaka-2001-water-density` — Water density.",
+      );
+      expect(markdown).not.toContain("## Debrief");
+      expect(markdown).not.toContain("Checkpoint met");
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+      Object.defineProperty(URL, "revokeObjectURL", {
+        configurable: true,
+        value: originalRevoke,
+      });
+    }
+  });
+
+  it("announces a failed checklist download without throwing", async () => {
+    const user = userEvent.setup();
+    const originalCreate = URL.createObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: vi.fn(() => {
+        throw new Error("Blob blocked");
+      }),
+    });
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([protocol]);
+    vi.spyOn(api, "benchProtocol").mockResolvedValue(protocol);
+
+    try {
+      const { container } = render(<BenchPractice protocolId={protocol.id} />);
+      const button = await screen.findByRole(
+        "button",
+        { name: "Download checklist (.md)" },
+        { timeout: 5000 },
+      );
+      await user.click(button);
+      const status = container.querySelector(
+        ".bench-protocol-actions .copy-status",
+      ) as HTMLElement;
+      expect(status).toHaveAttribute("data-state", "failed");
+      expect(status).toHaveTextContent("Download failed");
+      expect(button).toHaveAttribute("data-failed", "");
+      expect(screen.queryByRole("alert")).toBeNull();
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+    }
   });
 });

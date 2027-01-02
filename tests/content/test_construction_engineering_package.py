@@ -1,4 +1,4 @@
-"""Construction Engineering 0.3.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Construction Engineering 0.5.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -15,7 +15,10 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
-from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
+from tests.content._symbolic_graph_helpers import (
+    assert_structured_rubric_items,
+    assert_symbolic_and_graph_items,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/construction-engineering"
@@ -80,6 +83,60 @@ def consolidation_nc_mm(
     cc: float, h0_mm: float, e0: float, sig0_kpa: float, dsig_kpa: float
 ) -> float:
     return (cc * h0_mm / (1.0 + e0)) * math.log10((sig0_kpa + dsig_kpa) / sig0_kpa)
+
+
+def pile_capacity(
+    d_m: float,
+    l1_m: float,
+    cu1_kpa: float,
+    alpha1: float,
+    l2_m: float,
+    cu2_kpa: float,
+    alpha2: float,
+    nc: float,
+    cub_kpa: float,
+) -> tuple[float, float, float]:
+    perimeter = math.pi * d_m
+    q_s = alpha1 * cu1_kpa * perimeter * l1_m + alpha2 * cu2_kpa * perimeter * l2_m
+    q_b = nc * cub_kpa * math.pi * (d_m**2) / 4.0
+    return q_s, q_b, q_s + q_b
+
+
+def group_efficiency(m: int, n: int, d_m: float, s_m: float) -> float:
+    theta = math.degrees(math.atan(d_m / s_m))
+    return 1.0 - theta * ((n - 1) * m + (m - 1) * n) / (90.0 * m * n)
+
+
+def negative_skin_friction(beta: float, sigma_v: float, d_m: float, l_n: float) -> float:
+    return beta * sigma_v * math.pi * d_m * l_n
+
+
+def group_settlement_2to1(
+    q_g: float, b_g: float, z: float, cc: float, h_m: float, e0: float, s0: float
+) -> float:
+    dsig = q_g / ((b_g + z) ** 2)
+    return (cc * h_m * 1000.0 / (1.0 + e0)) * math.log10((s0 + dsig) / s0)
+
+
+def aggregate_volume(wc: float, water: float, air: float, gc: float = 3.15) -> float:
+    cement = water / wc
+    return 1.0 - water / 1000.0 - cement / (gc * 1000.0) - air
+
+
+def fine_aggregate_mass(v_agg: float, f_fa: float, g_fa: float) -> float:
+    return f_fa * v_agg * g_fa * 1000.0
+
+
+def batch_cement_mass(volume: float, water: float, wc: float) -> float:
+    return volume * water / wc
+
+
+def maturity_index(history: list[tuple[float, float]], t0: float = -10.0) -> float:
+    return sum((t - t0) * dt for t, dt in history)
+
+
+def maturity_strength(m_index: float, s_u: float = 50.0, m_50: float = 8000.0) -> float:
+    return s_u * m_index / (m_index + m_50)
 
 
 def eval_facility_candidate(row: dict[str, str]) -> dict[str, float]:
@@ -250,6 +307,38 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
         f"{CID}-project-guide:rehearsal-settlement": (r2["sc_mm"], "mm"),
         f"{CID}-15:discrim-qmin": ((562.5 / 6.25) * (1.0 - 6.0 * (140.625 / 562.5) / 2.50), ""),
         f"{CID}-15:discrim-cv-ratio": ((4.00**2) / (2.00**2), ""),
+        f"{CID}-16:pile-ultimate-capacity": (
+            pile_capacity(0.60, 10.0, 45.0, 0.55, 6.0, 90.0, 0.45, 9.0, 90.0)[2],
+            "",
+        ),
+        f"{CID}-16:group-efficiency": (group_efficiency(3, 3, 0.60, 1.80), ""),
+        f"{CID}-16:negative-skin-friction": (
+            negative_skin_friction(0.25, 40.0, 0.60, 4.0),
+            "",
+        ),
+        f"{CID}-16:group-settlement-2to1": (
+            group_settlement_2to1(1800.0, 4.2, 6.0, 0.30, 12.0, 0.80, 160.0),
+            "",
+        ),
+        f"{CID}-16:net-pile-capacity": (
+            pile_capacity(0.60, 10.0, 45.0, 0.55, 6.0, 90.0, 0.45, 9.0, 90.0)[2]
+            - negative_skin_friction(0.25, 40.0, 0.60, 4.0),
+            "",
+        ),
+        f"{CID}-17:aggregate-absolute-volume": (aggregate_volume(0.45, 180.0, 0.06), ""),
+        f"{CID}-17:fine-aggregate-mass": (
+            fine_aggregate_mass(aggregate_volume(0.45, 180.0, 0.06), 0.40, 2.65),
+            "",
+        ),
+        f"{CID}-17:batch-cement-mass": (batch_cement_mass(0.75, 180.0, 0.45), ""),
+        f"{CID}-17:maturity-index": (
+            maturity_index([(20.0, 24.0), (10.0, 24.0), (25.0, 24.0)]),
+            "",
+        ),
+        f"{CID}-17:maturity-strength": (
+            maturity_strength(maturity_index([(20.0, 24.0), (10.0, 24.0), (25.0, 24.0)])),
+            "",
+        ),
     }
 
 
@@ -293,6 +382,62 @@ def expected_variant_map() -> dict[tuple[str, str], tuple[float, str]]:
         (f"{CID}-14:coupled-pad-widen", "v1"): (300.0 / (450.0 / (2.50**2)), ""),
         (f"{CID}-project-guide:rehearsal-dcr", "v1"): (r2["dcr"], ""),
         (f"{CID}-15:discrim-qmin", "v1"): ((625.0 / 6.25) * (1.0 - 6.0 * (125.0 / 625.0) / 2.50), ""),
+        (f"{CID}-16:pile-ultimate-capacity", "v1"): (
+            pile_capacity(0.50, 10.0, 40.0, 0.55, 8.0, 85.0, 0.45, 9.0, 85.0)[2],
+            "",
+        ),
+        (f"{CID}-16:pile-ultimate-capacity", "v2"): (
+            pile_capacity(0.70, 12.0, 50.0, 0.50, 8.0, 95.0, 0.45, 9.0, 95.0)[2],
+            "",
+        ),
+        (f"{CID}-16:group-efficiency", "v1"): (group_efficiency(4, 4, 0.60, 1.80), ""),
+        (f"{CID}-16:group-efficiency", "v2"): (group_efficiency(3, 3, 0.60, 2.40), ""),
+        (f"{CID}-16:negative-skin-friction", "v1"): (
+            negative_skin_friction(0.30, 35.0, 0.50, 5.0),
+            "",
+        ),
+        (f"{CID}-16:negative-skin-friction", "v2"): (
+            negative_skin_friction(0.20, 50.0, 0.60, 6.0),
+            "",
+        ),
+        (f"{CID}-16:group-settlement-2to1", "v1"): (
+            group_settlement_2to1(2400.0, 4.8, 6.0, 0.30, 12.0, 0.80, 160.0),
+            "",
+        ),
+        (f"{CID}-16:group-settlement-2to1", "v2"): (
+            group_settlement_2to1(1500.0, 3.6, 6.0, 0.30, 12.0, 0.80, 160.0),
+            "",
+        ),
+        (f"{CID}-16:net-pile-capacity", "v1"): (898.0, ""),
+        (f"{CID}-16:net-pile-capacity", "v2"): (1310.0, ""),
+        (f"{CID}-17:aggregate-absolute-volume", "v1"): (
+            aggregate_volume(0.40, 180.0, 0.05),
+            "",
+        ),
+        (f"{CID}-17:aggregate-absolute-volume", "v2"): (
+            aggregate_volume(0.50, 200.0, 0.07),
+            "",
+        ),
+        (f"{CID}-17:fine-aggregate-mass", "v1"): (
+            fine_aggregate_mass(aggregate_volume(0.40, 180.0, 0.05), 0.38, 2.62),
+            "",
+        ),
+        (f"{CID}-17:fine-aggregate-mass", "v2"): (
+            fine_aggregate_mass(aggregate_volume(0.50, 200.0, 0.07), 0.42, 2.68),
+            "",
+        ),
+        (f"{CID}-17:batch-cement-mass", "v1"): (batch_cement_mass(0.80, 180.0, 0.45), ""),
+        (f"{CID}-17:batch-cement-mass", "v2"): (batch_cement_mass(0.60, 200.0, 0.50), ""),
+        (f"{CID}-17:maturity-index", "v1"): (
+            maturity_index([(15.0, 24.0), (25.0, 24.0), (20.0, 24.0)]),
+            "",
+        ),
+        (f"{CID}-17:maturity-index", "v2"): (
+            maturity_index([(8.0, 24.0), (20.0, 24.0), (28.0, 24.0)]),
+            "",
+        ),
+        (f"{CID}-17:maturity-strength", "v1"): (maturity_strength(5040.0), ""),
+        (f"{CID}-17:maturity-strength", "v2"): (maturity_strength(12000.0), ""),
     }
 
 
@@ -409,19 +554,36 @@ def expected_di_map() -> dict[str, dict[str, object]]:
             "m_rec": (2.50**3) * (144.0 - 36.0) / 12.0,
             "ident": "0",
         },
+        f"{CID}-16:pile-group-audit-table": {
+            "shaft_kn": pile_capacity(0.60, 10.0, 45.0, 0.55, 6.0, 90.0, 0.45, 9.0, 90.0)[0],
+            "group_capacity_kn": 0.727 * 9 * 1153.6,
+            "net_capacity_kn": pile_capacity(0.60, 10.0, 45.0, 0.55, 6.0, 90.0, 0.45, 9.0, 90.0)[2]
+            - negative_skin_friction(0.25, 40.0, 0.60, 4.0),
+            "settlement_control": "0",
+        },
+        f"{CID}-17:batch-maturity-table": {
+            "v_agg_m3": aggregate_volume(0.45, 180.0, 0.06),
+            "m_fa_kg": fine_aggregate_mass(aggregate_volume(0.45, 180.0, 0.06), 0.40, 2.65),
+            "maturity_degh": maturity_index([(20.0, 24.0), (10.0, 24.0), (25.0, 24.0)]),
+            "maturity_limit": "0",
+        },
     }
 
 
 def test_construction_engineering_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.1", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.5.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
-    assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
-    assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 112 and len(CARDS) == 76 and len(CASES) == 6
-    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
-    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    assert len(MANIFEST["modules"]) == 18 and len(MANIFEST["duration"]["weeks"]) == 14
+    assert len(MANIFEST["outcomes"]) == 7 and len(MANIFEST["lesson_objectives"]) == 54
+    assert len(BANK) == 138 and len(CARDS) == 84 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 4
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 4
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 4
+    assert sum(1 for q in BANK.values() if q.get("randomization", {}).get("seeded")) == 26
+    assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 36
+    assert len(SOURCE_MAP["modules"]) == 18
     for assessment in MANIFEST["assessments"]:
         if assessment["question_ids"]:
             assert assessment["points"] == sum(
@@ -620,9 +782,33 @@ def test_construction_engineering_symbolic_and_graph_items_grade():
                 "d_arm * W",
                 "W / d_arm",
             ),
+            (
+                f"{CID}-16:symbolic-downdrag",
+                "p * L_n * sigma_v * beta",
+                "beta * sigma_v * p / L_n",
+            ),
+            (
+                f"{CID}-17:symbolic-maturity-strength",
+                "M * S_u / (M + M_50)",
+                "S_u * M_50 / (M + M_50)",
+            ),
         ],
         (
             f"{CID}-9:graph-conductive-heat-flux-vs-insulation-thickness",
             f"{CID}-11:graph-cpm-duration-vs-bottleneck-delay",
+            f"{CID}-16:graph-group-settlement-vs-width",
+            f"{CID}-17:graph-maturity-strength",
+        ),
+    )
+
+
+def test_construction_engineering_structured_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-13:structural-site-trace-audit-structured",
+            f"{CID}-15:load-path-identifiability-structured",
+            f"{CID}-16:structured-pile-group-audit",
+            f"{CID}-17:structured-batch-maturity-audit",
         ),
     )

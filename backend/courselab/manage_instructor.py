@@ -11,7 +11,7 @@ import sys
 from sqlalchemy.orm import sessionmaker
 
 from .config import Settings
-from .db import User, database
+from .db import User, database_from_settings
 from .logging_config import configure_logging, user_audit_ref
 
 logger = logging.getLogger(__name__)
@@ -47,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("action", choices=("grant", "revoke"))
     arguments = parser.parse_args(argv)
     settings = Settings.from_environment()
-    engine, session_factory = database(settings.database_url)
+    engine, session_factory = database_from_settings(settings)
     try:
         set_instructor_role(session_factory, arguments.user_id, arguments.action == "grant")
     except ValueError as exc:

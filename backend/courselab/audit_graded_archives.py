@@ -21,7 +21,7 @@ from .db import (
     AssessmentSourceArchive,
     Enrollment,
     GradedSubmission,
-    database,
+    database_from_settings,
 )
 
 
@@ -129,7 +129,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.parse_args(argv)
 
     settings = Settings.from_environment()
-    engine, session_factory = database(settings.database_url)
+    engine, session_factory = database_from_settings(settings)
     try:
         report = audit_graded_archives(session_factory)
     finally:

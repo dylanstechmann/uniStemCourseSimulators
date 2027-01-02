@@ -1,0 +1,13 @@
+trial_id,mode,replicate,batch_size,commit_ms,per_record_us,data_status,notes
+WAL01,sync_single,1,1,0.38,380.0,synthetic-original,Single-record synchronous WAL fsync on PLP NVMe
+WAL02,sync_single,2,1,0.42,420.0,synthetic-original,Single-record synchronous WAL fsync on PLP NVMe
+WAL03,sync_single,3,1,0.40,400.0,synthetic-original,Single-record synchronous WAL fsync on PLP NVMe
+WAL04,sync_single,4,1,0.40,400.0,synthetic-original,Single-record synchronous WAL fsync on PLP NVMe
+WAL05,wal_group_8,1,8,0.46,57.5,synthetic-original,8-record local WAL group commit offloaded via SPSC
+WAL06,wal_group_8,2,8,0.50,62.5,synthetic-original,8-record local WAL group commit offloaded via SPSC
+WAL07,wal_group_8,3,8,0.48,60.0,synthetic-original,8-record local WAL group commit offloaded via SPSC
+WAL08,wal_group_8,4,8,0.48,60.0,synthetic-original,8-record local WAL group commit offloaded via SPSC
+WAL09,quorum_3node_wal,1,8,1.40,185.0,synthetic-original,8-record WAL replicated across 3-node Raft quorum
+WAL10,quorum_3node_wal,2,8,1.60,190.0,synthetic-original,8-record WAL replicated across 3-node Raft quorum
+WAL11,quorum_3node_wal,3,8,1.52,187.5,synthetic-original,8-record WAL replicated across 3-node Raft quorum
+WAL12,quorum_3node_wal,4,8,1.48,187.5,synthetic-original,8-record WAL replicated across 3-node Raft quorum

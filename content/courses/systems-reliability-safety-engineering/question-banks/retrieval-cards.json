@@ -1,0 +1,511 @@
+{
+  "schema_version": "1.0",
+  "course_id": "systems-reliability-safety-engineering",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "systems-reliability-safety-engineering-1-card-1",
+      "lesson_id": "systems-reliability-safety-engineering-1",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-1-objective-1"
+      ],
+      "front": "Define hazard rate and state what a constant hazard implies for reliability.",
+      "back": "Hazard rate is the instantaneous failure probability per unit time given survival to that time; a constant hazard implies an exponential survival curve and memorylessness."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-1-card-2",
+      "lesson_id": "systems-reliability-safety-engineering-1",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-1-objective-2"
+      ],
+      "front": "What is the bathtub framing and what is its main limitation?",
+      "back": "It is a heuristic sketch of infant mortality, useful life and wear-out; real populations need not follow it and it does not prove a constant hazard."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-1-card-3",
+      "lesson_id": "systems-reliability-safety-engineering-1",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-1-objective-3"
+      ],
+      "front": "How do exponential and Weibull models differ in their hazard shapes?",
+      "back": "The exponential model has a constant hazard, while a Weibull model with shape above one has an increasing hazard and shape below one has a decreasing hazard."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-1-card-4",
+      "lesson_id": "systems-reliability-safety-engineering-1",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-1-objective-1"
+      ],
+      "front": "State the relationship between hazard, survival and cumulative hazard.",
+      "back": "Survival is the exponential of the negative integral of the hazard, and the hazard is the negative derivative of log survival."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-2-card-1",
+      "lesson_id": "systems-reliability-safety-engineering-2",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-2-objective-1"
+      ],
+      "front": "What does right-censoring mean in a synthetic life test?",
+      "back": "A unit is right-censored when it has survived to the end of observation without failing; it contributes survival information but is not counted as a failure."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-2-card-2",
+      "lesson_id": "systems-reliability-safety-engineering-2",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-2-objective-2"
+      ],
+      "front": "Why is a small life-test sample uncertain even with a Weibull fit?",
+      "back": "Few observed failures and censoring leave wide uncertainty in shape and scale estimates, and probability plots can visually exaggerate confidence."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-2-card-3",
+      "lesson_id": "systems-reliability-safety-engineering-2",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-2-objective-3"
+      ],
+      "front": "What does Weibull maximum-likelihood estimation conceptually do?",
+      "back": "It selects parameter values that make the observed failure and censoring pattern most likely under the assumed Weibull distribution, subject to sample and model limitations."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-2-card-4",
+      "lesson_id": "systems-reliability-safety-engineering-2",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-2-objective-1"
+      ],
+      "front": "What is the difference between a probability plot and an exact parameter estimate?",
+      "back": "A probability plot is a visual check of fit and rough trend, while a parameter estimate is a numerical summary; neither removes sampling uncertainty or validates the model."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-3-card-1",
+      "lesson_id": "systems-reliability-safety-engineering-3",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-3-objective-1"
+      ],
+      "front": "Write the reliability of independent components in series.",
+      "back": "For independent series components the reliability is the product of component reliabilities, so every component must function for the system to function."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-3-card-2",
+      "lesson_id": "systems-reliability-safety-engineering-3",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-3-objective-2"
+      ],
+      "front": "Write the reliability of independent components in parallel.",
+      "back": "For independent parallel components the reliability is one minus the product of component unreliabilities, so one functioning path is sufficient."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-3-card-3",
+      "lesson_id": "systems-reliability-safety-engineering-3",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-3-objective-3"
+      ],
+      "front": "What is a k-of-n system?",
+      "back": "A k-of-n system functions when at least k of its n units function, so its reliability sums binomial probabilities for k through n successes."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-3-card-4",
+      "lesson_id": "systems-reliability-safety-engineering-3",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-3-objective-1"
+      ],
+      "front": "How do active and standby redundancy differ?",
+      "back": "Active redundancy shares load across operating units, while standby redundancy keeps a unit inactive until switchover, adding switchover and standby availability assumptions."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-4-card-1",
+      "lesson_id": "systems-reliability-safety-engineering-4",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-4-objective-1"
+      ],
+      "front": "What is a minimal cut set in a fault tree?",
+      "back": "A minimal cut set is a smallest set of basic events whose joint occurrence causes the top event; removing any event destroys the cut-set property."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-4-card-2",
+      "lesson_id": "systems-reliability-safety-engineering-4",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-4-objective-2"
+      ],
+      "front": "What is a single-point failure path?",
+      "back": "It is a one-event minimal cut set or single branch whose failure alone is sufficient to cause the undesired top event."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-4-card-3",
+      "lesson_id": "systems-reliability-safety-engineering-4",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-4-objective-3"
+      ],
+      "front": "What does Birnbaum importance measure?",
+      "back": "It measures how sensitivity of system failure or success changes when a component is fixed failed or fixed working, given the rest of the model."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-4-card-4",
+      "lesson_id": "systems-reliability-safety-engineering-4",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-4-objective-1"
+      ],
+      "front": "Why can a fault tree be incomplete even when gates look correct?",
+      "back": "Omitted events, unmodelled common causes or missing support systems can hide cut sets and make the tree look more complete than its evidence supports."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-5-card-1",
+      "lesson_id": "systems-reliability-safety-engineering-5",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-5-objective-1"
+      ],
+      "front": "What is common-cause failure and what does beta represent?",
+      "back": "Common-cause failure is a shared event that can fail multiple redundant channels together; beta is the fraction of total failure rate assigned to that shared contribution."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-5-card-2",
+      "lesson_id": "systems-reliability-safety-engineering-5",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-5-objective-2"
+      ],
+      "front": "How is an alpha factor interpreted?",
+      "back": "An alpha factor is the share of total failure events involving a specified multiplicity of components, such as two-component joint events divided by all failure events."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-5-card-3",
+      "lesson_id": "systems-reliability-safety-engineering-5",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-5-objective-3"
+      ],
+      "front": "Give the beta-factor model for a redundant pair's unreliability.",
+      "back": "For a pair with individual unreliability q and beta factor beta, pair unreliability is one minus beta times q squared plus beta times q, combining independent and shared terms."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-5-card-4",
+      "lesson_id": "systems-reliability-safety-engineering-5",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-5-objective-1"
+      ],
+      "front": "When is an independence assumption unsafe for redundant channels?",
+      "back": "When channels share power, sensors, software, maintenance procedures, environment or test history that can create a common failure cause."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-6-card-1",
+      "lesson_id": "systems-reliability-safety-engineering-6",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-6-objective-1"
+      ],
+      "front": "Define steady-state availability for a two-state repairable system.",
+      "back": "Steady-state availability is mu divided by the sum of lambda and mu, where lambda is the failure rate and mu is the repair rate."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-6-card-2",
+      "lesson_id": "systems-reliability-safety-engineering-6",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-6-objective-2"
+      ],
+      "front": "How are MTBF and MTTR related to rates in the two-state model?",
+      "back": "MTBF is the reciprocal of the failure rate lambda, and MTTR is the reciprocal of the repair rate mu under constant-rate assumptions."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-6-card-3",
+      "lesson_id": "systems-reliability-safety-engineering-6",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-6-objective-3"
+      ],
+      "front": "What does the two-state Markov model assume?",
+      "back": "It assumes an operating state and a failed state with constant transition rates and exponential holding times, ignoring wear-out and complex repair behaviour."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-6-card-4",
+      "lesson_id": "systems-reliability-safety-engineering-6",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-6-objective-1"
+      ],
+      "front": "Why is steady-state availability not a startup guarantee?",
+      "back": "Steady-state availability describes long-run behavior under constant rates; startup transients, degradation and maintenance logistics can differ substantially."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-7-card-1",
+      "lesson_id": "systems-reliability-safety-engineering-7",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-7-objective-1"
+      ],
+      "front": "What is delay-time reasoning in maintenance?",
+      "back": "Delay time is the interval between a detectable defect and functional failure, used to evaluate how inspection intervals affect the chance of catching defects before failure."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-7-card-2",
+      "lesson_id": "systems-reliability-safety-engineering-7",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-7-objective-2"
+      ],
+      "front": "How is a condition-based maintenance threshold used?",
+      "back": "A measured condition indicator is compared with a justified alarm or action threshold so maintenance is triggered by evidence of degradation before functional failure."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-7-card-3",
+      "lesson_id": "systems-reliability-safety-engineering-7",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-7-objective-3"
+      ],
+      "front": "What is the difference between preventive and corrective maintenance?",
+      "back": "Preventive maintenance acts before failure on a schedule or condition, while corrective maintenance repairs or replaces after a failure has occurred."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-7-card-4",
+      "lesson_id": "systems-reliability-safety-engineering-7",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-7-objective-1"
+      ],
+      "front": "Why can preventive replacement fail to lower total failures?",
+      "back": "If replacement introduces infant-mortality risk or the assumed wear-out pattern is wrong, preventive replacement can increase failures relative to run-to-failure."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-8-card-1",
+      "lesson_id": "systems-reliability-safety-engineering-8",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-8-objective-1"
+      ],
+      "front": "What is RPN in FMEA?",
+      "back": "RPN is the product of severity, occurrence and detection scores, used as a relative prioritization prompt rather than a complete risk measure."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-8-card-2",
+      "lesson_id": "systems-reliability-safety-engineering-8",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-8-objective-2"
+      ],
+      "front": "What is an RPN ordering pathology?",
+      "back": "A frequent low-severity failure mode can obtain a higher RPN than a rare high-severity mode, hiding a severe outcome behind a multiplied score."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-8-card-3",
+      "lesson_id": "systems-reliability-safety-engineering-8",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-8-objective-3"
+      ],
+      "front": "What is a criticality number in FMECA?",
+      "back": "A criticality number combines failure rate or probability with exposure and severity weighting, offering a different prioritization view than RPN multiplication."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-8-card-4",
+      "lesson_id": "systems-reliability-safety-engineering-8",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-8-objective-1"
+      ],
+      "front": "Why can FMEA scoring be inconsistent?",
+      "back": "Severity, occurrence and detection scales are subjective and often anchored differently by different teams, so scores require calibration and audit."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-9-card-1",
+      "lesson_id": "systems-reliability-safety-engineering-9",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-9-objective-1"
+      ],
+      "front": "What does PFD_avg represent in a LOPA-style calculation?",
+      "back": "PFD_avg is the average probability of failure on demand of a protection layer, and independent layers are multiplied to estimate combined PFD."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-9-card-2",
+      "lesson_id": "systems-reliability-safety-engineering-9",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-9-objective-2"
+      ],
+      "front": "What is a risk-reduction factor?",
+      "back": "The risk-reduction factor is the reciprocal of the combined PFD of the protection layers, representing the factor by which risk is reduced under the assumptions."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-9-card-3",
+      "lesson_id": "systems-reliability-safety-engineering-9",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-9-objective-3"
+      ],
+      "front": "Why does LOPA arithmetic not establish a SIL?",
+      "back": "SIL involves standards, architectures, integrity management and compliance processes; a product of stated PFD assumptions is only a bounded arithmetic check."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-9-card-4",
+      "lesson_id": "systems-reliability-safety-engineering-9",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-9-objective-1"
+      ],
+      "front": "What can break independence between protection layers?",
+      "back": "Shared sensors, shared final elements, common power supplies, shared maintenance and common cause events can invalidate simple PFD multiplication."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-10-card-1",
+      "lesson_id": "systems-reliability-safety-engineering-10",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-10-objective-1"
+      ],
+      "front": "What is nominal human error probability (HEP)?",
+      "back": "Nominal HEP is a baseline probability that a human step fails or performs incorrectly before any recovery or dependency adjustment."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-10-card-2",
+      "lesson_id": "systems-reliability-safety-engineering-10",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-10-objective-2"
+      ],
+      "front": "How is combined HEP computed for two independent steps?",
+      "back": "Combined HEP is one minus the product of the two step success probabilities, equivalently one minus (1 minus HEP1) times (1 minus HEP2)."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-10-card-3",
+      "lesson_id": "systems-reliability-safety-engineering-10",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-10-objective-3"
+      ],
+      "front": "What limits recovery credit in human reliability?",
+      "back": "Recovery credit requires available time, clear cues, trained operators and independence from the initiating failure; without evidence it should be limited."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-10-card-4",
+      "lesson_id": "systems-reliability-safety-engineering-10",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-10-objective-1"
+      ],
+      "front": "Why can dependence make independent HEP multiplication optimistic?",
+      "back": "If steps share cues, procedures or failure causes, errors correlate and the true combined failure probability can exceed the independent product."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-11-card-1",
+      "lesson_id": "systems-reliability-safety-engineering-11",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-11-objective-1"
+      ],
+      "front": "What does a Poisson spares model assume about demand?",
+      "back": "It assumes independent demand events with a constant mean rate, Poisson-distributed demand counts and known parameters over the interval."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-11-card-2",
+      "lesson_id": "systems-reliability-safety-engineering-11",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-11-objective-2"
+      ],
+      "front": "What is fill rate in a spares discussion?",
+      "back": "Fill rate is the probability that demand during a replenishment period is met from stock, often computed as the Poisson probability that demand is at most the reorder point."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-11-card-3",
+      "lesson_id": "systems-reliability-safety-engineering-11",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-11-objective-3"
+      ],
+      "front": "What is the meaning of s and S in an (s, S) policy?",
+      "back": "s is the reorder point that triggers replenishment, and S is the order-up-to inventory level after an order is placed."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-11-card-4",
+      "lesson_id": "systems-reliability-safety-engineering-11",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-11-objective-1"
+      ],
+      "front": "What is safety stock under mean-demand arithmetic?",
+      "back": "Safety stock is the reorder point minus expected lead-time demand, an arithmetic buffer that depends on the assumed mean demand and lead time."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-12-card-1",
+      "lesson_id": "systems-reliability-safety-engineering-12",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-12-objective-1"
+      ],
+      "front": "What is software lifecycle-evidence mapping?",
+      "back": "It traces requirements, design, verification, configuration and operational evidence to claims while recording gaps and uncertainty."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-12-card-2",
+      "lesson_id": "systems-reliability-safety-engineering-12",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-12-objective-2"
+      ],
+      "front": "Why is lifecycle evidence mapping not certification?",
+      "back": "Mapping shows whether evidence links exist and where gaps remain; certification requires a defined standard, assessment and authority that the mapping does not provide."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-12-card-3",
+      "lesson_id": "systems-reliability-safety-engineering-12",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-12-objective-3"
+      ],
+      "front": "What makes software assurance evidence weak?",
+      "back": "Untraced requirements, undated reports, missing configuration identifiers, uncontrolled firmware changes and unsupported claims weaken the evidence."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-12-card-4",
+      "lesson_id": "systems-reliability-safety-engineering-12",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-12-objective-1"
+      ],
+      "front": "What is a configuration identifier used for in evidence review?",
+      "back": "It ties a test or analysis result to a specific version of software or firmware so the evidence cannot be silently reused for a different build."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-13-card-1",
+      "lesson_id": "systems-reliability-safety-engineering-13",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-13-objective-1"
+      ],
+      "front": "What are the parts of a goal-strategy-evidence assurance case?",
+      "back": "The goal states the claim, strategies explain how evidence supports the goal, and evidence items provide observations, analysis or test results."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-13-card-2",
+      "lesson_id": "systems-reliability-safety-engineering-13",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-13-objective-2"
+      ],
+      "front": "What is a defeater in an assurance case?",
+      "back": "A defeater is a counter-argument or contrary observation that could weaken or refute a claim and must be addressed explicitly."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-13-card-3",
+      "lesson_id": "systems-reliability-safety-engineering-13",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-13-objective-3"
+      ],
+      "front": "Why audit counter-evidence?",
+      "back": "Supporting evidence can be incomplete or misleading; checking defeaters and contrary observations reveals weaknesses that a one-sided case would hide."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-13-card-4",
+      "lesson_id": "systems-reliability-safety-engineering-13",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-13-objective-1"
+      ],
+      "front": "How is assurance evidence linkage completeness computed?",
+      "back": "It is the number of required evidence items linked to claims or strategies divided by the total required, expressed as a percentage."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-14-card-1",
+      "lesson_id": "systems-reliability-safety-engineering-14",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-14-objective-1"
+      ],
+      "front": "What is a bounded integrated evidence audit?",
+      "back": "It reports evidence completeness, unresolved gaps and uncertainty separately across reliability, availability, safety and logistics streams without certification."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-14-card-2",
+      "lesson_id": "systems-reliability-safety-engineering-14",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-14-objective-2"
+      ],
+      "front": "Why should evidence streams not be collapsed into one score?",
+      "back": "A single score can hide a critical open safety or reliability gap behind strong documentation in an unrelated stream."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-14-card-3",
+      "lesson_id": "systems-reliability-safety-engineering-14",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-14-objective-3"
+      ],
+      "front": "What disclaimer belongs in a synthetic reliability-safety audit conclusion?",
+      "back": "The conclusion must state that synthetic analysis does not validate a real system and establishes no certification, compliance finding or operational release authorization."
+    },
+    {
+      "id": "systems-reliability-safety-engineering-14-card-4",
+      "lesson_id": "systems-reliability-safety-engineering-14",
+      "objective_ids": [
+        "systems-reliability-safety-engineering-14-objective-1"
+      ],
+      "front": "How should an integrated audit treat missing evidence?",
+      "back": "Missing evidence should be reported as an open gap or indeterminate status rather than filled by assumption or averaged into a passing score."
+    }
+  ]
+}

@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "construction-engineering",
   "title": "Construction Engineering, Structural Systems & Site Infrastructure",
-  "description": "Quantitative civil and construction engineering connecting structural load paths, shallow-foundation bearing capacity, 1D consolidation settlement, reinforced concrete and steel framing, cementitious hydration durability, mass-haul earthwork accounting, site hydrology, building-envelope hygrothermal balances, prefabrication tolerance stacks, rigging stability, CPM scheduling, site utility hydraulics, and earned-value tracking across synthetic models. Original, unreviewed, and formative-only.",
+  "description": "Quantitative civil and construction engineering connecting structural load paths, shallow-foundation bearing capacity, deep-foundation pile capacity, group efficiency, downdrag, 1D consolidation settlement, reinforced concrete and steel framing, cementitious hydration durability, calculation-only concrete absolute-volume proportioning and maturity-based strength estimates, mass-haul earthwork accounting, site hydrology, building-envelope hygrothermal balances, prefabrication tolerance stacks, rigging stability, CPM scheduling, site utility hydraulics, and earned-value tracking across synthetic models. Original, unreviewed, and formative-only.",
   "domain": "Civil and construction engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.3.1",
+  "version": "0.5.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -16,7 +16,8 @@
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Construction Engineering course package across 14 proposed weeks (16 modules/lessons, 96 practice items with 16 seeded authored-variants-v1 variants, 64 retrieval cards, 1 synthetic CSV structural/site virtual lab, 1 optional modular facility audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
       "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12, lessons construction-engineering-1 through construction-engineering-12) to MIT 1.050 / 1.054 / 1.032 / 1.401 university derivation rigor with step-by-step first-principles KaTeX proofs, quantitative scaling/regime tables, and model-breakdown field confounders; added 12 derivation-level numeric practice items (96 -> 108 total, preserving 16 seeded authored-variants-v1 variants), 12 retrieval cards (64 -> 76 total), and a deepened quantitative construction-engineering:case rubric while preserving partial, unreviewed, formative-only status and null workload.",
-      "2026-12-25 (0.3.0): Added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on two-layer composite wall thermal resistance and crane overturning moment; 2 fixed-axis interactive SVG graph checks on conductive wall heat flux vs. insulation thickness and critical-path total project duration vs. bottleneck task delay; 108 -> 112 items) across Lessons 9, 10, and 11 while preserving partial, unreviewed, formative-only status and non-licensing scope exclusions."
+      "2026-12-25 (0.3.0): Added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on two-layer composite wall thermal resistance and crane overturning moment; 2 fixed-axis interactive SVG graph checks on conductive wall heat flux vs. insulation thickness and critical-path total project duration vs. bottleneck task delay; 108 -> 112 items) across Lessons 9, 10, and 11 while preserving partial, unreviewed, formative-only status and non-licensing scope exclusions.",
+      "2027-01-01 (0.5.0): Added two bounded lessons closing documented geotechnical and concrete gaps: construction-engineering-16 (deep foundations: pile shaft/base capacity arithmetic, Converse-Labarre group efficiency, negative skin friction, and 2:1 pile-group settlement interaction) and construction-engineering-17 (calculation-only concrete absolute-volume batch proportioning and Nurse-Saul strength-maturity arithmetic with explicit limits), each with three new objectives mapped to a new outcome construction-engineering-outcome-7, 24 new practice items (114 -> 138, including 2 structured analytic-rubric items, 1 symbolic item, 1 graph item, and 20 seeded variants across 10 randomized numeric items; 16 -> 36 variants across 16 -> 26 randomized items), and 8 new retrieval cards (76 -> 84). Remains partial, unreviewed, formative-only, with null workload and no field recipes, site-specific designs, or construction approvals."
     ]
   },
   "prerequisites": {
@@ -66,6 +67,11 @@
       "id": "construction-engineering-outcome-6",
       "description": "Audit coupled modular facility candidates and synthetic multi-channel lab traces while enforcing missing-data preservation, inverse model identifiability, and non-licensing boundaries.",
       "bloom": "create"
+    },
+    {
+      "id": "construction-engineering-outcome-7",
+      "description": "Analyze deep-foundation pile shaft-base capacity, group efficiency, negative skin friction, and pile-group settlement interaction, and compute synthetic concrete absolute-volume batch proportions and maturity-based strength estimates under explicit non-operational boundaries.",
+      "bloom": "analyze"
     }
   ],
   "lesson_objectives": [
@@ -452,6 +458,54 @@
       "course_outcome_ids": [
         "construction-engineering-outcome-6"
       ]
+    },
+    {
+      "id": "construction-engineering-16-objective-1",
+      "description": "Compute single-pile shaft resistance, base resistance, and ultimate axial capacity from synthetic clay layer properties using alpha-method arithmetic.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-7"
+      ]
+    },
+    {
+      "id": "construction-engineering-16-objective-2",
+      "description": "Evaluate Converse-Labarre pile-group efficiency, negative skin friction downdrag, and 2:1 pile-group settlement interaction in synthetic clay models.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-7"
+      ]
+    },
+    {
+      "id": "construction-engineering-16-objective-3",
+      "description": "Distinguish synthetic pile-capacity and group-settlement arithmetic from site-specific foundation design, pile-driving plans, or construction approval claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-7"
+      ]
+    },
+    {
+      "id": "construction-engineering-17-objective-1",
+      "description": "Compute calculation-only absolute-volume concrete batch proportions from water content, w/c ratio, specific gravities, air content, aggregate split, and batch scaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-7"
+      ]
+    },
+    {
+      "id": "construction-engineering-17-objective-2",
+      "description": "Calculate Nurse-Saul maturity indices, equivalent age, and synthetic hyperbolic strength-maturity estimates while stating calibration limitations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-7"
+      ]
+    },
+    {
+      "id": "construction-engineering-17-objective-3",
+      "description": "Distinguish calculation-only mixture and maturity arithmetic from field concrete mix recipes, batching tickets, or operational curing approvals.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-7"
+      ]
     }
   ],
   "duration": {
@@ -570,13 +624,17 @@
       },
       {
         "week": 12,
-        "title": "Site Utility Routing, Earned-Value Tracking & Virtual Lab",
+        "title": "Site Utility Routing, Deep Foundations, Concrete Proportioning, Earned-Value Tracking & Virtual Lab",
         "lesson_ids": [
           "construction-engineering-12",
+          "construction-engineering-16",
+          "construction-engineering-17",
           "construction-engineering-13"
         ],
         "assessment_ids": [
           "construction-engineering-12-practice",
+          "construction-engineering-16-practice",
+          "construction-engineering-17-practice",
           "construction-engineering-13-lab"
         ]
       },
@@ -609,7 +667,7 @@
   "workload": {
     "estimated_total_hours": null,
     "estimated_hours_per_week": null,
-    "basis": "Unmeasured in partial 0.3.0 release; no empirical cohort timing study has been conducted."
+    "basis": "Unmeasured in partial 0.5.0 release; no empirical cohort timing study has been conducted."
   },
   "modules": [
     {
@@ -1089,7 +1147,8 @@
             "construction-engineering-13:lab-reconciliation",
             "construction-engineering-13:lab-bounds-select",
             "construction-engineering-13:ce05-missing-rule",
-            "construction-engineering-13:ce02-fs-bear"
+            "construction-engineering-13:ce02-fs-bear",
+            "construction-engineering-13:structural-site-trace-audit-structured"
           ],
           "card_ids": [
             "construction-engineering-13-card-1",
@@ -1199,13 +1258,96 @@
             "construction-engineering-15:model-identifiability",
             "construction-engineering-15:identifiability-select",
             "construction-engineering-15:deflection-vs-strength",
-            "construction-engineering-15:scope-exclusion-check"
+            "construction-engineering-15:scope-exclusion-check",
+            "construction-engineering-15:load-path-identifiability-structured"
           ],
           "card_ids": [
             "construction-engineering-15-card-1",
             "construction-engineering-15-card-2",
             "construction-engineering-15-card-3",
             "construction-engineering-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-17",
+      "title": "Deep Foundations: Pile Shaft–Base Capacity, Group Efficiency, Negative Skin Friction, and Group Settlement Interaction",
+      "source_ids": [
+        "constreng-mit-ocw-1-361-fall-2004-syllabus",
+        "constreng-mit-ocw-1-364-fall-2003-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-16",
+          "title": "Deep Foundations: Pile Shaft–Base Capacity, Group Efficiency, Negative Skin Friction, and Group Settlement Interaction",
+          "reading": "modules/15-deep-foundations-pile-capacity-groups-downdrag.md",
+          "objectives": [
+            "construction-engineering-16-objective-1",
+            "construction-engineering-16-objective-2",
+            "construction-engineering-16-objective-3"
+          ],
+          "worked_example": "A synthetic 0.60 m diameter, 16.0 m clay pile (p = 1.885 m, A_b = 0.28274 m^2) with alpha1 = 0.55, c_u1 = 45.0 kPa over 10.0 m and alpha2 = 0.45, c_u2 = 90.0 kPa over 6.0 m gives Q_s = 466.53 + 458.04 = 924.57 kN and Q_b = 9.0(90.0)(0.28274) = 229.02 kN, so Q_ult = 1153.59 kN. A 3x3 group at s = 1.80 m has theta = 18.435 deg and eta_g = 0.7269, giving 0.7269(9)(1153.59) = 7546.8 kN; 4.0 m of settling fill with beta = 0.25 and sigma'_v = 40.0 kPa adds Q_nf = 75.40 kN (Q_net = 1078.19 kN), while a B_g = 4.2 m equivalent raft under Q_g = 1800.0 kN gives delta_sigma = 17.30 kPa and S_g = 89.18 mm in 12.0 m clay.",
+          "question_ids": [
+            "construction-engineering-16:pile-ultimate-capacity",
+            "construction-engineering-16:group-efficiency",
+            "construction-engineering-16:negative-skin-friction",
+            "construction-engineering-16:group-settlement-2to1",
+            "construction-engineering-16:net-pile-capacity",
+            "construction-engineering-16:pile-group-audit-table",
+            "construction-engineering-16:downdrag-neutral-plane",
+            "construction-engineering-16:pile-group-facts",
+            "construction-engineering-16:deep-foundation-scope-boundary",
+            "construction-engineering-16:structured-pile-group-audit",
+            "construction-engineering-16:symbolic-downdrag",
+            "construction-engineering-16:graph-group-settlement-vs-width"
+          ],
+          "card_ids": [
+            "construction-engineering-16-card-1",
+            "construction-engineering-16-card-2",
+            "construction-engineering-16-card-3",
+            "construction-engineering-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-18",
+      "title": "Concrete Mixture Proportioning and Maturity-Based Curing Arithmetic: Absolute-Volume Batches and Nurse–Saul Strength–Maturity Estimates",
+      "source_ids": [
+        "constreng-mit-ocw-1-054-spring-2004-syllabus",
+        "constreng-nist-tn1297-uncertainty"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-17",
+          "title": "Concrete Mixture Proportioning and Maturity-Based Curing Arithmetic: Absolute-Volume Batches and Nurse–Saul Strength–Maturity Estimates",
+          "reading": "modules/16-concrete-proportioning-maturity-curing.md",
+          "objectives": [
+            "construction-engineering-17-objective-1",
+            "construction-engineering-17-objective-2",
+            "construction-engineering-17-objective-3"
+          ],
+          "worked_example": "A synthetic calculation-only 1.000 m^3 mixture with water 180.0 kg, w/c = 0.45, G_c = 3.15, G_fa = 2.65, G_ca = 2.70, air 6.0%, and f_fa = 0.40 gives m_c = 400.0 kg, V_agg = 1.000 - 0.180 - 0.126984 - 0.060 = 0.633016 m^3, m_fa = 671.0 kg, and m_ca = 1025.5 kg. A 3-day history at 20, 10, and 25 degC for 24.0 h each with T_0 = -10.0 degC gives M = (30.0 + 20.0 + 35.0)(24.0) = 2040.0 degC*h, equivalent age 68.0 h at 20 degC, and synthetic S = 50.0(2040)/(2040 + 8000) = 10.16 MPa.",
+          "question_ids": [
+            "construction-engineering-17:aggregate-absolute-volume",
+            "construction-engineering-17:fine-aggregate-mass",
+            "construction-engineering-17:batch-cement-mass",
+            "construction-engineering-17:maturity-index",
+            "construction-engineering-17:maturity-strength",
+            "construction-engineering-17:batch-maturity-table",
+            "construction-engineering-17:absolute-volume-assumption",
+            "construction-engineering-17:maturity-limits",
+            "construction-engineering-17:mixture-curing-scope-boundary",
+            "construction-engineering-17:structured-batch-maturity-audit",
+            "construction-engineering-17:symbolic-maturity-strength",
+            "construction-engineering-17:graph-maturity-strength"
+          ],
+          "card_ids": [
+            "construction-engineering-17-card-1",
+            "construction-engineering-17-card-2",
+            "construction-engineering-17-card-3",
+            "construction-engineering-17-card-4"
           ]
         }
       ]
@@ -1523,9 +1665,10 @@
         "construction-engineering-13:lab-reconciliation",
         "construction-engineering-13:lab-bounds-select",
         "construction-engineering-13:ce05-missing-rule",
-        "construction-engineering-13:ce02-fs-bear"
+        "construction-engineering-13:ce02-fs-bear",
+        "construction-engineering-13:structural-site-trace-audit-structured"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "construction-engineering-14-practice",
@@ -1592,9 +1735,10 @@
         "construction-engineering-15:model-identifiability",
         "construction-engineering-15:identifiability-select",
         "construction-engineering-15:deflection-vs-strength",
-        "construction-engineering-15:scope-exclusion-check"
+        "construction-engineering-15:scope-exclusion-check",
+        "construction-engineering-15:load-path-identifiability-structured"
       ],
-      "points": 9
+      "points": 12
     },
     {
       "id": "construction-engineering-integrative-project",
@@ -1617,6 +1761,64 @@
       "objective_ids": [],
       "question_ids": [],
       "points": 0
+    },
+    {
+      "id": "construction-engineering-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Deep Foundations: Pile Shaft–Base Capacity, Group Efficiency, Negative Skin Friction, and Group Settlement Interaction practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "construction-engineering-16-objective-1",
+        "construction-engineering-16-objective-2",
+        "construction-engineering-16-objective-3",
+        "construction-engineering-outcome-7"
+      ],
+      "question_ids": [
+        "construction-engineering-16:pile-ultimate-capacity",
+        "construction-engineering-16:group-efficiency",
+        "construction-engineering-16:negative-skin-friction",
+        "construction-engineering-16:group-settlement-2to1",
+        "construction-engineering-16:net-pile-capacity",
+        "construction-engineering-16:pile-group-audit-table",
+        "construction-engineering-16:downdrag-neutral-plane",
+        "construction-engineering-16:pile-group-facts",
+        "construction-engineering-16:deep-foundation-scope-boundary",
+        "construction-engineering-16:structured-pile-group-audit",
+        "construction-engineering-16:symbolic-downdrag",
+        "construction-engineering-16:graph-group-settlement-vs-width"
+      ],
+      "points": 22
+    },
+    {
+      "id": "construction-engineering-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Concrete Mixture Proportioning and Maturity-Based Curing Arithmetic practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "construction-engineering-17-objective-1",
+        "construction-engineering-17-objective-2",
+        "construction-engineering-17-objective-3",
+        "construction-engineering-outcome-7"
+      ],
+      "question_ids": [
+        "construction-engineering-17:aggregate-absolute-volume",
+        "construction-engineering-17:fine-aggregate-mass",
+        "construction-engineering-17:batch-cement-mass",
+        "construction-engineering-17:maturity-index",
+        "construction-engineering-17:maturity-strength",
+        "construction-engineering-17:batch-maturity-table",
+        "construction-engineering-17:absolute-volume-assumption",
+        "construction-engineering-17:maturity-limits",
+        "construction-engineering-17:mixture-curing-scope-boundary",
+        "construction-engineering-17:structured-batch-maturity-audit",
+        "construction-engineering-17:symbolic-maturity-strength",
+        "construction-engineering-17:graph-maturity-strength"
+      ],
+      "points": 22
     }
   ],
   "grading_policy": {
@@ -1672,10 +1874,20 @@
       "version": "0.3.1",
       "date": "2026-12-28",
       "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-29",
+      "summary": "Wave 21D: added 2 multi-criterion structured analytic-rubric items"
+    },
+    {
+      "version": "0.5.0",
+      "date": "2027-01-01",
+      "summary": "Wave 25: added two bounded lessons (construction-engineering-16 deep foundations: pile shaft/base capacity, Converse-Labarre group efficiency, negative skin friction, and 2:1 pile-group settlement interaction; construction-engineering-17 calculation-only concrete absolute-volume batch proportioning and Nurse-Saul strength-maturity arithmetic) with 6 new objectives (48 -> 54) mapped to new outcome construction-engineering-outcome-7 (6 -> 7), 24 new practice items (114 -> 138, including 2 structured, 1 symbolic, 1 graph, and 20 seeded variants across 10 randomized numeric items), and 8 new retrieval cards (76 -> 84). Remains partial, unreviewed, and formative-only with null workload and no field recipes or construction approvals."
     }
   ],
   "limitations": [
-    "Partial unreviewed release (version 0.3.0): qualified civil/structural engineering subject-matter review has not yet been performed.",
+    "Partial unreviewed release (version 0.5.0): qualified civil/structural engineering subject-matter review has not yet been performed.",
     "Formative-only inventory with unlimited practice retries; no summative exam bank, PE stamp, or academic credit is implemented.",
     "Workload hours are null until empirical cohort timing measurements exist.",
     "All footing pressures, soil profiles, beam sections, runoff records, schedules, and facility candidates are original synthetic models."

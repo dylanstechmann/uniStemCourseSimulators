@@ -58,7 +58,13 @@ def graded_assessment_questions(course_id: str, assessment_id: str, request: Req
         raise HTTPException(409, "This assessment has not been released")
     status = "closed" if instance.due_at and current > instance.due_at else "open"
     questions, assignment_token = graded_assessments.assignment_form(
-        db, enrollment, instance, questions, attempts_used, status
+        db,
+        enrollment,
+        instance,
+        questions,
+        attempts_used,
+        status,
+        protection=protection,
     )
     assignment = db.get(GradedAssessmentAssignment, assignment_token) if assignment_token else None
     assignment_variants = assignment.variant_ids_json if assignment else {}

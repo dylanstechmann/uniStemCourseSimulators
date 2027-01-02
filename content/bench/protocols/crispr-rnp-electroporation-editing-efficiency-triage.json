@@ -1,0 +1,437 @@
+{
+  "schema_version": "1.0",
+  "id": "crispr-rnp-electroporation-editing-efficiency-triage",
+  "version": "0.1.0",
+  "title": "CRISPR RNP electroporation, editing efficiency & viability triage",
+  "layer": 2,
+  "summary": "Triage a synthetic CRISPR ribonucleoprotein editing bench using benign immortalized teaching cells: verify BSL-1 and non-clinical scope, assemble the Cas9–guide RNP across its molar-ratio window, electroporate inside the rated pulse window, assess recovery viability, extract DNA and verify the PCR amplicon, run an indel heteroduplex assay and NGS quantification, survey predicted off-target sites, park and dispose safely, and isolate degraded guide RNA, excess RNP/over-electroporation, delayed RNP assembly, or off-target partial-match cleavage.",
+  "scenario": "A synthetic genome-editing teaching bench reports an out-of-window CRISPR editing QC result. The cells are benign immortalized teaching cells, the guide targets a non-clinical model locus, and no patient material or therapeutic product is involved. Verify BSL-1 containment, cuvette electrical safety, and non-operational scope first, assemble Cas9–sgRNA RNP inside the 2–4 molar-ratio band, electroporate inside 1000–1400 V, confirm recovery viability (≥ 80%) and PCR amplicon size (400–900 bp), run the indel heteroduplex assay and NGS quantification (≥ 60% editing), survey predicted off-target sites (≤ 1.0%), park the electroporator and dispose of cuvettes safely, and submit your fault classification and corrective action.",
+  "guided_steps": [
+    "Verify BSL-1 containment, benign immortalized teaching cells, cuvette electrical safety, and non-operational non-clinical scope.",
+    "Assemble the Cas9–sgRNA ribonucleoprotein inside the rated 2–4 molar-ratio window (e.g. 3.0) and record assembly time.",
+    "Electroporate the RNP–cell suspension inside the rated 1000–1400 V pulse window (e.g. 1200 V).",
+    "Recover the cells for 24–72 h and assess viability (≥ 80%) before claiming editing.",
+    "Extract genomic DNA and verify the target PCR amplicon inside 400–900 bp before running editing assays.",
+    "Run the indel heteroduplex assay and quantify editing by NGS (≥ 60% on-target indels).",
+    "Survey the top predicted off-target sites and confirm off-target editing (≤ 1.0%).",
+    "Discharge and dispose of electroporation cuvettes, park the electroporator, and return the bench to safe standby.",
+    "Submit whether the fault is degraded guide RNA, excess RNP/over-electroporation, delayed RNP assembly, or off-target partial-match cleavage, with the matching corrective action."
+  ],
+  "parameters": [
+    {
+      "name": "rnp_ratio_min",
+      "value": 2.0,
+      "unit": "mol/mol",
+      "label": "Minimum rated Cas9–sgRNA RNP molar ratio",
+      "source": {
+        "kind": "cited",
+        "source_id": "gene-therapy-ref-nhgri-crispr",
+        "location": "Cas9 guide-RNA ribonucleoprotein complex assembly and target recognition"
+      }
+    },
+    {
+      "name": "rnp_ratio_max",
+      "value": 4.0,
+      "unit": "mol/mol",
+      "label": "Maximum rated Cas9–sgRNA RNP molar ratio before excess nuclease burden",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic upper RNP ratio preserving viability in the teaching electroporation model."
+      }
+    },
+    {
+      "name": "pulse_voltage_min_v",
+      "value": 1000.0,
+      "unit": "V",
+      "label": "Minimum rated electroporation pulse voltage for RNP delivery",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic lower pulse bound for reproducible nuclear delivery."
+      }
+    },
+    {
+      "name": "pulse_voltage_max_v",
+      "value": 1400.0,
+      "unit": "V",
+      "label": "Maximum rated electroporation pulse voltage before viability loss",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic upper pulse bound before membrane damage dominates."
+      }
+    },
+    {
+      "name": "viability_min_pct",
+      "value": 80.0,
+      "unit": "%",
+      "label": "Minimum acceptable post-electroporation recovery viability",
+      "source": {
+        "kind": "cited",
+        "source_id": "gene-therapy-ref-mit-ocw-7-28x",
+        "location": "Cell viability and recovery after nucleic-acid delivery"
+      }
+    },
+    {
+      "name": "recovery_min_hours",
+      "value": 24.0,
+      "unit": "h",
+      "label": "Minimum recovery time before editing quantification",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic recovery floor for indel accumulation."
+      }
+    },
+    {
+      "name": "recovery_max_hours",
+      "value": 72.0,
+      "unit": "h",
+      "label": "Maximum recovery time before overgrowth confounds viability",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic recovery ceiling for the teaching-cell model."
+      }
+    },
+    {
+      "name": "amplicon_min_bp",
+      "value": 400.0,
+      "unit": "bp",
+      "label": "Minimum acceptable target-locus PCR amplicon size",
+      "source": {
+        "kind": "cited",
+        "source_id": "gene-therapy-ref-nhgri-pcr",
+        "location": "PCR amplicon design and target-locus amplification"
+      }
+    },
+    {
+      "name": "amplicon_max_bp",
+      "value": 900.0,
+      "unit": "bp",
+      "label": "Maximum acceptable target-locus PCR amplicon size",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic upper amplicon size for efficient heteroduplex and NGS coverage."
+      }
+    },
+    {
+      "name": "editing_min_pct",
+      "value": 60.0,
+      "unit": "%",
+      "label": "Minimum acceptable on-target indel editing efficiency",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic on-target editing release threshold for the model locus."
+      }
+    },
+    {
+      "name": "ngs_depth_min",
+      "value": 10000,
+      "unit": "reads",
+      "label": "Minimum NGS read depth for editing quantification",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic coverage floor for indel fraction confidence."
+      }
+    },
+    {
+      "name": "heteroduplex_cleavage_min_pct",
+      "value": 20.0,
+      "unit": "%",
+      "label": "Minimum acceptable heteroduplex cleavage signal",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic assay sensitivity floor before NGS confirmation."
+      }
+    },
+    {
+      "name": "offtarget_max_pct",
+      "value": 1.0,
+      "unit": "%",
+      "label": "Maximum acceptable predicted off-target editing fraction",
+      "source": {
+        "kind": "cited",
+        "source_id": "gene-therapy-ref-nhgri-gene-therapy",
+        "location": "Specificity assessment and off-target editing risk for genome editing"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_rnp_bench_and_scope",
+      "label": "Verify BSL-1, cuvette electrical safety & scope",
+      "params": []
+    },
+    {
+      "name": "assemble_rnp_complex",
+      "label": "Assemble Cas9–sgRNA RNP complex",
+      "params": [
+        {
+          "name": "rnp_molar_ratio",
+          "label": "Cas9–sgRNA molar ratio",
+          "type": "number",
+          "min": 1.0,
+          "max": 8.0,
+          "unit": "mol/mol"
+        }
+      ]
+    },
+    {
+      "name": "electroporate_rnp_into_cells",
+      "label": "Electroporate RNP into teaching cells",
+      "params": [
+        {
+          "name": "pulse_voltage_v",
+          "label": "Electroporation pulse voltage",
+          "type": "number",
+          "min": 600.0,
+          "max": 1800.0,
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "name": "recover_and_assess_viability",
+      "label": "Recover cells & assess viability",
+      "params": [
+        {
+          "name": "recovery_hours",
+          "label": "Recovery time before harvest",
+          "type": "number",
+          "min": 12.0,
+          "max": 96.0,
+          "unit": "h"
+        }
+      ]
+    },
+    {
+      "name": "extract_dna_and_verify_pcr_amplicon",
+      "label": "Extract DNA & verify target PCR amplicon",
+      "params": [
+        {
+          "name": "amplicon_size_bp",
+          "label": "Target-locus PCR amplicon size",
+          "type": "number",
+          "min": 200.0,
+          "max": 1500.0,
+          "unit": "bp"
+        }
+      ]
+    },
+    {
+      "name": "run_indel_heteroduplex_assay",
+      "label": "Run indel heteroduplex assay",
+      "params": []
+    },
+    {
+      "name": "quantify_editing_by_ngs",
+      "label": "Quantify editing by NGS",
+      "params": [
+        {
+          "name": "ngs_depth",
+          "label": "NGS read depth at the target locus",
+          "type": "integer",
+          "min": 1000,
+          "max": 200000,
+          "unit": "reads"
+        }
+      ]
+    },
+    {
+      "name": "survey_predicted_offtarget_sites",
+      "label": "Survey predicted off-target sites",
+      "params": []
+    },
+    {
+      "name": "park_electroporator_and_dispose_cuvettes",
+      "label": "Park electroporator & dispose of cuvettes",
+      "params": []
+    },
+    {
+      "name": "submit_crispr_editing_triage",
+      "label": "Submit CRISPR editing diagnosis & corrective action",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary editing fault mode",
+          "type": "choice",
+          "options": [
+            {
+              "value": "degraded-guide-rna",
+              "label": "Degraded guide RNA (low editing across the locus, normal viability)"
+            },
+            {
+              "value": "excess-rnp-over-electroporation",
+              "label": "Excess RNP/over-electroporation (high editing but viability < 80%)"
+            },
+            {
+              "value": "delayed-rnp-assembly",
+              "label": "Delayed RNP assembly (sub-optimal editing despite nominal ratio and pulse)"
+            },
+            {
+              "value": "offtarget-partial-match-cleavage",
+              "label": "Off-target partial-match cleavage (on-target editing normal, off-target > 1.0%)"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "use-fresh-guide-rna-and-reassemble-rnp",
+              "label": "Use freshly resuspended guide RNA and reassemble the RNP before repeating electroporation"
+            },
+            {
+              "value": "reduce-rnp-dose-and-pulse-voltage-to-restore-viability",
+              "label": "Reduce RNP dose and pulse voltage into the rated windows and re-assess viability"
+            },
+            {
+              "value": "assemble-rnp-immediately-before-electroporation",
+              "label": "Assemble RNP immediately before electroporation and cap the pre-delivery hold time"
+            },
+            {
+              "value": "redesign-guide-and-confirm-specificity-before-repeating",
+              "label": "Redesign the guide and confirm specificity at predicted off-target sites before repeating"
+            },
+            {
+              "value": "ignore-offtargets-and-proceed-with-the-edited-pool",
+              "label": "Ignore the off-target survey and proceed with the edited pool"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "rnp-biosafety-and-scope-verified",
+      "severity": "critical",
+      "description": "Verify BSL-1 containment, benign teaching cells, cuvette electrical safety, and non-clinical scope.",
+      "rationale": "Electroporation uses high-voltage pulses and genome editing requires clear non-clinical educational boundaries.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory genome-editing safety and non-clinical scope gate."
+      }
+    },
+    {
+      "id": "rnp-complex-assembled-in-window",
+      "severity": "critical",
+      "description": "Assemble the Cas9–sgRNA RNP inside the rated 2–4 molar-ratio window and record assembly time.",
+      "rationale": "Sub-stoichiometric or excess RNP changes active nuclease dose, editing, and viability.",
+      "source": {
+        "kind": "cited",
+        "source_id": "gene-therapy-ref-nhgri-crispr",
+        "location": "Cas9–guide RNA ribonucleoprotein assembly and dosing"
+      }
+    },
+    {
+      "id": "electroporation-in-window",
+      "severity": "critical",
+      "description": "Electroporate inside the rated 1000–1400 V pulse window.",
+      "rationale": "Low voltage leaves RNP cytoplasmic; high voltage permeabilizes membranes and reduces recovery viability.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic electroporation pulse window for the teaching-cell model."
+      }
+    },
+    {
+      "id": "viability-and-recovery-assessed",
+      "severity": "critical",
+      "description": "Assess recovery viability (≥ 80%) after 24–72 h and record the recovery interval.",
+      "rationale": "Editing efficiency is meaningless if the recovered population is mostly dead or overgrown.",
+      "source": {
+        "kind": "cited",
+        "source_id": "gene-therapy-ref-mit-ocw-7-28x",
+        "location": "Cell recovery and viability after delivery"
+      }
+    },
+    {
+      "id": "amplicon-pcr-verified",
+      "severity": "major",
+      "description": "Extract genomic DNA and verify a 400–900 bp target-locus PCR amplicon.",
+      "rationale": "An off-target or oversized amplicon invalidates downstream indel and NGS quantification.",
+      "source": {
+        "kind": "cited",
+        "source_id": "gene-therapy-ref-nhgri-pcr",
+        "location": "PCR amplicon design and verification"
+      }
+    },
+    {
+      "id": "indel-and-ngs-quantified",
+      "severity": "critical",
+      "description": "Run the indel heteroduplex assay and NGS quantification at ≥ 10,000 reads to confirm ≥ 60% on-target editing.",
+      "rationale": "Two orthogonal assays separate true editing from PCR artifact and low-depth noise.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic editing-efficiency and sequencing-depth release thresholds."
+      }
+    },
+    {
+      "id": "offtarget-survey-completed",
+      "severity": "critical",
+      "description": "Survey the top predicted off-target sites and confirm off-target editing ≤ 1.0%.",
+      "rationale": "On-target efficiency alone does not establish guide specificity.",
+      "source": {
+        "kind": "cited",
+        "source_id": "gene-therapy-ref-nhgri-gene-therapy",
+        "location": "Genome-editing specificity and off-target assessment"
+      }
+    },
+    {
+      "id": "electroporator-parked-safe",
+      "severity": "critical",
+      "description": "Discharge and dispose of cuvettes, park the electroporator, and return the bench to safe standby.",
+      "rationale": "Residual high-voltage charge and biohazardous cuvettes are avoidable exposure and waste risks.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe electroporation shutdown gate."
+      }
+    },
+    {
+      "id": "editing-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden editing fault (degraded guide RNA, excess RNP/over-electroporation, delayed RNP assembly, or off-target partial-match cleavage).",
+      "rationale": "Each fault requires a different reagent, dose, timing, or guide-design remediation.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across RNP, pulse, viability, editing, and specificity readouts."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all diagnostics and safe electroporator park.",
+      "rationale": "Proceeding with an unverified edited pool ignores specificity and viability failures.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "gene-therapy-ref-nhgri-crispr",
+      "use": "CRISPR mechanism reference for Cas9–guide RNA targeting and ribonucleoprotein delivery."
+    },
+    {
+      "source_id": "gene-therapy-ref-nhgri-gene-therapy",
+      "use": "Genome-editing reference for therapeutic context, specificity, and off-target risk."
+    },
+    {
+      "source_id": "gene-therapy-ref-mit-ocw-7-28x",
+      "use": "Molecular-biology reference for delivery, cell recovery, and editing assays."
+    },
+    {
+      "source_id": "gene-therapy-ref-nhgri-pcr",
+      "use": "PCR reference for target-locus amplicon design and verification."
+    },
+    {
+      "source_id": "sbgc-mit-20-109",
+      "use": "Biological-engineering laboratory reference for genome-editing workflow practice."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic genome-editing teaching model using benign immortalized cells and a non-clinical model locus — NOT therapeutic genome editing, NOT clinical trial material, and NOT a regulatory submission.",
+    "Uses compact heteroduplex traces and bounded NGS summaries rather than raw sequencing reads or full electrophoregrams.",
+    "Real CRISPR work requires institutional biosafety and gene-technology approval, validated guide-specific assays, and confirmatory sequencing."
+  ]
+}
