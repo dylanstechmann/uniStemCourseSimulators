@@ -140,6 +140,10 @@ See [the audit](docs/CURRENT_STATE_AUDIT.md), [quality standard](docs/CONTENT_QU
 | [Thermodynamics & Transport in Bioengineering](content/courses/transport/course.json) | Bioengineering | partial |
 | [Water Treatment, Membrane Desalination, Nutrient Recovery & Closed-Loop Lab Utilities](content/courses/water-resources-closed-loop-environmental-engineering/course.json) | Civil and construction engineering | partial |
 
+## Live Static Demo
+
+A zero-backend static demo built from the React reader is configured for GitHub Pages at [dylanstechmann.github.io/uniStemCourseSimulators](https://dylanstechmann.github.io/uniStemCourseSimulators/). It loads a compact catalog upfront and fetches course readings, KaTeX mathematics, formative practice checks, 83 client-side Study Tools, and 47 Bench Practice protocols lazily on demand, saving enrollments, reading progress, notes, flashcards, and self-check drafts locally in browser storage (`localStorage`). Server-backed accounts, archived course snapshots, and instructor appeals require the full local FastAPI + PostgreSQL installation below. See [Static GitHub Pages Demo](docs/STATIC_PAGES_DEMO.md) for architecture and local preview instructions.
+
 ## Run locally
 
 Install Docker with Compose, then from the repository root:
