@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { api, errorMessage } from "../api";
+import { api, errorMessage, isStaticDemo } from "../api";
 import { downloadTextFile } from "../downloadFile";
 import { clearPinnedTrackIds } from "../pinnedTracks";
 import type { ResolvedTheme, ThemePreference } from "../theme";
@@ -136,11 +136,19 @@ export function AccountPanel({
       )}
       {session.user && (
         <section className="card">
-          <h2>{session.user.is_guest ? "Guest session" : "Signed in"}</h2>
+          <h2>
+            {isStaticDemo
+              ? "Browser demo session"
+              : session.user.is_guest
+                ? "Guest session"
+                : "Signed in"}
+          </h2>
           <p>
-            {session.user.is_guest
-              ? "Your server-saved guest work is tied to this browser session. Register to preserve account access, and export your work for a personal copy."
-              : session.user.email}
+            {isStaticDemo
+              ? "Your enrollments, reading progress, formative practice checks, notes, bookmarks, and spaced-retrieval schedules are saved locally in this browser. Export your work as JSON anytime."
+              : session.user.is_guest
+                ? "Your server-saved guest work is tied to this browser session. Register to preserve account access, and export your work for a personal copy."
+                : session.user.email}
           </p>
           <button onClick={logout} disabled={busy}>
             Sign out
@@ -149,75 +157,99 @@ export function AccountPanel({
       )}
       {(!session.user || session.user.is_guest) && (
         <div className="account-grid">
-          <section className="card">
-            <h2>{mode === "register" ? "Create an account" : "Sign in"}</h2>
-            {session.user?.is_guest && (
-              <p className="muted">
-                Creating an account retains your current guest enrollments,
-                notes, and attempts.
+          {isStaticDemo ? (
+            <section className="card">
+              <h2>Full FastAPI backend available locally</h2>
+              <p>
+                This static GitHub Pages demo runs completely in your browser
+                with zero server accounts. Run the repository locally with{" "}
+                <code>docker compose up --build</code> for PostgreSQL-backed
+                accounts, archived course snapshots, and instructor review
+                workflows.
               </p>
-            )}
-            <form onSubmit={authenticate} className="stack">
-              <label>
-                Email address
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  required
-                  autoComplete="username"
-                />
-              </label>
-              <label>
-                Password
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  required
-                  minLength={12}
-                  autoComplete={
-                    mode === "register" ? "new-password" : "current-password"
-                  }
-                  aria-describedby="password-help"
-                />
-              </label>
-              <small id="password-help">Use at least 12 characters.</small>
-              <button className="primary" disabled={busy}>
-                {busy
-                  ? "Working…"
-                  : mode === "register"
-                    ? "Create account"
-                    : "Sign in"}
+              <p className="muted">
+                Personal hobby and learning project developed with AI coding
+                tools. No accreditation or academic credit is conferred.
+              </p>
+            </section>
+          ) : (
+            <section className="card">
+              <h2>{mode === "register" ? "Create an account" : "Sign in"}</h2>
+              {session.user?.is_guest && (
+                <p className="muted">
+                  Creating an account retains your current guest enrollments,
+                  notes, and attempts.
+                </p>
+              )}
+              <form onSubmit={authenticate} className="stack">
+                <label>
+                  Email address
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    required
+                    autoComplete="username"
+                  />
+                </label>
+                <label>
+                  Password
+                  <input
+                    type="password"
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    required
+                    minLength={12}
+                    autoComplete={
+                      mode === "register" ? "new-password" : "current-password"
+                    }
+                    aria-describedby="password-help"
+                  />
+                </label>
+                <small id="password-help">Use at least 12 characters.</small>
+                <button className="primary" disabled={busy}>
+                  {busy
+                    ? "Working…"
+                    : mode === "register"
+                      ? "Create account"
+                      : "Sign in"}
+                </button>
+              </form>
+              <button
+                className="text-button"
+                onClick={() => {
+                  setMode(mode === "register" ? "login" : "register");
+                  setError("");
+                }}
+                disabled={busy}
+              >
+                {mode === "register"
+                  ? "Use an existing account"
+                  : "Create a new account"}
               </button>
-            </form>
-            <button
-              className="text-button"
-              onClick={() => {
-                setMode(mode === "register" ? "login" : "register");
-                setError("");
-              }}
-              disabled={busy}
-            >
-              {mode === "register"
-                ? "Use an existing account"
-                : "Create a new account"}
-            </button>
-          </section>
+            </section>
+          )}
           {!session.user && (
             <section className="card">
-              <h2>Explore as a guest</h2>
+              <h2>
+                {isStaticDemo
+                  ? "Start browser demo session"
+                  : "Explore as a guest"}
+              </h2>
               <p>
-                Read the public catalog without signing in. Start a guest
-                session to save enrollment, practice feedback, notes, bookmarks,
-                and reading progress on this installation.
+                {isStaticDemo
+                  ? "Browse the catalog publicly, or start a browser-local demo session to save enrollments, reading progress, practice feedback, notes, bookmarks, and flashcard schedules in localStorage."
+                  : "Read the public catalog without signing in. Start a guest session to save enrollment, practice feedback, notes, bookmarks, and reading progress on this installation."}
               </p>
               <button className="primary" onClick={startGuest} disabled={busy}>
-                Start guest session
+                {isStaticDemo
+                  ? "Start browser demo session"
+                  : "Start guest session"}
               </button>
               <p className="muted">
-                Guest work is associated with the session cookie. Export it
-                before leaving a shared device.
+                {isStaticDemo
+                  ? "Demo records stay only in this browser. Export a JSON copy before clearing browser data."
+                  : "Guest work is associated with the session cookie. Export it before leaving a shared device."}
               </p>
             </section>
           )}

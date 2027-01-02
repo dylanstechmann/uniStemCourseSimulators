@@ -1,3 +1,4 @@
+import { createStaticDemoApi } from "./staticDemo/api";
 import type {
   Attempt,
   BenchAction,
@@ -75,8 +76,10 @@ async function request<T>(
   return response.json() as Promise<T>;
 }
 
+export const isStaticDemo = import.meta.env.VITE_STATIC_DEMO === "1";
+
 const encode = encodeURIComponent;
-export const api = {
+const httpApi = {
   async session() {
     const session = await request<Session>("/auth/session");
     csrfToken = session.csrf_token;
@@ -301,6 +304,8 @@ export const api = {
     csrfToken = null;
   },
 };
+
+export const api = isStaticDemo ? createStaticDemoApi(ApiError) : httpApi;
 
 export function errorMessage(error: unknown): string {
   return error instanceof Error

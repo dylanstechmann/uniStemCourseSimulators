@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { api, ApiError, errorMessage } from "./api";
+import { api, ApiError, errorMessage, isStaticDemo } from "./api";
 import { stripFilterQueryParams } from "./filterQuery";
 import { retryableLazy } from "./retryableLazy";
 import type {
@@ -129,6 +129,7 @@ export default function App() {
   const [startupError, setStartupError] = useState("");
   const [startupAttempt, setStartupAttempt] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [demoBannerDismissed, setDemoBannerDismissed] = useState(false);
   const [largeText, setLargeText] = useState(() =>
     readBooleanPref(LARGE_TEXT_PREF_KEY),
   );
@@ -606,14 +607,33 @@ export default function App() {
           </p>
         </div>
         <div className="legacy">
-          <a href="http://localhost:4173/" target="_blank" rel="noreferrer">
-            Legacy local study tools{" "}
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-          <p>
-            Run the preserved local reader separately; browser scores
-            unverified.
-          </p>
+          {isStaticDemo ? (
+            <>
+              <a
+                href="https://github.com/dylanstechmann/uniStemCourseSimulators"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub repository &amp; local backend{" "}
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+              <p>
+                Personal hobby &amp; AI-assisted learning project. Run the full
+                FastAPI + PostgreSQL stack locally with Docker Compose.
+              </p>
+            </>
+          ) : (
+            <>
+              <a href="http://localhost:4173/" target="_blank" rel="noreferrer">
+                Legacy local study tools{" "}
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+              <p>
+                Run the preserved local reader separately; browser scores
+                unverified.
+              </p>
+            </>
+          )}
         </div>
       </aside>
       <div className="main-shell">
@@ -624,10 +644,14 @@ export default function App() {
                 ? "Session unavailable"
                 : "Session loading…"
               : session.user
-                ? session.user.is_guest
-                  ? "Guest session"
-                  : "Account session"
-                : "Public reader"}
+                ? isStaticDemo
+                  ? "Browser demo session"
+                  : session.user.is_guest
+                    ? "Guest session"
+                    : "Account session"
+                : isStaticDemo
+                  ? "Public demo reader"
+                  : "Public reader"}
           </span>
           <div className="topbar-controls">
             <button
@@ -672,6 +696,26 @@ export default function App() {
           ref={mainRef}
           className="page-content"
         >
+          {isStaticDemo && !demoBannerDismissed && (
+            <aside
+              className="static-demo-banner"
+              aria-label="Static demo mode notice"
+            >
+              <p className="static-demo-banner-text">
+                <strong>Static GitHub Pages Demo</strong> — Personal hobby &amp;
+                AI-assisted learning project. Progress, notes, flashcards, and
+                formative checks are saved locally in your browser; the full
+                FastAPI + PostgreSQL backend is available locally.
+              </p>
+              <button
+                type="button"
+                className="static-demo-banner-dismiss"
+                onClick={() => setDemoBannerDismissed(true)}
+              >
+                Dismiss
+              </button>
+            </aside>
+          )}
           {error && (
             <p className="error" role="alert">
               {error}
