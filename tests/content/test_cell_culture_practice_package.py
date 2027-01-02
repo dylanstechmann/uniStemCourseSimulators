@@ -753,7 +753,7 @@ def test_phase_b_existing_source_unions_and_source_maps_preserve_prior_work():
 
 # Phase C: joint hPSC maintenance and records/traceability checks -------------------
 
-CANONICAL_TITLE = "Cell Culture Practice (partial: the eight outlined lessons)"
+CANONICAL_TITLE = "Cell Culture Practice (partial: ten lessons)"
 PHASE_C_SOURCE_IDS = (
     "isscr-hpsc-standards-perspective-2023",
     "isscr-hpsc-standards-2023",

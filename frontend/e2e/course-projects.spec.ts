@@ -318,7 +318,7 @@ test("programming semester foundations and all five implementation packets deliv
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(
         `/#/course/programming/lesson/programming-${check.number}`,
       );
@@ -342,9 +342,7 @@ test("programming semester foundations and all five implementation packets deliv
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
       if (check.number === 22) {
         const href = await page
           .getByRole("link", { name: "observation table", exact: true })
@@ -438,7 +436,7 @@ test("transport semester foundations and connected assignments deliver and grade
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(`/#/course/transport/lesson/transport-${check.number}`);
       await expect(page.locator(".lesson-reader")).toBeVisible();
       await expect(page.locator("[data-question-id]")).toHaveCount(
@@ -460,9 +458,7 @@ test("transport semester foundations and connected assignments deliver and grade
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -529,7 +525,7 @@ test("organic semester foundations and paper assignments deliver and grade exact
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(
         `/#/course/organic-chemistry/lesson/organic-chemistry-${check.number}`,
       );
@@ -553,9 +549,7 @@ test("organic semester foundations and paper assignments deliver and grade exact
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -631,7 +625,7 @@ test("statics semester foundations and paper assignments deliver compatibility a
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(
         `/#/course/statics-materials/lesson/statics-materials-${check.number}`,
       );
@@ -655,9 +649,7 @@ test("statics semester foundations and paper assignments deliver compatibility a
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -739,7 +731,7 @@ test("genetics semester foundations and evidence assignments deliver and grade",
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(`/#/course/genetics/lesson/genetics-${check.number}`);
       await expect(page.locator(".lesson-reader")).toBeVisible();
       await expect(page.locator("[data-question-id]")).toHaveCount(
@@ -761,9 +753,7 @@ test("genetics semester foundations and evidence assignments deliver and grade",
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
       if (check.number === 23) {
         const href = await page
           .getByRole("link", {
@@ -860,7 +850,7 @@ test("calculus one semester packets deliver mixed reasoning and integral practic
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(`/#/course/calculus-1/lesson/calculus-1-${check.number}`);
       await expect(page.locator(".lesson-reader")).toBeVisible();
       await expect(page.locator("[data-question-id]")).toHaveCount(
@@ -882,9 +872,7 @@ test("calculus one semester packets deliver mixed reasoning and integral practic
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -967,7 +955,7 @@ test("mechanics semester packets deliver constrained and contact motion grading"
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(
         `/#/course/physics-mechanics/lesson/physics-mechanics-${check.number}`,
       );
@@ -991,9 +979,7 @@ test("mechanics semester packets deliver constrained and contact motion grading"
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
       if (check.number === 21) {
         const href = await page
           .getByRole("link", { name: "oscillator-reference.csv", exact: true })
@@ -1087,7 +1073,7 @@ test("linear algebra semester proof packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(
         `/#/course/linear-algebra/lesson/linear-algebra-${check.number}`,
       );
@@ -1111,9 +1097,7 @@ test("linear algebra semester proof packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -1205,7 +1189,7 @@ test("chemistry two semester evidence packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(
         `/#/course/general-chemistry-2/lesson/general-chemistry-2-${check.number}`,
       );
@@ -1229,9 +1213,7 @@ test("chemistry two semester evidence packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
       if (check.number === 20) {
         const href = await page
           .getByRole("link", { name: "reference CSV", exact: true })
@@ -1367,7 +1349,7 @@ test("physiology semester model packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(`/#/course/physiology/lesson/physiology-${check.number}`);
       await expect(page.locator(".lesson-reader")).toBeVisible();
       await expect(page.locator("[data-question-id]")).toHaveCount(
@@ -1389,9 +1371,7 @@ test("physiology semester model packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -1492,7 +1472,7 @@ test("differential equations semester method packets deliver and grade", async (
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(
         `/#/course/differential-equations/lesson/differential-equations-${check.number}`,
       );
@@ -1516,9 +1496,7 @@ test("differential equations semester method packets deliver and grade", async (
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -1620,7 +1598,7 @@ test("bioreactors semester evidence packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(
         `/#/course/bioreactors/lesson/bioreactors-${check.number}`,
       );
@@ -1644,9 +1622,7 @@ test("bioreactors semester evidence packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
       if (check.number === 20 || check.number === 22) {
         const resource =
           check.number === 20
@@ -1769,7 +1745,7 @@ test("electromagnetism semester boundary packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(`/#/course/physics-em/lesson/physics-em-${check.number}`);
       await expect(page.locator(".lesson-reader")).toBeVisible();
       await expect(page.locator("[data-question-id]")).toHaveCount(
@@ -1791,9 +1767,7 @@ test("electromagnetism semester boundary packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -1870,7 +1844,7 @@ test("calculus two semester reasoning packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(`/#/course/calculus-2/lesson/calculus-2-${check.number}`);
       await expect(page.locator(".lesson-reader")).toBeVisible();
       await expect(page.locator("[data-question-id]")).toHaveCount(
@@ -1892,9 +1866,7 @@ test("calculus two semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -1974,7 +1946,7 @@ test("circuits semester reasoning packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(`/#/course/circuits/lesson/circuits-${check.number}`);
       await expect(page.locator(".lesson-reader")).toBeVisible();
       await expect(page.locator("[data-question-id]")).toHaveCount(
@@ -1996,9 +1968,7 @@ test("circuits semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2092,7 +2062,7 @@ test("statistics semester reasoning packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(`/#/course/statistics/lesson/statistics-${check.number}`);
       await expect(page.locator(".lesson-reader")).toBeVisible();
       await expect(page.locator("[data-question-id]")).toHaveCount(
@@ -2114,9 +2084,7 @@ test("statistics semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2200,7 +2168,7 @@ test("robotics semester reasoning packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(`/#/course/robotics/lesson/robotics-${check.number}`);
       await expect(page.locator(".lesson-reader")).toBeVisible();
       await expect(page.locator("[data-question-id]")).toHaveCount(
@@ -2222,9 +2190,7 @@ test("robotics semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2309,7 +2275,7 @@ test("cellular biomechanics semester reasoning packets deliver and grade", async
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(
         `/#/course/cellular-biomechanics/lesson/cellular-biomechanics-${check.number}`,
       );
@@ -2333,9 +2299,7 @@ test("cellular biomechanics semester reasoning packets deliver and grade", async
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2432,7 +2396,7 @@ test("signals control semester reasoning packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(
         `/#/course/signals-control/lesson/signals-control-${check.number}`,
       );
@@ -2456,9 +2420,7 @@ test("signals control semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2550,7 +2512,7 @@ test("calculus three semester reasoning packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(`/#/course/calculus-3/lesson/calculus-3-${check.number}`);
       await expect(page.locator(".lesson-reader")).toBeVisible();
       await expect(page.locator("[data-question-id]")).toHaveCount(
@@ -2572,9 +2534,7 @@ test("calculus three semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2652,7 +2612,7 @@ test("chemistry one semester reasoning packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(
         `/#/course/general-chemistry-1/lesson/general-chemistry-1-${check.number}`,
       );
@@ -2676,9 +2636,7 @@ test("chemistry one semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2759,7 +2717,7 @@ test("biomaterials semester reasoning packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(
         `/#/course/biomaterials/lesson/biomaterials-${check.number}`,
       );
@@ -2783,9 +2741,7 @@ test("biomaterials semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2856,7 +2812,7 @@ test("geroscience semester reasoning packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(
         `/#/course/geroscience/lesson/geroscience-${check.number}`,
       );
@@ -2880,9 +2836,7 @@ test("geroscience semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")
@@ -2946,7 +2900,7 @@ test("biochemistry semester reasoning packets deliver and grade", async ({
       .getByRole("button", { name: "Enroll in partial course", exact: true })
       .click();
     await expect(page.getByText("Enrolled", { exact: true })).toBeVisible();
-    for (const [index, check] of checks.entries()) {
+    for (const check of checks) {
       await page.goto(
         `/#/course/biochemistry/lesson/biochemistry-${check.number}`,
       );
@@ -2970,9 +2924,7 @@ test("biochemistry semester reasoning packets deliver and grade", async ({
       await expect(
         question.getByRole("region", { name: "Submission feedback" }),
       ).toContainText(`${points} / ${points} practice points`);
-      if (index === 0 || index === checks.length - 1) {
-        await expectAccessible(page);
-      }
+      await expectAccessible(page);
     }
     const exported = await (
       await page.request.get("/api/v1/learner/export")

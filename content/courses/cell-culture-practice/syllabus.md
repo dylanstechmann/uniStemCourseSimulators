@@ -1,4 +1,4 @@
-# Cell Culture Practice (partial: the eight outlined lessons)
+# Cell Culture Practice (partial: ten lessons)
 
 **Maturity: partial. Version: 0.9.0.**
 

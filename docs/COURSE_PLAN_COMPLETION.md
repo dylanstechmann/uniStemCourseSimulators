@@ -28,7 +28,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Calculus II: Integration, Series & Applications](../content/courses/calculus-2/syllabus.md) | 0.8.1 | 14 | 13 | [Project guide](../content/courses/calculus-2/assignments/exponential-tail-project-guide.md) |
 | [Calculus III: Multivariable & Vector Calculus](../content/courses/calculus-3/syllabus.md) | 0.8.1 | 14 | 13 | [Project guide](../content/courses/calculus-3/assignments/integrative-field-project-guide.md) |
 | [Foundations of Cell and Molecular Biology](../content/courses/cell-biology/syllabus.md) | 0.62.1 | 14 | 10 | [Project guide](../content/courses/cell-biology/assignments/integrative-project-guide.md) |
-| [Cell Culture Practice (partial: the eight outlined lessons)](../content/courses/cell-culture-practice/syllabus.md) | 0.9.0 | 10 | — | Ten-lesson partial; no project |
+| [Cell Culture Practice (partial: ten lessons)](../content/courses/cell-culture-practice/syllabus.md) | 0.9.0 | 10 | — | Ten-lesson partial; no project |
 | [Cell-Culture and Stem-Cell Laboratory Concepts](../content/courses/cell-culture-stem-cell-lab/syllabus.md) | 0.4.0 | 14 | 13 | [Project guide](../content/courses/cell-culture-stem-cell-lab/assignments/hpsc-qc-audit-project-guide.md) |
 | [Cellular Biomechanics & Mechanobiology](../content/courses/cellular-biomechanics/syllabus.md) | 0.6.0 | 14 | 13 | [Project guide](../content/courses/cellular-biomechanics/assignments/viscoelastic-material-selection-project-guide.md) |
 | [Chemical Engineering Foundations (partial survey)](../content/courses/chemical-engineering-foundations/syllabus.md) | 0.5.1 | 14 | 8 | [Project guide](../content/courses/chemical-engineering-foundations/assignments/flowsheet-model-audit-project-guide.md) |
