@@ -59,7 +59,7 @@ lazy `CourseWorkspace` sub-views: `AssessmentPlanView`, `CaseStudio`,
 on overview and `7 -> 4` on lessons), modularized `DegreeTrackExplorer` extracted
 from `CourseCatalog.tsx`, and unified client export helpers
 (`downloadFile.ts`, `flashcardExport.ts`). It supports guest/account sessions,
-version-pinned enrollment, safe KaTeX-capable lesson reading across all 110
+version-pinned enrollment, safe KaTeX-capable lesson reading across all 116
 partial packages, 28 Goal-Driven Degree Tracks, 11 curriculum pathways, 91 Study
 Tools (across 4 UI categories split into 9 internal lazy chunks—`foundationalMathPhysicsTools`,
 `foundationalChemAnalyticalTools`, `regenerativeBioTools`,
@@ -67,9 +67,10 @@ Tools (across 4 UI categories split into 9 internal lazy chunks—`foundationalM
 `autonomousComputingTools`, `facilitiesCoreTools`,
 `facilitiesNuclearReactorTools`, and `facilitiesRadiationEnergyTools`—so every
 lazy tool chunk stays `< 54 kB` raw, with client-side `"Pin baseline"`
-comparison curve overlay and side-by-side output delta table), and 50 Bench
-Practice simulations across 13 lazy WCAG 2.1 SC 1.4.11 SVG chunks
-(`wave21FrontierLabsViews.tsx`).
+comparison curve overlay and side-by-side output delta table), and 53 Bench
+Practice simulations across 15 lazy WCAG 2.1 SC 1.4.11 SVG chunks, including
+`wave21FrontierLabsViews.tsx`, `wave22ProteinEditingViews.tsx`, and
+`wave22CellTherapyViews.tsx`.
 
 Implemented learner and instructor workflows include:
 - **`Assessment`:** single-choice, multiple-select, numeric (with a non-leaky
@@ -86,7 +87,7 @@ Implemented learner and instructor workflows include:
   cycle-safe transitive prerequisite path disclosure (`computePrerequisiteClosure`
   in `curriculumGraph.ts`).
 - **`CaseStudio`:** self-assessed case prompts and saved private drafts with
-  Markdown copy/download export across all 110 packages.
+  Markdown copy/download export across all 116 packages.
 - **`DailyReviewHub` (`#/review`) and per-course `ReviewQueueView`:** spaced
   retrieval scheduling via `GET /api/v1/reviews` (server-scoped repeatable
   `?course_id=` degree-track and course filters plus `?limit=` batch cap) and
@@ -112,7 +113,7 @@ Session cookies are HttpOnly. Mutations use the API-issued CSRF token;
 authentication and account ownership are enforced by the backend.
 
 A read mark is a learner self-report. A correct practice result does not assess
-reasoning, mastery, transfer, or course completion. All 110 live catalog
+reasoning, mastery, transfer, or course completion. All 116 live catalog
 packages remain formative-only (`0` shipped graded assignments), so the current
 gradebook aggregates practice evidence and does not display a weighted semester
 course grade. Timed exams, late-penalty policies, objective mastery models,
@@ -129,5 +130,8 @@ accessibility, and CSRF request behavior.
 Playwright exercises real saved enrollment/submission/feedback/notes/progress/
 Daily Review Hub workflows, guest-to-account preservation, export/deletion,
 public DTO answer exclusion, working package-local lesson links, and axe WCAG
-checks on the catalog plus every Cell Biology lesson route. Automated
-accessibility checks supplement manual review.
+checks on the catalog, all Cell Biology lesson routes, and semester-packet
+practice routes (each per-course loop samples only its first and last practice
+check — for example, programming lessons 16–26 — while the standalone project
+tests scan after submission). Automated accessibility
+checks supplement manual review.

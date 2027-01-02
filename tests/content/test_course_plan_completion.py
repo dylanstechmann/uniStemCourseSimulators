@@ -1,6 +1,7 @@
 """Every existing plan offers a scheduled, ungraded route through its project, unless it is a declared pilot."""
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -25,6 +26,14 @@ def test_existing_plan_has_usable_project_and_current_index(path):
     assert manifest["grading_policy"]["mode"] == "formative-only"
     index = (ROOT / "docs/COURSE_PLAN_COMPLETION.md").read_text(encoding="utf-8")
     row = next(line for line in index.splitlines() if f"/courses/{manifest['id']}/syllabus.md)" in line)
+    label = re.search(
+        rf"\[([^\]]+)\]\(\.\./content/courses/{re.escape(manifest['id'])}/syllabus\.md\)",
+        row,
+    )
+    assert label, f"plan row has no syllabus link labeled for {manifest['id']}: {row!r}"
+    assert " ".join(label.group(1).split()) == " ".join(manifest["title"].split()), (
+        f"{manifest['id']}: plan label {label.group(1)!r} != manifest title {manifest['title']!r}"
+    )
     weeks = manifest["duration"]["weeks"]
     assert f"| {manifest['version']} | {len(weeks)} |" in row
     lessons = [lesson for module in manifest["modules"] for lesson in module["lessons"]]

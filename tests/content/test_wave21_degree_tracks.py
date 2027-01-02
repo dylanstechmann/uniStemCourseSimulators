@@ -72,7 +72,7 @@ WAVE21D_BUMPED_VERSIONS = {
     "bioethics": "0.4.0",
     "biomedical-engineering-design": "0.4.0",
     "biotherapeutic-manufacturing": "0.4.0",
-    "cell-culture-practice": "0.9.0",
+    "cell-culture-practice": "0.9.1",
     "cell-culture-stem-cell-lab": "0.4.0",
     "circuits-1": "0.4.0",
     "circuits-2": "0.4.0",

@@ -763,7 +763,7 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
                 "assignments/nanocarrier-candidates.csv",
             ],
         ),
-        "biomaterials": ("0.7.2", 26, 7, ["assignments/implant-fabrication-candidates.csv"]),
+        "biomaterials": ("0.7.3", 26, 7, ["assignments/implant-fabrication-candidates.csv"]),
         "materials-science": ("0.6.0", 16, None, []),
     }
     for course_id, (version, lesson_count, case_count, resources) in expected_packages.items():

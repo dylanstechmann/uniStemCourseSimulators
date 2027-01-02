@@ -15,7 +15,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | autonomous-labs-automation | 0.3.1 | partial | unreviewed | formative-only | 0 |
 | biochemistry | 0.9.1 | partial | unreviewed | formative-only | 11 |
 | bioethics | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| biomaterials | 0.7.2 | partial | unreviewed | formative-only | 0 |
+| biomaterials | 0.7.3 | partial | unreviewed | formative-only | 0 |
 | biomedical-engineering-design | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | biomedical-imaging-medical-physics-diagnostics | 0.2.1 | partial | unreviewed | formative-only | 0 |
 | biophysics | 0.4.1 | partial | unreviewed | formative-only | 0 |
@@ -25,7 +25,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | calculus-2 | 0.8.1 | partial | unreviewed | formative-only | 0 |
 | calculus-3 | 0.8.1 | partial | unreviewed | formative-only | 0 |
 | cell-biology | 0.62.1 | partial | unreviewed | formative-only | 15 |
-| cell-culture-practice | 0.9.0 | partial | unreviewed | formative-only | 0 |
+| cell-culture-practice | 0.9.1 | partial | unreviewed | formative-only | 0 |
 | cell-culture-stem-cell-lab | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | cellular-biomechanics | 0.6.0 | partial | unreviewed | formative-only | 0 |
 | chemical-engineering-foundations | 0.5.1 | partial | unreviewed | formative-only | 0 |

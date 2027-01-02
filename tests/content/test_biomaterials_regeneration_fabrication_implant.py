@@ -116,7 +116,7 @@ DEEP_DERIV_NUMERIC_ANSWERS: dict[str, tuple[float, str]] = {
 
 
 def test_biomaterials_070_metadata_preserves_legacy_phrase_and_exclusions():
-    assert MANIFEST["version"] == "0.7.2"
+    assert MANIFEST["version"] == "0.7.3"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
@@ -124,7 +124,7 @@ def test_biomaterials_070_metadata_preserves_legacy_phrase_and_exclusions():
     assert len(CARDS) == 101
     assert len(CASES) == 7
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.7.2." in syllabus
+    assert "Version: 0.7.3." in syllabus
     assert "Weeks 3, 9 and 13 also have expanded" in syllabus
     assert "162 practice items, 101 retrieval cards, and 7 self-assessment cases" in syllabus
     for term in ("clinical translation", "regulatory", "commercialization"):

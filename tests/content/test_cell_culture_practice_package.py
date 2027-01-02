@@ -355,7 +355,7 @@ def test_honest_partial_scope_and_policy():
         "cell-culture-practice-5", "cell-culture-practice-6", "cell-culture-practice-7", "cell-culture-practice-8",
         "cell-culture-practice-9", "cell-culture-practice-10"]
     assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]) == (
-        "0.9.0", "partial", {"status": "unreviewed", "reviewed_version": None, "reviewers": []})
+        "0.9.1", "partial", {"status": "unreviewed", "reviewed_version": None, "reviewers": []})
     assert MANIFEST["grading_policy"]["mode"] == "formative-only" and not MANIFEST["grading_policy"]["categories"]
     assert [a["mode"] for a in MANIFEST["assessments"]] == ["practice"] * 10
     assert MANIFEST["duration"]["instructional_weeks"] == 10
@@ -596,7 +596,7 @@ def test_phase_b_history_is_preserved_in_the_joint_release():
     stated(history[0]["summary"], "lessons 5 and 6 jointly in Phase B", "72 items and 92 practice points",
            "24 cards and six cases", "Partial, unreviewed and formative-only")
     assert [entry["version"] for entry in MANIFEST["history"]] == [
-        "0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.7.1", "0.8.0", "0.9.0"
+        "0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.7.1", "0.8.0", "0.9.0", "0.9.1"
     ]
 
 
@@ -850,6 +850,7 @@ def merge_existing_source_with_deduplicated_appends(source, patch):
 def test_phase_c_inventory_schema_single_joint_history_and_final_scope():
     jsonschema.validate(MANIFEST, COURSE_SCHEMA)
     assert MANIFEST["title"] == CANONICAL_TITLE
+    assert SYLLABUS.splitlines()[0] == f"# {CANONICAL_TITLE}"
     assert (len(BANK), len(CARDS), len(CASES)) == (127, 40, 10)
     assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 4
     assert sum(1 for q in BANK.values() if q["type"] == "graph") == 4
@@ -1249,17 +1250,47 @@ def test_wave23_paired_csv_and_method_comparison_arithmetic_are_independent():
     assert "labs/paired-hemocytometer-automated-counts-synthetic.csv" in MANIFEST["learner_resources"]
 
 
-def test_wave23_version_history_syllabus_and_crosswalk_references():
-    assert MANIFEST["version"] == "0.9.0"
+def test_version_history_syllabus_and_crosswalk_references():
+    assert MANIFEST["version"] == "0.9.1"
     history = [entry for entry in MANIFEST["history"] if entry["version"] == "0.9.0"]
     assert len(history) == 1 and history[0]["date"] == "2027-01-01"
     stated(history[0]["summary"], "lesson 9", "lesson 10", "127 total", "176 points", "eight retrieval cards",
            "two zero-point self-check cases", "instructional weeks 8 -> 10", "partial, unreviewed and formative-only")
-    stated(SYLLABUS, "Version: 0.9.0", "One hundred and twenty-seven public formative items",
+    correction = [entry for entry in MANIFEST["history"] if entry["version"] == "0.9.1"]
+    assert len(correction) == 1 and correction[0]["date"] == "2027-01-02"
+    stated(correction[0]["summary"], "ten lessons", "title", "clarifies learner-facing references only",
+           "described layer 4 as not yet built", "already-built layer-4 lab-quality-systems package", "0.1.0",
+           "Item IDs, counts, answer keys, option ordering, points, routes, simulations, sources and schedule are unchanged",
+           "partial, unreviewed and formative-only with no project")
+    stated(SYLLABUS, "Version: 0.9.1", "One hundred and twenty-seven public formative items",
            "176 practice points", "Forty retrieval cards", "ten zero-point self-check cases",
            "Lesson 9 contributes 12 items (18 points)", "Lesson 10 contributes 13 items (20 points)",
            "Iworima et al.", "Bland & Altman", "Cadena-Herrera", "PMC10872314")
-    stated(CROSSWALK, "version 0.9.0", "ten-lesson partial package", "Lesson 9", "Lesson 10",
+    stated(CROSSWALK, "version 0.9.1", "ten-lesson partial package", "Lesson 9", "Lesson 10",
            "no actionable bioreactor parameters", "no vendor settings", "Iworima", "Bland JM and Altman DG",
            "Cadena-Herrera", "Cai Y et al.", "NIST")
     assert "Automated cell counters, fluorescent and flow-cytometric viability assays, and comparisons between methods." not in CROSSWALK
+
+
+def test_lesson_8_handoffs_point_to_the_built_layer_4_package():
+    handoff_texts = [
+        SYLLABUS,
+        CROSSWALK,
+        RECORDS_READING,
+        json.dumps([item for item in BANK.values() if item["id"].startswith("cell-culture-practice-8:")]),
+        json.dumps([card for card in CARDS if card["lesson_id"] == "cell-culture-practice-8"]),
+        json.dumps([objective for objective in MANIFEST["lesson_objectives"]
+                    if objective["id"].startswith("cell-culture-practice-8-objective")]),
+        json.dumps(MANIFEST["limitations"]),
+        json.dumps(MANIFEST["intentionally_omitted"]),
+    ]
+    for text in handoff_texts:
+        assert "planned layer 4" not in text
+        assert "planned layer-4" not in text
+    stated(json.dumps(handoff_texts), "built layer-4", "lab-quality-systems")
+    objectives = json.dumps(MANIFEST["lesson_objectives"]).lower()
+    assert "handing deeper quality-system, glp and clia instruction to the built layer-4" in objectives
+    assert "which this lesson does not teach" in objectives
+    limitations = json.dumps(MANIFEST["limitations"]).lower()
+    assert "deferred to the built layer-4" in limitations
+    assert "reserved for the built layer-4" in json.dumps(MANIFEST["intentionally_omitted"]).lower()

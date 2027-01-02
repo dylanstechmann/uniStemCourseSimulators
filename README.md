@@ -86,9 +86,9 @@ See [the audit](docs/CURRENT_STATE_AUDIT.md), [quality standard](docs/CONTENT_QU
 | [Heterogeneous Catalysis, Non-Ideal Reactors & Advanced Separation Processes](content/courses/chemical-reaction-engineering-catalysis-separations/course.json) | Chemical engineering | partial |
 | [Immunology](content/courses/immunology/course.json) | Life sciences | partial |
 | [Instrumentation and Sensors](content/courses/instrumentation-and-sensors/course.json) | Biomedical engineering | partial |
-| [Laboratory Safety and Biosafety](content/courses/lab-biosafety/course.json) | Life sciences laboratory | partial |
-| [Laboratory Measurement and Solution Preparation](content/courses/lab-measurement/course.json) | Life sciences laboratory | partial |
 | [Lab Quality Systems: Documentation, Equipment, QC, CAPA, Competency, and Test-System Categories](content/courses/lab-quality-systems/course.json) | Life sciences laboratory | partial |
+| [Laboratory Measurement and Solution Preparation](content/courses/lab-measurement/course.json) | Life sciences laboratory | partial |
+| [Laboratory Safety and Biosafety](content/courses/lab-biosafety/course.json) | Life sciences laboratory | partial |
 | [Linear Algebra for Modeling & Robotics](content/courses/linear-algebra/course.json) | Mathematics | partial |
 | [Machine Learning, Optimization & Active Experimentation for Science & Labs](content/courses/machine-learning-autonomous-science/course.json) | Computing | partial |
 | [Mass Spectrometry, Proteomics, Metabolomics & Open Bioanalytical Instrumentation](content/courses/mass-spectrometry-proteomics-bioanalytical-instrumentation/course.json) | Analytical Chemistry & Bioengineering | partial |
